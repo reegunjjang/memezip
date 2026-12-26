@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://memezip.me/</loc></url>
-  <url><loc>https://memezip.me/about.html</loc></url>
-  <url><loc>https://memezip.me/privacy.html</loc></url>
-  <url><loc>https://memezip.me/games/cat-defense/</loc></url>
-  <url><loc>https://memezip.me/games/ten-second/</loc></url>
-  <url><loc>https://memezip.me/games/somaek/</loc></url>
-  <url><loc>https://memezip.me/games/k-password/</loc></url>
-  <url><loc>https://memezip.me/games/snowman/</loc></url>
-  <url><loc>https://memezip.me/games/dopamine/</loc></url>
-  <url><loc>https://memezip.me/games/subway/</loc></url>
+  <url><loc>https://memezip.me/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/cat-defense/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/subway/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/ten-second/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/dopamine/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/somaek/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/k-password/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/play/snowman/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/about.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/terms.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://memezip.me/privacy.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

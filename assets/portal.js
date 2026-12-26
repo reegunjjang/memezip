@@ -1,0 +1,113 @@
+/* 모든 페이지가 함께 쓰는 기능. 기록은 전부 이 브라우저의 localStorage에만 남습니다. */
+(function () {
+  'use strict';
+  var games = window.MEMEZIP_GAMES || [];
+  var byId = {};
+  games.forEach(function (g) { byId[g.id] = g; });
+
+  function read(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+  function lead(list, ok) {
+    var n = 0;
+    if (!Array.isArray(list)) return 0;
+    while (n < list.length && ok(list[n], n)) n++;
+    return n;
+  }
+
+  /* 게임마다 저장 형식이 달라서 여기서 "몇 단계까지 깼는지"로 통일합니다 */
+  var SUBWAY_GOAL = [2, 4, 3, 3, 3, 4, 5];
+  var TEN = [[300, 35], [500, 30], [700, 25], [750, 22], [800, 20], [850, 18], [900, 16], [930, 14], [960, 12], [1000, 10]];
+  var SOMAEK = [3, 4, 2, 3, 5, 4, 2, 3, 4, 5];
+  var progress = {
+    'cat-defense': function () { return { done: lead(read('catpush.stars', []), function (s) { return s > 0; }), total: 10, unit: 'STAGE ' }; },
+    'subway': function () {
+      var p = read('seat.progress', {}) || {};
+      return { done: Math.min(7, lead(p.best, function (b, i) { return b !== null && b >= SUBWAY_GOAL[i]; })), total: 7, unit: 'LV.' };
+    },
+    'ten-second': function () {
+      return { done: lead(TEN, function (l, i) { var s = read('chaos-lv' + (i + 1), null); return s !== null && Math.abs(s - l[0]) <= l[1]; }), total: 10, unit: 'LV.' };
+    },
+    'somaek': function () {
+      return { done: Math.min(10, lead(read('somaek.stages.v1', []), function (a, i) { return typeof a === 'number' && Math.abs(a - SOMAEK[i] * 10) <= 15; })), total: 10, unit: 'LV.' };
+    }
+  };
+
+  var MZ = window.MZ = {
+    games: games,
+    byId: byId,
+    recent: function () { return read('mz.recent', []).filter(function (r) { return r && byId[r.id]; }); },
+    visited: function (id) { return MZ.recent().some(function (r) { return r.id === id; }); },
+    visit: function (id) {
+      write('mz.recent', [{ id: id, t: Date.now() }].concat(MZ.recent().filter(function (r) { return r.id !== id; })));
+    },
+    likes: function () { var l = read('mz.likes', []); return Array.isArray(l) ? l : []; },
+    liked: function (id) { return MZ.likes().indexOf(id) >= 0; },
+    like: function (id) {
+      var l = MZ.likes(), i = l.indexOf(id);
+      if (i >= 0) l.splice(i, 1); else l.push(id);
+      write('mz.likes', l);
+      return i < 0;
+    },
+    state: function (id) {
+      var p = progress[id] ? progress[id]() : null;
+      if (p && p.done >= p.total) return { text: '전부 깼어요', done: p.done, total: p.total, cls: 'is-clear' };
+      if (p && p.done) return { text: p.unit + p.done + '까지 깼어요', done: p.done, total: p.total, cls: 'is-going' };
+      if (id === 'snowman' && read('snowman-maker-v1', null)) return { text: '만들던 눈사람이 있어요', cls: 'is-going' };
+      if (MZ.visited(id)) return { text: p ? '첫 단계 도전 중' : '해 본 게임', done: 0, total: p ? p.total : 0, cls: 'is-going' };
+      return { text: '아직 안 해 봤어요', done: 0, total: p ? p.total : 0, cls: '' };
+    },
+    ago: function (t) {
+      var m = Math.floor((Date.now() - t) / 60000);
+      if (m < 1) return '방금 전';
+      if (m < 60) return m + '분 전';
+      if (m < 1440) return Math.floor(m / 60) + '시간 전';
+      return Math.floor(m / 1440) + '일 전';
+    },
+    calm: function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    paintState: function (root) {
+      root.querySelectorAll('[data-state]').forEach(function (el) {
+        var s = MZ.state(el.dataset.state), bar = '';
+        if (s.total) {
+          for (var i = 0; i < s.total; i++) bar += '<i' + (i < s.done ? ' class="on"' : '') + '></i>';
+          bar = '<span class="cells" aria-hidden="true">' + bar + '</span>';
+        }
+        el.className = 'state ' + s.cls;
+        el.innerHTML = '<span>' + s.text + '</span>' + bar;
+      });
+    },
+    paintLikes: function (root) {
+      root.querySelectorAll('[data-like]').forEach(function (b) { b.setAttribute('aria-pressed', MZ.liked(b.dataset.like)); });
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-like]');
+    if (!b) return;
+    e.preventDefault();
+    var on = MZ.like(b.dataset.like);
+    MZ.paintLikes(document);
+    if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  });
+
+  /* 카드에 마우스를 올리거나 키보드로 고르면 실제 플레이 화면이 넘어갑니다 */
+  document.querySelectorAll('[data-frames]').forEach(function (card) {
+    var img = card.querySelector('.thumb img'), n = +card.dataset.frames, id = card.dataset.id;
+    var base = img.getAttribute('src'), timer = 0, at = 0, list = [base];
+    for (var i = 1; i <= n; i++) list.push('/thumbs/' + id + '-' + i + '.webp');
+    var loaded = false;
+    function start() {
+      if (timer || MZ.calm()) return;
+      if (!loaded) { loaded = true; list.slice(1).forEach(function (s) { new Image().src = s; }); }
+      card.classList.add('is-live');
+      timer = setInterval(function () { at = (at + 1) % list.length; img.src = list[at]; }, 650);
+    }
+    function stop() { clearInterval(timer); timer = 0; at = 0; img.src = base; card.classList.remove('is-live'); }
+    if (matchMedia('(hover: hover)').matches) { card.addEventListener('mouseenter', start); card.addEventListener('mouseleave', stop); }
+    card.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) start(); });
+    card.addEventListener('focusout', stop);
+  });
+})();
