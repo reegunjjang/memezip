@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>한강 치맥 자리 사수 — 갈매기·비둘기 퇴치 디펜스</title>
+<meta property="og:url" content="https://memezip.me/games/hanriver-defense/">
+  <meta name="description" content="여의도·반포 한강공원 돗자리 위 치킨·한강 라면·맥주를 지켜라! 비둘기·갈매기·칼바람을 탭과 스와이프로 쫓아내는 10단계 액션 디펜스 + 무한 피크닉 모드." />
+  <meta name="theme-color" content="#1e6fb8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="한강 치맥 자리 사수 — 갈매기·비둘기 퇴치" />
+  <meta property="og:description" content="치킨·한강 라면·생맥주를 노리는 닭둘기와 갈매기 편대를 막아내고 한강 피크닉 수호증을 받아가세요!" />
+  <meta property="og:image" content="https://memezip.me/games/hanriver-defense/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="한강 치맥 자리 사수 — 갈매기·비둘기 퇴치" />
+  <meta name="twitter:description" content="탭·스와이프로 비둘기·갈매기·한강 칼바람을 쫓아내는 10단계 치맥 디펜스!" />
+  <meta name="twitter:image" content="https://memezip.me/games/hanriver-defense/og.png">
+  <link rel="stylesheet" href="style.css" />
+<style>@media (max-width:389px){.hud-top{gap:4px;padding-left:6px;padding-right:6px}.hud-left,.hud-right{gap:5px}.hud-center{min-width:84px}.icon-btn{width:31px}.stage-pill{padding-left:6px;padding-right:6px}.points-chip .chip-unit{display:none}}</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Fullscreen Interactive Canvas -->
+    <canvas id="gameCanvas" aria-label="한강 치맥 자리 사수 게임 화면"></canvas>
+
+    <!-- In-Game Top HUD -->
+    <header id="hudTop" class="hud-top hidden" aria-live="polite">
+      <div class="hud-left">
+        <button id="btnBackMenu" class="icon-btn" type="button" title="스테이지 선택" aria-label="스테이지 선택">☰</button>
+        <div class="stage-pill">
+          <span id="hudStageBadge" class="stage-num">STAGE 1</span>
+          <span id="hudStageName" class="stage-title">평화로운 오후</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrap">
+          <div class="progress-label-row">
+            <span id="hudTimerLabel">남은 시간 20s</span>
+            <span id="hudWaveInfo" class="wave-tag">치맥 사수 중</span>
+          </div>
+          <div class="progress-track">
+            <div id="hudProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-chip points-chip" title="치맥 포인트">
+          <span class="chip-icon">🍗</span>
+          <strong id="hudPoints">30</strong><span class="chip-unit">P</span>
+        </div>
+        <div class="stat-chip score-chip" title="점수">
+          <strong id="hudScore">0</strong>
+        </div>
+        <button id="btnPause" class="icon-btn" type="button" title="일시정지 (P)" aria-label="일시정지">⏸</button>
+        <button id="btnMute" class="icon-btn" type="button" title="음소거 토글 (M)" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- Boss HP Bar (Stage 10 & Endless Boss) -->
+    <div id="bossBarWrap" class="boss-bar-wrap hidden" aria-live="assertive">
+      <div class="boss-bar-header">
+        <span class="boss-badge">BOSS</span>
+        <span id="bossName">여의도 대왕 갈매기 '갈매킹'</span>
+        <span id="bossHpText">100%</span>
+      </div>
+      <div class="boss-track">
+        <div id="bossHpFill" class="boss-fill"></div>
+      </div>
+    </div>
+
+    <!-- Food Integrity Mini Strip + Combo Indicator -->
+    <div id="hudSubStrip" class="hud-sub-strip hidden">
+      <div class="food-meters">
+        <div class="food-meter" id="meterChicken">
+          <span class="fm-icon">🍗</span>
+          <div class="fm-bar"><div class="fm-fill fm-chicken" id="fillChicken"></div></div>
+        </div>
+        <div class="food-meter" id="meterRamen">
+          <span class="fm-icon">🍜</span>
+          <div class="fm-bar"><div class="fm-fill fm-ramen" id="fillRamen"></div></div>
+        </div>
+        <div class="food-meter" id="meterBeer">
+          <span class="fm-icon">🍺</span>
+          <div class="fm-bar"><div class="fm-fill fm-beer" id="fillBeer"></div></div>
+        </div>
+      </div>
+      <div id="comboBadge" class="combo-badge hidden">
+        <span id="comboCount">0</span> COMBO!
+      </div>
+    </div>
+
+    <!-- Center Toast / Wave Alert -->
+    <div id="waveToast" class="wave-toast hidden" role="status"></div>
+
+    <!-- Bottom Upgrade & Skill Dock -->
+    <footer id="hudBottom" class="hud-bottom hidden">
+      <div class="upgrade-dock" role="group" aria-label="돗자리 업그레이드">
+        <button class="upg-btn" data-upg="tent" type="button">
+          <span class="upg-key">1</span>
+          <span class="upg-icon">⛺</span>
+          <span class="upg-info">
+            <span class="upg-name">그늘막</span>
+            <span class="upg-meta"><span class="upg-lv" id="lv-tent">Lv.0</span> · <span class="upg-cost" id="cost-tent">40P</span></span>
+          </span>
+        </button>
+        <button class="upg-btn" data-upg="windbreak" type="button">
+          <span class="upg-key">2</span>
+          <span class="upg-icon">🛡️</span>
+          <span class="upg-info">
+            <span class="upg-name">방풍벽</span>
+            <span class="upg-meta"><span class="upg-lv" id="lv-windbreak">Lv.0</span> · <span class="upg-cost" id="cost-windbreak">35P</span></span>
+          </span>
+        </button>
+        <button class="upg-btn" data-upg="umbrella" type="button">
+          <span class="upg-key">3</span>
+          <span class="upg-icon">☂️</span>
+          <span class="upg-info">
+            <span class="upg-name">장우산</span>
+            <span class="upg-meta"><span class="upg-lv" id="lv-umbrella">Lv.0</span> · <span class="upg-cost" id="cost-umbrella">45P</span></span>
+          </span>
+        </button>
+        <button class="upg-btn" data-upg="scarecrow" type="button">
+          <span class="upg-key">4</span>
+          <span class="upg-icon">🎈</span>
+          <span class="upg-info">
+            <span class="upg-name">허수아비</span>
+            <span class="upg-meta"><span class="upg-lv" id="lv-scarecrow">Lv.0</span> · <span class="upg-cost" id="cost-scarecrow">55P</span></span>
+          </span>
+        </button>
+      </div>
+
+      <button id="btnBurst" class="burst-btn" type="button" title="시원한 캔따기 휘파람 파동 (Space)">
+        <span class="burst-ring" id="burstFill"></span>
+        <span class="burst-icon">🍻</span>
+        <span class="burst-label">치맥 파동</span>
+        <span class="burst-key">SPACE</span>
+      </button>
+    </footer>
+
+    <!-- OVERLAY 1: Title & Stage Select Screen -->
+    <section id="screenTitle" class="overlay-screen">
+      <div class="title-card">
+        <div class="title-top-row">
+          <span class="park-stamp">여의도·반포 한강공원 공식 사수전</span>
+          <div class="title-top-actions">
+            <button id="btnTitleCert" class="ghost-btn small-btn" type="button">🏅 수호증 발급</button>
+            <button id="btnTitleMute" class="icon-btn light-icon" type="button" aria-label="음소거 토글">🔊</button>
+          </div>
+        </div>
+
+        <div class="hero-header">
+          <h1>한강 치맥 자리 사수</h1>
+          <p class="hero-sub">돗자리 위 <strong>치킨·한강 라면·생맥주</strong>를 노리는 비둘기·갈매기·칼바람을 <strong>탭 &amp; 스와이프</strong>로 쫓아내세요!</p>
+        </div>
+
+        <div class="summary-strip">
+          <div class="sum-item">
+            <span class="sum-label">수호 별</span>
+            <strong id="sumStars">0 / 30</strong>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">최고 단계</span>
+            <strong id="sumCleared">0 / 10</strong>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">누적 퇴치</span>
+            <strong id="sumRepelled">0마리</strong>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">무한 최고</span>
+            <strong id="sumEndless">0점</strong>
+          </div>
+        </div>
+
+        <div class="primary-actions">
+          <button id="btnPlayNext" class="primary-btn" type="button">
+            <span id="btnPlayNextText">1단계 시작하기</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button id="btnEndless" class="secondary-btn" type="button">
+            <span id="btnEndlessText">∞ 무한 피크닉 모드</span>
+          </button>
+        </div>
+
+        <div class="stage-grid-section">
+          <div class="stage-grid-head">
+            <h2>1~10단계 캠페인</h2>
+            <span class="hint-text">클리어한 단계는 언제든 재도전 가능</span>
+          </div>
+          <div id="stageGrid" class="stage-grid"></div>
+        </div>
+
+        <div class="howto-strip">
+          <span>👆 <strong>탭/클릭</strong> 즉각 쫓아내기</span>
+          <span>💨 <strong>스와이프/드래그</strong> 수건 휘둘러 떼거리 격퇴</span>
+          <span>⛺ <strong>1~4키</strong> 돗자리 업그레이드</span>
+          <span>🍻 <strong>Space</strong> 치맥 파동</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 2: Pause Modal -->
+    <section id="screenPause" class="overlay-screen hidden">
+      <div class="modal-card compact-modal">
+        <div class="modal-tag">잠시 쉬는 시간</div>
+        <h2>돗자리 잠시 비움</h2>
+        <p class="modal-desc">비둘기들이 눈치를 보며 대기 중입니다.</p>
+        <div class="modal-actions-col">
+          <button id="btnResume" class="primary-btn" type="button">계속 사수하기</button>
+          <button id="btnPauseRetry" class="secondary-btn" type="button">이 단계 즉시 재도전</button>
+          <button id="btnPauseMenu" class="ghost-btn" type="button">스테이지 목록으로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 3: Stage Clear / Game Over Modal -->
+    <section id="screenResult" class="overlay-screen hidden">
+      <div class="modal-card result-modal">
+        <div id="resultBadge" class="modal-tag">STAGE CLEAR!</div>
+        <h2 id="resultTitle">평화로운 오후 사수 완료!</h2>
+        <div id="resultStars" class="star-row" aria-label="획득 별">★★★</div>
+        <p id="resultFlavor" class="modal-desc">치킨 한 조각도 뺏기지 않은 완벽한 한강 피크닉!</p>
+
+        <div class="result-stats-grid">
+          <div class="r-stat">
+            <span>남은 음식</span>
+            <strong id="resHp">100%</strong>
+          </div>
+          <div class="r-stat">
+            <span>퇴치 수</span>
+            <strong id="resRepelled">24</strong>
+          </div>
+          <div class="r-stat">
+            <span>최대 콤보</span>
+            <strong id="resCombo">12</strong>
+          </div>
+          <div class="r-stat">
+            <span>스테이지 점수</span>
+            <strong id="resScore">1,450</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions-col">
+          <button id="btnResultNext" class="primary-btn" type="button">다음 단계 도전 →</button>
+          <div class="modal-actions-row">
+            <button id="btnResultRetry" class="secondary-btn" type="button">즉시 재도전 (R)</button>
+            <button id="btnResultCert" class="gold-btn" type="button">🏅 수호증 PNG 저장</button>
+          </div>
+          <button id="btnResultMenu" class="ghost-btn" type="button">스테이지 선택</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 4: Certificate Preview & PNG Export Modal -->
+    <section id="screenCert" class="overlay-screen hidden">
+      <div class="modal-card cert-modal">
+        <div class="cert-header">
+          <div>
+            <div class="modal-tag">1080 × 1350 공식 인증서</div>
+            <h2>한강 피크닉 수호증</h2>
+          </div>
+          <button id="btnCloseCert" class="icon-btn light-icon" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="cert-preview-box">
+          <canvas id="certPreviewCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="cert-name-row">
+          <label for="certPlayerName">수호자 이름</label>
+          <input id="certPlayerName" type="text" maxlength="14" placeholder="치맥수호자" value="한강 치맥러" />
+          <button id="btnCertRedraw" class="ghost-btn small-btn" type="button">적용</button>
+        </div>
+        <div class="modal-actions-row">
+          <button id="btnDownloadPng" class="primary-btn" type="button">📥 수호증 PNG 저장 (1080×1350)</button>
+          <button id="btnCloseCertBottom" class="secondary-btn" type="button">닫기</button>
+        </div>
+        <p id="certStatus" class="cert-status" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/stages.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

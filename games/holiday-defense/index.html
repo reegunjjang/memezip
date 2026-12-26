@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>명절 잔소리 방어전 | 친척집 서바이벌</title>
+<meta property="og:url" content="https://memezip.me/games/holiday-defense/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/holiday-defense/og.png">
+<meta name="description" content="취업은? 결혼은? 쉴 틈 없는 잔소리를 박자에 맞춰 막고 명절 멘탈 생존 진단서를 받아 보세요.">
+<meta property="og:title" content="명절 잔소리 방어전 | 친척집 서바이벌">
+<meta property="og:description" content="큰아빠와 고모부의 합동 공격까지 버틸 수 있을까? 10단계 리듬 방어전과 무한 명절에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/holiday-defense/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#211d33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='33'%3E🥞%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script><script defer src="game.js"></script>
+<style>@media (max-width:680px) and (max-height:680px){body{padding-bottom:6px}header{margin-bottom:6px}section{height:calc(100dvh - 68px);min-height:390px}.mast{margin-top:8px}.splash{max-width:clamp(110px,calc((100dvh - 390px)*1.1),270px)}.menu{gap:7px}.menu button{height:42px}.menu .primary{height:50px}#home{padding-bottom:12px}.deck{padding-bottom:10px}.skill{height:68px}.skill svg{width:26px}}</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span id="pad"></span>밈집 오락실</div>
+<div class="records"><span class="gold">★</span> <strong id="stars">0</strong> / 30</div>
+<button id="sound" class="round" aria-label="효과음 끄기"></button>
+<button id="help" class="round" aria-label="게임 방법">?</button>
+<button id="pause" class="round" aria-label="일시 정지" hidden>Ⅱ</button>
+</header>
+<div id="cabinet">
+<section id="home" class="paper">
+<div class="splash"></div>
+<div class="mast"><div class="tag">친척집 서바이벌</div>
+<h1 aria-label="명절 잔소리 방어전"></h1></div>
+<div class="menu">
+<button class="primary red" id="start"><span class="play"></span><span id="startText">게임 시작</span></button>
+<button id="levels"><span class="gridIcon"></span>단계 선택</button>
+<button id="endless"><span class="infty">∞</span>무한 명절</button>
+</div>
+</section>
+<section id="battle" hidden>
+<div class="hud"><div id="stage"></div><div id="progress"></div>
+<div class="mental"><span>♥ 멘탈</span><div class="bar"><i></i></div><b>100</b></div></div>
+<div class="room">
+<div id="cast"></div>
+<div id="table"></div>
+<div id="talk"><span id="who"></span><b id="question"></b><span id="action"></span></div>
+<div id="effect"></div>
+<div id="combo"></div>
+</div>
+<div class="deck">
+<div id="timing"><span id="hint"></span><div id="track"><div id="zone"></div><i id="marker"></i></div></div>
+<div id="skills"></div>
+</div>
+</section>
+<section id="map" class="paper sheet" hidden>
+<div class="sheetHead"><button class="back" aria-label="처음으로">‹</button><h2>단계 선택</h2></div>
+<div id="tiles"></div><button class="dark" id="infinite"></button>
+</section>
+<section id="result" class="paper sheet" hidden>
+<div class="summary">
+<div class="rankpic"></div>
+<div class="detail">
+<div id="outcome"></div>
+<h2 id="rank"></h2>
+<div id="grade"></div>
+<div id="stats"></div>
+<button id="save">↓ 진단서 PNG 저장</button>
+</div>
+</div>
+<div class="options"><button class="red" id="next"></button><button id="retry">재도전</button><button id="select">단계 선택</button><button id="homeBtn">처음으로</button></div>
+</section>
+<dialog id="popup"><div id="content"></div><button class="red" id="ok">확인</button><div id="pauseOptions" hidden><button id="again">재도전</button><button id="leave">처음으로</button></div></dialog>
+</div>
+<div id="status" role="status"></div>
+</main>
+</body>
+</html>

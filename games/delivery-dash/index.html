@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#79dcff">
+<meta name="site-kind" content="gaming"><meta name="page-type" content="software">
+<title>K-배달 라이더 신호등 질주 | 밈집 오락실</title>
+<meta property="og:url" content="https://memezip.me/games/delivery-dash/">
+<meta name="description" content="짬뽕 한 그릇을 사수하라! 신호를 지키고 방지턱을 뛰어넘어 눈길 달동네까지 달리는 10단계 배달 레이스.">
+<meta property="og:title" content="K-배달 라이더 신호등 질주">
+<meta property="og:description" content="국물 한 방울 안 흘리고 어디까지 갈 수 있냥? 10단계 도전과 무한 배달!">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/delivery-dash/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-배달 라이더 신호등 질주">
+<meta name="twitter:description" content="국물 한 방울 안 흘리고 어디까지 갈 수 있냥? 10단계 도전과 무한 배달!">
+<meta name="twitter:image" content="https://memezip.me/games/delivery-dash/og.png">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css">
+<script src="art.js" defer></script><script src="road.js" defer></script><script src="sound.js" defer></script><script src="receipt.js" defer></script><script src="game.js" defer></script>
+</head>
+<body>
+<main id="game">
+<canvas id="view" aria-label="세 차선 짬뽕 배달 레이스"></canvas>
+<header>
+<strong id="brand"><i></i> 밈집 오락실</strong>
+<div id="tools">
+<button id="sound" aria-label="소리 끄기"></button>
+<button id="help" aria-label="게임 방법">?</button>
+<button id="pause" aria-label="일시정지" hidden>Ⅱ</button>
+</div>
+</header>
+<section id="home" data-enter>
+<h1>K-배달 라이더 신호등 질주</h1>
+<div id="choices">
+<button class="primary" id="start"><span>배달 시작</span><b>▶</b></button>
+<div class="row"><button id="levels"><i class="grid"></i>단계 선택</button><button id="endless"><strong>∞</strong> 무한 배달</button></div>
+</div>
+</section>
+<section id="race" hidden>
+<div id="hud"><div class="meters">
+<div><span>국물</span><b id="soup"></b><i><em id="sBar"></em></i></div>
+<div><span>온도</span><b id="heat"></b><i><em id="hBar"></em></i></div>
+<div><span id="clockLabel">남은 시간</span><b id="time"></b></div>
+</div>
+<div class="route"><span id="name"></span><i><em id="progress"></em></i><b id="distance"></b></div></div>
+<div id="cue"></div><div id="toast" role="status"></div>
+<div id="pad">
+<button data-key="left" aria-label="왼쪽">◀</button><button data-key="right" aria-label="오른쪽">▶</button>
+<button data-key="brake" id="brake">정지</button><button data-key="jump" class="gold">점프</button>
+</div>
+<div id="keys">← → 차선 이동　↓ 정지　Space 점프　Esc 일시정지</div>
+</section>
+<div id="veil" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading" id="panel"></article></div>
+</main>
+</body></html>

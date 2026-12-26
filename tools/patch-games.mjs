@@ -12,11 +12,12 @@ const swap = (text, from, to, where) => { if (!text.includes(from)) throw new Er
 
 /* 메타 태그가 있으면 값을 바꾸고 없으면 </title> 뒤에 넣습니다 */
 const meta = (html, kind, name, value) => {
-  const tag = `<meta ${kind}="${name}" content="${value}">`, re = new RegExp(`<meta ${kind}="${name}" content="[^"]*">`);
+  const tag = `<meta ${kind}="${name}" content="${value}">`, re = new RegExp(`<meta ${kind}="${name}" content="[^"]*"\\s*/?>`);
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</title>', () => `</title>\n${tag}`);
 };
 
 for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona', 'alt-tab',
+  'tanghulu', 'cvs-nightshift', 'claw-arcade', 'delivery-dash', 'holiday-defense', 'hanriver-defense',
   'reaction-f1', 'bunsik-merge', 'perfect-circle', 'elevator-close', 'wallet-mines', 'battery-1pct', 'mosquito-slap', 'gimbap-slice', 'cup-noodle-water', 'call-bell-timing', 'ac-war', 'ddakji-flip']) {
   if (!fs.existsSync(file(id, 'index.html'))) continue;
   edit(id, 'index.html', (html) => {
@@ -32,6 +33,7 @@ for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona'
 /* 세로로 긴 게임은 PC 플레이어(높이 440~720px)에서 누르는 버튼이 화면 밖으로 밀립니다.
    낮은 화면에서만 제목과 그림을 줄여 버튼까지 한눈에 보이게 합니다 */
 const fit = {
+  'claw-arcade': '.storefront-awning,.stage-banner{display:none}.arcade-shell{padding-top:6px;padding-bottom:4px}.cabinet{gap:6px;padding-top:8px;padding-bottom:8px}.sideboard{gap:12px}.glass-frame{height:min(515px,calc(100dvh - 260px))}.result-card{zoom:.78}',
   'reaction-f1': 'body{zoom:.92}',
   'battery-1pct': '.mast{padding-bottom:8px}main{width:clamp(400px,calc((100dvh - 325px)*1.63),650px);padding-top:12px}h1{font-size:34px;margin:10px 0 2px}.intro{margin:4px 0 10px}',
   'call-bell-timing': '.game{max-width:clamp(460px,calc((100dvh - 372px)*2.27 + 64px),760px);padding-top:12px}.title{padding:8px 0 10px}.table-label{display:none}h1{font-size:40px}.title p{margin-top:2px}',
@@ -39,6 +41,16 @@ const fit = {
 };
 for (const [id, css] of Object.entries(fit)) {
   if (fs.existsSync(file(id, 'index.html'))) edit(id, 'index.html', (html) => swap(html, '</head>', `<style>@media (min-width:600px) and (max-height:800px){${css}}</style>\n</head>`, id));
+}
+
+/* 휴대폰 플레이어는 주소창과 제목 줄 때문에 게임 칸이 더 낮습니다. 버튼이 잘리는 게임만 줄입니다 */
+const phone = {
+  'holiday-defense': '@media (max-width:680px) and (max-height:680px){body{padding-bottom:6px}header{margin-bottom:6px}section{height:calc(100dvh - 68px);min-height:390px}.mast{margin-top:8px}.splash{max-width:clamp(110px,calc((100dvh - 390px)*1.1),270px)}.menu{gap:7px}.menu button{height:42px}.menu .primary{height:50px}#home{padding-bottom:12px}.deck{padding-bottom:10px}.skill{height:68px}.skill svg{width:26px}}',
+  'hanriver-defense': '@media (max-width:389px){.hud-top{gap:4px;padding-left:6px;padding-right:6px}.hud-left,.hud-right{gap:5px}.hud-center{min-width:84px}.icon-btn{width:31px}.stage-pill{padding-left:6px;padding-right:6px}.points-chip .chip-unit{display:none}}',
+  'claw-arcade': '@media (max-width:599px) and (max-height:660px){.storefront-awning,.stage-banner{display:none}.glass-frame{height:calc(100dvh - 232px)}.result-card{zoom:.78}}'
+};
+for (const [id, css] of Object.entries(phone)) {
+  if (fs.existsSync(file(id, 'index.html'))) edit(id, 'index.html', (html) => swap(html, '</head>', `<style>${css}</style>\n</head>`, id));
 }
 
 /* 붕어빵: 다른 회사의 기존 게임 이름과 겹치지 않게 '겨울 붕어빵 포장마차'로 씁니다 */

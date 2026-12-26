@@ -32,6 +32,12 @@ copy_game "/home/droidian/OpenBot/Shared/meme-games/bungeoppang-tycoon" "$GAMES/
 copy_game "/home/droidian/OpenBot/Shared/meme-games/dodge-poop" "$GAMES/dodge-poop"
 copy_game "/home/droidian/OpenBot/Shared/meme-games/dalgona-cut" "$GAMES/dalgona"
 copy_game "/home/droidian/OpenBot/Shared/meme-games/alt-tab-survivor" "$GAMES/alt-tab"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/tanghulu-craft" "$GAMES/tanghulu"
+
+# 원본 폴더 이름과 게임 id가 같은 단계별 게임
+for id in cvs-nightshift claw-arcade delivery-dash holiday-defense hanriver-defense; do
+  copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
+done
 
 # 짧은 미니게임은 원본 폴더 이름과 게임 id가 같습니다
 for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines battery-1pct mosquito-slap gimbap-slice cup-noodle-water call-bell-timing ac-war ddakji-flip; do

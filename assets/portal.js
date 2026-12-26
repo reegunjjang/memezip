@@ -26,12 +26,22 @@
     return function () { return { done: Math.min(10, lead(pick(read(key, null) || {}), function (n) { return n > 0; })), total: 10, unit: 'STAGE ' }; };
   }
   var own = function (d) { return d.stars; };
+  /* 별을 { "1": 3, "2": 1 } 꼴로 적는 게임은 1단계부터 줄 세웁니다 */
+  function rows(pick) {
+    return function (d) { var o = pick(d) || {}, l = []; for (var i = 1; i <= 10; i++) l.push(o[i] || 0); return l; };
+  }
   var progress = {
     'ramen': stars('ramen.save', own),
     'samgyeopsal': stars('samgyeop.stars', function (d) { return d; }),
     'bungeoppang': stars('bungeo-v1', own),
     'dalgona': stars('dalgona.cut.v1', own),
     'alt-tab': stars('alt-tab-survivor:1', own),
+    'tanghulu': stars('tanghulu-craft-v1', own),
+    'cvs-nightshift': function () { var p = stars('cvs-nightshift-v1', own)(); p.unit = 'DAY '; return p; },
+    'claw-arcade': stars('claw_arcade_save_v1', rows(function (d) { return d.stageStars; })),
+    'delivery-dash': stars('deliveryDashSaveV1', rows(own)),
+    'holiday-defense': stars('holiday-defense-save-v1', own),
+    'hanriver-defense': stars('hr_defense_save_v1', rows(function (d) { return d.stageStars; })),
     'dodge-poop': function () { return { done: Math.max(0, Math.min(10, Math.floor(+(read('sprout.dodge.v1', null) || {}).stage) || 0)), total: 10, unit: 'STAGE ' }; },
     'battery-1pct': function () { return { done: Math.max(0, Math.min(10, Math.floor(+read('battery-1pct-best', 0)) || 0)), total: 10, unit: 'STAGE ' }; },
     'cat-defense': function () { return { done: lead(read('catpush.stars', []), function (s) { return s > 0; }), total: 10, unit: 'STAGE ' }; },

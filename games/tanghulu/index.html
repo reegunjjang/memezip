@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국형 탕후루 장인: 설탕 코팅 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/tanghulu/">
+<meta name="description" content="과일을 순서대로 꽂고, 끓는 설탕에 담갔다가, 바삭한 순간에 떼세요. 덜 담그면 줄줄, 더 담그면 손님 이가 깨지는 10단계 탕후루 가게 게임.">
+<meta name="theme-color" content="#d3213d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="한국형 탕후루 장인">
+<meta property="og:title" content="한국형 탕후루 장인: 0.3초 늦으면 치과행">
+<meta property="og:description" content="덜 담그면 줄줄, 더 담그면 이가 와장창. 바삭한 순간에 뗄 수 있어요?">
+<!-- 게시 주소가 정해지면 https://memezip.me/games/tanghulu을 실제 주소로 바꿉니다 -->
+<meta property="og:image" content="https://memezip.me/games/tanghulu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="설탕 코팅이 반짝이는 과일 꼬치 다섯 개와 한국형 탕후루 장인 제목">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한국형 탕후루 장인: 0.3초 늦으면 치과행">
+<meta name="twitter:description" content="덜 담그면 줄줄, 더 담그면 이가 와장창. 바삭한 순간에 뗄 수 있어요?">
+<meta name="twitter:image" content="https://memezip.me/games/tanghulu/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="탕후루 가게. 숫자 키로 과일을 꽂고, 스페이스를 누르고 있으면 담그고, 엔터로 얼음물과 판매를 합니다."></canvas>
+
+<header id="hud" hidden>
+  <button type="button" class="ic" id="bPause" aria-label="잠깐 멈춤"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div class="till">
+    <div class="row"><span id="hStage"></span><strong id="hMoney">0원</strong></div>
+    <div class="bar" id="hBar"><i id="hFill"></i><b></b><b></b><b></b></div>
+  </div>
+  <div class="left"><strong id="hLeft"></strong><span id="hLeftL">남은 손님</span></div>
+</header>
+<button type="button" class="ic" id="bMute" aria-label="소리 끄기" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+<div id="live" hidden><p><b>LIVE</b><span id="viewers"></span></p><ul id="chat"></ul></div>
+<p id="say" class="sr" role="status" aria-live="polite"></p>
+
+<section id="title" class="scr">
+  <div class="tbox">
+    <h1><small>한국형</small>탕후루<br>장인</h1>
+    <p>바삭한 순간에 떼세요.<br>늦으면 손님 이가 나갑니다.</p>
+  </div>
+  <div class="tbtn">
+    <button type="button" class="btn red" id="bStart">영업 시작</button>
+    <div class="two"><button type="button" class="btn" data-go="map">단계 고르기</button><button type="button" class="btn" id="bEndless">무한 영업</button></div>
+    <div class="two"><button type="button" class="btn" data-go="shop">가게 강화</button><button type="button" class="btn" data-go="cert">장인 인증서</button></div>
+  </div>
+</section>
+
+<section id="map" class="scr sheet" hidden>
+  <div class="card">
+    <header><h2>단계 고르기</h2><button type="button" class="x" data-go="title" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="scroll"><ol id="stages"></ol></div>
+  </div>
+</section>
+
+<section id="shop" class="scr sheet" hidden>
+  <div class="card">
+    <header><h2>가게 강화</h2><button type="button" class="x" data-go="title" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <p class="wallet">모은 돈 <strong id="wallet"></strong></p>
+    <div class="scroll"><ul id="ups"></ul></div>
+  </div>
+</section>
+
+<section id="ready" class="scr sheet" hidden>
+  <div class="card slim">
+    <p class="kick" id="rNo"></p><h2 id="rName"></h2><p id="rTip"></p>
+    <canvas id="rArt" width="560" height="170"></canvas>
+    <p class="goalrow" id="rGoal"></p>
+    <button type="button" class="btn red" id="bOpen">문 열기</button>
+    <button type="button" class="btn line" data-go="map">다른 단계</button>
+  </div>
+</section>
+
+<section id="pause" class="scr sheet" hidden>
+  <div class="card slim">
+    <h2>잠깐 멈춤</h2>
+    <button type="button" class="btn red" id="bResume">계속하기</button>
+    <button type="button" class="btn" id="bRetryP">처음부터 다시</button>
+    <button type="button" class="btn line" id="bQuit">가게 닫고 나가기</button>
+    <dl class="keys"><div><dt>1~6</dt><dd>과일 꽂기</dd></div><div><dt>스페이스</dt><dd>누르는 동안 담그기</dd></div><div><dt>엔터</dt><dd>얼음물, 판매</dd></div><div><dt>F</dt><dd>강불, 약불</dd></div><div><dt>백스페이스</dt><dd>과일 빼기</dd></div></dl>
+  </div>
+</section>
+
+<section id="result" class="scr sheet" hidden>
+  <div class="card">
+    <p class="kick" id="oNo"></p><h2 id="oHead"></h2>
+    <div class="stars" id="oStars" role="img"></div>
+    <p class="money" id="oMoney"></p><p id="oNext"></p>
+    <ul class="nums" id="oNums"></ul>
+    <ul class="revs" id="oRevs"></ul>
+    <div class="acts"><button type="button" class="btn red" id="bNext"></button><div class="two"><button type="button" class="btn" id="bAgain">다시 하기</button><button type="button" class="btn" id="bCertR">인증서</button></div><button type="button" class="btn line" data-go="title">처음 화면</button></div>
+  </div>
+</section>
+
+<section id="cert" class="scr sheet" hidden>
+  <div class="card">
+    <header><h2>장인 인증서</h2><button type="button" class="x" data-go="title" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="scroll"><img id="cImg" alt="탕후루 장인 인증서 미리보기" width="1080" height="1350"></div>
+    <label for="cName">사장님 이름</label><input id="cName" maxlength="12" autocomplete="off" placeholder="최대 12자">
+    <div class="two"><button type="button" class="btn red" id="bSave">PNG 저장</button><button type="button" class="btn" id="bShare">공유하기</button></div>
+    <p class="note" id="cNote" role="status"></p>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/people.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/view.js"></script>
+<script src="js/card.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

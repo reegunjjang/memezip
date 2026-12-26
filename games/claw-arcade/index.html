@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>동네 문방구 뽑기 &amp; 인형뽑기 오락실</title>
+<meta property="og:url" content="https://memezip.me/games/claw-arcade/">
+  <meta name="description" content="추억의 동네 문방구 500원 인형뽑기 &amp; 캡슐뽑기! 2D 물리 집게 흔들림·무게중심·밀치기·흔들기 스킬로 1~10단계 황금 왕피규어 보스까지 정복하고 뽑기 신의 손 도감을 완성하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="동네 문방구 뽑기 &amp; 인형뽑기 오락실" />
+  <meta property="og:description" content="좌우 조준 · 집게 힘 타이밍 · 흔들기 스킬! 1~10단계 뽑기 캠페인과 22종 경품 도감을 정복하세요." />
+  <meta property="og:image" content="https://memezip.me/games/claw-arcade/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 문방구 뽑기 &amp; 인형뽑기 오락실" />
+  <meta name="twitter:description" content="2D 물리 인형뽑기 오락실! 10단계 황금 왕피규어 보스를 뽑고 1080×1350 신의 손 도감을 저장하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/claw-arcade/og.png">
+  <link rel="stylesheet" href="./style.css" />
+<style>@media (min-width:600px) and (max-height:800px){.storefront-awning,.stage-banner{display:none}.arcade-shell{padding-top:6px;padding-bottom:4px}.cabinet{gap:6px;padding-top:8px;padding-bottom:8px}.sideboard{gap:12px}.glass-frame{height:min(515px,calc(100dvh - 260px))}.result-card{zoom:.78}}</style>
+<style>@media (max-width:599px) and (max-height:660px){.storefront-awning,.stage-banner{display:none}.glass-frame{height:calc(100dvh - 232px)}.result-card{zoom:.78}}</style>
+</head>
+<body>
+  <div class="storefront-awning" aria-hidden="true"></div>
+
+  <main class="arcade-shell">
+    <!-- Left / Main Arcade Cabinet -->
+    <section class="cabinet" id="cabinet" aria-label="인형뽑기 기계">
+      <!-- Top Marquee Sign -->
+      <header class="marquee">
+        <div class="marquee-bulbs" aria-hidden="true"></div>
+        <div class="marquee-main">
+          <div class="marquee-title-wrap">
+            <span class="shop-badge">500원</span>
+            <h1>동네 문방구 뽑기 오락실</h1>
+          </div>
+          <div class="marquee-actions">
+            <button type="button" class="mini-btn" id="btnStages" title="스테이지 선택">
+              <span aria-hidden="true">🕹️</span> 스테이지
+            </button>
+            <button type="button" class="mini-btn accent" id="btnDex" title="경품 도감 및 PNG 저장">
+              <span aria-hidden="true">📒</span> 도감 <strong id="dexCountBadge">0/22</strong>
+            </button>
+            <button type="button" class="mini-btn icon-only" id="btnMute" aria-label="효과음 켜기/끄기" title="소리 켜기/끄기">
+              🔊
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- LED Counter Strip -->
+      <div class="led-strip" role="status" aria-live="polite">
+        <div class="led-box">
+          <span class="led-label">STAGE</span>
+          <span class="led-val" id="hudStage">1 / 10</span>
+        </div>
+        <div class="led-box">
+          <span class="led-label">GOAL</span>
+          <span class="led-val good" id="hudGoal">0 / 2</span>
+        </div>
+        <div class="led-box">
+          <span class="led-label">COIN</span>
+          <span class="led-val warn" id="hudCoins">6</span>
+        </div>
+        <div class="led-box">
+          <span class="led-label">STARS</span>
+          <span class="led-val gold" id="hudTotalStars">★ 0</span>
+        </div>
+      </div>
+
+      <!-- Stage Name & Tip Banner -->
+      <div class="stage-banner">
+        <strong id="stageTitleLabel">1단계 · 문방구 첫 500원</strong>
+        <span id="stageTipLabel">좌우 이동 후 스페이스바로 하강!</span>
+      </div>
+
+      <!-- Showcase Glass Window (Canvas) -->
+      <div class="glass-frame" id="glassFrame">
+        <canvas id="gameCanvas" width="540" height="620" aria-label="인형뽑기 게임 화면"></canvas>
+        <!-- Quick retry button tucked subtly in top-right of glass -->
+        <button type="button" class="glass-retry-btn" id="btnQuickRestart" title="현재 스테이지 다시 시작">
+          ↻ 다시
+        </button>
+
+        <!-- Stage Result Overlay (Clear / Fail) -->
+        <div class="result-overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultHeading">
+          <div class="result-card">
+            <div class="result-ribbon" id="resultRibbon">STAGE CLEAR!</div>
+            <h2 id="resultHeading">1단계 클리어!</h2>
+            <div class="result-stars" id="resultStars" aria-label="획득 별">★ ★ ★</div>
+            <p class="result-desc" id="resultDesc">남은 코인으로 보너스 별을 획득했습니다!</p>
+            <div class="result-prizes" id="resultPrizes"></div>
+            <div class="result-actions">
+              <button type="button" class="arcade-ui-btn primary" id="btnNextStage">다음 스테이지 ▶</button>
+              <button type="button" class="arcade-ui-btn secondary" id="btnRetryStage">다시 도전</button>
+              <button type="button" class="arcade-ui-btn gold" id="btnOverlayPoster">🖼️ 도감 PNG 저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Arcade Control Deck -->
+      <div class="control-deck">
+        <!-- Left: Virtual Joystick + Tap Arrows -->
+        <div class="joystick-zone" id="joystickZone" aria-label="크레인 좌우 조이스틱">
+          <button type="button" class="dir-pad-btn" id="btnLeft" aria-label="왼쪽으로 이동">◀</button>
+          <div class="stick-base" id="stickBase">
+            <div class="stick-shaft"></div>
+            <div class="stick-knob" id="stickKnob"></div>
+          </div>
+          <button type="button" class="dir-pad-btn" id="btnRight" aria-label="오른쪽으로 이동">▶</button>
+        </div>
+
+        <!-- Center: Primary Red Arcade Button (Drop / Stop / Grip Timing) -->
+        <div class="primary-btn-zone">
+          <button type="button" class="push-btn red" id="btnAction">
+            <span class="push-top" id="btnActionLabel">하강!</span>
+            <span class="push-sub" id="btnActionSub">SPACE</span>
+          </button>
+        </div>
+
+        <!-- Right: Shake Skill Button -->
+        <div class="skill-btn-zone">
+          <button type="button" class="push-btn amber" id="btnShake">
+            <span class="push-top">흔들기</span>
+            <span class="push-sub" id="shakeCountSub">×3 · SHIFT</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Desktop Info & Mission Sideboard (Hidden on narrow mobile, accessible via buttons) -->
+    <aside class="sideboard" aria-label="오락실 안내판">
+      <div class="poster-card">
+        <div class="poster-tag">사장님 공지</div>
+        <h2 id="sideStageName">1단계 · 문방구 첫 500원</h2>
+        <p class="side-sub" id="sideStageSub">입문 곰인형과 친구들</p>
+        <div class="mission-pill" id="sideMission">목표: 경품 2개 출구로 떨어뜨리기</div>
+        <div class="star-rules">
+          <span>★★★ 코인 <strong id="sideStar3">3</strong>개 이상 남기기</span>
+          <span>★★ 코인 <strong id="sideStar2">1</strong>개 이상 남기기</span>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <h3>🎮 조작 &amp; 손맛 꿀팁</h3>
+        <ul class="tips-list">
+          <li><strong>← / → (A / D)</strong>: 크레인 좌우 이동 (관성 흔들림 주의!)</li>
+          <li><strong>Space (1차)</strong>: 집게 하강 시작 (중간에 또 누르면 원하는 높이 정지)</li>
+          <li><strong>Space (타이밍)</strong>: 황금 구간에 맞추면 <b>⚡ 퍼펙트 악력!</b></li>
+          <li><strong>Shift / E</strong>: 기계 <b>흔들기 스킬</b>로 턱에 걸친 경품 투척!</li>
+          <li><strong>밀치기</strong>: 집게 한쪽 발로 박스·탑을 툭 밀어 떨어뜨리기!</li>
+        </ul>
+      </div>
+
+      <div class="poster-card">
+        <div class="tray-header">
+          <h3>🎁 이번 판 획득 경품</h3>
+          <span class="title-chip" id="sidePlayerTitle">초보 500원 순례자</span>
+        </div>
+        <div class="grabbed-tray" id="grabbedTray">
+          <span class="tray-empty">아직 뽑은 경품이 없어요!</span>
+        </div>
+        <button type="button" class="arcade-ui-btn gold full-w" id="btnSidePoster">
+          🖼️ 1080×1350 신의 손 도감 PNG 저장
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Stage Select Modal -->
+  <div class="modal-backdrop hidden" id="stagesModal" role="dialog" aria-modal="true" aria-labelledby="stagesModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="stagesModalTitle">🕹️ 1~10단계 뽑기 캠페인</h2>
+          <p class="modal-sub">총 별 <strong id="modalTotalStars">0 / 30</strong> · 자동 저장됨</p>
+        </div>
+        <button type="button" class="modal-close" data-close="stagesModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="stage-grid" id="stageGrid"></div>
+    </div>
+  </div>
+
+  <!-- Collection Dex & Poster Modal -->
+  <div class="modal-backdrop hidden" id="dexModal" role="dialog" aria-modal="true" aria-labelledby="dexModalTitle">
+    <div class="modal-sheet wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="dexModalTitle">📒 뽑기 신의 손 도감</h2>
+          <p class="modal-sub">
+            칭호: <strong id="dexTitleText">초보 500원 순례자</strong> ·
+            수집률 <strong id="dexProgressText">0 / 22</strong>
+          </p>
+        </div>
+        <button type="button" class="modal-close" data-close="dexModal" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="dex-toolbar">
+        <button type="button" class="arcade-ui-btn gold" id="btnDownloadPoster">
+          🖼️ 1080×1350 신의 손 도감 PNG 저장
+        </button>
+        <span class="poster-toast" id="posterToast" aria-live="polite"></span>
+      </div>
+
+      <div class="dex-grid" id="dexGrid"></div>
+    </div>
+  </div>
+
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/prizes.js"></script>
+  <script defer src="./js/stages.js"></script>
+  <script defer src="./js/physics.js"></script>
+  <script defer src="./js/poster.js"></script>
+  <script defer src="./js/game.js"></script>
+</body>
+</html>

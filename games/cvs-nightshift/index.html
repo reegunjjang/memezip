@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>새벽 편의점 야간 알바 생존기</title>
+<meta property="og:url" content="https://memezip.me/games/cvs-nightshift/">
+<meta name="description" content="새벽 두 시, 카운터에는 나 혼자. 바코드, 1+1, 도시락, 택배, 민증 검사, 봉투 50원 실랑이까지 열흘 밤을 버티고 시급 명세서를 받아 가세요.">
+<meta name="theme-color" content="#1a2140">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="새벽 편의점 야간 알바 생존기">
+<meta property="og:description" content="새벽 두 시, 카운터에는 나 혼자. 열흘 밤을 버티면 시급 명세서가 나옵니다.">
+<!-- 게시 주소가 정해지면 og:image와 twitter:image를 절대 주소로 바꾼다 -->
+<meta property="og:image" content="https://memezip.me/games/cvs-nightshift/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="새벽 편의점 카운터 앞에 손님 다섯 명이 줄 서 있는 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="새벽 편의점 야간 알바 생존기">
+<meta name="twitter:description" content="민증 검사와 봉투 50원 실랑이, 열흘 밤을 버텨라.">
+<meta name="twitter:image" content="https://memezip.me/games/cvs-nightshift/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lcd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="app">
+
+  <section id="title" class="screen">
+    <div class="cover" id="frontArt"></div>
+    <div class="titleBox">
+      <h1><span>새벽 편의점</span> 야간 알바 생존기</h1>
+      <p id="titleLine"></p>
+      <button class="btn big" id="startBtn" type="button"></button>
+      <div class="titleRow">
+        <button class="btn" data-go="map" type="button">근무표</button>
+        <button class="btn" id="endlessBtn" type="button">무한 야간</button>
+        <button class="btn" data-go="shop" type="button">알바 꿀템</button>
+        <button class="btn" data-go="dex" type="button">손님 도감</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="screen sheet">
+    <header class="bar"><button class="back" data-go="title" type="button">나가기</button><h2>10일 근무표</h2><span id="starSum"></span></header>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section id="shop" class="screen sheet">
+    <header class="bar"><button class="back" data-go="title" type="button">나가기</button><h2>알바 꿀템</h2><span id="wallet"></span></header>
+    <p class="lead">근무를 마치면 수당이 통장에 쌓입니다. 한 번 사면 계속 쓸 수 있어요.</p>
+    <div class="goods" id="goods"></div>
+  </section>
+
+  <section id="dex" class="screen sheet">
+    <header class="bar"><button class="back" data-go="title" type="button">나가기</button><h2>손님 도감</h2><span id="dexSum"></span></header>
+    <div class="folks" id="folks"></div>
+  </section>
+
+  <section id="game" class="screen" aria-label="편의점 카운터">
+    <header class="hud">
+      <button class="sq" id="pauseBtn" type="button" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <div class="clock"><b id="clock">02:00</b><small id="dayName"></small></div>
+      <div class="goal"><div class="goalTop"><span>수당</span><b id="score">0원</b><em id="combo"></em></div><div class="track" id="track"><i id="fill"></i></div></div>
+      <div class="mental" id="mental" role="img"></div>
+    </header>
+
+    <div class="stage" id="stage">
+      <div class="store" id="store"></div>
+      <div class="people" id="people"></div>
+      <div class="bubble" id="bubble"><p id="say"></p><div class="wants" id="wants"></div><div class="pat"><i id="pat"></i></div></div>
+      <div class="floats" id="floats"></div>
+      <div class="banner" id="banner" role="status"></div>
+      <div class="flash" id="flash" role="status"></div>
+    </div>
+
+    <div class="counter" id="counter"><div class="laser" id="laser"></div><div class="items" id="items"></div></div>
+
+    <div class="pos" id="pos">
+      <div class="cctv" id="cctv" aria-hidden="true"></div>
+      <div class="lcd" id="lcd"><div class="lines" id="lines"></div><div class="sum"><span id="sumL">합계</span><b id="sum">0</b></div></div>
+      <button class="key pay" data-act="pay" type="button"><b>결제</b><kbd>Enter</kbd></button>
+      <div class="keys" id="keys"></div>
+    </div>
+
+    <div class="rear" id="rear">
+      <div class="ovens" id="ovens"></div>
+      <div class="shelf" id="shelf"></div>
+      <div class="note" id="note"></div>
+    </div>
+
+    <div class="panel" id="panel" hidden></div>
+  </section>
+
+  <button class="sq mute" id="muteBtn" type="button" aria-pressed="false" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path class="f" d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+
+  <div class="modal" id="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+</main>
+<noscript>이 게임은 자바스크립트가 필요해요.</noscript>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/slip.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
