@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소맥 황금비율 장인 | 10단계 눈대중 대결</title>
+<meta name="theme-color" content="#181327">
+<meta name="description" content="눈금 없이 꾹 눌러 소주와 맥주를 따르세요. 야장 포차에서 펼치는 10단계 눈대중 승부! 소맥 자격증으로 친구와 겨뤄봐요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소맥 황금비율 장인">
+<meta property="og:description" content="눈금 없이 3 대 7 가능? 열 단계를 깨고 실력을 소맥 자격증으로 증명하세요.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="소맥 황금비율 장인">
+<meta name="twitter:description" content="정확도 85%부터 통과! 10단계 포차 눈대중 대결">
+<link rel="icon" href="mug.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="Galmuri11-Bold.woff2" crossorigin>
+<link rel="stylesheet" href="game.css?v=10.1">
+<script defer src="art.js?v=10.1"></script>
+<script defer src="sound.js"></script>
+<script defer src="game.js?v=10.1"></script>
+</head>
+<body>
+<main id="game">
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+<h1><img src="mug.svg" alt="">소맥&nbsp;<span>황금비율</span>&nbsp;장인</h1>
+<button id="levels" aria-haspopup="dialog" aria-label="단계 선택"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M0 9h4v4H0zm5-4h4v8H5zm5-4h4v12h-4z"/></svg>단계</button>
+<button id="help" aria-label="게임 방법">?</button>
+<button id="sound" aria-label="소리 끄기" aria-pressed="true">
+<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 7h4V5h2V3h2v14H8v-2H6v-2H2z"/><path class="on" d="M12 7h2v6h-2zm3-3h2v2h-2zm2 2h2v8h-2zm-2 8h2v2h-2z"/><path class="off" d="M12 7l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/></svg>
+</button>
+</header>
+<section id="ticket" class="paper" aria-live="polite">
+<div class="meta"><b id="round"></b><strong id="mission"></strong></div>
+<div class="order"><span>소주</span><b id="soju"></b><i>:</i><b id="beer"></b><span>맥주</span></div>
+<div id="track" aria-hidden="true"></div>
+</section>
+<div id="controls">
+<button class="action" id="pour">
+<svg viewBox="0 0 16 22" fill="currentColor" aria-hidden="true"><path d="M6 1h5v2H6zM6 4h5v5h2v2h1v9h-1v1H4v-1H3v-9h1V9h2z"/><path d="M5 12h7v5H5zM7 5h1v4H7z" fill="var(--face)"/></svg>
+<span id="call"></span>
+</button>
+<div id="hint"><span>반 잔 이상 · 정확도 85% 이상</span><kbd>SPACE</kbd><span>꾹</span></div>
+</div>
+<div id="overlay" hidden>
+<section id="report" class="paper panel" hidden aria-live="polite">
+<b id="roundTag"></b><h2 id="reaction"></h2>
+<div id="accuracy"></div><div id="detail"></div>
+<button class="action" id="next"></button>
+</section>
+<section id="end" hidden>
+<h2 class="sr">소맥 자격증</h2>
+<img id="receipt" alt="단계별 최고 기록">
+<div class="buttons"><button class="action" id="download">자격증 PNG 저장</button><button class="action" id="again">단계 선택</button></div>
+<p id="saveHint" role="status">자격증을 저장해 단톡방에 공유해요!</p>
+</section>
+</div>
+<dialog id="map" class="paper panel" aria-labelledby="mapTitle">
+<div class="mapHead"><h2 id="mapTitle">포차 도장판</h2><b id="count"></b><button id="back" aria-label="단계 선택 닫기">×</button></div>
+<div id="paths"></div>
+<div id="storage" role="status"></div>
+<button id="certificate" class="action" hidden>소맥 자격증 보기</button>
+</dialog>
+<dialog id="guide" class="paper panel">
+<h2>황금비율 만드는 법</h2>
+<p><b>1. 주문 확인</b>　소주가 앞, 맥주가 뒤!<br>3 대 7이면 소주 30%, 맥주 70%예요.</p>
+<p><b>2. 한 번씩 꾹</b>　화면이나 스페이스바를 길게 눌러 따르고, 손을 떼면 다음 순서로 넘어가요. 맥주까지 따르면 자동으로 말아줘요.</p>
+<p><b>3. 거품 조심</b>　오래 누를수록 세게 나와요. 거품이 넘치거나 액체가 반 잔 미만이면 그 잔은 0점!</p>
+<p>정확도는 100에서 소주 비율 오차(%p)를 뺀 값이에요. 정확도 85% 이상이면 다음 단계가 열려요. 10단계를 모두 깨면 단계별 최고 기록으로 자격증을 받아요.</p>
+<button id="close" class="action">알겠어요!</button>
+</dialog>
+</main>
+</body>
+</html>

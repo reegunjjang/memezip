@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지하철 빈자리 눈치싸움</title>
+<meta name="description" content="만원 지하철, 누가 먼저 내릴까? 진짜 신호와 킹받는 페이크를 구분해 빈자리를 차지하는 7단계 눈치 게임.">
+<meta name="theme-color" content="#1e2321">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="지하철 빈자리 눈치싸움">
+<meta property="og:title" content="지하철 빈자리 눈치싸움">
+<meta property="og:description" content="폰 넣길래 내리는 줄 알았는데 그대로 잠듦. 당신의 출근길 눈치는 몇 급?">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="지하철 빈자리 눈치싸움">
+<meta name="twitter:description" content="폰 넣길래 내리는 줄 알았는데 그대로 잠듦. 당신의 출근길 눈치는 몇 급?">
+<!-- 첫 게시로 주소가 정해지면 아래 세 줄의 SITE_URL을 바꿔 주석을 풀고, twitter:card를 summary_large_image로 바꿉니다.
+<meta property="og:image" content="SITE_URL/og.png">
+<meta property="og:image:alt" content="지하철 빈자리 눈치싸움: 좌석에 앉은 승객 다섯 명과 그 앞에 선 나">
+<meta name="twitter:image" content="SITE_URL/og.png">
+-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="blackhan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="hud">
+    <div class="led"><span class="led-tag" id="ledLv">LV.1</span><strong id="ledName">신도림</strong><span class="led-msg"><span id="ledMsg">눈치 챙겨 탑승해 주세요</span></span></div>
+    <ol class="route" id="route" aria-label="노선 진행"></ol>
+  </header>
+
+  <section class="stage" id="stage" aria-label="지하철 객차">
+    <div class="car" id="car">
+      <div class="wall"></div>
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div class="frames" aria-hidden="true"></div>
+      <div class="ads" aria-hidden="true">
+        <div class="ad ad1"><b>앉고싶다 정형외과</b><span>서서 오신 분 환영</span></div>
+        <div class="ad ad2"><b>눈치코치 영어학원</b><span>“Are you getting off?”</span></div>
+        <div class="ad ad3"><b>기대지 마시오</b><span>문에도, 옆사람에게도</span></div>
+      </div>
+      <div class="sdoor sl" aria-hidden="true"><i></i><i></i></div>
+      <div class="sdoor sr" aria-hidden="true"><i></i><i></i></div>
+      <div class="floor"></div>
+      <div class="bench"><div class="b-back"></div><div class="b-kick"></div><div class="b-seat"></div><div class="b-arm al"></div><div class="b-arm ar"></div></div>
+      <div class="seats" id="seats"></div>
+      <div class="crowd cl" id="crowdL" aria-hidden="true"></div>
+      <div class="crowd cr" id="crowdR" aria-hidden="true"></div>
+      <div class="actor" id="rival2" aria-hidden="true"></div>
+      <div class="actor" id="rival" aria-hidden="true"></div>
+      <div class="actor" id="me" aria-hidden="true"></div>
+      <div class="straps" id="straps" aria-hidden="true"></div>
+    </div>
+    <div class="chips"><span class="chip" id="goal">착석 0/2</span><span class="chip pts" id="score">0점</span><span class="chip combo" id="combo" hidden></span></div>
+    <div class="tools">
+      <button type="button" id="ccBtn" aria-pressed="false" aria-label="행동 자막">자막</button>
+      <button type="button" id="muteBtn" aria-pressed="false" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+    <p class="coach" id="coach"></p>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-txt" role="status"><h2 id="shTitle"></h2><p id="shWhy"></p><p id="shFake"></p></div>
+      <div class="sheet-act"><button type="button" class="btn sub" id="quitBtn">그만 내리기</button><button type="button" class="btn" id="nextBtn">다음 역으로</button></div>
+    </div>
+  </section>
+
+  <div class="doors" id="doors">
+    <div class="leaf ll"><div class="panel"><div class="glass" id="glassL"></div><div class="sticker">손대지<br>마세요</div></div></div>
+    <div class="leaf lr"><div class="panel"><div class="glass" id="glassR"></div><div class="sticker">눈치<br>챙기세요</div></div></div>
+
+    <div class="plate" id="title">
+      <div class="plate-top"><span class="ln2">2</span><span>7단계 착석 도전 열차</span></div>
+      <h1><span>지하철 빈자리</span> 눈치싸움</h1>
+      <p class="lead">다음 역에서 내릴 것 같은 사람 앞에 먼저 서세요. 맞히면 앉아서 출근합니다.</p>
+      <ol class="levels" id="levels" aria-label="레벨 고르기"></ol>
+      <div class="lv-info" aria-live="polite"><p class="lv-name" id="lvName"></p><p id="lvInfo"></p></div>
+      <dl class="how" id="how"><div><dt>믿을 만한 신호</dt><dd>폰을 넣고 눈이 또렷해짐, 가방끈 고쳐 맴</dd></div><div><dt class="bad">킹받는 페이크</dt><dd>폰 넣고 그대로 취침, 바지만 추켜올림</dd></div></dl>
+      <button type="button" class="btn big" id="startBtn">탑승하기</button>
+      <p class="best" id="lvBest"></p>
+    </div>
+
+    <div class="plate next" id="nextPlate" hidden>
+      <div class="plate-top"><span class="ln2" id="npNo">234</span><span id="npStep">1 / 7</span></div>
+      <p class="np-name" id="npName">신도림</p>
+      <p class="lead" id="npWhy"></p>
+    </div>
+
+    <div class="plate result" id="result" hidden>
+            <img id="cardImg" alt="" width="1080" height="1350">
+      <div class="res-act">
+        <div class="res-head"><h2 id="resTitle" tabindex="-1">LV.1 클리어!</h2><p id="resSub"></p></div>
+        <button type="button" class="btn big" id="goBtn">다음 레벨 도전</button>
+        <a class="btn sub wide-btn" id="saveBtn" download="출근길_눈치_성적표.png">성적표 PNG 저장</a>
+        <button type="button" class="btn sub" id="shareBtn">결과 공유</button>
+        <button type="button" class="btn sub" id="listBtn">레벨 고르기</button>
+      </div>
+      <p class="toast" id="toast" role="status"></p>
+    </div>
+  </div>
+</main>
+<noscript>이 게임은 자바스크립트를 켜야 탑승할 수 있습니다.</noscript>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

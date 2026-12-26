@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e2b">
+<title>10.00초 방해공작 챌린지</title>
+<meta name="description" content="3초부터 10초까지, 방해를 뚫고 목표 시간에 멈춰라! 10단계 스테이지 챌린지와 자유 도전.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="10.00초 방해공작 챌린지">
+<meta property="og:description" content="3초부터 10초까지, 방해를 뚫고 목표 시간에 멈춰라! 10단계 스테이지 챌린지와 자유 도전.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="10.00초 방해공작 챌린지">
+<meta name="twitter:description" content="3초부터 10초까지, 방해를 뚫고 목표 시간에 멈춰라! 10단계 스테이지 챌린지와 자유 도전.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="art.js?v=2"></script>
+<script defer src="game.js?v=2"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<div id="best"><canvas data-icon="cup"></canvas>최고 기록 <strong id="record">--.--초</strong></div>
+<div class="tools">
+<button id="sound" aria-label="소리 끄기" title="소리 끄기"><canvas data-icon="speaker"></canvas></button>
+<button id="help" aria-label="게임 방법" title="게임 방법"><canvas data-icon="help"></canvas></button>
+</div>
+</header>
+<main>
+<div id="stage">
+<h1><canvas id="logo" width="152" height="54" aria-label="10.00초 방해공작 챌린지" role="img">10.00초 방해공작 챌린지</canvas></h1>
+<div id="tabs" role="group" aria-label="게임 모드">
+<button id="campaign" aria-pressed="true"><canvas data-icon="flag"></canvas><span>스테이지 챌린지</span></button>
+<button id="free" aria-pressed="false"><canvas data-icon="pepper"></canvas><span>자유 도전</span></button>
+</div>
+<section id="machine" aria-label="스톱워치">
+<p class="goal">목표 <b id="target">3.00초</b><span id="limit">±0.35초 이내</span></p>
+<div class="screen">
+<div class="label"><span id="state">READY</span></div>
+<div class="readout"><canvas id="clock" width="125" height="33"></canvas>
+<output id="time" aria-live="off">0.00초</output>
+<div id="blind" hidden><canvas data-icon="imp"></canvas><span>몇 초게?</span></div>
+</div>
+<div class="ticks"></div>
+<div id="bait" hidden></div>
+</div>
+<button id="route" aria-haspopup="dialog">
+<span class="routeHead"><b id="mission"></b><span id="stars"></span><span class="choose">레벨 선택  ›</span></span>
+<span id="steps" aria-hidden="true"></span>
+</button>
+<div hidden id="modes" role="group" aria-label="난이도 선택">
+<button aria-pressed="false" title="연습"><canvas data-icon="leaf"></canvas>순한맛</button>
+<button aria-pressed="true" title="방해공작 풀옵션"><canvas data-icon="pepper"></canvas>매운맛</button>
+<button aria-pressed="false" title="랜덤 방해공작"><canvas data-icon="fire"></canvas>지옥맛</button>
+</div>
+<div id="pad"><button class="big" id="start"><canvas data-icon="play"></canvas><span>시작하기</span></button></div>
+<div class="screw"></div><div class="screw right"></div>
+<div id="fakes" hidden><button>■ 멈추기</button><button>■ 멈추기</button></div>
+<div id="battery" hidden><canvas data-icon="low"></canvas><strong>배터리 잔량 1%</strong><span>저전력 모드를 켜시겠습니까?</span><button>닫기</button></div>
+</section>
+<div id="hint"><kbd>SPACE</kbd><span>로 시작 / 멈추기</span></div>
+<div id="toast" role="status"></div>
+<div id="chat" hidden><span>톡</span><div><strong>엄마</strong><br>너 방금 뭐 했어??</div><small>지금</small></div>
+</div>
+</main>
+<dialog id="levels" aria-labelledby="mapTitle">
+<button aria-label="닫기" class="close">×</button>
+<h2 id="mapTitle">레벨 선택</h2><p id="tally"></p>
+<div id="map"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<button aria-label="닫기" class="close">×</button>
+<h2 id="guideTitle">게임 방법</h2>
+<p>시작하고 <b>목표 시간</b>에 같은 버튼을 다시 누르세요. PC에서는 스페이스바도 돼요.</p>
+<p><b>스테이지 챌린지</b>는 허용 오차 안에 멈추면 다음 레벨이 열려요. 2단계부터 숫자가 사라져요. 가짜 버튼을 눌러도 시간은 계속 흘러요.</p>
+<p><b>★</b> 통과　<b>★★</b> 허용 오차의 ⅔ 이내<br><b>★★★</b> ±0.05초 이내면 ‘인간 원자시계’!</p>
+<p><b>자유 도전</b>은 10.00초가 목표예요. 3.5초 뒤부터 감으로 맞혀 보세요.</p>
+<ul>
+<li><canvas data-icon="leaf"></canvas><strong>순한맛</strong>숫자만 숨기는 연습 모드</li>
+<li><canvas data-icon="pepper"></canvas><strong>매운맛</strong>가짜 알림부터 박자 교란까지</li>
+<li><canvas data-icon="fire"></canvas><strong>지옥맛</strong>매번 달라지는 방해 순서와 타이밍</li>
+</ul>
+<p id="storageHint">진도와 최고 기록은 이 브라우저에 저장돼요.</p>
+<button class="big dismiss">알겠어!</button>
+</dialog>
+<dialog id="result" aria-label="10초 챌린지 기록증">
+<button class="close" aria-label="첫 화면으로">×</button>
+<div id="receipt"><canvas width="1080" height="1350" id="card" role="img"></canvas></div>
+<div id="actions"><a id="save" download><canvas data-icon="download"></canvas>PNG 저장</a><button id="again" class="big"><canvas data-icon="retry"></canvas><span>다시 도전</span></button></div>
+<div id="extras"><button id="improve" hidden>같은 레벨 재도전</button><button id="replay">▶ 이번 판 리플레이</button></div>
+</dialog>
+</body></html>

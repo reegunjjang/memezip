@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>밈집 (MEMEZIP) — 3초 만에 빠져드는 한국형 미니 웹게임 모음</title>
+  <meta name="description" content="설치 없이 바로 즐기는 한국형 밈 웹게임 놀이터. 고양이 물건 밀기 방어전, 10.00초 방해공작 챌린지, 소맥 황금비율 장인, K-비밀번호 지옥, 데굴데굴 눈사람까지 한곳에서 무료로 플레이하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="밈집 (MEMEZIP) — 한국형 밈 웹게임 놀이터" />
+  <meta property="og:description" content="3초 만에 규칙을 이해하고 결과 카드를 단톡방에 공유하는 중독성 미니 웹게임 모음." />
+  <meta property="og:url" content="https://memezip.me/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://memezip.me/" />
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface-hover: #1f2433;
+      --border: #262b3d;
+      --text: #f3f5fa;
+      --muted: #9aa3ba;
+      --accent: #ff5c5c;
+      --accent-2: #4ade80;
+      --accent-3: #fbbf24;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 15% 0%, #1c2238 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff5c5c, #f59e0b);
+      color: #0f1117;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 56px 0 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-3);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
+      padding: 12px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3f4868;
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+    .tag.hot { background: rgba(255, 92, 92, 0.18); color: #ff8c8c; }
+    .tag.stage { background: rgba(74, 222, 128, 0.15); color: #6ee7b7; }
+    .tag.winter { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+    .tag.soon { background: rgba(154, 163, 186, 0.14); color: var(--muted); }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #0f1117;
+      background: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .card:hover .play-btn { background: var(--accent-3); }
+    .card.disabled { opacity: 0.65; pointer-events: none; }
+    .card.disabled .play-btn { background: var(--border); color: var(--muted); }
+
+    .guide {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 56px;
+    }
+    .guide h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .guide-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .guide-item {
+      background: rgba(23, 26, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .guide-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .guide-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">M</span>
+        <span>밈집 MEMEZIP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games">게임 목록</a>
+        <a href="#guide">플레이 가이드</a>
+        <a href="/about.html">소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">FREE BROWSER ARCADE</span>
+      <h1>설치 없이 3초 만에 시작하는<br />한국형 밈 웹게임 모음</h1>
+      <p>모바일과 PC 브라우저에서 바로 플레이하고, 깨진 물건 영수증·소맥 자격증·10초 기록증 같은 결과 카드를 PNG 이미지로 저장해 친구들과 겨뤄 보세요.</p>
+    </section>
+
+    <section id="games" class="grid" aria-label="웹게임 목록">
+      <a class="card" href="/games/cat-defense/">
+        <div class="card-top">
+          <span class="tag stage">STAGE 1~10</span>
+          <span class="tag hot">인기</span>
+        </div>
+        <h2>고양이 물건 밀기 방어전</h2>
+        <p>식탁 끝에서 눈을 마주치며 물컵·에어팟·맥북을 밀어내는 치즈냥·턱시도냥·삼색냥 보스를 타이밍 맞춰 막아내세요. 깨진 물건 영수증 PNG를 발급해 드립니다.</p>
+        <div class="card-meta">
+          <span>반사신경 · 10단계 + 무한모드</span>
+          <span class="play-btn">플레이 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/games/ten-second/">
+        <div class="card-top">
+          <span class="tag stage">LV.1~10</span>
+          <span class="tag hot">숏폼 추천</span>
+        </div>
+        <h2>10.00초 방해공작 챌린지</h2>
+        <p>숫자가 사라진 뒤 엄마의 가짜 카톡, 배터리 1% 경고, 도망가는 멈춤 버튼을 뚫고 정확한 시간에 멈추세요. 단계별 별점과 기록증 PNG를 저장할 수 있습니다.</p>
+        <div class="card-meta">
+          <span>타이밍 · 10단계 + 자유도전</span>
+          <span class="play-btn">플레이 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/games/k-password/">
+        <div class="card-top">
+          <span class="tag stage">16단계 퍼즐</span>
+          <span class="tag">두뇌</span>
+        </div>
+        <h2>K-비밀번호 지옥</h2>
+        <p>2호선 역 이름, 초성 ㅋㅋㅋ, 편의점, 숫자 합 26, 타기 전에 뒤집는 붕어빵까지. 한국형 회원가입 규칙 16단계를 동시에 통과해 생존 인증서를 받아 보세요.</p>
+        <div class="card-meta">
+          <span>규칙 퍼즐 · 모순 없음 검증</span>
+          <span class="play-btn">플레이 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/games/somaek/">
+        <div class="card-top">
+          <span class="tag stage">포차 챌린지</span>
+          <span class="tag">술자리 내기</span>
+        </div>
+        <h2>소맥 황금비율 장인</h2>
+        <p>눈금 없이 꾹 눌러 소주와 맥주의 황금비율을 눈대중으로 맞추는 게임입니다. 투명잔부터 종이컵·흔들리는 포차 테이블까지 통과해 소맥 자격증 PNG를 받으세요.</p>
+        <div class="card-meta">
+          <span>감각 · 소수점 둘째 자리 채점</span>
+          <span class="play-btn">플레이 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/games/snowman/">
+        <div class="card-top">
+          <span class="tag winter">겨울 특집</span>
+          <span class="tag">꾸미기</span>
+        </div>
+        <h2>데굴데굴 눈사람</h2>
+        <p>눈덩이를 직접 굴려 2단·3단으로 쌓고 68종 파츠(갓·색동 목도리·눈오리·붕어빵 등)로 꾸며 우표가 찍힌 겨울 엽서 PNG를 만들어 보세요.</p>
+        <div class="card-meta">
+          <span>샌드박스 · 엽서 PNG 저장</span>
+          <span class="play-btn">플레이 →</span>
+        </div>
+      </a>
+
+      <div class="card disabled" aria-disabled="true">
+        <div class="card-top">
+          <span class="tag soon">업데이트 예정</span>
+        </div>
+        <h2>지하철 빈자리 눈치싸움 &amp; 도파민 클리커</h2>
+        <p>2호선 출근길 승객들의 미세한 행동과 페이크를 읽는 눈치싸움, 그리고 화면이 자극으로 폭주하는 K-도파민 클리커가 곧 추가됩니다.</p>
+        <div class="card-meta">
+          <span>제작 마무리 중</span>
+          <span class="play-btn">준비 중</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="guide">
+      <h3>밈집(MEMEZIP) 게임 특징과 플레이 가이드</h3>
+      <div class="guide-list">
+        <article class="guide-item">
+          <h4>1. 별도 앱 설치·회원가입 없는 즉시 실행</h4>
+          <p>모든 게임은 순수 HTML5와 JavaScript로 제작되어 스마트폰과 PC 브라우저에서 링크를 누르자마자 바로 실행됩니다. 진행 기록과 별점은 사용자의 기기(브라우저 로컬 저장소)에만 안전하게 보관됩니다.</p>
+        </article>
+        <article class="guide-item">
+          <h4>2. 단계별 클리어와 결과 카드 공유</h4>
+          <p>단발성 테스트를 넘어 스테이지 1부터 10까지 차례대로 공략하는 재미를 담았습니다. 클리어 후 제공되는 영수증·자격증·기록증 PNG 이미지를 저장해 친구들과 최고 단계를 겨뤄 보세요.</p>
+        </article>
+        <article class="guide-item">
+          <h4>3. 모바일 세로 화면 &amp; 사운드 지원</h4>
+          <p>한 손 터치와 키보드 단축키(스페이스바 등)를 모두 지원합니다. 외부 오디오 파일을 불러오지 않는 자체 합성 효과음을 제공하며, 상단 음소거 버튼으로 언제든 소리를 끌 수 있습니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 MEMEZIP (memezip.me). All rights reserved.</span>
+      <div class="footer-links">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="mailto:dlaflrjs@goedu.kr">문의하기</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
