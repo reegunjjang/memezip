@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게임 플레이 — 밈집 오락실 (MEMEZIP)</title>
+  <meta name="description" content="밈집 오락실에서 설치 없이 바로 무료 밈 웹게임을 플레이하세요." />
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --paper: #ffffff;
+      --ink: #1b2234;
+      --muted: #5a657d;
+      --line: #1b2234;
+      --blue: #2563eb;
+      --yellow: #ffd43b;
+      --red: #ff4d4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+
+    header {
+      background: var(--paper);
+      border-bottom: 3px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .back-btn {
+      background: var(--yellow);
+      border: 2.5px solid var(--line);
+      box-shadow: 2px 2px 0 var(--line);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .game-heading {
+      font-size: 1.05rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-actions { display: flex; gap: 8px; }
+    .act-btn {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-btn:hover { background: #fef9c3; }
+    .act-btn.primary { background: var(--blue); color: #fff; }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      padding: 18px 0 36px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .play-layout { grid-template-columns: 1fr; }
+    }
+
+    .stage-shell {
+      background: #0f172a;
+      border: 3px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 var(--line);
+      overflow: hidden;
+    }
+    .game-frame {
+      width: 100%;
+      height: min(78vh, 760px);
+      min-height: 540px;
+      border: 0;
+      display: block;
+      background: #0f172a;
+    }
+    @media (max-width: 640px) {
+      .game-frame { height: 76vh; min-height: 480px; }
+    }
+
+    .info-card {
+      margin-top: 16px;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--line);
+      padding: 16px 18px;
+    }
+    .info-card h2 { font-size: 1.05rem; font-weight: 900; margin-bottom: 8px; }
+    .controls-pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .info-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .more-box {
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--line);
+      overflow: hidden;
+    }
+    .more-head {
+      background: var(--yellow);
+      border-bottom: 3px solid var(--line);
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+    .more-list {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 920px) {
+      .more-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+    .more-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid #eef2f7;
+    }
+    .more-item:hover { background: #fef9c3; }
+    .more-item img {
+      width: 64px;
+      height: 44px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .more-title { font-size: 0.86rem; font-weight: 900; }
+    .more-cat { font-size: 0.74rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="bar-left">
+        <a class="back-btn" href="/">← 밈집 오락실</a>
+        <h1 id="gameTitle" class="game-heading">게임 로딩 중...</h1>
+      </div>
+      <div class="bar-actions">
+        <button id="copyBtn" class="act-btn" type="button">링크 복사</button>
+        <button id="fsBtn" class="act-btn" type="button">전체화면</button>
+        <a id="directLink" class="act-btn primary" href="/" target="_blank" rel="noopener">새 창으로</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap play-layout">
+    <div>
+      <div id="stageShell" class="stage-shell">
+        <iframe id="gameFrame" class="game-frame" title="밈집 게임 플레이어" allow="autoplay; fullscreen"></iframe>
+      </div>
+      <section class="info-card">
+        <h2 id="infoTitle">게임 방법</h2>
+        <div id="controlsPill" class="controls-pill"></div>
+        <p id="infoDesc"></p>
+      </section>
+    </div>
+
+    <aside class="more-box" aria-label="다른 게임 추천">
+      <div class="more-head">이 게임도 재밌어요!</div>
+      <div id="moreList" class="more-list"></div>
+    </aside>
+  </main>
+
+  <script src="/games-data.js"></script>
+  <script>
+    (function () {
+      const games = window.MEMEZIP_GAMES || [];
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("g") || "cat-defense";
+      const game = games.find((x) => x.id === id) || games[0];
+
+      document.title = game.title + " — 밈집 오락실";
+      document.getElementById("gameTitle").textContent = game.title;
+      document.getElementById("infoTitle").textContent = game.title + " · 플레이 가이드";
+      document.getElementById("controlsPill").textContent = game.controls;
+      document.getElementById("infoDesc").textContent = game.guide;
+      document.getElementById("gameFrame").src = game.url;
+      document.getElementById("directLink").href = game.url;
+
+      document.getElementById("moreList").innerHTML = games
+        .filter((x) => x.id !== game.id)
+        .map(
+          (x) => `
+        <a class="more-item" href="/play.html?g=${encodeURIComponent(x.id)}">
+          <img src="${x.thumb}" alt="${x.title}" loading="lazy" />
+          <div>
+            <div class="more-title">${x.title}</div>
+            <div class="more-cat">${x.categoryLabel} · ${x.badges[1] || x.badges[0]}</div>
+          </div>
+        </a>`
+        )
+        .join("");
+
+      document.getElementById("fsBtn").addEventListener("click", () => {
+        const el = document.getElementById("gameFrame");
+        if (el.requestFullscreen) el.requestFullscreen();
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "복사 완료!";
+          setTimeout(() => (copyBtn.textContent = "링크 복사"), 1500);
+        } catch {
+          copyBtn.textContent = "주소창 복사";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
