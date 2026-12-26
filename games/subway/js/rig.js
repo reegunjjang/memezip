@@ -349,8 +349,8 @@ export class Rig {
   toImage(h = 700) {
     const node = this.el.cloneNode(true);
     node.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    node.setAttribute('viewBox', '-6 -22 112 250');
-    node.setAttribute('width', Math.round((h * 112) / 250));
+    node.setAttribute('viewBox', '-22 -22 144 250');
+    node.setAttribute('width', Math.round((h * 144) / 250));
     node.setAttribute('height', h);
     return new Promise((res, rej) => {
       const img = new Image();

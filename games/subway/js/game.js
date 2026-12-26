@@ -101,7 +101,7 @@ function moveTrain(q) {
   const w = ui.route.clientWidth - 8, x = 4 + (w / STOPS()) * (G.round - 0.5 + q);
   el.style.transform = `translateX(${Math.max(20, x).toFixed(1)}px)`;
 }
-function hudScore() { ui.goal.textContent = `착석 ${G.results.filter((r) => r.win).length}/${LV().goal}`; $('ledLv').textContent = `LV.${G.level + 1}`; ui.score.textContent = G.score.toLocaleString('ko-KR') + '점'; ui.combo.hidden = G.combo < 2; ui.combo.textContent = G.combo + '연속'; }
+function hudScore() { const w = G.results.filter((r) => r.win).length; ui.goal.textContent = w >= LV().goal ? `목표 달성 ${w}번` : `착석 ${w}/${LV().goal}`; $('ledLv').textContent = `LV.${G.level + 1}`; ui.score.textContent = G.score.toLocaleString('ko-KR') + '점'; ui.combo.hidden = G.combo < 2; ui.combo.textContent = G.combo + '연속'; }
 let coachT;
 function coach(text, ms = 2600) { ui.coach.textContent = text; ui.coach.classList.add('show'); clearTimeout(coachT); coachT = setTimeout(() => ui.coach.classList.remove('show'), ms); }
 function caption(seat, text) {
@@ -250,8 +250,9 @@ async function start(level) {
 /* ---------- 레벨 고르기 ---------- */
 const LOCK = '<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M6 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/></svg>';
 let chosen = 0;
-function paintLine() { const c = LEVELS[G.level].line, s = $('app').style; s.setProperty('--line', c.color); s.setProperty('--line-d', c.dark); }
+function paintLine(i = G.level) { const c = LEVELS[i].line, s = $('app').style; s.setProperty('--line', c.color); s.setProperty('--line-d', c.dark); $('lineNo').textContent = c.no; }
 function drawLevels() {
+  paintLine(chosen);
   const top = reached();
   ui.levels.innerHTML = LEVELS.map((l, i) => {
     const state = i > top ? 'locked' : cleared(i) ? 'done' : 'open';

@@ -43,7 +43,7 @@ export async function makeCard({ level, lv, clear, reached, grade, wins, results
     if (res.win) { g.strokeStyle = GREEN; g.arc(x, y, 14, 0, 7); } else { g.strokeStyle = '#fff'; g.moveTo(x - 11, y - 11); g.lineTo(x + 11, y + 11); g.moveTo(x + 11, y - 11); g.lineTo(x - 11, y + 11); }
     g.stroke();
     g.font = `800 28px ${BODY}`; g.textAlign = 'center';
-    if (side === 'l' || side === 'r') { const tw = g.measureText(lv.stations[i].name).width + 20; g.fillStyle = PAPER; g.fillRect(x - tw / 2, y + 41, tw, 42); }
+    if (side === 'l' || side === 'r') { const tw = g.measureText(lv.stations[i].name).width + 20; g.fillStyle = PAPER; g.fillRect(x - tw / 2, y + 37, tw, 46); }
     g.fillStyle = INK;
     g.fillText(lv.stations[i].name, x, side === 't' ? y - 58 : side === 'b' ? y + 60 : y + 62);
   });
@@ -53,7 +53,7 @@ export async function makeCard({ level, lv, clear, reached, grade, wins, results
   rig.toBase(q >= 0.66 ? 'joy' : q >= 0.4 ? 'sit' : 'beg');
   rig.f.mouth = q >= 0.66 ? 'happy' : q >= 0.4 ? 'smug' : 'wave'; rig.f.tears = q < 0.4 ? 1 : 0;
   rig.sync(); rig.update(3, 0);
-  try { const im = await rig.toImage(400); g.drawImage(im, 258, 384, 179, 400); } catch {}
+  try { const im = await rig.toImage(400); g.drawImage(im, 230, 380, 230, 400); } catch {}
   g.save(); g.translate(645, 508); g.rotate(-0.07);
   g.fillStyle = good ? (lv.line.no === '2' ? GREEN : DARK) : RED; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.font = `400 285px ${DISP}`; g.fillText(grade.g, -42, 106); g.font = `400 92px ${DISP}`; g.fillText('급', 108, 104);
