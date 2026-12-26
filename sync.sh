@@ -33,6 +33,11 @@ copy_game "/home/droidian/OpenBot/Shared/meme-games/dodge-poop" "$GAMES/dodge-po
 copy_game "/home/droidian/OpenBot/Shared/meme-games/dalgona-cut" "$GAMES/dalgona"
 copy_game "/home/droidian/OpenBot/Shared/meme-games/alt-tab-survivor" "$GAMES/alt-tab"
 
+# 짧은 미니게임은 원본 폴더 이름과 게임 id가 같습니다
+for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines battery-1pct mosquito-slap gimbap-slice cup-noodle-water call-bell-timing ac-war ddakji-flip; do
+  copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
+done
+
 # 게임 원본에 남아 있는 배포 주소 자리표시(SITE_URL)를 실제 주소로 바꿉니다
 for page in "$GAMES"/*/index.html; do
   sed -i "s#SITE_URL#https://memezip.me/games/$(basename "$(dirname "$page")")#g" "$page"

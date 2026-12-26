@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:#2b1a10;color:#fff6e3;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+body{overscroll-behavior:none}
+#app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:21px;line-height:1.15}
+h1 small{display:block;font-size:12px;color:#ffc928}
+button,.big{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#mute{background:#4a2f1d;color:inherit;border:0;border-radius:20px;padding:9px 13px}
+#hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#hud div{background:#4a2f1d;border-radius:10px;padding:6px;text-align:center}
+#hud span{display:block;font-size:11px;opacity:.7}
+#hud b{font-size:18px}
+#stage{position:relative;flex:1;min-height:240px}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none;display:block;cursor:pointer}
+#banner{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:800;color:#3b2410;font-size:18px;pointer-events:none}
+.panel{text-align:center;line-height:1.5}
+.big{display:inline-block;width:100%;border:0;border-radius:14px;background:#ffc928;color:#2b1a10;font-weight:800;font-size:19px;padding:15px;text-decoration:none;text-align:center}
+.big.alt{background:#fff6e3}
+#intro .big{margin-top:10px}
+#cut{font-size:25px;padding:22px}
+.hint{font-size:12px;opacity:.65;margin-top:6px}
+.row{display:flex;gap:8px;margin-top:8px}
+#verdict{font-weight:800;font-size:18px;color:#ffc928}
+#score{font-size:44px;font-weight:900;line-height:1.15}
+#detail{font-size:13px;opacity:.85}
+#modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.sheet{width:min(420px,100%);text-align:center}
+#cardImg{max-width:100%;max-height:70dvh;border-radius:10px}

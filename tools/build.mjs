@@ -13,6 +13,7 @@ const SITE = 'https://memezip.me';
 const MAIL = 'dlaflrjs@goedu.kr';
 const DATE = '2026년 12월 26일';
 const games = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
+const main = games.filter((g) => !g.mini), minis = games.filter((g) => g.mini);
 const by = Object.fromEntries(games.map((g) => [g.id, g]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const out = (file, text) => { const f = path.join(ROOT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text.replace(/\n\s*\n/g, '\n')); };
@@ -63,7 +64,7 @@ const scripts = (own) => `<script src="/${v('games-data.js')}"></script>
 ${own ? `<script src="/${v(own)}"></script>` : ''}`;
 
 /* ---------- 홈 ---------- */
-const card = (g, i) => `<article class="card" data-id="${g.id}" data-frames="${g.frames}">
+const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : ''}" data-id="${g.id}" data-frames="${g.frames}">
 <a class="card-link" href="${url(g)}">
 <span class="thumb"><img src="/thumbs/${g.id}.webp" alt="${esc(g.title)} 게임 화면" width="720" height="378"${i > 2 ? ' loading="lazy"' : ''}></span>
 <span class="badges">${g.badges.map(badge).join('')}</span>
@@ -75,17 +76,19 @@ const card = (g, i) => `<article class="card" data-id="${g.id}" data-frames="${g
 
 const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['ramen', ['#f0443a', '#b52b27', '#ff8a7a']], ['dodge-poop', ['#f5a51d', '#bf7608', '#ffd277']]];
 const ticker = [
-  ['ramen', '신작 6종이 한꺼번에 들어왔습니다! 라면 4구 타이쿤, 심야 영업 시작'],
+  ['', '미니게임 12종이 한꺼번에 들어왔습니다! 이제 모두 25가지'],
+  ['reaction-f1', '빨간불이 꺼지는 순간 출발! 내 반응속도는 몇 ms일까요?'],
+  ['bunsik-merge', '메추리알에서 시작해 왕족발까지, K-분식 합치기 영업 시작'],
+  ['ramen', '라면 4구 타이쿤, 심야 영업 중. 냄비 네 개를 동시에 지켜보세요'],
   ['alt-tab', '월급 루팡 알트탭 생존기, 부장님이 돌아보기까지 단 0.3초'],
   ['samgyeopsal', '삼겹살 불판 마스터, 마지막은 전 직원 회식 열여덟 접시'],
-  ['bungeoppang', '붕어빵 포장마차, 크리스마스 이브 만석 대란에 도전하세요'],
-  ['dalgona', '달고나 뽑기 열 번째 모양은 한반도입니다'],
+  ['perfect-circle', '한 번에 그린 동그라미, 90%를 넘길 수 있나요?'],
   ['dodge-poop', '하늘에서 똥이 내려와, 7단계부터 메가 똥 주의보'],
   ['cat-defense', '고양이 방어전 STAGE 10, 전설의 삼색냥이 맥북과 닌텐도를 노립니다']
 ];
-const tick = ticker.map(([id, t]) => `<a href="/play/${id}/">${esc(t)}</a>`).join('');
-const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
-const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 월급 루팡 알트탭, 지하철 눈치싸움 등 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
+const tick = ticker.map(([id, t]) => `<a href="${id ? `/play/${id}/` : '/#mini'}">${esc(t)}</a>`).join('');
+const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['mini', '미니게임·테스트'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
+const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 월급 루팡 알트탭, 지하철 눈치싸움부터 반응속도 측정기와 K-분식 합치기까지 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
 
 out('index.html', `${head({
   title: '밈집 오락실 | 누르면 바로 시작하는 무료 밈 플래시게임 모음', desc: homeDesc, link: '/',
@@ -115,11 +118,17 @@ ${cabs.map(([id, c]) => `<a class="cab" href="/play/${id}/">${cabinet(c)}<b>${es
 <div class="wrap cols">
 <main id="list">
 <div class="list-head"><h2 id="listTitle">전체 게임</h2><span id="listCount" role="status">${games.length}개</span></div>
-<div class="grid">
-${games.map(card).join('\n')}
+<div class="grid" id="mainGrid">
+${main.map(card).join('\n')}
 <button id="drawTile" class="tile tile-draw" type="button" data-draw>${coin()}<b>뭐 할지 모르겠다면</b><span>동전 넣고 아무 게임 뽑기</span></button>
 <a id="ideaTile" class="tile tile-idea" href="mailto:${MAIL}?subject=${encodeURIComponent('밈집 게임 제보')}">${mascot()}<b>다음 게임, 뭐가 좋을까요?</b><span>아이디어 보내기</span></a>
 </div>
+<section id="miniShelf" class="shelf" aria-labelledby="miniTitle">
+<div class="list-head"><h2 id="miniTitle">미니게임·테스트</h2><span id="miniCount">${minis.length}개</span><p>규칙 하나로 끝나는 짧은 게임들. 내 기록을 재 보세요.</p></div>
+<div class="grid grid-mini">
+${minis.map((g) => card(g, 9)).join('\n')}
+</div>
+</section>
 <div id="empty" class="empty" hidden>${mascot()}<p><b>'<span id="emptyWord"></span>' 게임은 아직 없어요</b></p><button id="emptyReset" class="btn" type="button">전체 게임 보기</button></div>
 </main>
 <aside aria-label="순위와 내 기록">
@@ -127,14 +136,17 @@ ${games.map(card).join('\n')}
 <section class="box"><h2>인기 순위 TOP 5 <small>밈집지기 선정</small></h2><ol class="rank">
 ${games.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><i>${g.rank}</i><img src="/thumbs/${g.id}.webp" alt="" width="80" height="42" loading="lazy"><span><b>${esc(g.short)}</b><small>${esc(g.categoryLabel)}</small></span></a></li>`).join('\n')}
 </ol></section>
+<section class="box side-mini"><h2>기록 재기 좋은 미니게임</h2><ul class="recent">
+${minis.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><img src="/thumbs/${g.id}.webp" alt="" width="80" height="42" loading="lazy"><span><b>${esc(g.short)}</b><small data-record="${g.id}">${esc(g.time)}</small></span></a></li>`).join('\n')}
+</ul></section>
 <section class="box"><h2>최근 내가 한 게임</h2><ul id="recentList" class="recent"></ul><p id="recentEmpty" class="box-empty">아직 없어요. 게임을 시작하면 여기에 쌓입니다.</p></section>
 </aside>
 </div>
 <section class="about"><div class="wrap">
 <h2>밈집 오락실은 이런 곳이에요</h2>
 <div class="about-cols">
-<div><h3>쉬는 시간에 하던 그 게임들처럼</h3><p>컴퓨터실에서 선생님 몰래 하던 플래시게임을 기억하시나요? 썸네일을 누르면 바로 시작되고, 규칙은 3초면 알 수 있고, 한 판은 1분이면 끝나는 게임들이었습니다. 밈집 오락실은 그 가벼움을 지금의 브라우저로 옮겨 온 곳입니다.</p></div>
-<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
+<div><h3>쉬는 시간에 하던 그 게임들처럼</h3><p>컴퓨터실에서 선생님 몰래 하던 플래시게임을 기억하시나요? 썸네일을 누르면 바로 시작되고, 규칙은 3초면 알 수 있고, 한 판은 금방 끝나는 게임들이었습니다. 밈집 오락실은 그 가벼움을 지금의 브라우저로 옮겨 온 곳입니다.</p></div>
+<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭, 엘리베이터 닫힘 버튼 연타까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
 <div><h3>기록은 내 기기에만</h3><p>몇 단계까지 깼는지, 최근에 무슨 게임을 했는지는 지금 쓰는 브라우저에만 저장됩니다. 회원가입이 없으니 다른 기기로 옮겨지지는 않지만, 대신 이름도 이메일도 묻지 않습니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다.</p></div>
 </div>
 <h2>게임별 한 줄 공략</h2>
@@ -156,8 +168,11 @@ ${scripts('assets/home.js')}
 
 /* ---------- 플레이어 ---------- */
 for (const g of games) {
-  /* 게임마다 다른 추천이 나오도록 자기 다음 순위부터 차례로 늘어놓습니다 */
-  const at = games.indexOf(g), others = [...games.slice(at + 1), ...games.slice(0, at)];
+  /* 게임마다 다른 추천이 나오도록 자기 다음 순위부터 늘어놓습니다 */
+  const after = (list) => [...list.filter((x) => x.rank > g.rank), ...list.filter((x) => x.rank < g.rank)];
+  const big = after(main), small = after(minis), near = g.mini ? [small, big] : [big, small], others = [];
+  /* 단계별 게임과 미니게임을 번갈아 놓아 양쪽을 모두 발견하게 합니다 */
+  while (near[0].length || near[1].length) for (const l of near) if (l.length) others.push(l.shift());
   out(`play/${g.id}/index.html`, `${head({
     title: `${g.title} 바로 하기 | 밈집 오락실`, desc: `${g.shortDesc} 설치 없이 무료로 바로 플레이하고, 조작법과 공략도 확인하세요.`, link: url(g), image: `/thumbs/${g.id}.png`,
     ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: SITE + url(g), image: `${SITE}/thumbs/${g.id}.png`, description: g.intro[0], genre: g.categoryLabel, inLanguage: 'ko', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: '밈집 오락실', url: SITE + '/' } }
@@ -236,6 +251,7 @@ doc('about.html', '오락실 소개', '밈집 오락실은 설치와 회원가�
 <h2>왜 만들었나요?</h2>
 <p>2000년대 학교 컴퓨터실에는 플래시게임이 있었습니다. 주소 하나만 알면 누구나 할 수 있었고, 규칙을 설명해 줄 필요도 없었습니다. 플래시는 사라졌지만 그 즐거움은 지금도 유효하다고 생각합니다. 그래서 요즘 브라우저에서 바로 돌아가는 방식으로, 한국에 살면 한 번쯤 웃게 되는 장면들을 게임으로 만들고 있습니다.</p>
 <h2>지금 할 수 있는 게임</h2>
+<p>단계를 깨 나가는 게임 ${main.length}가지와, 규칙 하나로 짧게 끝나는 미니게임·테스트 ${minis.length}가지가 있습니다.</p>
 <ul>${games.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a><br>${esc(g.intro[0])}</li>`).join('\n')}</ul>
 <h2>이렇게 만듭니다</h2>
 <ul>
@@ -262,7 +278,7 @@ doc('privacy.html', '개인정보처리방침', '밈집 오락실이 어떤 정�
 <h2>2. 브라우저 저장소(localStorage)</h2>
 <p>다음 정보는 이용자가 쓰는 브라우저 안에만 저장되며 외부로 전송되지 않습니다.</p>
 <ul>
-<li>게임별 단계, 별점, 최고 기록, 소리와 언어 설정</li>
+<li>게임별 단계, 별점, 최고 기록, 도전 횟수, 소리와 언어 설정</li>
 <li>최근에 한 게임과 플레이한 시각, 좋아요를 누른 게임</li>
 <li>삼겹살 불판 마스터 자격증과 겨울 붕어빵 포장마차 정산표에 적은 이름</li>
 <li>데굴데굴 눈사람에서 만들던 눈사람과 엽서 문구</li>
@@ -306,7 +322,7 @@ doc('terms.html', '이용약관', '밈집 오락실을 이용할 때 적용되�
 <li>결과 이미지를 이용해 다른 사람을 괴롭히거나 속이는 일</li>
 </ul>
 <h2>6. 풍자와 허구</h2>
-<p>게임에 나오는 인물, 알림, 시세, 진단서, 자격증은 재미를 위한 허구이며 실제 효력이 없습니다. 술을 소재로 한 게임은 음주를 권하지 않습니다. 실제 음주는 법정 연령 이상만 할 수 있습니다.</p>
+<p>게임에 나오는 인물, 알림, 시세, 진단서, 자격증, 인증서와 반응속도 같은 테스트 등급은 재미를 위한 것이며 실제 효력이 없습니다. 술을 소재로 한 게임은 음주를 권하지 않습니다. 실제 음주는 법정 연령 이상만 할 수 있습니다.</p>
 <h2>7. 책임의 범위</h2>
 <p>사이트는 게임을 있는 그대로 제공합니다. 오류가 없도록 노력하지만 모든 기기와 브라우저에서 항상 정상 작동한다고 보장하지는 않습니다. 관련 법령이 허용하는 범위에서, 무료 서비스 이용으로 생긴 손해에 대해 고의나 중대한 과실이 없는 한 책임을 지지 않습니다.</p>
 <h2>8. 서비스와 약관의 변경</h2>

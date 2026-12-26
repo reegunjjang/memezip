@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efe4">
+<title>지뢰찾기: 내 지갑 텅장 피하기</title>
+<meta property="og:url" content="https://memezip.me/games/wallet-mines/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/wallet-mines/og.png">
+<meta name="description" content="배달비 폭탄과 야근 택시를 피해서 이번 달 월급을 지켜라!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지뢰찾기: 내 지갑 텅장 피하기">
+<meta property="og:description" content="배달비 폭탄과 야근 택시를 피해서 이번 달 월급을 지켜라!">
+<meta property="og:image" content="https://memezip.me/games/wallet-mines/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="와인색 배경에 녹색 저축 장부가 그려진 내 지갑 텅장 피하기">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23622039'/%3E%3Ctext x='20' y='29' font-size='28' text-anchor='middle' fill='%23fff6dd'%3E₩%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span aria-hidden="true">₩</span> 월급방어은행</div>
+  <div class="top-actions">
+    <button id="sound" type="button" aria-pressed="true">소리 켜짐</button>
+    <button id="help" type="button" aria-haspopup="dialog">도움말</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="intro" aria-labelledby="title">
+    <p class="kicker">월급 방어 작전 <span></span></p>
+    <h1 id="title">내 지갑<br><em>텅장 피하기</em></h1>
+    <p class="pitch">월급은 들어왔다. 이제 지킬 차례.<br> 지출 지뢰를 피해서 저축 칸을 열자!</p>
+    <div class="receipt">
+      <div class="receipt-head"><div><b>지출 주의보</b><small>이번 달 단골 결제 내역</small></div><span aria-hidden="true">!</span></div>
+      <ul>
+        <li><span class="expense" aria-hidden="true">▤</span><span>배달비 폭탄</span><span>−₩24,900</span></li>
+        <li><span class="expense" aria-hidden="true">▰</span><span>야근 택시</span><span>−₩31,000</span></li>
+        <li><span class="expense" aria-hidden="true">◆</span><span>새벽 충동구매</span><span>−₩59,800</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="ledger-head"><h2 id="ledger-title">저축 장부</h2><button id="restart" type="button"><span aria-hidden="true">↻</span> 새 게임</button></div>
+    <div class="settings">
+      <div class="group" id="levels" role="group" aria-label="난이도">
+        <button type="button" data-level="easy" aria-pressed="true">초급 <small>8×8</small></button>
+        <button type="button" data-level="normal" aria-pressed="false">중급 <small>12×12</small></button>
+        <button type="button" data-level="hard" aria-pressed="false">고급 <small>16×16</small></button>
+      </div>
+      <div class="group modes" role="group" aria-label="칸 조작 모드">
+        <button type="button" id="open-mode" aria-pressed="true">열기</button>
+        <button type="button" id="flag-mode" aria-pressed="false"><span aria-hidden="true">⚑</span> 깃발</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div><span>남은 지뢰</span><strong id="remaining">10</strong></div>
+      <div><span>경과 시간</span><strong id="time">00:00</strong></div>
+      <div><span>최단 기록</span><strong id="best">—</strong></div>
+    </div>
+    <div class="board-wrap">
+      <div id="board" aria-label="저축 장부 게임판"></div>
+    </div>
+    <div class="ledger-foot">
+      <p id="status" role="status">첫 칸은 안전해요.</p>
+      <p class="shortcut">우클릭 · 길게 누르기 = 결제취소 ⚑</p>
+    </div>
+  </section>
+</main>
+<dialog id="instructions" aria-labelledby="help-title">
+  <form method="dialog" class="dialog-close"><button aria-label="도움말 닫기">×</button></form>
+  <p class="kicker">계좌 이용 안내</p>
+  <h2 id="help-title">월급을 지키는 법</h2>
+  <ol>
+    <li>저축 칸을 하나 여세요. 첫 칸과 주변은 안전해요.</li>
+    <li>숫자는 대각선을 포함한 주변 8칸에 있는 지출 지뢰의 수예요.</li>
+    <li>의심되는 칸은 우클릭하거나 길게 누르세요. 깃발 모드에서도 결제취소 표시를 할 수 있어요.</li>
+    <li>지뢰를 제외한 모든 칸을 열면 월급 사수 성공!</li>
+  </ol>
+  <form method="dialog"><button class="primary">확인</button></form>
+</dialog>
+<dialog id="result" aria-labelledby="result-title">
+  <form method="dialog" class="dialog-close"><button aria-label="결과 닫기">×</button></form>
+  <p class="kicker">월급 방어 통장 내역서</p>
+  <h2 id="result-title"></h2>
+  <p id="result-copy"></p>
+  <dl class="result-lines">
+    <div><dt>난이도</dt><dd id="result-level"></dd></div>
+    <div><dt>경과 시간</dt><dd id="result-time"></dd></div>
+    <div><dt>저축 칸</dt><dd id="result-open"></dd></div>
+  </dl>
+  <p id="result-note" role="status" hidden></p>
+  <div class="result-actions">
+    <button class="primary" id="download" type="button">내역서 PNG 저장</button>
+    <button id="again" type="button">다시 하기</button>
+  </div>
+</dialog>
+</body>
+</html>

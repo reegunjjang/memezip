@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>한국인 엘리베이터 닫힘 버튼 연타 | K-성급함 테스트</title>
+<meta property="og:url" content="https://memezip.me/games/elevator-close/">
+<meta name="description" content="엘리베이터 문이 닫히기 전에 0.1초라도 빨리 닫힘(▶◀) 버튼을 연타하라! 택배기사·할머니·부장님이 뛰어올 땐 열림(◀▶)을 눌러야 하는 K-성급함·매너 테스트.">
+<meta name="theme-color" content="#141820">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="한국인 엘리베이터 닫힘 버튼 연타">
+<meta property="og:title" content="한국인 엘리베이터 닫힘 버튼 연타">
+<meta property="og:description" content="0.1초도 못 참는 K-성급함 테스트! 닫힘(▶◀) 미친 듯이 연타하다 사람 뛰어오면 열림(◀▶)으로 전환하는 반사신경 게임.">
+<meta property="og:image" content="https://memezip.me/games/elevator-close/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한국인 엘리베이터 닫힘 버튼 연타 게임 화면과 K-성급함 테스트 일러스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한국인 엘리베이터 닫힘 버튼 연타">
+<meta name="twitter:description" content="0.1초도 못 참는 K-성급함 테스트! 내 최고 CPS와 매너 점수는 몇 점?">
+<meta name="twitter:image" content="https://memezip.me/games/elevator-close/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" class="app">
+  <!-- 상단 엘리베이터 LED 표시기 HUD -->
+  <header class="hud" aria-label="엘리베이터 계기판">
+    <div class="led-display">
+      <div class="led-cell floor-cell">
+        <span class="led-label">FLOOR</span>
+        <strong id="floorText" class="led-val led-amber">1F</strong>
+      </div>
+      <div class="led-cell timer-cell">
+        <span class="led-label">남은 시간</span>
+        <strong id="timerText" class="led-val led-red">15.00</strong>
+      </div>
+      <div class="led-cell cps-cell">
+        <span class="led-label">실시간 CPS</span>
+        <strong id="cpsText" class="led-val led-green">0.0</strong>
+      </div>
+      <div class="led-cell manner-cell">
+        <span class="led-label">매너 점수</span>
+        <strong id="mannerText" class="led-val led-cyan">100</strong>
+      </div>
+    </div>
+    <div class="hud-sub">
+      <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+        닫힘(▶◀)을 연타해서 1초라도 빨리 출발하세요!
+      </div>
+      <button id="muteBtn" class="mute-btn" type="button" aria-label="효과음 켜기/끄기" title="효과음 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <!-- 중앙 엘리베이터 문 & 복도 무대 -->
+  <section id="stage" class="stage" aria-label="엘리베이터 문과 복도">
+    <div class="elevator-frame">
+      <!-- 상단 경광등 & 층수 표시 -->
+      <div class="transom">
+        <span class="screw"></span>
+        <div id="alertLamp" class="alert-lamp">
+          <span class="lamp-dot"></span>
+          <span id="alertLampText">정상 운행 중</span>
+        </div>
+        <span class="screw"></span>
+      </div>
+
+      <!-- 문 뒤 복도 배경 & 뛰어오는 인물 레이어 -->
+      <div class="hallway" id="hallway">
+        <div class="hall-wall"></div>
+        <div class="hall-exit">비상구 EXIT</div>
+        <div class="hall-floor"></div>
+
+        <!-- 뛰어오는 캐릭터 (택배기사 / 할머니 / 부장님) -->
+        <div id="runner" class="runner hidden" aria-hidden="true">
+          <div id="runnerBubble" class="runner-bubble">잠시만요!!</div>
+          <div id="runnerArt" class="runner-art"></div>
+        </div>
+      </div>
+
+      <!-- 좌/우 슬라이딩 엘리베이터 도어 -->
+      <div id="doorLeft" class="door door-left">
+        <div class="door-sheen"></div>
+        <div class="sticker sticker-warn">
+          <strong>기대지 마시오</strong>
+          <span>성질 급해도 손가락만 쓰세요</span>
+        </div>
+        <div class="door-bumper"></div>
+      </div>
+      <div id="doorRight" class="door door-right">
+        <div class="door-sheen"></div>
+        <div class="sticker sticker-info">
+          <strong>안전수칙</strong>
+          <span>택배·어르신·부장님 탑승 확인</span>
+        </div>
+        <div class="door-bumper"></div>
+      </div>
+
+      <!-- 문 닫힘 진행 게이지 (양쪽 문 위 얇은 인디케이터) -->
+      <div class="close-meter-wrap" aria-hidden="true">
+        <div id="closeMeterBar" class="close-meter-bar"></div>
+      </div>
+
+      <!-- 플로팅 타격/점수 팝업 레이어 -->
+      <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+      <!-- 시작 오버레이 -->
+      <div id="startOverlay" class="overlay start-overlay">
+        <div class="overlay-card">
+          <div class="badge-pill">K-성급함 반사신경 테스트</div>
+          <h1 class="game-title">한국인 엘리베이터<br><span>닫힘 버튼 연타</span></h1>
+          <p class="game-desc">
+            문이 닫히기 전에 <strong>▶◀ 닫힘</strong>을 미친 듯이 연타하세요!<br>
+            단, 복도에서 <strong>사람이 뛰어오면 ◀▶ 열림</strong>을 눌러야 매너 위반을 피합니다.
+          </p>
+
+          <div class="mode-picker" role="group" aria-label="도전 시간 선택">
+            <button type="button" class="mode-btn active" data-duration="15">
+              <strong>15초 스프린트</strong>
+              <span>짧고 굵은 광속 연타</span>
+            </button>
+            <button type="button" class="mode-btn" data-duration="30">
+              <strong>30초 마라톤</strong>
+              <span>지구력 + 돌발 함정 집중</span>
+            </button>
+          </div>
+
+          <div class="best-strip" id="startBestStrip">
+            <div class="best-item">
+              <span>최고 CPS</span>
+              <strong id="bestCpsPreview">-</strong>
+            </div>
+            <div class="best-item">
+              <span>최고 점수</span>
+              <strong id="bestScorePreview">-</strong>
+            </div>
+            <div class="best-item">
+              <span>최고 매너</span>
+              <strong id="bestMannerPreview">-</strong>
+            </div>
+          </div>
+
+          <button id="startBtn" class="primary-cta" type="button">
+            지금 탑승 &amp; 연타 시작 ▶◀
+          </button>
+          <p class="key-hint">모바일: 하단 버튼 터치 · PC: 클릭 또는 <kbd>Space</kbd>(닫힘) / <kbd>F</kbd>(열림)</p>
+        </div>
+      </div>
+
+      <!-- 결과 오버레이 -->
+      <div id="resultOverlay" class="overlay result-overlay hidden">
+        <div class="overlay-card result-card">
+          <div class="result-top">
+            <span id="resultModeBadge" class="badge-pill">15초 스프린트 결과</span>
+            <span id="newRecordBadge" class="new-record hidden">🎉 NEW RECORD!</span>
+          </div>
+          <div id="rankEmoji" class="rank-emoji">👑</div>
+          <h2 id="rankTitle" class="rank-title">K-성급함 전설</h2>
+          <p id="rankComment" class="rank-comment">빛보다 빠른 손가락과 눈치까지 겸비했습니다.</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span>평균 CPS</span>
+              <strong id="resAvgCps">0.0</strong>
+            </div>
+            <div class="stat-box">
+              <span>순간 최고 CPS</span>
+              <strong id="resPeakCps">0.0</strong>
+            </div>
+            <div class="stat-box">
+              <span>총 연타 / 점수</span>
+              <strong id="resScore">0점</strong>
+            </div>
+            <div class="stat-box">
+              <span>매너 점수</span>
+              <strong id="resManner">100점</strong>
+            </div>
+          </div>
+
+          <div id="resDetailLine" class="res-detail-line">
+            닫은 문 0회 · 태운 사람 0명 · 문전박대 0명
+          </div>
+
+          <div class="result-actions">
+            <button id="saveCardBtn" class="save-card-btn" type="button">
+              📸 결과 카드 저장 (1080×1350 PNG)
+            </button>
+            <button id="retryBtn" class="primary-cta" type="button">
+              다시 도전하기 ↻
+            </button>
+          </div>
+          <p id="saveToast" class="save-toast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 엘리베이터 조작반 (모바일 한 손 엄지 최적화) -->
+  <footer class="control-panel" aria-label="엘리베이터 버튼 조작반">
+    <div class="panel-plate">
+      <div class="panel-score-row">
+        <span>현재 점수 <strong id="scoreText">0</strong></span>
+        <span>연타 <strong id="hitsText">0</strong>회</span>
+        <span>콤보 <strong id="comboText">0</strong>문</span>
+      </div>
+
+      <div class="button-deck">
+        <button id="openBtn" class="elev-btn btn-open" type="button" aria-label="열림 버튼">
+          <span class="btn-ring">
+            <span class="btn-cap">
+              <span class="btn-symbol">◀▶</span>
+              <span class="btn-text">열림</span>
+              <span class="btn-key">F / ←</span>
+            </span>
+          </span>
+        </button>
+
+        <button id="closeBtn" class="elev-btn btn-close" type="button" aria-label="닫힘 버튼">
+          <span class="btn-ring">
+            <span class="btn-cap">
+              <span class="btn-symbol">▶◀</span>
+              <span class="btn-text">닫힘</span>
+              <span class="btn-key">Space / J</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="audio.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

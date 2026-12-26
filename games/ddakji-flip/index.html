@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>딱지치기 파워 &amp; 각도 승부 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/ddakji-flip/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/ddakji-flip/og.png">
+  <meta name="description" content="각도를 잡고 파워를 맞춰라! 두 번의 타이밍으로 도전하는 동네 딱지치기.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="딱지치기 파워 &amp; 각도 승부">
+  <meta property="og:description" content="각도를 잡고 파워를 맞춰라! 두 번의 타이밍으로 도전하는 동네 딱지치기.">
+  <meta property="og:image" content="https://memezip.me/games/ddakji-flip/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="푸른 딱지와 노란 딱지가 맞부딪히는 딱지치기 표지">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#f8f0dc">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+<style>@media (min-width:600px) and (max-height:800px){main{padding-top:12px}.intro{margin:8px 0 10px}h1{font-size:48px}.intro p{margin:0;font-size:18px}.arena{height:clamp(130px,calc(100dvh - 410px),270px)}}</style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand">밈집 <b>오락실</b></span>
+      <button id="sound" class="quiet" type="button" aria-pressed="true">소리 켜짐</button>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">딱지치기</h1>
+      <p>파워 <span>&amp;</span> 각도 승부</p>
+    </section>
+
+    <section class="game" aria-label="딱지치기 게임">
+      <div class="scoreboard">
+        <div>현재 연승 <strong><span id="streak">0</span>승</strong></div>
+        <div>최고 연승 <strong><span id="best">0</span>승</strong></div>
+      </div>
+      <div class="arena" id="arena">
+        <div class="court" aria-hidden="true"></div>
+        <div class="burst" aria-hidden="true"></div>
+        <div class="target-position" aria-hidden="true"><div class="tile target"></div></div>
+        <div class="player-position" aria-hidden="true"><div class="tile player"></div></div>
+        <div class="impact" aria-hidden="true" id="impact">짝!</div>
+        <div class="opponent">
+          <span>상대 딱지</span>
+          <strong id="opponent">우유팩 딱지</strong>
+        </div>
+      </div>
+      <div class="controls">
+        <p class="prompt" id="prompt" role="status">노란 구간에 바늘이 들어올 때 버튼을 눌러요.</p>
+        <div class="gauges" aria-label="타이밍 게이지">
+          <div class="gauge active" id="angle">
+            <div class="gauge-title"><span><b>1</b> 각도</span><output></output></div>
+            <div class="track" aria-hidden="true"><i></i><em></em></div>
+          </div>
+          <div class="gauge" id="power">
+            <div class="gauge-title"><span><b>2</b> 파워</span><output></output></div>
+            <div class="track" aria-hidden="true"><i></i><em></em></div>
+          </div>
+        </div>
+        <button id="action" class="action" type="button" aria-keyshortcuts="Space"><span>시작하기</span><kbd>SPACE</kbd></button>
+        <a id="certificate" class="certificate" hidden download="동네-딱지왕-상장.png">동네 딱지왕 상장 저장 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

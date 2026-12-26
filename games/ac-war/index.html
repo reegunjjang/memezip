@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사무실 에어컨 24도 전쟁 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/ac-war/">
+<meta name="twitter:image" content="https://memezip.me/games/ac-war/og.png">
+<meta name="description" content="담요 팀장님과 아아 대리님 사이에서 24도를 사수하라! 60초 눈치싸움 게임.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사무실 에어컨 24도 전쟁">
+<meta property="og:description" content="담요 팀장님 vs 아아 대리님. 60초 동안 쾌적 온도를 사수하라!">
+<meta property="og:image" content="https://memezip.me/games/ac-war/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14324a">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>남은 시간</small><b id="time">60.0</b></div>
+    <div class="stat"><small>평화 점수</small><b id="score">0</b></div>
+    <button id="mute" type="button" aria-label="음소거 전환">🔊</button>
+  </header>
+
+  <div id="meter" aria-hidden="true"><div class="zone"></div><div id="needle"></div><span class="l">18 동상</span><span class="m">23~25</span><span class="r">30 찜질방</span></div>
+
+  <section id="arena" aria-label="사무실">
+    <div id="news" role="status" aria-live="polite"></div>
+    <div id="remote">
+      <div class="lcd"><span id="temp">24.0</span><i>℃</i></div>
+      <div id="mood">쾌적</div>
+      <div id="combo"></div>
+    </div>
+    <div id="people"></div>
+  </section>
+
+  <div id="pad">
+    <button id="down" type="button" class="ctl cool">▼ 1도 <small>아래 방향키</small></button>
+    <button id="up" type="button" class="ctl warm">▲ 1도 <small>위 방향키</small></button>
+  </div>
+
+  <div id="intro" class="overlay">
+    <div class="panel">
+      <p class="kicker">60초 눈치싸움</p>
+      <h1>사무실 에어컨<br><em>24도 전쟁</em></h1>
+      <ul>
+        <li><b class="c">담요 팀장님</b>은 온도를 올리고</li>
+        <li><b class="h">아아 대리님</b>은 온도를 내립니다</li>
+        <li>리모컨에 닿기 전에 <b>탭해서 돌려보내기</b></li>
+        <li>부장님은 <b>두 번</b> 탭!</li>
+        <li><b>18도나 30도</b>가 되면 끝</li>
+      </ul>
+      <p id="record" class="record"></p>
+      <button id="start" type="button" class="big">리모컨 사수 시작</button>
+      <p class="hint">PC: 클릭 또는 스페이스(가장 가까운 동료) · ↑↓ 온도 · M 음소거</p>
+    </div>
+  </div>
+
+  <div id="result" class="overlay" hidden>
+    <div class="panel">
+      <p class="kicker" id="rKicker"></p>
+      <h2 id="rTitle"></h2>
+      <canvas id="card" width="1080" height="1350" aria-label="사무실 평화유지군 임명장"></canvas>
+      <button id="save" type="button" class="big">임명장 PNG 저장</button>
+      <button id="retry" type="button" class="big ghost">다시 근무하기</button>
+    </div>
+  </div>
+</main>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

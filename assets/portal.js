@@ -33,6 +33,7 @@
     'dalgona': stars('dalgona.cut.v1', own),
     'alt-tab': stars('alt-tab-survivor:1', own),
     'dodge-poop': function () { return { done: Math.max(0, Math.min(10, Math.floor(+(read('sprout.dodge.v1', null) || {}).stage) || 0)), total: 10, unit: 'STAGE ' }; },
+    'battery-1pct': function () { return { done: Math.max(0, Math.min(10, Math.floor(+read('battery-1pct-best', 0)) || 0)), total: 10, unit: 'STAGE ' }; },
     'cat-defense': function () { return { done: lead(read('catpush.stars', []), function (s) { return s > 0; }), total: 10, unit: 'STAGE ' }; },
     'subway': function () {
       var p = read('seat.progress', {}) || {};
@@ -44,6 +45,31 @@
     'somaek': function () {
       return { done: Math.min(10, lead(read('somaek.stages.v1', []), function (a, i) { return typeof a === 'number' && Math.abs(a - SOMAEK[i] * 10) <= 15; })), total: 10, unit: 'LV.' };
     }
+  };
+
+  /* 단계가 없는 미니게임은 최고 기록을 한 줄로 보여 줍니다. 기록이 없으면 빈 문자열입니다 */
+  function num(key) { var v = Number(read(key, 0)); return isFinite(v) && v > 0 ? v : 0; }
+  function clock(ms) { var s = Math.floor(ms / 1000); return s < 60 ? s + '초' : Math.floor(s / 60) + '분 ' + s % 60 + '초'; }
+  function say(v, before, after, digits) { v = Number(v); return isFinite(v) && v > 0 ? before + v.toLocaleString('ko-KR', { maximumFractionDigits: digits || 0 }) + after : ''; }
+  var records = {
+    'reaction-f1': function () { return say(num('reaction_f1_best_avg'), '최고 평균 ', 'ms'); },
+    'bunsik-merge': function () { return say(num('bunsik_merge_best_score_v1'), '최고 ', '점'); },
+    'perfect-circle': function () { return say(num('perfect_circle_best_v1'), '최고 ', '%', 1); },
+    'elevator-close': function () {
+      var d = read('k_elevator_close_v1', null) || {};
+      return say(Math.max.apply(null, [15, 30].map(function (m) { return Number((d[m] || {}).bestAvgCps) || 0; })), '최고 1초에 ', '번', 1);
+    },
+    'wallet-mines': function () {
+      var l = [['hard', '고급'], ['normal', '중급'], ['easy', '초급']];
+      for (var i = 0; i < l.length; i++) { var ms = num('wallet-mines.best.' + l[i][0]); if (ms) return '최고 ' + l[i][1] + ' ' + clock(ms); }
+      return '';
+    },
+    'mosquito-slap': function () { return say(num('mosquito.kills'), '최고 ', '마리'); },
+    'gimbap-slice': function () { return say(num('gimbap.best'), '최고 ', '점', 1); },
+    'cup-noodle-water': function () { var d = read('cupNoodleWater.best.v1', null); return d && typeof d.avg === 'number' ? '최고 오차 ' + d.avg.toFixed(2) + 'mm' : ''; },
+    'call-bell-timing': function () { return say((read('memezip.call-bell.v1', null) || {}).best, '최고 ', '연속'); },
+    'ac-war': function () { return say((read('memezip.acwar.v1', null) || {}).bestScore, '최고 ', '점'); },
+    'ddakji-flip': function () { return say(num('memezip-ddakji-best'), '최고 ', '연승'); }
   };
 
   var MZ = window.MZ = {
@@ -62,7 +88,10 @@
       write('mz.likes', l);
       return i < 0;
     },
+    record: function (id) { return records[id] ? records[id]() : ''; },
     state: function (id) {
+      var best = MZ.record(id);
+      if (best) return { text: best, done: 0, total: 0, cls: 'is-going' };
       var p = progress[id] ? progress[id]() : null;
       if (p && p.done >= p.total) return { text: '전부 깼어요', done: p.done, total: p.total, cls: 'is-clear' };
       if (p && p.done) return { text: p.unit + p.done + '까지 깼어요', done: p.done, total: p.total, cls: 'is-going' };

@@ -3,21 +3,26 @@
   var MZ = window.MZ, $ = function (id) { return document.getElementById(id); };
   var cards = [].slice.call(document.querySelectorAll('.card[data-id]'));
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var search = $('search'), cat = 'all';
-  var names = { all: '전체 게임', hot: '인기 BEST', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
+  var search = $('search'), cat = 'all', shelf = $('miniShelf');
+  var names = { all: '전체 게임', hot: '인기 BEST', mini: '미니게임·테스트', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
   var flat = function (s) { return s.toLowerCase().replace(/[\s.·\-]/g, ''); };
 
   function filter() {
-    var q = flat(search.value), n = 0;
+    var q = flat(search.value), n = 0, small = 0;
     cards.forEach(function (c) {
       var g = MZ.byId[c.dataset.id];
-      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : g.category === cat);
+      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : cat === 'mini' ? !!g.mini : g.category === cat);
       var ok = inCat && (!q || flat(g.title + g.shortDesc + g.categoryLabel + g.keywords).indexOf(q) >= 0);
       c.hidden = !ok;
-      if (ok) n++;
+      if (ok) { n++; if (g.mini) small++; }
     });
     $('listTitle').textContent = names[cat];
     $('listCount').textContent = n + '개';
+    /* 대표 게임과 미니게임이 함께 나올 때만 미니게임 칸에 따로 제목을 답니다 */
+    $('miniCount').textContent = small + '개';
+    shelf.hidden = !small;
+    shelf.classList.toggle('no-head', small === n);
+    $('mainGrid').hidden = small === n;
     $('empty').hidden = n > 0;
     $('emptyWord').textContent = search.value.trim();
     $('drawTile').hidden = !(cat === 'all' && !q);
@@ -57,6 +62,7 @@
       var g = MZ.byId[x.id];
       return '<li><a class="mini" href="/play/' + g.id + '/"><img src="/thumbs/' + g.id + '.webp" alt="" width="80" height="42"><span><b>' + g.short + '</b><small>' + MZ.ago(x.t) + ' · ' + MZ.state(g.id).text + '</small></span></a></li>';
     }).join('');
+    document.querySelectorAll('[data-record]').forEach(function (el) { var t = MZ.record(el.dataset.record); if (t) el.textContent = '내 ' + t; });
     MZ.paintState(document);
     MZ.paintLikes(document);
   }
@@ -67,7 +73,7 @@
     var n = MZ.games.length, to;
     do { to = Math.floor(Math.random() * n); } while (to === last);
     last = to;
-    var g = MZ.games[to], run = ++spinId, rounds = 3, strip = [];
+    var g = MZ.games[to], run = ++spinId, rounds = 2, strip = [];
     for (var i = 0; i < rounds * n; i++) strip.push(MZ.games[i % n]);
     strip.push(g);
     reel.style.transition = 'none';
@@ -124,7 +130,7 @@
   paintStill();
   mine();
   pick(location.hash.slice(1));
-  addEventListener('hashchange', function () { pick(location.hash.slice(1)); });
+  addEventListener('hashchange', function () { pick(location.hash.slice(1)); if (location.hash) $('list').scrollIntoView(); });
   addEventListener('pageshow', function (e) { if (e.persisted) mine(); });
   addEventListener('storage', mine);
 })();

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>K-분식 합치기 | 메추리알에서 왕족발까지</title>
+<meta property="og:url" content="https://memezip.me/games/bunsik-merge/">
+<meta name="description" content="메추리알부터 어묵, 떡, 만두, 김밥, 순대, 라볶이, 돈까스, 치킨, 왕족발까지! 같은 분식을 합쳐 전설의 왕족발을 완성하는 중독성 K-분식 머지 게임.">
+<meta name="theme-color" content="#D94126">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집(memezip.me) · K-분식 합치기">
+<meta property="og:title" content="K-분식 합치기 — 메추리알에서 왕족발까지!">
+<meta property="og:description" content="같은 분식을 팡팡 합쳐 왕족발에 도전하세요! 플레이 후 1080×1350 분식 영수증 카드 저장까지.">
+<meta property="og:image" content="https://memezip.me/games/bunsik-merge/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-분식 합치기 — 메추리알에서 왕족발까지!">
+<meta name="twitter:description" content="같은 분식을 팡팡 합쳐 왕족발에 도전하세요! 분식집 영수증 결과 카드 저장 지원.">
+<meta name="twitter:image" content="https://memezip.me/games/bunsik-merge/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="jua.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/items.js"></script>
+<script defer src="js/physics.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/renderer.js"></script>
+<script defer src="js/receipt.js"></script>
+<script defer src="js/game.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-badge">분식</span>
+      <div class="brand-text">
+        <h1>K-분식 합치기</h1>
+        <p class="brand-sub">메추리알 → 왕족발 10단계 머지</p>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill score-pill">
+        <span class="stat-label">점수</span>
+        <strong id="scoreVal" class="stat-num">0</strong>
+      </div>
+      <div class="stat-pill best-pill">
+        <span class="stat-label">최고</span>
+        <strong id="bestVal" class="stat-num">0</strong>
+      </div>
+      <div class="stat-pill next-mini-pill" id="nextMiniWrap" aria-label="다음 분식">
+        <span class="stat-label">다음</span>
+        <canvas id="nextMiniCanvas" width="64" height="64"></canvas>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btnMute" class="icon-btn" type="button" aria-pressed="false" aria-label="효과음 켜기/끄기" title="효과음 토글 (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9z"/>
+          <path class="snd-on" d="M16.5 8.5a4.5 4.5 0 0 1 0 7M19.2 6a8 8 0 0 1 0 12"/>
+          <path class="snd-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+        </svg>
+      </button>
+      <button id="btnRestart" class="icon-btn" type="button" aria-label="새 게임 시작" title="다시 시작 (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <aside id="side-left" class="panel-col">
+      <section class="card next-card">
+        <div class="card-head">
+          <span>다음 분식</span>
+          <span id="comboTag" class="combo-tag" hidden>2연속!</span>
+        </div>
+        <div class="next-preview-box">
+          <canvas id="nextSideCanvas" width="140" height="140"></canvas>
+          <strong id="nextSideName">메추리알</strong>
+        </div>
+      </section>
+
+      <section class="card record-card">
+        <div class="card-head"><span>가게 기록</span></div>
+        <div class="record-row">
+          <span>이번 최고</span>
+          <strong id="curMaxName">메추리알</strong>
+        </div>
+        <div class="record-row">
+          <span>역대 최고</span>
+          <strong id="bestMaxName">-</strong>
+        </div>
+        <div class="record-row">
+          <span>총 합체</span>
+          <strong id="mergeCountVal">0회</strong>
+        </div>
+      </section>
+
+      <section class="card help-card">
+        <div class="card-head"><span>조작법</span></div>
+        <ul class="help-list">
+          <li><b>마우스/터치:</b> 좌우 이동 후 클릭·손 떼기</li>
+          <li><b>키보드:</b> ← → 이동 · 스페이스 투하</li>
+          <li><b>주의:</b> 빨간 위험선을 넘기면 영업 종료!</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section id="board-wrap">
+      <div class="tray-frame" id="trayFrame">
+        <canvas id="gameCanvas" aria-label="K-분식 합치기 게임 화면"></canvas>
+        <div id="dangerBanner" hidden>위험! 곧 넘쳐요!</div>
+      </div>
+      <div id="mobileControlHint">드래그로 위치 조절 · 손 떼면 투하!</div>
+    </section>
+
+    <aside id="side-right" class="panel-col">
+      <section class="card evo-card">
+        <div class="card-head">
+          <span>분식 진화표</span>
+          <small>10단계</small>
+        </div>
+        <ol id="evoList" class="evo-list"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="mobileEvoBar" aria-label="분식 진화 단계">
+    <div id="mobileEvoTrack" class="mobile-evo-track"></div>
+  </footer>
+
+  <div id="gameOverModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">오늘 영업 마감!</span>
+          <h2 id="modalTitle">분식 주문 영수증</h2>
+        </div>
+        <span id="newRecordBadge" class="new-badge" hidden>신기록!</span>
+      </div>
+
+      <div class="modal-body">
+        <div class="receipt-preview-wrap">
+          <img id="receiptPreview" alt="분식 주문 영수증 미리보기">
+        </div>
+        <div class="modal-summary">
+          <div class="summary-stat">
+            <span>최종 점수</span>
+            <strong id="finalScore">0점</strong>
+          </div>
+          <div class="summary-stat">
+            <span>최고 달성 분식</span>
+            <strong id="finalBestItem">메추리알</strong>
+          </div>
+          <div class="summary-stat">
+            <span>최고 점수</span>
+            <strong id="finalHighScore">0점</strong>
+          </div>
+          <p id="finalRankText" class="rank-comment"></p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnDownloadReceipt" class="btn-primary" type="button">
+          영수증 PNG 저장 (1080×1350)
+        </button>
+        <button id="btnPlayAgain" class="btn-secondary" type="button">
+          한 판 더 하기
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

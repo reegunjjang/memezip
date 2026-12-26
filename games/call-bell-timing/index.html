@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232a22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이모님 여기요!">
+<meta property="og:description" content="국밥집 소음이 잦아들고 눈이 마주치는 0.5초. 당신은 몇 번 연속 주문할 수 있나요?">
+<meta property="og:image" content="https://memezip.me/games/call-bell-timing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이모님 여기요! 초록색 간판과 노란 호출벨">
+<meta name="description" content="국밥집 소음이 잦아들고 눈이 마주치는 0.5초를 노리는 밈집 타이밍 게임.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23334635'/%3E%3Cpath d='M8 32h32v5H8zm5-2a11 11 0 0 1 22 0zm9-13v-4h4v4z' fill='%23ffca65'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+<title>이모님 여기요! · 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/call-bell-timing/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/call-bell-timing/og.png">
+<style>@media (min-width:600px) and (max-height:800px){.game{max-width:clamp(460px,calc((100dvh - 372px)*2.27 + 64px),760px);padding-top:12px}.title{padding:8px 0 10px}.table-label{display:none}h1{font-size:40px}.title p{margin-top:2px}}</style>
+</head>
+<body>
+<main class="game">
+  <header class="top">
+    <span class="brand">밈집 <span>· 눈치 게임</span></span>
+    <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="title">
+    <span class="table-label">4번 테이블</span>
+    <h1>이모님 <em>여기요!</em></h1>
+    <p>가게가 조용해지고 눈이 마주치는 0.5초에 벨!</p>
+  </section>
+  <section class="board" aria-label="국밥집">
+    <div class="scene" id="scene" data-phase="idle">
+      <canvas id="restaurant" width="760" height="334" aria-hidden="true"></canvas>
+      <div class="window-label">오늘도 영업 중</div>
+      <div class="cue" id="cue" aria-hidden="true">주문 준비</div>
+    </div>
+    <div class="monitor">
+      <div class="monitor-label"><span>가게 소음</span><strong id="noise">대기 중</strong></div>
+      <canvas id="wave" width="680" height="60" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <div class="sim" aria-label="이번 도전의 연속 성공과 진행 상황">
+    <div class="combo"><span>연속 주문</span><strong id="combo">0</strong><span>/ 10</span></div>
+    <div id="pips" class="pips" aria-hidden="true"></div>
+    <div id="turn" class="turn">최대 18번</div>
+  </div>
+  <p id="feedback" class="feedback" role="status">“지금!”이 뜨면 눌러요. 10연속 주문에 도전!</p>
+  <div class="call-area">
+    <button id="call" type="button" class="call">
+      <span class="bell" aria-hidden="true"><i></i></span>
+      <span id="call-label">도전 시작</span>
+      <kbd aria-hidden="true">SPACE</kbd>
+    </button>
+  </div>
+  <div class="records">
+    <div><span>머쓱함</span><meter id="awkward" min="0" max="100" value="0" aria-label="머쓱함"></meter></div>
+    <div><span>내 최고 콤보</span><strong id="best">0연속</strong></div>
+    <div><span>누적 성공률</span><strong id="rate">—</strong></div>
+  </div>
+  <section id="result" class="result" hidden aria-labelledby="result-title">
+    <p class="receipt-label">4번 테이블 · 주문 내역</p>
+    <h2 id="result-title"></h2>
+    <p id="result-stats"></p>
+    <button id="download" type="button">외향인(E) 인증서 PNG 저장</button>
+    <p id="save-status" role="status" hidden></p>
+    <button id="again" type="button" class="again">다시 도전</button>
+  </section>
+</main>
+</body>
+</html>

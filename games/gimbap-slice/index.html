@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>김밥 칼각 썰기 · 꼬다리 장인</title>
+<meta property="og:url" content="https://memezip.me/games/gimbap-slice/">
+<meta name="twitter:image" content="https://memezip.me/games/gimbap-slice/og.png">
+<meta name="description" content="칼 한 번에 22mm! 김밥을 눈대중으로 10등분하고 김밥 장인 검정증을 받아보세요.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="김밥 칼각 썰기 (꼬다리 장인)">
+<meta property="og:description" content="당신의 눈대중은 몇 mm? 김밥 10등분 칼각 챌린지">
+<meta property="og:image" content="https://memezip.me/games/gimbap-slice/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23182a1c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fffaf0'/%3E%3Ccircle cx='13' cy='14' r='4' fill='%23ffc928'/%3E%3Ccircle cx='20' cy='15' r='3' fill='%23ee7a2f'/%3E%3Ccircle cx='16' cy='20' r='3' fill='%233f8f46'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>김밥 칼각 썰기<small>꼬다리 장인</small></h1>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <div id="hud">
+    <div><span>라운드</span><b id="hRound">1</b></div>
+    <div><span>칼질</span><b id="hCuts">0/9</b></div>
+    <div><span>통과점</span><b id="hPass">50</b></div>
+    <div><span>최고점</span><b id="hBest">-</b></div>
+  </div>
+  <div id="stage">
+    <canvas id="board" aria-label="도마 위 김밥. 탭하거나 스페이스바를 눌러 썰기"></canvas>
+    <div id="banner"></div>
+  </div>
+  <section id="intro" class="panel">
+    <p>칼이 왔다 갔다 해요. <b>탭 / 스페이스</b>로 <b>9번</b> 썰어<br><b>똑같은 10조각(각 22mm)</b>을 만드세요. 눈금은 없습니다. 눈대중이에요.</p>
+    <button id="start" class="big" type="button">도마 펴기</button>
+  </section>
+  <section id="play" class="panel" hidden>
+    <button id="cut" class="big" type="button">썰기! 🔪</button>
+    <p class="hint">화면의 김밥을 눌러도 썰려요</p>
+  </section>
+  <section id="result" class="panel" hidden>
+    <p id="verdict"></p>
+    <div id="score"></div>
+    <p id="detail"></p>
+    <div class="row">
+      <button id="next" class="big" type="button">다음 라운드</button>
+      <button id="cardBtn" class="big alt" type="button">검정증 받기</button>
+    </div>
+  </section>
+</main>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="김밥 장인 검정증">
+  <div class="sheet">
+    <img id="cardImg" alt="김밥 장인 검정증">
+    <div class="row">
+      <a id="download" class="big" download="gimbap-master.png">PNG 저장</a>
+      <button id="close" class="big alt" type="button">닫기</button>
+    </div>
+    <p class="hint">저장이 안 되면 이미지를 길게 눌러 저장하세요</p>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

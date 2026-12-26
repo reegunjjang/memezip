@@ -16,7 +16,8 @@ const meta = (html, kind, name, value) => {
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</title>', () => `</title>\n${tag}`);
 };
 
-for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona', 'alt-tab']) {
+for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona', 'alt-tab',
+  'reaction-f1', 'bunsik-merge', 'perfect-circle', 'elevator-close', 'wallet-mines', 'battery-1pct', 'mosquito-slap', 'gimbap-slice', 'cup-noodle-water', 'call-bell-timing', 'ac-war', 'ddakji-flip']) {
   if (!fs.existsSync(file(id, 'index.html'))) continue;
   edit(id, 'index.html', (html) => {
     const image = `${SITE}/${id}/og.png`;
@@ -26,6 +27,18 @@ for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona'
     html = meta(html, 'property', 'og:image', image);
     return meta(html, 'property', 'og:url', `${SITE}/${id}/`);
   });
+}
+
+/* 세로로 긴 게임은 PC 플레이어(높이 440~720px)에서 누르는 버튼이 화면 밖으로 밀립니다.
+   낮은 화면에서만 제목과 그림을 줄여 버튼까지 한눈에 보이게 합니다 */
+const fit = {
+  'reaction-f1': 'body{zoom:.92}',
+  'battery-1pct': '.mast{padding-bottom:8px}main{width:clamp(400px,calc((100dvh - 325px)*1.63),650px);padding-top:12px}h1{font-size:34px;margin:10px 0 2px}.intro{margin:4px 0 10px}',
+  'call-bell-timing': '.game{max-width:clamp(460px,calc((100dvh - 372px)*2.27 + 64px),760px);padding-top:12px}.title{padding:8px 0 10px}.table-label{display:none}h1{font-size:40px}.title p{margin-top:2px}',
+  'ddakji-flip': 'main{padding-top:12px}.intro{margin:8px 0 10px}h1{font-size:48px}.intro p{margin:0;font-size:18px}.arena{height:clamp(130px,calc(100dvh - 410px),270px)}'
+};
+for (const [id, css] of Object.entries(fit)) {
+  if (fs.existsSync(file(id, 'index.html'))) edit(id, 'index.html', (html) => swap(html, '</head>', `<style>@media (min-width:600px) and (max-height:800px){${css}}</style>\n</head>`, id));
 }
 
 /* 붕어빵: 다른 회사의 기존 게임 이름과 겹치지 않게 '겨울 붕어빵 포장마차'로 씁니다 */

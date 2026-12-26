@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>완벽한 원 그리기 | K-수전증 테스트</title>
+<meta property="og:url" content="https://memezip.me/games/perfect-circle/">
+  <meta name="description" content="중앙 점을 기준으로 한 번의 드래그로 완벽한 원을 그려보세요! 실시간 정확도와 K-컴퍼스 인증서까지 제공하는 K-수전증 정밀 테스트.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#090b10">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="완벽한 원 그리기 (K-수전증 테스트)">
+  <meta property="og:description" content="내 손은 인간 컴퍼스일까, 수전증 말기일까? 한 번에 원을 그리고 1080×1350 K-컴퍼스 인증서를 발급받아 보세요.">
+  <meta property="og:image" content="https://memezip.me/games/perfect-circle/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="완벽한 원 그리기 (K-수전증 테스트)">
+  <meta name="twitter:description" content="한 번의 드래그로 99.9%에 도전하세요! 실시간 초록→노랑→빨강 정밀 판정.">
+  <meta name="twitter:image" content="https://memezip.me/games/perfect-circle/og.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="cert.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="hud" aria-label="게임 정보">
+      <div class="brand">
+        <span class="badge">K-수전증 테스트</span>
+        <h1>완벽한 원 그리기</h1>
+      </div>
+      <div class="hud-actions">
+        <div class="best-pill" title="내 최고 기록">
+          <span class="best-label">최고</span>
+          <strong id="best-score">--.-%</strong>
+        </div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="board" aria-label="중앙 점을 감싸 한 번에 원을 그리는 캔버스"></canvas>
+
+      <div id="center-readout" class="center-readout" aria-live="polite">
+        <div id="idle-guide" class="idle-guide">
+          <p class="guide-title">중앙 점을 감싸 한 번에 그리세요</p>
+          <p class="guide-sub">초록빛을 유지하며 시작점까지 닫아보세요</p>
+        </div>
+
+        <div id="live-readout" class="live-readout hidden">
+          <div id="live-percent" class="live-percent">0.0%</div>
+          <div id="live-tag" class="live-tag">정밀 측정 중</div>
+        </div>
+      </div>
+
+      <section id="result-panel" class="result-panel hidden" aria-live="polite" aria-label="측정 결과">
+        <div class="result-top">
+          <span id="result-badge" class="result-badge">S+ · 인간 컴퍼스</span>
+          <span id="new-best-pill" class="new-best hidden">NEW BEST!</span>
+        </div>
+        <div id="result-score" class="result-score">94.7%</div>
+        <p id="result-comment" class="result-comment">다빈치도 울고 갈 절대 손목!</p>
+        <div id="result-meta" class="result-meta">
+          <span>시간 <strong id="meta-time">1.4초</strong></span>
+          <span class="dot">·</span>
+          <span>최대 오차 <strong id="meta-dev">±2.8%</strong></span>
+          <span class="dot">·</span>
+          <span>도전 <strong id="meta-tries">1회</strong></span>
+        </div>
+        <div class="result-actions">
+          <button id="retry-btn" class="btn btn-primary" type="button">다시 그리기</button>
+          <button id="cert-btn" class="btn btn-accent" type="button">K-컴퍼스 인증서 저장</button>
+        </div>
+        <p class="quick-hint">또는 화면을 바로 터치·드래그해 다시 시작하세요</p>
+      </section>
+
+      <div id="color-legend" class="color-legend" aria-hidden="true">
+        <span class="leg-item"><i class="sw sw-g"></i>정확</span>
+        <span class="leg-item"><i class="sw sw-y"></i>흔들림</span>
+        <span class="leg-item"><i class="sw sw-r"></i>수전증</span>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+</body>
+</html>

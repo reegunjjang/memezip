@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>한밤중 모기 잡기 - 불 켜기 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/mosquito-slap/">
+<meta name="description" content="웨에엥… 불 켜고 짝! 당신은 오늘 밤 몇 마리나 잡을 수 있나요?">
+<meta name="theme-color" content="#0b1026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한밤중 모기 잡기 (불 켜기 챌린지)">
+<meta property="og:description" content="웨에엥… 불 켜고 짝! 당신은 오늘 밤 몇 마리나 잡을 수 있나요?">
+<meta property="og:image" content="https://memezip.me/games/mosquito-slap/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/mosquito-slap/og.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="720" height="1280" aria-label="모기 잡기 게임 화면"></canvas>
+  <button id="mute" type="button" aria-label="소리 끄기">🔊</button>
+
+  <section id="title" class="panel">
+    <p class="eyebrow">새벽 3시, 귓가에서</p>
+    <h1>한밤중<br>모기 잡기</h1>
+    <p class="sub">불 켜기 챌린지</p>
+    <ol>
+      <li>어둠 속 <b>파동·그림자</b>로 위치 추적</li>
+      <li><b>벽 스위치</b>를 눌러 불 켜기</li>
+      <li>벽에 앉는 순간 <b>짝!</b></li>
+    </ol>
+    <p class="tip">파동이 <em>노랗게</em> 커질 때 켜면 더 오래 앉아요</p>
+    <button id="start" type="button" class="primary">불 끄고 시작</button>
+    <p id="best" class="best"></p>
+  </section>
+
+  <section id="over" class="panel" hidden>
+    <p class="eyebrow">온몸이 가려워서 못 자겠다…</p>
+    <h2 id="rank"></h2>
+    <p id="result" class="result"></p>
+    <img id="preview" alt="여름밤 모기 사냥 기록증 미리보기">
+    <button id="save" type="button" class="primary">기록증 PNG 저장</button>
+    <button id="retry" type="button">다시 도전</button>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

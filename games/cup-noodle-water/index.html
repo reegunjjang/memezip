@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>편의점 컵라면 물선 맞추기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/cup-noodle-water/">
+<meta name="twitter:image" content="https://memezip.me/games/cup-noodle-water/og.png">
+<meta name="description" content="온수기 레버를 꾹! 컵라면 물선에 0.0mm 오차로 맞춰보세요. 5라운드 눈대중 챌린지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="편의점 컵라면 물선 맞추기">
+<meta property="og:description" content="당신은 한강물? 황금비율 장인? 물선 0.0mm 눈대중 챌린지">
+<meta property="og:image" content="https://memezip.me/games/cup-noodle-water/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2340">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 10h22l-3 19H8z' fill='%23e8432e'/%3E%3Cpath d='M4 7h24v4H4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><b id="roundLabel">1 / 5 라운드</b><span id="condLabel">투명 컵</span></div>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <div id="stage"><canvas id="game" aria-label="온수기와 컵라면. 누르고 있으면 물이 나옵니다"></canvas></div>
+  <footer>
+    <div id="result" hidden aria-live="polite">
+      <p id="resultMain"></p>
+      <p id="resultSub"></p>
+      <button id="next" type="button" class="big">다음 컵</button>
+    </div>
+    <button id="lever" type="button" class="big lever">꾹 눌러 물 붓기<small>PC는 스페이스바</small></button>
+  </footer>
+
+  <section id="start" class="overlay">
+    <p class="tag">24시 밈집 편의점</p>
+    <h1>컵라면<br>물선 맞추기</h1>
+    <p>레버를 <b>누르는 동안</b> 물이 나옵니다.<br>손을 떼면 끝, 기회는 컵당 <b>한 번</b>.<br>떨어지던 물줄기까지 계산하세요.</p>
+    <p class="hint">5컵 평균 오차로 등급 판정<br>뒤로 갈수록 김, 불투명 컵, 수압 난조</p>
+    <p id="bestStart" class="best"></p>
+    <button id="go" type="button" class="big">온수기 앞에 서기</button>
+  </section>
+
+  <section id="final" class="overlay" hidden>
+    <img id="certImg" alt="컵라면 소믈리에 인증서">
+    <p id="bestFinal" class="best"></p>
+    <div class="row">
+      <button id="save" type="button" class="big">인증서 PNG 저장</button>
+      <button id="again" type="button" class="big alt">다시 도전</button>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <title>반응속도 측정기 | F1 신호등 출발 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/reaction-f1/">
+  <meta name="description" content="5개 빨간 F1 신호등이 모두 꺼지는 순간 터치! 1ms 단위 5라운드 평균 반응속도 측정과 한국형 티어 성적표 PNG 저장까지.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="반응속도 측정기 — F1 신호등 출발 챌린지">
+  <meta property="og:description" content="불이 꺼지는 순간 0.001초 반응 테스트! 5라운드 평균으로 내 티어(F1 드라이버 ~ 거북이)를 확인하고 성적표 PNG를 저장하세요.">
+  <meta property="og:image" content="https://memezip.me/games/reaction-f1/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="반응속도 측정기 — F1 신호등 출발 챌린지">
+  <meta name="twitter:description" content="5개 신호등이 꺼지는 순간 터치! 1ms 단위 5라운드 평균 챌린지.">
+  <meta name="twitter:image" content="https://memezip.me/games/reaction-f1/og.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio.js"></script>
+  <script defer src="card.js"></script>
+  <script defer src="game.js"></script>
+<style>@media (min-width:600px) and (max-height:800px){body{zoom:.92}}</style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-flag" aria-hidden="true"></span>
+        <div class="brand-text">
+          <strong>F1 START TEST</strong>
+          <small>반응속도 측정기</small>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="best-pill" title="저장된 최고 평균 기록">
+          <span class="pill-label">최고 평균</span>
+          <strong id="bestAvgDisplay">-- ms</strong>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg class="ico-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg class="ico-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="helpBtn" class="icon-btn" type="button" aria-label="게임 방법" title="게임 방법">?</button>
+      </div>
+    </header>
+
+    <section class="telemetry-strip" aria-label="라운드 진행 현황">
+      <div class="round-pills" id="roundPills">
+        <div class="r-pill is-current" data-round="0"><span class="r-num">R1</span><strong class="r-val">--</strong></div>
+        <div class="r-pill" data-round="1"><span class="r-num">R2</span><strong class="r-val">--</strong></div>
+        <div class="r-pill" data-round="2"><span class="r-num">R3</span><strong class="r-val">--</strong></div>
+        <div class="r-pill" data-round="3"><span class="r-num">R4</span><strong class="r-val">--</strong></div>
+        <div class="r-pill" data-round="4"><span class="r-num">R5</span><strong class="r-val">--</strong></div>
+      </div>
+      <div class="jump-badge" id="jumpBadge" title="부정 출발 횟수">
+        <span>부정 출발</span>
+        <strong id="jumpCountDisplay">0회</strong>
+      </div>
+    </section>
+
+    <main id="raceStage" class="race-stage" data-state="idle">
+      <!-- F1 Gantry -->
+      <section class="gantry-wrap" aria-label="F1 스타트 신호등">
+        <div class="gantry-beam" aria-hidden="true"></div>
+        <div class="gantry" id="gantry">
+          <div class="pod" data-pod="0">
+            <div class="lamp"></div>
+            <div class="lamp"></div>
+          </div>
+          <div class="pod" data-pod="1">
+            <div class="lamp"></div>
+            <div class="lamp"></div>
+          </div>
+          <div class="pod" data-pod="2">
+            <div class="lamp"></div>
+            <div class="lamp"></div>
+          </div>
+          <div class="pod" data-pod="3">
+            <div class="lamp"></div>
+            <div class="lamp"></div>
+          </div>
+          <div class="pod" data-pod="4">
+            <div class="lamp"></div>
+            <div class="lamp"></div>
+          </div>
+        </div>
+        <div class="status-led" id="statusLed">STANDBY</div>
+      </section>
+
+      <!-- Interactive Reaction Surface -->
+      <section id="touchZone" class="touch-zone" role="button" tabindex="0" aria-label="출발 반응 터치 영역">
+        <div class="zone-inner" id="zoneContent">
+          <div class="idle-view" id="idleView">
+            <p class="eyebrow">5 ROUND AVERAGE CHALLENGE</p>
+            <h1>신호등이 모두 꺼지면<br>즉시 출발하세요!</h1>
+            <p class="subcopy">빨간 불 5개가 차례로 켜진 뒤 랜덤 타이밍에 꺼집니다.<br>미리 누르면 <strong>부정 출발(Jump Start)</strong> 판정!</p>
+            <div class="cta-row">
+              <button id="startBtn" class="btn-primary" type="button">엔진 시동 · 1라운드 시작</button>
+            </div>
+            <p class="hint-line">모바일은 화면 터치 · PC는 클릭 또는 <kbd>Space</kbd></p>
+          </div>
+
+          <div class="active-view hidden" id="activeView">
+            <div class="big-readout" id="bigReadout">대기</div>
+            <p class="sub-readout" id="subReadout">신호등이 차례로 점등됩니다...</p>
+            <div class="round-action hidden" id="roundActionRow">
+              <button id="nextRoundBtn" class="btn-primary" type="button">다음 라운드</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Result View -->
+      <section id="resultView" class="result-view hidden" aria-live="polite">
+        <div class="result-card">
+          <div class="result-head">
+            <div>
+              <span class="tier-kicker" id="tierKicker">OFFICIAL TELEMETRY</span>
+              <h2 class="tier-title" id="tierTitle">F1 현역 드라이버</h2>
+            </div>
+            <div class="new-record-badge hidden" id="newRecordBadge">NEW RECORD!</div>
+          </div>
+
+          <p class="tier-desc" id="tierDesc">완벽한 클러치 스타트입니다.</p>
+
+          <div class="metrics-grid">
+            <div class="metric-box highlight">
+              <span>5라운드 평균</span>
+              <strong id="finalAvgMs">000 ms</strong>
+            </div>
+            <div class="metric-box">
+              <span>최고 기록</span>
+              <strong id="finalBestMs">000 ms</strong>
+            </div>
+            <div class="metric-box">
+              <span>부정 출발</span>
+              <strong id="finalJumps">0회</strong>
+            </div>
+          </div>
+
+          <div class="splits-chart" id="splitsChart" aria-label="라운드별 반응속도"></div>
+
+          <div class="scorecard-preview-wrap">
+            <div class="preview-meta">
+              <strong>1080×1350 반응속도 성적표</strong>
+              <span>PNG 이미지로 저장해 친구와 기록을 겨뤄보세요</span>
+            </div>
+            <canvas id="previewCanvas" class="preview-canvas" width="324" height="405" aria-label="성적표 미리보기"></canvas>
+          </div>
+
+          <div class="result-actions">
+            <button id="saveCardBtn" class="btn-primary" type="button">성적표 PNG 저장 (1080×1350)</button>
+            <button id="restartBtn" class="btn-secondary" type="button">다시 도전하기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>1ms 정밀 측정 · 최고 기록 자동 저장</span>
+      <span id="bestSingleFoot">최고 단일 기록: -- ms</span>
+    </footer>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-backdrop" id="helpBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="helpTitle">F1 신호등 출발 규칙</h2>
+        <button id="closeHelpBtn" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <ol class="rule-list">
+        <li><strong>점등 대기:</strong> 빨간 신호등 5개가 차례로 켜집니다. 아직 누르지 마세요!</li>
+        <li><strong>랜덤 소등:</strong> 5개 불이 모두 켜진 후 0.9~3.2초 사이 무작위 타이밍에 불이 동시에 꺼집니다.</li>
+        <li><strong>즉시 출발:</strong> 불이 꺼지는 순간 화면 터치, 마우스 클릭, 또는 <kbd>Space</kbd>를 누르세요.</li>
+        <li><strong>부정 출발:</strong> 불이 꺼지기 전에 누르면 부정 출발(+1회)로 판정되며 해당 라운드를 재도전합니다.</li>
+        <li><strong>성적표 저장:</strong> 5라운드를 완주하면 한국형 티어가 산출되며 1080×1350 PNG 성적표로 저장할 수 있습니다.</li>
+      </ol>
+      <div class="tier-table">
+        <h3>한국형 티어 기준</h3>
+        <ul>
+          <li><span>&lt; 175 ms</span><strong>프로게이머 신계</strong></li>
+          <li><span>175 ~ 209 ms</span><strong>F1 현역 드라이버</strong></li>
+          <li><span>210 ~ 244 ms</span><strong>PC방 랭커</strong></li>
+          <li><span>245 ~ 289 ms</span><strong>모범 택시 베테랑</strong></li>
+          <li><span>290 ~ 359 ms</span><strong>신호등 1초 컷</strong></li>
+          <li><span>360 ms 이상</span><strong>느긋한 거북이</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
