@@ -4,14 +4,14 @@
   var cards = [].slice.call(document.querySelectorAll('.card[data-id]'));
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var search = $('search'), cat = 'all';
-  var names = { all: '전체 게임', hot: '인기 BEST', action: '순발력·타이밍', brain: '눈치·두뇌', casual: '꾸미기·풍자' };
+  var names = { all: '전체 게임', hot: '인기 BEST', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
   var flat = function (s) { return s.toLowerCase().replace(/[\s.·\-]/g, ''); };
 
   function filter() {
     var q = flat(search.value), n = 0;
     cards.forEach(function (c) {
       var g = MZ.byId[c.dataset.id];
-      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 4 : g.category === cat);
+      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : g.category === cat);
       var ok = inCat && (!q || flat(g.title + g.shortDesc + g.categoryLabel + g.keywords).indexOf(q) >= 0);
       c.hidden = !ok;
       if (ok) n++;
@@ -42,7 +42,7 @@
   /* 오늘의 추천: 날짜로 정해서 하루 동안 같은 게임이 나옵니다 */
   (function () {
     var d = new Date(), day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
-    var g = MZ.games[day % MZ.games.length];
+    var g = MZ.games[(day + 1) % MZ.games.length];
     $('todayLink').href = '/play/' + g.id + '/';
     $('todayImg').src = '/thumbs/' + g.id + '.webp';
     $('todayName').textContent = g.title;

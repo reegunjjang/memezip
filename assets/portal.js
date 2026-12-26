@@ -22,7 +22,17 @@
   var SUBWAY_GOAL = [2, 4, 3, 3, 3, 4, 5];
   var TEN = [[300, 35], [500, 30], [700, 25], [750, 22], [800, 20], [850, 18], [900, 16], [930, 14], [960, 12], [1000, 10]];
   var SOMAEK = [3, 4, 2, 3, 5, 4, 2, 3, 4, 5];
+  function stars(key, pick) {
+    return function () { return { done: Math.min(10, lead(pick(read(key, null) || {}), function (n) { return n > 0; })), total: 10, unit: 'STAGE ' }; };
+  }
+  var own = function (d) { return d.stars; };
   var progress = {
+    'ramen': stars('ramen.save', own),
+    'samgyeopsal': stars('samgyeop.stars', function (d) { return d; }),
+    'bungeoppang': stars('bungeo-v1', own),
+    'dalgona': stars('dalgona.cut.v1', own),
+    'alt-tab': stars('alt-tab-survivor:1', own),
+    'dodge-poop': function () { return { done: Math.max(0, Math.min(10, Math.floor(+(read('sprout.dodge.v1', null) || {}).stage) || 0)), total: 10, unit: 'STAGE ' }; },
     'cat-defense': function () { return { done: lead(read('catpush.stars', []), function (s) { return s > 0; }), total: 10, unit: 'STAGE ' }; },
     'subway': function () {
       var p = read('seat.progress', {}) || {};

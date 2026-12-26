@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#3aabfa">
+<title>하늘에서 똥이 내려와 | 피하기 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/dodge-poop/">
+<meta name="description" content="새싹 오리와 함께 굴러서 피하고 우산으로 막자! 10개 스테이지와 무한 생존에 도전하세요.">
+<meta property="og:title" content="하늘에서 똥이 내려와 | 피하기 챌린지">
+<meta property="og:type" content="website">
+<meta property="og:description" content="바람 타고 날아오는 똥까지 피할 수 있을까? 새싹 오리의 10단계 생존 도전!">
+<meta property="og:image" content="https://memezip.me/games/dodge-poop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하늘에서 똥이 내려와 | 피하기 챌린지">
+<meta name="twitter:description" content="10개 스테이지와 무한 생존, 어디까지 버틸 수 있을까?">
+<meta name="twitter:image" content="https://memezip.me/games/dodge-poop/og.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<canvas id="world" aria-label="공원에서 떨어지는 똥을 피하는 새싹 오리"></canvas>
+<h1 class="sr">하늘에서 똥이 내려와 | 피하기 챌린지</h1>
+<div id="home" data-enter>
+  <div id="brand"><canvas width="208" height="94" id="title"></canvas><b>피하기 챌린지</b></div>
+  <div id="menu">
+    <button id="start" class="gold"><i data-icon="play"></i><span>스테이지 01</span></button>
+    <button id="infinite"><i data-icon="infinity"></i>무한 생존</button>
+    <button id="levels" class="small"><i data-icon="map"></i>스테이지 선택</button>
+  </div>
+</div>
+<div id="top">
+  <button id="records" class="small"><i data-icon="cup"></i>내 기록</button>
+  <button id="help" class="square" aria-label="게임 방법"><i data-icon="help"></i></button>
+  <button id="sound" class="square" aria-label="효과음 끄기"><i data-icon="sound"></i></button>
+  <button id="pause" hidden class="square" aria-label="일시정지"><i data-icon="pause"></i></button>
+</div>
+<section id="hud" hidden aria-label="생존 현황">
+  <div id="score"><strong id="stage"></strong><span id="count"></span></div>
+  <div id="clock"><b id="time"></b><div id="bar"><div></div></div></div>
+  <div id="buff" hidden></div>
+</section>
+<div id="notice" hidden></div>
+<div id="pad" hidden>
+  <button class="left" aria-label="왼쪽"><i data-icon="left"></i></button>
+  <button class="right" aria-label="오른쪽"><i data-icon="right"></i></button>
+  <button id="dash" class="gold"><i data-icon="dash"></i><span>구르기</span></button>
+</div>
+<div id="keys" hidden><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>A</kbd><kbd>D</kbd> 이동　<kbd>Space</kbd> 구르기</div>
+<div id="shade" hidden>
+<section role="dialog" aria-modal="true" aria-labelledby="heading" id="dialog">
+  <button id="close" class="square" aria-label="닫기"><i data-icon="close"></i></button>
+  <h2 id="heading"></h2>
+  <div id="body"></div>
+  <div id="actions"></div>
+</section>
+</div>
+<div id="toast" hidden role="status"></div>
+</main>
+</body>
+</html>

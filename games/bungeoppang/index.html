@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>겨울 붕어빵 포장마차</title>
+<meta property="og:url" content="https://memezip.me/games/bungeoppang/">
+<meta property="og:image" content="https://memezip.me/games/bungeoppang/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://memezip.me/games/bungeoppang/og.png">
+<meta name="description" content="반죽 붓고, 팥 넣고, 노릇할 때 뒤집기. 한적한 오후부터 크리스마스 이브 만석 대란까지 10단계를 버티는 겨울 포장마차 게임.">
+<meta name="theme-color" content="#f0642d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="겨울 붕어빵 포장마차">
+<meta property="og:title" content="겨울 붕어빵 포장마차">
+<meta property="og:description" content="팥붕이냐 슈붕이냐. 손님이 떠나기 전에 노릇하게 구워 파는 동네 포장마차 게임.">
+<!-- 게시 주소가 정해지면 og:image와 twitter:image에 https://주소/og.png (1200x630)를 넣고 twitter:card를 summary_large_image로 바꿉니다. -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="겨울 붕어빵 포장마차">
+<meta name="twitter:description" content="팥붕이냐 슈붕이냐. 손님이 떠나기 전에 노릇하게 구워 파는 동네 포장마차 게임.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/core.js"></script>
+<script defer src="js/art.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/card.js"></script>
+<script defer src="js/game.js"></script>
+</head>
+<body>
+<div id="game">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div id="hit" hidden></div>
+  <header id="hud" hidden>
+    <div class="day"><b id="hDay"></b><span id="hName"></span></div>
+    <div class="goal" role="progressbar" aria-label="오늘 매출" aria-valuemin="0" id="goal">
+      <div class="g-num"><strong id="hSales">0원</strong><span id="hNext"></span></div>
+      <div class="g-bar"><i id="hFill"></i><u id="s0"></u><u id="s1"></u><u id="s2"></u></div>
+    </div>
+    <div class="clock" id="clock"><small>남은 시간</small><b id="hTime">1:10</b></div>
+  </header>
+  <div id="tools">
+    <button id="btnMute" type="button" aria-pressed="false" aria-label="음소거" title="음소거 (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="offx" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+    <button id="btnPause" type="button" hidden aria-label="잠깐 쉬기" title="잠깐 쉬기 (P)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <p id="coach" hidden aria-live="polite"></p>
+</div>
+
+<section id="title" class="scr">
+  <div class="sign"><p>동네 맛집</p><h1>겨울 붕어빵 <span>포장마차</span></h1></div>
+  <div class="menu">
+    <button class="big" id="btnGo" type="button">장사 시작</button>
+    <div class="row"><button id="btnDays" type="button">영업 달력</button><button id="btnCard" type="button">정산표</button></div>
+  </div>
+</section>
+
+<section id="days" class="scr dim" hidden role="dialog" aria-labelledby="dT">
+  <div class="cal"><header><h2 id="dT">12월 영업 달력</h2><span id="dStars"></span></header><div id="dGrid"></div><button id="dBack" type="button">돌아가기</button></div>
+</section>
+
+<section id="intro" class="scr dim" hidden role="dialog" aria-labelledby="iN">
+  <div class="note"><p class="date" id="iD"></p><h2 id="iN"></h2><p class="news" id="iNews"></p><p id="iTip"></p>
+    <ul id="iGoal"></ul><button class="big" id="iGo" type="button">불 켜기</button><button class="txt" id="iBack" type="button">달력으로</button></div>
+</section>
+
+<section id="pause" class="scr dim" hidden role="dialog" aria-labelledby="pT">
+  <div class="note"><h2 id="pT">잠깐 쉬는 중</h2><p>불을 줄여 두었습니다. 타지 않아요.</p>
+    <button class="big" id="pGo" type="button">이어서 굽기</button><button id="pRe" type="button">이 날 다시 하기</button><button id="pOut" type="button">달력으로</button>
+    <dl class="keys"><dt>1~4, Q~R</dt><dd>틀</dd><dt>A, S</dt><dd>팥, 슈크림</dd><dt>Z X C V</dt><dd>진열대에서 담기</dd><dt>J K L ;</dt><dd>손님에게 건네기</dd></dl></div>
+</section>
+
+<section id="result" class="scr dim" hidden role="dialog" aria-labelledby="rT">
+  <div class="note bill"><p class="date" id="rD"></p><h2 id="rT"></h2><div id="rStars"></div><p id="rSales"></p><p id="rMsg"></p>
+    <dl id="rList"></dl><button class="big" id="rNext" type="button"></button>
+    <div class="row"><button id="rRe" type="button">다시 굽기</button><button id="rCard" type="button">정산표</button></div><button class="txt" id="rOut" type="button">달력으로</button></div>
+</section>
+
+<section id="ledger" class="scr dim" hidden role="dialog" aria-label="일일 정산표">
+  <div class="led"><canvas id="card" width="1080" height="1350" role="img"></canvas>
+    <div class="side"><label for="who">정산표에 적을 이름</label><input id="who" type="text" maxlength="8" placeholder="이름 없는 사장님" autocomplete="off" enterkeyhint="done">
+      <button class="big" id="lSave" type="button">정산표 PNG 저장</button><button id="lShare" type="button" hidden>공유하기</button><button id="lBack" type="button">돌아가기</button>
+      <p>이름과 기록은 이 기기 안에만 저장됩니다.</p></div></div>
+</section>
+<noscript><p class="nojs">불을 켜려면 자바스크립트가 필요합니다.</p></noscript>
+</body>
+</html>

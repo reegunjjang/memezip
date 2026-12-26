@@ -73,17 +73,19 @@ const card = (g, i) => `<article class="card" data-id="${g.id}" data-frames="${g
 <div class="card-foot"><p class="state" data-state="${g.id}"><span>${esc(g.categoryLabel)}</span></p>${like(g)}</div>
 </article>`;
 
-const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['subway', ['#f0443a', '#b52b27', '#ff8a7a']], ['somaek', ['#f5a51d', '#bf7608', '#ffd277']]];
+const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['ramen', ['#f0443a', '#b52b27', '#ff8a7a']], ['dodge-poop', ['#f5a51d', '#bf7608', '#ffd277']]];
 const ticker = [
-  ['somaek', '소맥 장인 10단계로 확장! 마지막 손님은 전설의 포차 마스터'],
-  ['cat-defense', '고양이 방어전 STAGE 10, 전설의 삼색냥이 맥북과 닌텐도를 노립니다'],
-  ['ten-second', '10초 방해공작 LV.10은 방해 총공세, 허용 오차는 단 ±0.10초'],
-  ['subway', '지하철 눈치싸움 막판은 월요일 아침 8시입니다'],
-  ['dopamine', '도파민 클리커, 자극 16종을 다 켜면 전원을 끌 수 있어요']
+  ['ramen', '신작 6종이 한꺼번에 들어왔습니다! 라면 4구 타이쿤, 심야 영업 시작'],
+  ['alt-tab', '월급 루팡 알트탭 생존기, 부장님이 돌아보기까지 단 0.3초'],
+  ['samgyeopsal', '삼겹살 불판 마스터, 마지막은 전 직원 회식 열여덟 접시'],
+  ['bungeoppang', '붕어빵 포장마차, 크리스마스 이브 만석 대란에 도전하세요'],
+  ['dalgona', '달고나 뽑기 열 번째 모양은 한반도입니다'],
+  ['dodge-poop', '하늘에서 똥이 내려와, 7단계부터 메가 똥 주의보'],
+  ['cat-defense', '고양이 방어전 STAGE 10, 전설의 삼색냥이 맥북과 닌텐도를 노립니다']
 ];
 const tick = ticker.map(([id, t]) => `<a href="/play/${id}/">${esc(t)}</a>`).join('');
-const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['casual', '꾸미기·풍자']];
-const homeDesc = '설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 지하철 눈치싸움, 10초 방해공작, 소맥 장인 등 7가지 게임을 PC와 휴대폰에서 무료로 즐기세요.';
+const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
+const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 월급 루팡 알트탭, 지하철 눈치싸움 등 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
 
 out('index.html', `${head({
   title: '밈집 오락실 | 누르면 바로 시작하는 무료 밈 플래시게임 모음', desc: homeDesc, link: '/',
@@ -132,7 +134,7 @@ ${games.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><i>${g.rank
 <h2>밈집 오락실은 이런 곳이에요</h2>
 <div class="about-cols">
 <div><h3>쉬는 시간에 하던 그 게임들처럼</h3><p>컴퓨터실에서 선생님 몰래 하던 플래시게임을 기억하시나요? 썸네일을 누르면 바로 시작되고, 규칙은 3초면 알 수 있고, 한 판은 1분이면 끝나는 게임들이었습니다. 밈집 오락실은 그 가벼움을 지금의 브라우저로 옮겨 온 곳입니다.</p></div>
-<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 소맥 비율, 점점 이상해지는 회원가입까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
+<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
 <div><h3>기록은 내 기기에만</h3><p>몇 단계까지 깼는지, 최근에 무슨 게임을 했는지는 지금 쓰는 브라우저에만 저장됩니다. 회원가입이 없으니 다른 기기로 옮겨지지는 않지만, 대신 이름도 이메일도 묻지 않습니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다.</p></div>
 </div>
 <h2>게임별 한 줄 공략</h2>
@@ -154,7 +156,8 @@ ${scripts('assets/home.js')}
 
 /* ---------- 플레이어 ---------- */
 for (const g of games) {
-  const others = games.filter((x) => x.id !== g.id);
+  /* 게임마다 다른 추천이 나오도록 자기 다음 순위부터 차례로 늘어놓습니다 */
+  const at = games.indexOf(g), others = [...games.slice(at + 1), ...games.slice(0, at)];
   out(`play/${g.id}/index.html`, `${head({
     title: `${g.title} 바로 하기 | 밈집 오락실`, desc: `${g.shortDesc} 설치 없이 무료로 바로 플레이하고, 조작법과 공략도 확인하세요.`, link: url(g), image: `/thumbs/${g.id}.png`,
     ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: SITE + url(g), image: `${SITE}/thumbs/${g.id}.png`, description: g.intro[0], genre: g.categoryLabel, inLanguage: 'ko', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: '밈집 오락실', url: SITE + '/' } }
@@ -261,6 +264,7 @@ doc('privacy.html', '개인정보처리방침', '밈집 오락실이 어떤 정�
 <ul>
 <li>게임별 단계, 별점, 최고 기록, 소리와 언어 설정</li>
 <li>최근에 한 게임과 플레이한 시각, 좋아요를 누른 게임</li>
+<li>삼겹살 불판 마스터 자격증과 겨울 붕어빵 포장마차 정산표에 적은 이름</li>
 <li>데굴데굴 눈사람에서 만들던 눈사람과 엽서 문구</li>
 </ul>
 <p>브라우저 설정에서 이 사이트의 데이터를 지우면 언제든 모두 삭제됩니다.</p>

@@ -26,11 +26,20 @@ copy_game "/home/droidian/OpenBot/Shared/meme-games/somaek-master" "$GAMES/somae
 copy_game "/home/droidian/OpenBot/Shared/meme-games/k-password-hell" "$GAMES/k-password"
 copy_game "/home/droidian/OpenBot/Shared/meme-games/subway-seat" "$GAMES/subway"
 copy_game "/home/droidian/OpenBot/Shared/meme-games/dopamine-clicker" "$GAMES/dopamine"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/ramen-tycoon" "$GAMES/ramen"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/samgyeopsal-grill" "$GAMES/samgyeopsal"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/bungeoppang-tycoon" "$GAMES/bungeoppang"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/dodge-poop" "$GAMES/dodge-poop"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/dalgona-cut" "$GAMES/dalgona"
+copy_game "/home/droidian/OpenBot/Shared/meme-games/alt-tab-survivor" "$GAMES/alt-tab"
 
 # 게임 원본에 남아 있는 배포 주소 자리표시(SITE_URL)를 실제 주소로 바꿉니다
 for page in "$GAMES"/*/index.html; do
   sed -i "s#SITE_URL#https://memezip.me/games/$(basename "$(dirname "$page")")#g" "$page"
 done
+
+# 공유 이미지 주소와 포털 표기를 복사본에만 반영합니다
+node "$ROOT/tools/patch-games.mjs"
 
 # 홈, 플레이어, 안내 페이지, sitemap.xml 을 다시 만듭니다
 node "$ROOT/tools/build.mjs"

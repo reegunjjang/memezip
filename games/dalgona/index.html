@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>달고나 정밀 뽑기 | 수전증 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/dalgona/">
+<meta name="description" content="바늘로 홈을 긁어 달고나를 뽑으세요. 동그라미부터 한반도까지, 세 번 금이 가면 와장창!">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#302035">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="달고나 정밀 뽑기 (수전증 챌린지)">
+<meta property="og:description" content="내 손은 과연 금손일까? 10단계를 깨고 수전증 검정 인증서를 받아 보세요.">
+<meta property="og:image" content="https://memezip.me/games/dalgona/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://memezip.me/games/dalgona/og.png">
+<meta name="twitter:title" content="달고나 정밀 뽑기"><meta name="twitter:description" content="동그라미부터 한반도까지, 세 번 금이 가면 와장창!">
+<link rel="preload" href="Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script><script src="candy.js" defer></script><script src="game.js" defer></script>
+</head>
+<body>
+<main>
+<canvas id="street" aria-hidden="true"></canvas>
+<header>
+<div><button id="stages" aria-label="단계 선택"><i data-icon="grid"></i><span>단계 선택</span></button><button id="cert" aria-label="인증서"><i data-icon="award"></i><span>인증서</span></button></div>
+<h1><strong>달고나</strong> 정밀 뽑기<small>수전증 챌린지</small></h1>
+<div><button id="mute" aria-label="효과음 끄기"><i data-icon="audio"></i></button><button id="help" aria-label="게임 방법">?</button></div>
+</header>
+<section id="play">
+<div class="panel hud"><div class="stage"><b id="level">STAGE 01</b><span id="name">동그라미</span></div><div class="time"><i data-icon="clock"></i><span id="timer">00:30</span></div><div id="lives"></div></div>
+<div id="tray">
+<canvas id="board" width="1080" height="1080" aria-label="달고나 홈을 누른 채 천천히 따라 그리세요"></canvas>
+<div id="say" role="status"></div><div id="pop"></div>
+</div>
+<div class="bottom">
+<div class="panel stats">
+<label>진행도 <span class="track"><b id="done"></b></span><output id="percent">0%</output></label>
+<label>압력 <span id="pressure" class="track"><b id="mark"></b></span></label>
+</div>
+<button id="reset" aria-label="현재 단계 다시 시작"><i data-icon="reset"></i></button>
+</div>
+</section>
+</main>
+<dialog id="box"><div id="inside"></div></dialog>
+</body></html>

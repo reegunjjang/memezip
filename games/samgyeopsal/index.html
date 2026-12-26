@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삼겹살 불판 마스터 (회식 생존기)</title>
+<meta property="og:url" content="https://memezip.me/games/samgyeopsal/">
+<meta property="og:image" content="https://memezip.me/games/samgyeopsal/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://memezip.me/games/samgyeopsal/og.png">
+<meta name="description" content="부장님은 노릇하게, 과장님은 몰래 한 점. 삼겹살을 황금빛에 뒤집고 잘라 10단계 회식에서 살아남으세요. K-회식 고기굽기 자격증도 나옵니다.">
+<meta name="theme-color" content="#d92b20">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="삼겹살 불판 마스터">
+<meta property="og:title" content="삼겹살 불판 마스터 (회식 생존기)">
+<meta property="og:description" content="부장님은 노릇하게, 과장님은 몰래 한 점. 집게를 놓으면 회식이 끝납니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="삼겹살 불판 마스터 (회식 생존기)">
+<meta name="twitter:description" content="삼겹살을 황금빛에 뒤집고 잘라 10단계 회식에서 살아남으세요.">
+<!-- 첫 게시로 주소가 정해지면 og.png(1200x630)의 절대 주소로 og:image, og:image:alt, twitter:image를 넣고 twitter:card를 summary_large_image로 바꾼다. -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="app">
+  <canvas id="game" aria-label="불판에 고기를 굽는 게임 화면"></canvas>
+  <header id="hud">
+    <div class="goal"><span id="stageLabel"></span><b id="count"></b></div>
+    <div class="mind" id="mind"><span>민심</span><div class="bar"><i id="mindBar"></i></div><b id="mindNum"></b></div>
+    <button id="pauseBtn" class="tool" type="button" aria-label="일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button id="muteBtn" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  </header>
+
+  <section id="title" class="screen">
+    <h1><span>회식 생존기</span><b>삼겹살</b><b>불판 마스터</b></h1>
+    <div class="deck">
+      <button id="startBtn" class="big" type="button"></button>
+      <div class="trio"><button id="pickBtn" class="sub" type="button">메뉴판</button><button id="endlessBtn" class="sub" type="button">무한 모드</button><button id="titleCert" class="sub" type="button">자격증</button></div>
+      <p id="best"></p>
+    </div>
+  </section>
+
+  <section id="stages" class="screen">
+    <div class="board"><header><button class="text toHome" type="button">처음으로</button><h2>회식 메뉴판</h2><span id="starSum"></span></header><div id="menu"></div></div>
+  </section>
+
+  <section id="intro" class="screen"><div class="slip">
+    <p class="no" id="introNo"></p><h2 id="introName"></h2>
+    <dl><div><dt>목표</dt><dd id="introGoal"></dd></div><div><dt>손님</dt><dd id="introWho"></dd></div><div id="introAddRow"><dt>새 재료</dt><dd id="introAdd"></dd></div><div class="hot"><dt>주의</dt><dd><strong id="introNew"></strong><span id="introTip"></span></dd></div></dl>
+    <button id="goBtn" class="big" type="button">집게 잡기</button><button class="text toHome" type="button">처음으로</button>
+  </div></section>
+
+  <section id="clear" class="screen" aria-live="polite"><div class="slip">
+    <div class="stars" id="clearStars"></div><h2 id="clearTitle"></h2><p id="clearSub"></p>
+    <dl><div><dt>완벽하게 구움</dt><dd id="clearPerfect"></dd></div><div><dt>태움</dt><dd id="clearBurnt"></dd></div></dl>
+    <button id="nextBtn" class="big" type="button"></button><div class="pair"><button id="redoBtn" class="sub" type="button">다시 굽기</button><button id="clearCert" class="sub" type="button">자격증 보기</button></div><button class="text toStages" type="button">메뉴판</button>
+  </div></section>
+
+  <section id="fail" class="screen" aria-live="polite"><div class="slip">
+    <h2 id="failTitle"></h2><p id="failSub"></p>
+    <button id="retryBtn" class="big" type="button">바로 재도전</button><div class="pair"><button class="sub toStages" type="button">메뉴판</button><button id="failCert" class="sub" type="button">자격증 보기</button></div>
+  </div></section>
+
+  <section id="pause" class="screen"><h2>잠깐 화장실</h2><p>고기는 옆자리 동기가 보고 있어요</p><button id="resumeBtn" class="big" type="button">다시 굽기</button><button class="text toHome" type="button">처음으로</button></section>
+
+  <section id="cert" class="screen">
+    <div class="paper"><img id="card" alt="" width="1080" height="1350"></div>
+    <div class="actions">
+      <label class="name"><span>성명</span><input id="nameIn" type="text" maxlength="10" placeholder="불판 막내" autocomplete="off" enterkeyhint="done"></label>
+      <button id="saveBtn" class="big" type="button">PNG 저장</button><div class="pair"><button id="shareBtn" class="sub" type="button">공유하기</button><button id="certGo" class="sub" type="button"></button></div>
+      <p id="note" role="status"></p><button class="text toHome" type="button">처음으로</button>
+    </div>
+  </section>
+</main>
+<noscript>이 게임은 자바스크립트가 필요합니다.</noscript>
+<script src="js/art.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/cert.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
