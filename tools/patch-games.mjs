@@ -47,6 +47,7 @@ for (const [id, css] of Object.entries(fit)) {
 const phone = {
   'holiday-defense': '@media (max-width:680px) and (max-height:680px){body{padding-bottom:6px}header{margin-bottom:6px}section{height:calc(100dvh - 68px);min-height:390px}.mast{margin-top:8px}.splash{max-width:clamp(110px,calc((100dvh - 390px)*1.1),270px)}.menu{gap:7px}.menu button{height:42px}.menu .primary{height:50px}#home{padding-bottom:12px}.deck{padding-bottom:10px}.skill{height:68px}.skill svg{width:26px}}',
   'hanriver-defense': '@media (max-width:389px){.hud-top{gap:4px;padding-left:6px;padding-right:6px}.hud-left,.hud-right{gap:5px}.hud-center{min-width:84px}.icon-btn{width:31px}.stage-pill{padding-left:6px;padding-right:6px}.points-chip .chip-unit{display:none}}',
+  'delivery-dash': '@media (min-width:801px) and (max-width:1010px){#hud{width:calc(100% - 392px)}}',
   'claw-arcade': '@media (max-width:599px) and (max-height:660px){.storefront-awning,.stage-banner{display:none}.glass-frame{height:calc(100dvh - 232px)}.result-card{zoom:.78}}'
 };
 for (const [id, css] of Object.entries(phone)) {
