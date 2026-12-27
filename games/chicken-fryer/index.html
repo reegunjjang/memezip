@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전설의 동네 치킨집: 반반무많이 튀김 마스터 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/chicken-fryer/">
+<meta name="description" content="반죽하고, 초벌하고, 재벌하고, 반반으로 포장하세요. 자정 야식 러시와 축구 결승전 주문 폭탄을 버티는 10단계 치킨집 게임.">
+<meta name="theme-color" content="#143b41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="전설의 동네 치킨집: 반반무많이 튀김 마스터">
+<meta property="og:description" content="골이 터지면 주문도 터집니다. 두 번 튀겨 반반으로 내보내고 치킨 명장 인증서를 받아 가세요.">
+<meta property="og:image" content="https://memezip.me/games/chicken-fryer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="엄지를 치켜든 수탉이 서 있는 반반무많이 치킨집 간판과 튀김이 쌓인 가게 창문">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전설의 동네 치킨집: 반반무많이 튀김 마스터">
+<meta name="twitter:description" content="골이 터지면 주문도 터집니다.">
+<meta name="twitter:image" content="https://memezip.me/games/chicken-fryer/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fry.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<canvas id="cv" aria-label="치킨집 주방"></canvas>
+
+<section id="title" class="screen">
+  <h1 class="sr">전설의 동네 치킨집: 반반무많이 튀김 마스터</h1>
+  <div class="menu">
+    <p id="titleLine"></p>
+    <button class="btn main" id="startBtn" type="button">영업 시작</button>
+    <div class="row3">
+      <button class="btn" id="mapBtn" type="button">영업 쿠폰</button>
+      <button class="btn" id="endlessBtn" type="button">무한 영업</button>
+      <button class="btn" id="certBtn" type="button">인증서</button>
+    </div>
+  </div>
+</section>
+
+<header id="hud">
+  <button class="ico" id="pauseBtn" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></svg></button>
+  <div class="clock"><small id="stageName"></small><b id="clock">0</b></div>
+  <div class="money"><div class="cash"><b id="cash">0</b>원 <span id="combo"></span></div><div class="goal" id="goal"><i id="goalFill"></i><span></span><span></span><span></span></div></div>
+  <div class="hearts" id="hearts" role="img" aria-label="평판 5"></div>
+</header>
+<button class="ico" id="muteBtn" type="button" aria-label="소리 끄기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+
+<section id="map" class="screen">
+  <div class="coupon">
+    <header><button class="btn small" data-home type="button">가게 앞</button><h2>반반무많이 영업 쿠폰</h2><p>별 <b id="starSum">0</b> / 30</p></header>
+    <ol id="cells"></ol>
+    <button class="endless" id="endlessCell" type="button"></button>
+    <div class="gear"><h3>별로 받는 장비</h3><ul id="gearList"></ul></div>
+  </div>
+</section>
+
+<div class="modal" id="brief" role="dialog" aria-modal="true" aria-labelledby="bName">
+  <div class="slip"><p class="no" id="bNo"></p><h2 id="bName"></h2><p id="bIntro"></p><p class="tip" id="bTip"></p>
+    <dl id="bGoals"></dl>
+    <button class="btn main" id="goBtn" type="button">장사 시작</button><button class="btn" id="bBack" type="button">뒤로</button></div>
+</div>
+<div class="modal" id="pause" role="dialog" aria-modal="true" aria-labelledby="pName">
+  <div class="slip"><h2 id="pName">잠깐 쉬는 중</h2><p id="pTip"></p>
+    <table class="keys"><tbody>
+      <tr><th>Q W E R T</th><td>생닭, 반죽, 초벌, 식힘망, 재벌 순서로 옮기기</td></tr>
+      <tr><th>A S</th><td>초벌 불, 재벌 불</td></tr><tr><th>1 2 3 4</th><td>양념, 간장, 치킨무, 음료</td></tr>
+      <tr><th>← →</th><td>상자 고르기</td></tr><tr><th>스페이스</th><td>포장 완료 (X는 버리기)</td></tr></tbody></table>
+    <button class="btn main" id="resumeBtn" type="button">계속하기</button><button class="btn" id="pRetry" type="button">처음부터</button><button class="btn" id="quitBtn" type="button">쿠폰으로</button></div>
+</div>
+<div class="modal" id="result" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="slip"><p class="no" id="rNo"></p><h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rLine"></p>
+    <dl id="rStats"></dl><p class="got" id="rGot"></p>
+    <button class="btn main" id="nextBtn" type="button">다음 영업</button><button class="btn" id="retryBtn" type="button">바로 다시</button>
+    <div class="row2"><button class="btn" id="rMap" type="button">쿠폰 보기</button><button class="btn" id="rCert" type="button">인증서</button></div></div>
+</div>
+<div class="modal" id="cert" role="dialog" aria-modal="true" aria-labelledby="cName">
+  <div class="slip wide"><h2 id="cName">치킨 명장 인증서</h2><img id="cImg" alt="치킨 명장 인증서 미리 보기">
+    <label for="nameIn">인증서에 적을 이름</label><input id="nameIn" type="text" maxlength="10" autocomplete="off" placeholder="열 글자까지">
+    <button class="btn main" id="saveBtn" type="button">PNG로 저장</button><p class="hint" id="cHint" role="status">저장이 안 되면 그림을 길게 눌러 저장하세요.</p>
+    <button class="btn" id="cClose" type="button">닫기</button></div>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/kitchen.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/cert.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

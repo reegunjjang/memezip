@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>1~25 초고속 숫자 터치 | 밈집 집중력 테스트</title>
+<meta property="og:url" content="https://memezip.me/games/speed-1to25/">
+  <meta name="description" content="5×5 격자에 무작위로 놓인 1~25(하드 1~50) 숫자를 순서대로 터치해 0.01초 단위로 기록을 겨루는 초고속 집중력·시야 테스트! 독수리 눈 인증서 PNG 저장 지원.">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="밈집 (memezip.me)">
+  <meta property="og:title" content="1~25 초고속 숫자 터치 — 독수리 눈 테스트">
+  <meta property="og:description" content="5×5 격자 1~25 &amp; 하드 1~50! 0.01초 단위로 내 동체시력 티어를 확인하고 독수리 눈 인증서를 받아 가세요.">
+  <meta property="og:image" content="https://memezip.me/games/speed-1to25/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1~25 초고속 숫자 터치 — 독수리 눈 테스트">
+  <meta name="twitter:description" content="1~25 및 하드 1~50 초고속 숫자 스캔 도전! 독수리 눈 인증서 PNG 발급.">
+  <meta name="twitter:image" content="https://memezip.me/games/speed-1to25/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="normal">
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- 공통 상단 바 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 12C5 7.2 8.4 5 12 5C15.6 5 19 7.2 21.5 12C19 16.8 15.6 19 12 19C8.4 19 5 16.8 2.5 12Z" fill="#fff"/>
+            <circle cx="12" cy="12" r="4.2" fill="#f59e0b"/>
+            <circle cx="12" cy="12" r="2.2" fill="#0f172a"/>
+            <circle cx="10.8" cy="10.8" r="0.8" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-sub">밈집 집중력 테스트</span>
+          <span class="brand-title">1~25 초고속 숫자 터치</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="tierModalBtn" class="icon-btn" type="button" aria-label="티어 기준 보기" title="티어 기준 보기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+          </svg>
+        </button>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="음소거 전환" aria-pressed="false" title="효과음 켜기/끄기 (M)">
+          <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 시작 화면 -->
+    <section id="startScreen" class="screen active" aria-label="게임 시작 화면">
+      <div class="hero-card">
+        <div class="hero-badge-row">
+          <span class="pill-tag">0.01초 정밀 계측</span>
+          <span class="pill-tag gold">독수리 눈 인증서 발급</span>
+        </div>
+
+        <h1 class="hero-heading">
+          <span>1~25</span> 초고속<br>숫자 터치
+        </h1>
+        <p class="hero-desc">
+          5×5 격자에 무작위로 흩어진 숫자를 순서대로 터치하세요.<br>
+          <strong>1번을 누르는 순간</strong> 초시계가 바로 출발합니다!
+        </p>
+
+        <div class="mini-grid-wrap" aria-hidden="true">
+          <div class="mini-grid">
+            <div class="mini-cell done">1</div>
+            <div class="mini-cell">14</div>
+            <div class="mini-cell">8</div>
+            <div class="mini-cell">22</div>
+            <div class="mini-cell">19</div>
+            <div class="mini-cell">11</div>
+            <div class="mini-cell done">2</div>
+            <div class="mini-cell">25</div>
+            <div class="mini-cell">6</div>
+            <div class="mini-cell">17</div>
+            <div class="mini-cell">20</div>
+            <div class="mini-cell">9</div>
+            <div class="mini-cell hot">4</div>
+            <div class="mini-cell">15</div>
+            <div class="mini-cell">12</div>
+            <div class="mini-cell">7</div>
+            <div class="mini-cell">23</div>
+            <div class="mini-cell">18</div>
+            <div class="mini-cell done">3</div>
+            <div class="mini-cell">24</div>
+            <div class="mini-cell">16</div>
+            <div class="mini-cell">5</div>
+            <div class="mini-cell">21</div>
+            <div class="mini-cell">13</div>
+            <div class="mini-cell">10</div>
+          </div>
+        </div>
+
+        <div class="mode-grid" role="radiogroup" aria-label="게임 모드 선택">
+          <button type="button" class="mode-card selected" data-mode="normal" role="radio" aria-checked="true">
+            <div class="mode-top">
+              <span class="mode-name">노말 1~25</span>
+              <span class="mode-chip">CLASSIC</span>
+            </div>
+            <span class="mode-sub">5×5 한 판 승부 · 1부터 25까지</span>
+            <span id="bestNormalLabel" class="mode-best empty">최고 기록: 아직 없음</span>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="hard" role="radio" aria-checked="false">
+            <div class="mode-top">
+              <span class="mode-name">하드 1~50</span>
+              <span class="mode-chip">HARD</span>
+            </div>
+            <span class="mode-sub">1~25 터치 시 26~50 연속 등장!</span>
+            <span id="bestHardLabel" class="mode-best empty">최고 기록: 아직 없음</span>
+          </button>
+        </div>
+
+        <button id="startBtn" class="btn-primary" type="button">
+          <span id="startBtnLabel">노말 1~25 시작하기</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <div class="rule-strip">
+          <div class="rule-item"><strong>1번 즉시 시작</strong>첫 터치에 출발</div>
+          <div class="rule-item"><strong>오타 +0.50초</strong>정확도도 실력</div>
+          <div class="rule-item"><strong>PNG 인증서</strong>1080×1350 저장</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 플레이 화면 -->
+    <section id="playScreen" class="screen" aria-label="숫자 터치 게임 화면">
+      <div class="hud-card">
+        <div class="hud-row">
+          <div class="hud-target">
+            <span class="hud-label">다음<br>숫자</span>
+            <div id="targetBadge" class="target-badge" aria-live="polite">1</div>
+          </div>
+
+          <div class="hud-timer-wrap">
+            <div id="timerDisplay" class="hud-timer" aria-label="경과 시간">0.00<small>초</small></div>
+            <div id="penaltyFloat" class="penalty-float" aria-hidden="true">+0.50초</div>
+          </div>
+
+          <div class="hud-meta">
+            <span id="progressText" class="hud-stat">0 / 25</span>
+            <span id="mistakeText" class="hud-stat">오타 0</span>
+            <span id="playBestText" class="hud-stat" style="color:var(--ink-muted)">최고 --</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="readyBanner" class="ready-banner">
+        <strong>1번</strong> 타일을 누르면 타이머가 바로 시작됩니다!
+      </div>
+
+      <div class="board-shell">
+        <div id="board" class="board" role="grid" aria-label="5×5 숫자 격자"></div>
+      </div>
+
+      <div class="play-footer">
+        <button id="homeBtn" class="btn-secondary" type="button">홈으로</button>
+        <button id="switchModeBtn" class="btn-secondary mode-switch-btn" type="button">하드 1~50</button>
+        <button id="shuffleBtn" class="btn-secondary" type="button">다시 섞기</button>
+      </div>
+
+      <div class="kbd-hint">PC 단축키: R 다시 섞기 · M 음소거 · Esc 홈으로</div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="resultScreen" class="screen" aria-label="게임 결과 및 인증서 화면">
+      <div class="result-card">
+        <div class="result-header">
+          <span id="newBestPill" class="new-best-pill">★ 개인 신기록 갱신!</span>
+          <span id="resultModeLabel" class="pill-tag">노말 1~25 완료</span>
+          <div id="resultTime" class="result-time">0.00<small>초</small></div>
+          <div id="resultTierPill" class="tier-pill">S 등급 · 황금 독수리</div>
+          <p id="resultComment" class="result-comment"></p>
+          <div id="resultSubline" class="result-subline"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>최고 기록</span>
+            <strong id="statBest">--</strong>
+          </div>
+          <div class="stat-box">
+            <span>평균 속도</span>
+            <strong id="statAvg">--</strong>
+          </div>
+          <div class="stat-box">
+            <span>정확도</span>
+            <strong id="statAcc">--</strong>
+          </div>
+          <div class="stat-box">
+            <span>오타 횟수</span>
+            <strong id="statMistake">--</strong>
+          </div>
+        </div>
+
+        <div class="splits-panel">
+          <div class="splits-title">
+            <span>구간별 스캔 페이스</span>
+            <span id="fastestSplitLabel">최속 구간 --</span>
+          </div>
+          <div id="splitsBars" class="splits-bars"></div>
+        </div>
+
+        <div class="cert-section">
+          <div class="nick-row">
+            <label for="nickInput">인증서 이름</label>
+            <input id="nickInput" class="nick-input" type="text" maxlength="14" placeholder="무명 독수리" autocomplete="off">
+          </div>
+          <div class="cert-preview-wrap">
+            <canvas id="certPreview" class="cert-preview-canvas" width="1080" height="1350" aria-label="독수리 눈 인증서 미리보기"></canvas>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button id="downloadCertBtn" class="btn-primary btn-cert" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            독수리 눈 인증서 PNG 저장 (1080×1350)
+          </button>
+
+          <button id="retryBtn" class="btn-primary" type="button">
+            바로 다시 도전 (R)
+          </button>
+
+          <div class="action-row">
+            <button id="copyResultBtn" class="btn-secondary" type="button">기록 문구 복사</button>
+            <button id="resultSwitchBtn" class="btn-secondary" type="button">하드 1~50 도전</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-credit">
+      밈집(memezip.me) · 모든 기록은 내 기기에만 저장됩니다
+    </footer>
+  </main>
+
+  <!-- 티어 기준 모달 -->
+  <div id="tierModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tierModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="tierModalTitle">독수리 눈 티어 기준표</h2>
+        <button id="closeTierModal" class="icon-btn" type="button" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-tabs">
+        <button id="tabNormal" type="button" class="modal-tab active" data-tab="normal">노말 1~25</button>
+        <button id="tabHard" type="button" class="modal-tab" data-tab="hard">하드 1~50</button>
+      </div>
+      <div id="tierList" class="tier-table"></div>
+      <p class="modal-note">
+        · 오타 1회마다 <strong>+0.50초</strong> 페널티가 최종 기록에 합산됩니다.<br>
+        · 예상 상위 %는 티어 기준을 바탕으로 한 재미용 추정치입니다.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./tiers.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./card.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

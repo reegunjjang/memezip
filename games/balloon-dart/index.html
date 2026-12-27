@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191324">
+<title>축제 다트 풍선 터뜨리기 60초</title>
+<meta property="og:url" content="https://memezip.me/games/balloon-dart/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/balloon-dart/og.png">
+<meta name="description" content="움직이는 조준선의 타이밍을 맞춰 60초 동안 축제 풍선을 터뜨리세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="축제 다트 풍선 터뜨리기 60초">
+<meta property="og:description" content="황금 풍선은 빠르게, 폭탄은 피해서! 60초 축제 명사수에 도전.">
+<meta property="og:image" content="https://memezip.me/games/balloon-dart/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="보라색 축제 부스의 풍선과 다트 조준선">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><span class="kicker">밤 축제 · 다트 부스</span><h1>축제 다트 <span>풍선 터뜨리기</span> <strong>60초</strong></h1></div>
+    <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="scoreboard" aria-label="현재 기록">
+    <div><span>남은 시간</span><strong id="time">60<small>초</small></strong></div>
+    <div><span>점수</span><strong id="score">0</strong></div>
+    <div><span>연속 명중</span><strong id="combo">0</strong></div>
+    <div><span>명중률</span><strong id="accuracy">0%</strong></div>
+  </section>
+  <div class="time-track" aria-hidden="true"><div id="time-fill"></div></div>
+  <section class="booth" aria-label="풍선 다트 부스">
+    <canvas id="arena" width="900" height="520" aria-label="조준선이 움직이는 풍선판"></canvas>
+    <div id="intro" class="overlay">
+      <div class="panel">
+        <span class="ticket">도전 시간 60초</span>
+        <h2>조준선이 겹치면<br>바로 던져!</h2>
+        <p>연속 명중으로 콤보를 쌓고<br>폭탄 풍선은 피하세요.</p>
+        <button id="start" class="primary" type="button">도전 시작</button>
+      </div>
+    </div>
+    <div id="result" class="overlay" hidden>
+      <div class="panel result-panel">
+        <span class="ticket" id="result-tag">도전 완료</span>
+        <h2 id="result-title" tabindex="-1">축제 명사수 상장</h2>
+        <div class="result-stats">
+          <div><span>최종 점수</span><strong id="final-score"></strong></div>
+          <div><span>명중률</span><strong id="final-accuracy"></strong></div>
+          <div><span>최고 콤보</span><strong id="final-combo"></strong></div>
+        </div>
+        <button id="save" class="primary" type="button">상장 PNG 저장</button>
+        <button id="retry" class="secondary" type="button">다시 도전</button>
+        <span id="save-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <button id="throw" class="primary throw" type="button" hidden>다트 던지기 <kbd>SPACE</kbd></button>
+  <div class="legend" aria-label="풍선별 점수">
+    <span><i class="pink"></i> 일반 +10</span><span><i class="teal"></i> 보너스 +25</span>
+    <span><i class="gold"></i> 고속 황금 +50</span><span><i class="bomb"></i> 폭탄 −20</span>
+  </div>
+  <footer><span>최고 점수 <b id="best-score">0</b></span><span>최고 명중률 <b id="best-accuracy">0%</b></span></footer>
+</main>
+</body>
+</html>

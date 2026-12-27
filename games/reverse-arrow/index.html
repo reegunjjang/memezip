@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>화살표 청기백기 반대로 누르기 | 60초 두뇌 혼란 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/reverse-arrow/">
+  <meta name="description" content="파란 화살표는 그대로, 빨간 화살표는 반대로, 노란 화살표는 시계방향 90도! 60초 동안 콤보를 쌓아 좌뇌·우뇌 성적표 PNG를 받아보세요.">
+  <meta name="theme-color" content="#FFFDF7">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="memezip.me">
+  <meta property="og:title" content="화살표 청기백기 반대로 누르기">
+  <meta property="og:description" content="파랑은 그대로, 빨강은 반대로, 노랑은 시계 90°! 60초 두뇌 혼란 반사신경 챌린지 & 좌뇌·우뇌 성적표 발급.">
+  <meta property="og:image" content="https://memezip.me/games/reverse-arrow/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="화살표 청기백기 반대로 누르기">
+  <meta name="twitter:description" content="내 손가락은 지금 좌뇌 편일까, 우뇌 편일까? 1080×1350 성적표 PNG 저장 가능!">
+  <meta name="twitter:image" content="https://memezip.me/games/reverse-arrow/og.png">
+
+  <!-- Inline SVG favicon to prevent 404 requests -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151828'/%3E%3Ccircle cx='22' cy='24' r='11' fill='%231F6BFF'/%3E%3Ccircle cx='42' cy='24' r='11' fill='%23FF3B4E'/%3E%3Ccircle cx='32' cy='43' r='11' fill='%23FFD43B'/%3E%3Cpath d='M22 18l5 6-5 6m0-12v12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 18l-5 6 5 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 43h8m-3-4 4 4-4 4' stroke='%23151828' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top persistent bar -->
+    <header class="topbar">
+      <button type="button" class="brand-chip" id="brandHomeBtn" aria-label="처음 화면으로">
+        <span class="brand-dots" aria-hidden="true">
+          <i class="dot dot-blue"></i>
+          <i class="dot dot-red"></i>
+          <i class="dot dot-yellow"></i>
+        </span>
+        <span class="brand-text">청기백기 화살표</span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="best-pill" id="topbarBest" title="최고 기록">
+          <span class="best-label">BEST</span>
+          <strong id="topbarBestScore">0</strong>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="소리 끄기" aria-pressed="false" title="소리 켜기/끄기 (M)">
+          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>
+          </svg>
+          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+            <path d="m22 9-6 6"/>
+            <path d="m16 9 6 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ SCREEN: TITLE ============ -->
+    <main class="screen screen-title is-active" id="screenTitle" aria-label="시작 화면">
+      <section class="hero-card">
+        <div class="eyebrow">
+          <span>60초 두뇌 혼란 반사신경 챌린지</span>
+        </div>
+
+        <h1 class="hero-title">
+          화살표 <span class="hl-blue">청기</span><span class="hl-red">백기</span><br>
+          <span class="hl-yellow">반대로</span> 누르기
+        </h1>
+
+        <p class="hero-sub">
+          색깔이 바뀌는 순간 뇌가 멈춥니다.<br>
+          60초 안에 연달아 눌러 <strong>최대 콤보</strong>를 세우세요!
+        </p>
+
+        <!-- Live mini demo on title screen -->
+        <div class="demo-stage" aria-hidden="true">
+          <div class="demo-arrow-box is-blue" id="demoArrowBox">
+            <svg class="demo-arrow-svg" id="demoArrowSvg" viewBox="0 0 100 100" width="72" height="72">
+              <path d="M50 14 L82 48 H63 V84 H37 V48 H18 Z" fill="currentColor" stroke="#151828" stroke-width="5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="demo-explain">
+            <span class="demo-chip is-blue" id="demoRuleChip">파랑 = 그대로</span>
+            <div class="demo-formula" id="demoFormula">
+              <span class="dir-tag">↑</span>
+              <span class="eq-arrow">→</span>
+              <span class="dir-tag is-answer">↑ 누르기!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-rule strip -->
+        <div class="rules-grid" aria-label="게임 규칙">
+          <div class="rule-card is-blue">
+            <div class="rule-icon">↑</div>
+            <div class="rule-name">파란 화살표</div>
+            <div class="rule-desc"><strong>그대로</strong> 누르기</div>
+          </div>
+          <div class="rule-card is-red">
+            <div class="rule-icon">⇄</div>
+            <div class="rule-name">빨간 화살표</div>
+            <div class="rule-desc"><strong>정반대</strong> 방향</div>
+          </div>
+          <div class="rule-card is-yellow">
+            <div class="rule-icon">↻</div>
+            <div class="rule-name">노란 화살표</div>
+            <div class="rule-desc"><strong>시계 90°</strong> 회전</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary btn-start" id="startBtn">
+          <span>60초 챌린지 시작</span>
+          <span class="btn-arrow" aria-hidden="true">▶</span>
+        </button>
+
+        <div class="title-footer-stats">
+          <div class="mini-stat">
+            <span>최고 점수</span>
+            <strong id="titleBestScore">0점</strong>
+          </div>
+          <div class="mini-stat-divider" aria-hidden="true"></div>
+          <div class="mini-stat">
+            <span>최대 콤보</span>
+            <strong id="titleBestCombo">0콤보</strong>
+          </div>
+          <div class="mini-stat-divider" aria-hidden="true"></div>
+          <div class="mini-stat">
+            <span>플레이</span>
+            <strong id="titlePlays">0회</strong>
+          </div>
+        </div>
+
+        <p class="control-hint">
+          PC: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · 모바일: 버튼 / 스와이프
+        </p>
+      </section>
+    </main>
+
+    <!-- ============ SCREEN: PLAY ============ -->
+    <main class="screen screen-play" id="screenPlay" aria-label="게임 플레이 화면">
+      <!-- HUD -->
+      <section class="hud-panel" aria-live="polite">
+        <div class="hud-cell hud-score">
+          <span class="hud-label">SCORE</span>
+          <strong class="hud-value" id="hudScore">0</strong>
+        </div>
+        <div class="hud-cell hud-time">
+          <span class="hud-label" id="phaseLabel">워밍업</span>
+          <strong class="hud-value hud-timer" id="hudTimer">60.0</strong>
+        </div>
+        <div class="hud-cell hud-combo">
+          <span class="hud-label">COMBO</span>
+          <strong class="hud-value" id="hudCombo">0<small id="hudMult">x1.0</small></strong>
+        </div>
+      </section>
+
+      <!-- Time progress bar -->
+      <div class="timer-track" aria-hidden="true">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+
+      <!-- Compact rule legend always accessible -->
+      <div class="legend-bar" aria-label="색상 규칙 요약">
+        <span class="legend-item is-blue" data-color="blue"><i class="lg-dot"></i>파랑 <b>그대로</b></span>
+        <span class="legend-item is-red" data-color="red"><i class="lg-dot"></i>빨강 <b>반대로</b></span>
+        <span class="legend-item is-yellow" data-color="yellow"><i class="lg-dot"></i>노랑 <b>시계90°</b></span>
+      </div>
+
+      <!-- Arrow Stage (swipe area) -->
+      <section class="stage-wrap" id="swipeStage" aria-label="화살표 입력 영역">
+        <div class="stage-bg-pattern" aria-hidden="true"></div>
+        <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- Prompt badge (rule cue) -->
+        <div class="rule-badge is-blue" id="ruleBadge">
+          <span class="rule-badge-symbol" id="ruleBadgeSymbol">=</span>
+          <span class="rule-badge-text" id="ruleBadgeText">그대로!</span>
+        </div>
+
+        <!-- Active Arrow Card -->
+        <div class="arrow-card is-blue" id="arrowCard">
+          <div class="arrow-card-ring" aria-hidden="true"></div>
+          <div class="arrow-rotator" id="arrowRotator">
+            <svg class="main-arrow-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <path class="arrow-body" d="M60 12 L104 58 H78 V106 H42 V58 H16 Z"
+                fill="currentColor" stroke="#151828" stroke-width="6.5" stroke-linejoin="round"/>
+              <path class="arrow-gloss" d="M60 25 L82 49 H68 V92 H52 V49 H38 Z"
+                fill="#FFFFFF" fill-opacity="0.16"/>
+            </svg>
+          </div>
+          <span class="sr-only" id="srPrompt">게임 준비</span>
+        </div>
+
+        <!-- Floating feedback text -->
+        <div class="feedback-pop" id="feedbackPop" aria-hidden="true"></div>
+
+        <!-- Fever / Streak tag -->
+        <div class="streak-banner" id="streakBanner" aria-hidden="true">FEVER ×2.0</div>
+
+        <!-- Intro 3-2-1 overlay -->
+        <div class="countdown-overlay" id="countdownOverlay" aria-live="assertive">
+          <div class="countdown-num" id="countdownNum">3</div>
+          <div class="countdown-sub" id="countdownSub">파랑=그대로 · 빨강=반대로 · 노랑=시계90°</div>
+        </div>
+
+        <!-- Subtle swipe hint -->
+        <div class="swipe-hint" id="swipeHint">밀어서 스와이프 또는 아래 버튼 클릭</div>
+      </section>
+
+      <!-- Touch / Click 4-Way D-Pad -->
+      <section class="dpad-section" aria-label="방향 입력 버튼">
+        <div class="dpad-grid">
+          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="위">
+            <span class="dpad-arrow" aria-hidden="true">▲</span>
+            <span class="dpad-key" aria-hidden="true">W</span>
+          </button>
+          <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="왼쪽">
+            <span class="dpad-arrow" aria-hidden="true">◀</span>
+            <span class="dpad-key" aria-hidden="true">A</span>
+          </button>
+          <div class="dpad-center" aria-hidden="true">
+            <span id="hudAccuracy">100%</span>
+            <small>정확도</small>
+          </div>
+          <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="오른쪽">
+            <span class="dpad-arrow" aria-hidden="true">▶</span>
+            <span class="dpad-key" aria-hidden="true">D</span>
+          </button>
+          <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="아래">
+            <span class="dpad-arrow" aria-hidden="true">▼</span>
+            <span class="dpad-key" aria-hidden="true">S</span>
+          </button>
+        </div>
+
+        <div class="play-bottom-row">
+          <button type="button" class="btn-ghost" id="restartMidBtn">처음부터</button>
+          <span class="live-react" id="liveReact">평균 반응 --ms</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ SCREEN: RESULT ============ -->
+    <main class="screen screen-result" id="screenResult" aria-label="결과 화면">
+      <section class="result-card">
+        <div class="result-head">
+          <div class="result-badges">
+            <span class="grade-pill" id="resGradePill">A</span>
+            <span class="new-record-pill is-hidden" id="newRecordPill">NEW BEST!</span>
+          </div>
+          <h2 class="result-tier" id="resTierTitle">반사신경 고인물</h2>
+          <p class="result-comment" id="resComment">좌뇌와 우뇌가 찰떡 호흡을 맞췄습니다.</p>
+        </div>
+
+        <div class="result-stats-row">
+          <div class="res-stat">
+            <span>최종 점수</span>
+            <strong id="resScore">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>최대 콤보</span>
+            <strong id="resMaxCombo">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>정확도</span>
+            <strong id="resAccuracy">0%</strong>
+          </div>
+          <div class="res-stat">
+            <span>평균 반응</span>
+            <strong id="resAvgMs">0ms</strong>
+          </div>
+        </div>
+
+        <!-- Brain Balance Bar -->
+        <div class="balance-box">
+          <div class="balance-labels">
+            <span class="bl-left">좌뇌(변환) <strong id="resLeftPct">50%</strong></span>
+            <span class="bl-title">두뇌 밸런스</span>
+            <span class="bl-right">우뇌(직관) <strong id="resRightPct">50%</strong></span>
+          </div>
+          <div class="balance-track">
+            <div class="balance-left-fill" id="balanceLeftFill"></div>
+            <div class="balance-right-fill" id="balanceRightFill"></div>
+          </div>
+          <div class="color-breakdown" id="colorBreakdown"></div>
+        </div>
+
+        <!-- 1080×1350 Scorecard Preview -->
+        <div class="preview-wrap">
+          <div class="preview-label">1080×1350 좌뇌·우뇌 성적표 미리보기</div>
+          <canvas id="scorecardCanvas" width="1080" height="1350" class="scorecard-canvas"></canvas>
+        </div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+          <button type="button" class="btn-primary" id="downloadPngBtn">
+            <span>성적표 PNG 저장 (1080×1350)</span>
+          </button>
+          <div class="result-actions-sub">
+            <button type="button" class="btn-secondary" id="copyResultBtn">기록 텍스트 복사</button>
+            <button type="button" class="btn-secondary btn-replay" id="replayBtn">다시 도전 ↻</button>
+          </div>
+        </div>
+
+        <p class="toast-msg" id="toastMsg" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="ranks.js"></script>
+  <script src="card.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

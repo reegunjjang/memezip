@@ -6,7 +6,7 @@ const SWITCH = { x: 530, y: 1040, w: 140, h: 180 };
 const TYPES = {
   home:   { name: '집모기',       speed: 150, sit: 1.00, size: 1.00, bite: 1.0, body: '#2b2522', pitch: 560 },
   forest: { name: '산모기',       speed: 185, sit: 0.90, size: 1.30, bite: 1.6, body: '#3a3f2a', pitch: 430 },
-  stripe: { name: '아디다스 모기', speed: 300, sit: 0.72, size: 1.05, bite: 1.3, body: '#111111', pitch: 700 }
+  stripe: { name: '삼선 줄무늬 모기', speed: 300, sit: 0.72, size: 1.05, bite: 1.3, body: '#111111', pitch: 700 }
 };
 const $ = id => document.getElementById(id);
 const cv = $('game'), ctx = cv.getContext('2d');
@@ -176,7 +176,7 @@ function slap(x, y) {
 }
 function nextNight() {
   G.nights++; G.night++; G.nightKills = 0; G.itch = Math.max(0, G.itch - 25); G.bugs = []; G.respawn = 1.3;
-  const news = G.night === 2 ? '산모기 출현: 크고 물면 더 가렵다' : G.night === 3 ? '아디다스 모기 출현: 엄청 빠름'
+  const news = G.night === 2 ? '산모기 출현: 크고 물면 더 가렵다' : G.night === 3 ? '삼선 줄무늬 모기 출현: 엄청 빠름'
     : G.night === 4 ? '이제 2마리가 동시에!' : '모기가 더 빨리 일어난다';
   banner(`${G.nights}일 밤 생존!`, news, 2.2);
   tone(523, 0.15, 'triangle', 0.25); setTimeout(() => tone(784, 0.3, 'triangle', 0.25), 150);

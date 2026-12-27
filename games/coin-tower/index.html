@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#181410">
+<title>100원 동전 탑 최대한 높게 쌓기</title>
+<meta property="og:url" content="https://memezip.me/games/coin-tower/">
+<meta name="description" content="좌우로 흔들리는 손에서 100원 동전을 떨어뜨려 무게중심이 무너지기 전에 최고 층수에 도전하세요! 기록증 PNG 저장 지원.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="100원 동전 탑 최대한 높게 쌓기">
+<meta property="og:description" content="무게중심이 치우쳐 와르르 무너지기 전! 당신의 100원 동전 탑 최고 층수는 몇 층?">
+<meta property="og:image" content="https://memezip.me/games/coin-tower/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="따뜻한 조명 아래 기우뚱하게 높이 쌓아 올린 은빛 100원 동전 탑과 떨어지는 동전">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="100원 동전 탑 최대한 높게 쌓기">
+<meta name="twitter:description" content="좌우로 흔들리는 손에서 100원 동전을 쌓아 최고 층수에 도전하세요!">
+<meta name="twitter:image" content="https://memezip.me/games/coin-tower/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c8d2dc' stroke='%236c7a89' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23eef3f8' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='800' fill='%232f3740'%3E100%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="coin-badge" aria-hidden="true">100</span>
+      <div class="brand-text">
+        <span class="brand-title">100원 동전 탑</span>
+        <span class="brand-sub">최대한 높게 쌓기</span>
+      </div>
+    </div>
+    <button id="muteBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="효과음 끄기">
+      <span id="muteIcon" aria-hidden="true">🔊</span>
+      <span id="muteLabel">소리</span>
+    </button>
+  </header>
+
+  <section class="hud" aria-label="기록 현황">
+    <div class="hud-item hud-main">
+      <span class="hud-label">현재 층수</span>
+      <strong id="hudFloors" class="hud-value">0층</strong>
+      <small id="hudAmount" class="hud-sub">0원</small>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">최고 기록</span>
+      <strong id="hudBest" class="hud-value">0층</strong>
+      <small id="hudBestAmt" class="hud-sub">0원</small>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">누적 총 금액</span>
+      <strong id="hudTotal" class="hud-value">0원</strong>
+      <small id="hudPlays" class="hud-sub">도전 0회</small>
+    </div>
+  </section>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="gameCanvas" width="480" height="760" aria-label="100원 동전 탑 쌓기 게임 화면"></canvas>
+
+      <div class="balance-wrap" id="balanceWrap" aria-live="polite">
+        <div class="balance-meta">
+          <span>무게중심</span>
+          <span id="balanceState" class="balance-state">안정</span>
+        </div>
+        <div class="balance-track" role="meter" aria-label="탑 무게중심 기울기" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" id="balanceMeter">
+          <div class="zone-danger left"></div>
+          <div class="zone-warn left"></div>
+          <div class="zone-safe"></div>
+          <div class="zone-warn right"></div>
+          <div class="zone-danger right"></div>
+          <div class="balance-center"></div>
+          <div class="balance-dot" id="balanceDot"></div>
+        </div>
+      </div>
+
+      <div class="overlay" id="titleOverlay">
+        <div class="panel title-panel">
+          <div class="pill">백원 균형 챌린지</div>
+          <h1>100원 동전 탑<br><span>최대한 높게 쌓기</span></h1>
+          <p class="desc">좌우로 흔들리는 손에서 100원 동전을 떨어뜨려<br>무게중심이 와르르 무너지기 전 최고 층수에 도전하세요.</p>
+          <div class="key-hints">
+            <span>모바일: 화면 터치</span>
+            <span>PC: 클릭 / <kbd>Space</kbd></span>
+          </div>
+          <div id="titleBestBox" class="title-best" hidden>
+            최고 <strong id="titleBestFloors">0층</strong> · 누적 <strong id="titleTotalAmt">0원</strong>
+          </div>
+          <button id="startBtn" class="btn btn-primary" type="button">쌓기 시작</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="resultOverlay" hidden>
+        <div class="panel result-panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <div class="badge-row">
+            <span id="newRecordBadge" class="pill pill-gold" hidden>★ 신기록 달성</span>
+            <span id="rankBadge" class="pill">저금통 입문자</span>
+          </div>
+          <h2 id="resultTitle" class="result-floors">0층</h2>
+          <p class="result-amount" id="resultAmount">탑 금액 0원</p>
+          <p class="result-reason" id="resultReason">무게중심이 무너졌습니다</p>
+
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span>최고 기록</span>
+              <strong id="resBest">0층</strong>
+            </div>
+            <div class="stat-cell">
+              <span>누적 총 금액</span>
+              <strong id="resTotal">0원</strong>
+            </div>
+            <div class="stat-cell">
+              <span>연속 칼각</span>
+              <strong id="resPerfect">0회</strong>
+            </div>
+            <div class="stat-cell">
+              <span>최대 기울기</span>
+              <strong id="resTilt">0%</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="retryBtn" class="btn btn-primary" type="button">다시 쌓기 <kbd>Space</kbd></button>
+            <button id="savePngBtn" class="btn btn-secondary" type="button">기록증 PNG 저장 ↓</button>
+          </div>
+          <p id="toastMsg" class="toast" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tip" id="footerTip">
+      화면 터치·클릭 또는 <kbd>Space</kbd>로 동전 떨어뜨리기 · 중앙에 맞추면 흔들림이 줄어듭니다
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -36,13 +36,21 @@ copy_game "/home/droidian/OpenBot/Shared/meme-games/tanghulu-craft" "$GAMES/tang
 
 # 원본 폴더 이름과 게임 id가 같은 단계별 게임
 for id in cvs-nightshift claw-arcade delivery-dash holiday-defense hanriver-defense \
-  pcbang-tycoon parking-master tteokbokki-cart last-train-run ticketing-war coin-karaoke; do
+  pcbang-tycoon parking-master tteokbokki-cart last-train-run ticketing-war coin-karaoke \
+  arcade-dance bakery-oven banchan-market bathhouse-master bingsu-tower bug-hunter \
+  cafe-rush camping-fire cat-cafe chicken-fryer exam-awake fishing-master \
+  flower-shop gukbap-master gym-pt hair-salon highway-toll jjajang-wok \
+  laundry-master mole-arcade moving-tetris night-taxi school-canteen ski-slope; do
   copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
 done
 
 # 짧은 미니게임은 원본 폴더 이름과 게임 id가 같습니다
 for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines battery-1pct mosquito-slap gimbap-slice cup-noodle-water call-bell-timing ac-war ddakji-flip \
-  color-eye-test bus-stop-bell egg-fry-timing crosswalk-sprint parcel-unbox lunch-pinball red-light-k watermelon-seed coin-flick salary-2048 bungeo-sort korean-speed-type; do
+  color-eye-test bus-stop-bell egg-fry-timing crosswalk-sprint parcel-unbox lunch-pinball red-light-k watermelon-seed coin-flick salary-2048 bungeo-sort korean-speed-type \
+  alkkagi-duel arcade-hoop balloon-dart bill-insert bottle-flip cafeteria-snake cake-divide chopstick-split choseong-quiz coin-spin coin-tower cup-stacking \
+  dart-bullseye domino-chain dumpling-flip exact-slider fridge-pack gonggi-master honk-timing hotteok-press idiom-blank jegi-kick jump-rope-double mart-exact-price \
+  memory-maze monday-breaker noodle-lift number-memory paper-plane reverse-arrow rhythm-bpm rps-lose sandcastle-guard screen-film soda-can-open speed-1to25 \
+  straight-line subway-balance sushi-stack three-min-sense tiptoe-snack toothpaste-squeeze tuho-arrow typo-cancel umbrella-wind watermelon-cut yasik-memory yogurt-lid; do
   copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
 done
 

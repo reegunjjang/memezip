@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아아 폭주: K-카페 출근길 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/cafe-rush/">
+<meta name="description" content="얼음 적게, 샷 추가, 디카페인. 출근길 좀비 직장인을 아아로 살려내는 10일 카페 알바 타이쿤. 무한 러시와 바리스타 생존 증명서까지.">
+<meta name="theme-color" content="#1e4fd6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="아아 폭주: K-카페 출근길 타이쿤">
+<meta property="og:description" content="커피 마시기 전엔 전부 좀비입니다. 진동벨을 울려 직장인을 살려내세요.">
+<meta property="og:image" content="https://memezip.me/games/cafe-rush/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="아아라고 적힌 얼음이 떠 있는 커피와, 커피를 마시고 제 색을 되찾은 직장인들">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아아 폭주: K-카페 출근길 타이쿤">
+<meta name="twitter:description" content="커피 마시기 전엔 전부 좀비입니다.">
+<meta name="twitter:image" content="https://memezip.me/games/cafe-rush/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="app">
+  <section id="title" class="screen" aria-label="첫 화면">
+    <div class="view" id="titleBg" aria-hidden="true"></div>
+    <div class="queue" id="titleQueue" aria-hidden="true"></div>
+    <div class="heroCup" id="titleCup" aria-hidden="true"></div>
+    <div class="intro">
+      <h1><small>K-카페 출근길</small><b>아아 폭주</b><small>타이쿤</small></h1>
+      <p id="titleLine"></p>
+      <button class="btn main" id="startBtn" type="button">출근하기</button>
+      <nav class="links" aria-label="메뉴">
+        <button class="btn" type="button" data-go="map">10일 근무표</button>
+        <button class="btn" type="button" id="endlessBtn">무한 러시</button>
+        <button class="btn" type="button" data-go="shop">장비 들이기</button>
+        <button class="btn" type="button" id="certBtn">생존 증명서</button>
+      </nav>
+    </div>
+    <button class="round mute" data-mute type="button" aria-label="소리 끄기"></button>
+  </section>
+
+  <section id="map" class="screen page" aria-label="근무표">
+    <header class="top"><button class="btn back" data-go="title" type="button">나가기</button><h2>10일 근무표</h2><span class="won" data-coins></span></header>
+    <div class="days" id="days"></div>
+    <button class="btn wide" id="mapEndless" type="button"></button>
+  </section>
+
+  <section id="shop" class="screen page" aria-label="장비">
+    <header class="top"><button class="btn back" data-go="title" type="button">나가기</button><h2>장비 들이기</h2><span class="won" data-coins></span></header>
+    <div class="goods" id="goods"></div>
+  </section>
+
+  <section id="play" class="screen" aria-label="영업 중">
+    <header class="hud">
+      <div class="clock"><b id="clock">07:30</b><span id="dayName"></span></div>
+      <div class="goal" id="goal"><div class="track"><i id="goalFill"></i></div><b id="sales">0원</b></div>
+      <div class="combo" id="combo" aria-live="off"></div>
+      <button class="round" data-mute type="button" aria-label="소리 끄기"></button>
+      <button class="round" id="pauseBtn" type="button" aria-label="잠깐 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    </header>
+    <div class="front"><div class="view" id="playBg" aria-hidden="true"></div><div class="rail" id="rail"></div><div class="wait" id="wait"></div></div>
+    <div class="bench"><div class="slots" id="slots"></div>
+      <div class="side">
+        <button class="gear boost" data-act="boost" type="button" aria-label="폭주 모드"><span class="juice"><i></i></span><b>폭주</b><kbd>Space</kbd></button>
+        <button class="gear trash" data-act="trash" type="button" aria-label="고른 컵 버리기"><span class="pic"></span><b>버리기</b><kbd>B</kbd></button>
+      </div>
+    </div>
+    <div class="desk" id="desk"></div>
+    <p class="tip" id="tip" role="status"></p>
+    <div class="fly" id="fly" aria-hidden="true"></div>
+  </section>
+
+  <section id="over" class="screen page" aria-label="영업 결과"><div id="overBody"></div></section>
+</main>
+<dialog id="sheet"></dialog>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/card.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

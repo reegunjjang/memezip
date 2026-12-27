@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>인간 자: 100% 직선 긋기 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/straight-line/">
+  <meta name="description" content="자 없이 한 번의 터치·드래그로 수평·수직·대각선 완벽 직선에 도전하세요! 0.0~100.0% 정밀 손떨림 채점과 1080×1350 인간 자 인증서 발급.">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="인간 자: 100% 직선 긋기 챌린지">
+  <meta property="og:description" content="내 손은 인간 레이저일까, 라면 면발일까? 자 없이 수평·수직·대각선을 긋고 인간 자 인증서를 받아가세요.">
+  <meta property="og:image" content="https://memezip.me/games/straight-line/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="인간 자: 100% 직선 긋기 챌린지">
+  <meta name="twitter:description" content="자 없이 한 번에 긋는 초정밀 손떨림 테스트! 0.0~100.0% 채점 & 인증서 저장.">
+  <meta name="twitter:image" content="https://memezip.me/games/straight-line/og.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="cert.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="hud" aria-label="게임 정보">
+      <div class="brand">
+        <span class="badge">손떨림 정밀 검정</span>
+        <h1>인간 자: 직선 긋기</h1>
+      </div>
+      <div class="hud-actions">
+        <div class="best-pill" title="내 최고 정확도">
+          <span class="best-label">최고</span>
+          <strong id="best-score">--.-%</strong>
+          <span id="best-grade" class="best-grade hidden">-</span>
+        </div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="round-bar" aria-label="라운드 선택">
+      <div class="round-pills">
+        <button class="round-pill active" data-round="0" type="button">
+          <span class="r-idx">1</span>
+          <span class="r-name">수평</span>
+          <span class="r-score" id="pill-score-0">—</span>
+        </button>
+        <button class="round-pill" data-round="1" type="button">
+          <span class="r-idx">2</span>
+          <span class="r-name">수직</span>
+          <span class="r-score" id="pill-score-1">—</span>
+        </button>
+        <button class="round-pill" data-round="2" type="button">
+          <span class="r-idx">3</span>
+          <span class="r-name">대각선</span>
+          <span class="r-score" id="pill-score-2">—</span>
+        </button>
+      </div>
+      <div class="live-chip" id="live-chip" aria-live="polite">
+        <span class="live-dot" id="live-dot"></span>
+        <span id="live-label">A → B 드래그</span>
+        <strong id="live-percent" class="hidden">100.0%</strong>
+      </div>
+    </nav>
+
+    <main class="stage-wrap">
+      <canvas id="board" aria-label="자 없이 시작점 A에서 끝점 B까지 직선을 긋는 캔버스"></canvas>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <section id="round-card" class="overlay-card hidden" aria-live="polite" aria-label="라운드 채점 결과">
+        <div class="card-top">
+          <span id="round-badge" class="grade-badge">S · 강철 손목</span>
+          <span id="round-new-best" class="new-best hidden">NEW BEST!</span>
+        </div>
+        <div class="card-score-row">
+          <div id="round-score" class="card-score">94.2%</div>
+          <div class="card-meta">
+            <span>최대 오차 <strong id="meta-max">±3.2px</strong></span>
+            <span>평균 편차 <strong id="meta-rms">1.4px</strong></span>
+            <span>시간 <strong id="meta-time">1.1초</strong></span>
+          </div>
+        </div>
+        <p id="round-comment" class="card-comment">자 없이 이 정도면 손목에 수평계가 숨어 있습니다.</p>
+        <div class="card-actions">
+          <button id="retry-round-btn" class="btn btn-secondary" type="button">다시 긋기</button>
+          <button id="next-round-btn" class="btn btn-primary" type="button">다음 라운드 →</button>
+        </div>
+      </section>
+
+      <section id="summary-modal" class="summary-modal hidden" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+        <div class="summary-sheet">
+          <div class="summary-stamp">검정 완료</div>
+          <div class="summary-header">
+            <span class="summary-eyebrow">종합 손떨림 검정 결과</span>
+            <h2 id="summary-title" class="summary-title">인간 자 인증서</h2>
+          </div>
+
+          <div class="summary-score-box">
+            <div class="summary-grade-row">
+              <span id="sum-grade-badge" class="grade-badge lg">S · 강철 손목</span>
+              <span id="sum-new-best" class="new-best hidden">최고 기록 경신!</span>
+            </div>
+            <div id="sum-avg-score" class="summary-score">94.6%</div>
+            <p id="sum-comment" class="summary-comment">건축 도면 바로 맡겨도 될 손목입니다.</p>
+          </div>
+
+          <div class="summary-rounds" id="sum-rounds">
+            <div class="sum-round-item" id="sum-r-0">
+              <canvas class="mini-canvas" width="160" height="100" aria-label="수평 선 미리보기"></canvas>
+              <span class="sr-label">1. 수평</span>
+              <strong class="sr-score">--.-%</strong>
+            </div>
+            <div class="sum-round-item" id="sum-r-1">
+              <canvas class="mini-canvas" width="160" height="100" aria-label="수직 선 미리보기"></canvas>
+              <span class="sr-label">2. 수직</span>
+              <strong class="sr-score">--.-%</strong>
+            </div>
+            <div class="sum-round-item" id="sum-r-2">
+              <canvas class="mini-canvas" width="160" height="100" aria-label="대각선 선 미리보기"></canvas>
+              <span class="sr-label">3. 대각선</span>
+              <strong class="sr-score">--.-%</strong>
+            </div>
+          </div>
+
+          <div class="summary-stats">
+            <div><span>최대 오차</span><strong id="sum-max-dev">±0.0px</strong></div>
+            <div><span>평균 편차</span><strong id="sum-rms-dev">0.0px</strong></div>
+            <div><span>총 소요</span><strong id="sum-total-time">0.0초</strong></div>
+          </div>
+
+          <div class="summary-actions">
+            <button id="save-cert-btn" class="btn btn-cert" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              인증서 PNG 저장 (1080×1350)
+            </button>
+            <div class="summary-sub-actions">
+              <button id="copy-result-btn" class="btn btn-secondary" type="button">결과 복사</button>
+              <button id="restart-all-btn" class="btn btn-primary" type="button">처음부터 재도전</button>
+            </div>
+          </div>
+          <button id="close-summary-btn" class="summary-close" type="button" aria-label="닫고 선 다시 보기">선 다시 보기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="legend" aria-label="오차 색상 안내">
+        <span class="leg-item"><i class="sw good"></i>칼직선</span>
+        <span class="leg-item"><i class="sw mid"></i>미세 떨림</span>
+        <span class="leg-item"><i class="sw bad"></i>손떨림 경보</span>
+      </div>
+      <div class="foot-actions">
+        <button id="quick-cert-btn" class="link-btn hidden" type="button">인증서 보기</button>
+        <button id="reset-board-btn" class="link-btn" type="button">초기화</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

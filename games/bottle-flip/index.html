@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff4e3" />
+  <title>물병 세우기 플립 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/bottle-flip/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="스와이프 세기와 각도를 조절해 반쯤 찬 생수병을 책상·선반·냉장고 위에 똑바로 세워보세요! 거꾸로 착지 보너스와 1080×1350 장인 기록증 저장 지원." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="물병 세우기 플립 챌린지" />
+  <meta property="og:description" content="반쯤 찬 생수병으로 책상·선반·냉장고 연승 정복! 거꾸로 착지 보너스 & 보틀플립 장인 기록증 저장." />
+  <meta property="og:image" content="https://memezip.me/games/bottle-flip/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="물병 세우기 플립 챌린지 게임 화면" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="물병 세우기 플립 챌린지" />
+  <meta name="twitter:description" content="스와이프 한 번으로 책상·선반·냉장고 위에 물병을 세우는 2D 물리 연승 게임!" />
+  <meta name="twitter:image" content="https://memezip.me/games/bottle-flip/og.png">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="gameCanvas" aria-label="물병 세우기 플립 챌린지 게임 캔버스"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="pill pill-streak" title="현재 연속 착지">
+          <span class="pill-label">연승</span>
+          <strong id="hudStreak" class="pill-val">0</strong>
+        </div>
+        <div class="pill pill-best" title="최고 연속 착지">
+          <span class="pill-label">최고</span>
+          <strong id="hudBest" class="pill-val">0</strong>
+        </div>
+        <div class="pill pill-score" title="점수">
+          <span class="pill-label">점수</span>
+          <strong id="hudScore" class="pill-val">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="hudCapPill" class="pill pill-cap hidden" title="거꾸로 착지 횟수">
+          <span class="pill-label">거꾸로</span>
+          <strong id="hudCaps" class="pill-val">0</strong>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="소리 켜기/끄기">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Surface Stage Badge -->
+    <div id="stageBadge" class="stage-badge hidden" aria-live="polite">
+      <span id="stageName">원목 책상</span>
+    </div>
+
+    <!-- Subtle Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Start Overlay -->
+    <section id="startOverlay" class="overlay" aria-label="게임 시작">
+      <div class="card start-card">
+        <div class="badge-row">
+          <span class="mini-badge">2D 물리 연승</span>
+          <span class="mini-badge accent">거꾸로 착지 보너스</span>
+        </div>
+        <h1 class="title">물병 세우기<br /><span>플립 챌린지</span></h1>
+        <p class="subtitle">
+          반쯤 찬 생수병을 <strong>위로 스와이프(드래그)</strong>해<br />
+          책상·선반·냉장고 위에 똑바로 세워보세요!
+        </p>
+
+        <div class="tip-grid">
+          <div class="tip-item">
+            <span class="tip-emoji">↗</span>
+            <span>세기·각도 조절</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-emoji">↻</span>
+            <span>1.5회전 거꾸로 ×3</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-emoji">★</span>
+            <span>장인 기록증 PNG</span>
+          </div>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary" type="button">플립 시작하기</button>
+        <p id="startBestLine" class="best-line">최고 연승 기록: 0연승</p>
+      </div>
+    </section>
+
+    <!-- Game Over / Result Overlay -->
+    <section id="resultOverlay" class="overlay hidden" aria-label="게임 결과">
+      <div class="card result-card">
+        <div class="result-top">
+          <span id="resultNewBest" class="new-best-pill hidden">NEW BEST!</span>
+          <span id="resultTitleTag" class="rank-pill">생수병 입문자</span>
+        </div>
+
+        <h2 class="result-heading">이번 기록</h2>
+
+        <div class="result-hero">
+          <span id="resultStreak" class="result-streak">0</span>
+          <span class="result-unit">연승</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">최고 연승</span>
+            <strong id="resultBestStreak" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">최종 점수</span>
+            <strong id="resultScore" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">거꾸로 착지</span>
+            <strong id="resultCaps" class="stat-val">0회</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">최고 단수</span>
+            <strong id="resultSurface" class="stat-val">책상</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="retryBtn" class="btn btn-primary" type="button">다시 도전</button>
+          <button id="saveCardBtn" class="btn btn-secondary" type="button">기록증 PNG 저장</button>
+        </div>
+        <p class="card-hint">1080×1350 '보틀플립 장인 기록증' 이미지로 저장됩니다</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

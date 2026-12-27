@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>가위바위보 청개구리 | 일부러 지기 60초 두뇌 혼란 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/rps-lose/">
+  <meta name="description" content="상대 손과 규칙('이겨라'·'져라'·'비겨라')을 보고 0.8초 안에 누르는 두뇌 혼란 콤보 게임! 60초 도전 후 가위바위보 뇌지컬 성적표 PNG를 저장해 보세요.">
+  <meta name="theme-color" content="#F4FAF1">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="memezip.me">
+  <meta property="og:title" content="가위바위보 청개구리 (일부러 지기 60초)">
+  <meta property="og:description" content="이겨라·져라·비겨라! 0.8초 안에 손가락을 속이는 두뇌 혼란 콤보 게임 & 뇌지컬 성적표 PNG 발급.">
+  <meta property="og:image" content="https://memezip.me/games/rps-lose/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="가위바위보 청개구리 (일부러 지기 60초)">
+  <meta name="twitter:description" content="져라 보고 이겨 버린 사람 손! 1080×1350 가위바위보 뇌지컬 성적표 PNG 저장 가능.">
+  <meta name="twitter:image" content="https://memezip.me/games/rps-lose/og.png">
+
+  <!-- Inline SVG favicon (zero external requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323B26D' stroke='%2316241B' stroke-width='4'/%3E%3Ccircle cx='22' cy='21' r='9' fill='%23FFFFFF' stroke='%2316241B' stroke-width='3'/%3E%3Ccircle cx='42' cy='21' r='9' fill='%23FFFFFF' stroke='%2316241B' stroke-width='3'/%3E%3Ccircle cx='23' cy='21' r='4' fill='%2316241B'/%3E%3Ccircle cx='41' cy='21' r='4' fill='%2316241B'/%3E%3Cpath d='M17 39c6 10 24 10 30 0' fill='none' stroke='%2316241B' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='37' r='3.5' fill='%23FF7A85'/%3E%3Ccircle cx='46' cy='37' r='3.5' fill='%23FF7A85'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <button type="button" class="brand-chip" id="brandHomeBtn" aria-label="처음 화면으로">
+        <span class="brand-frog-dot" aria-hidden="true">🐸</span>
+        <span class="brand-text">가위바위보 청개구리</span>
+      </button>
+      <div class="topbar-actions">
+        <span class="best-pill" id="topBestPill" aria-label="최고 기록">BEST 0</span>
+        <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="효과음 끄기" title="효과음 토글 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+            <path d="m22 9-6 6"></path>
+            <path d="m16 9 6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- ==================== INTRO SCREEN ==================== -->
+      <section class="screen screen-intro is-active" id="introScreen" aria-label="게임 시작 화면">
+        <div class="hero-card">
+          <div class="hero-badge-row">
+            <span class="mini-tag tag-green">60초 두뇌 혼란</span>
+            <span class="mini-tag tag-red">실전 0.8초 제한</span>
+          </div>
+
+          <div class="hero-mascot-wrap" aria-hidden="true">
+            <svg class="frog-svg hero-frog" viewBox="0 0 160 116" role="img" aria-label="청개구리 심판">
+              <!-- Headband tails -->
+              <path d="M126 42 L152 34 L145 48 L156 56 L124 52 Z" fill="#FF3B4E" stroke="#16241B" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Ears/Eyes domes -->
+              <circle cx="48" cy="34" r="24" fill="#32C87A" stroke="#16241B" stroke-width="5"/>
+              <circle cx="112" cy="34" r="24" fill="#32C87A" stroke="#16241B" stroke-width="5"/>
+              <!-- Body/Face -->
+              <ellipse cx="80" cy="70" rx="60" ry="40" fill="#32C87A" stroke="#16241B" stroke-width="5"/>
+              <!-- Belly highlight -->
+              <ellipse cx="80" cy="86" rx="34" ry="18" fill="#B8F2C6"/>
+              <!-- Headband -->
+              <path d="M23 52 Q80 42 137 52 L134 62 Q80 53 26 62 Z" fill="#FF3B4E" stroke="#16241B" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="64" y="45" width="32" height="14" rx="5" fill="#FFFDF5" stroke="#16241B" stroke-width="3"/>
+              <text x="80" y="55.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#16241B" font-family="sans-serif">청개</text>
+              <!-- Eyes -->
+              <circle cx="48" cy="33" r="14" fill="#FFFFFF" stroke="#16241B" stroke-width="4"/>
+              <circle cx="112" cy="33" r="14" fill="#FFFFFF" stroke="#16241B" stroke-width="4"/>
+              <circle cx="51" cy="34" r="6.5" fill="#16241B"/>
+              <circle cx="109" cy="34" r="6.5" fill="#16241B"/>
+              <circle cx="53.5" cy="31" r="2.4" fill="#FFFFFF"/>
+              <circle cx="111.5" cy="31" r="2.4" fill="#FFFFFF"/>
+              <!-- Cheeks -->
+              <ellipse cx="38" cy="74" rx="9" ry="5.5" fill="#FF8C94" opacity="0.85"/>
+              <ellipse cx="122" cy="74" rx="9" ry="5.5" fill="#FF8C94" opacity="0.85"/>
+              <!-- Mischievous smirk -->
+              <path d="M56 79 Q80 96 105 74" fill="none" stroke="#16241B" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="105" cy="74" r="2.5" fill="#16241B"/>
+            </svg>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-sub">일부러 지기 60초</span>
+            <span class="title-main">가위바위보<br>청개구리</span>
+          </h1>
+          <p class="hero-desc">
+            상대 손과 <strong>규칙 카드</strong>만 보고 <strong>0.8초 안에</strong> 누르세요!<br>
+            ‘져라’에 무심코 이겨 버리면 뇌정지 시작.
+          </p>
+
+          <!-- 3-Rule visual cheat sheet -->
+          <div class="rule-cards-grid" aria-label="게임 규칙 요약">
+            <div class="rule-card rule-win">
+              <div class="rule-card-icon">▲</div>
+              <div class="rule-card-label">이겨라</div>
+              <div class="rule-card-desc">상대를 이기는 손</div>
+            </div>
+            <div class="rule-card rule-lose">
+              <div class="rule-card-icon">▼</div>
+              <div class="rule-card-label">져라</div>
+              <div class="rule-card-desc">상대한테 지는 손</div>
+            </div>
+            <div class="rule-card rule-draw">
+              <div class="rule-card-icon">＝</div>
+              <div class="rule-card-label">비겨라</div>
+              <div class="rule-card-desc">똑같은 손 내기</div>
+            </div>
+          </div>
+
+          <button type="button" class="cta-btn cta-start" id="startBtn">
+            <span>60초 도전 시작</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="intro-meta-row">
+            <span class="intro-stat" id="introBestInfo">아직 기록 없음 · 첫 성적표를 받아보세요!</span>
+          </div>
+          <p class="control-hint desktop-only">키보드: <b>A / ←</b> 가위 · <b>S / ↓</b> 바위 · <b>D / →</b> 보 · <b>M</b> 소리</p>
+          <p class="control-hint mobile-only">하단 큰 버튼을 엄지로 톡! 터치하면 즉시 판정됩니다.</p>
+        </div>
+      </section>
+
+      <!-- ==================== PLAY SCREEN ==================== -->
+      <section class="screen screen-play" id="playScreen" aria-label="게임 플레이 화면" aria-live="polite">
+        <!-- HUD Bar -->
+        <div class="hud-bar">
+          <div class="hud-box hud-timer" id="timerBox">
+            <span class="hud-label">남은 시간</span>
+            <span class="hud-value" id="hudTime">60.0</span>
+          </div>
+          <div class="hud-box hud-score">
+            <span class="hud-label">점수</span>
+            <span class="hud-value" id="hudScore">0</span>
+          </div>
+          <div class="hud-box hud-combo" id="comboBox">
+            <span class="hud-label">콤보</span>
+            <span class="hud-value" id="hudCombo">0</span>
+          </div>
+        </div>
+
+        <!-- Global 60s thin progress bar -->
+        <div class="global-progress" aria-hidden="true">
+          <div class="global-progress-fill" id="globalProgressFill"></div>
+        </div>
+
+        <!-- Fever / Status strip -->
+        <div class="status-strip">
+          <span class="status-chip" id="phaseChip">워밍업 1/2</span>
+          <span class="status-chip chip-fever" id="feverChip" hidden>🔥 FEVER ×2</span>
+          <span class="status-chip chip-limit" id="limitChip">제한 0.80초</span>
+        </div>
+
+        <!-- Main Arena Card -->
+        <div class="arena-card" id="arenaCard" data-rule="lose">
+          <!-- Particle layer -->
+          <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+          <!-- Rule flip flash badge -->
+          <div class="twist-badge" id="twistBadge" hidden>반전!</div>
+
+          <!-- Rule Header Banner -->
+          <div class="rule-banner" id="ruleBanner">
+            <span class="rule-symbol" id="ruleSymbol" aria-hidden="true">▼</span>
+            <span class="rule-text" id="ruleText">져라!</span>
+          </div>
+
+          <!-- Frog Mini Judge + Opponent Hand -->
+          <div class="arena-center">
+            <div class="judge-mini-wrap" id="judgeWrap" aria-hidden="true">
+              <svg class="frog-svg judge-frog" id="judgeFrog" viewBox="0 0 120 90">
+                <circle cx="34" cy="26" r="18" fill="#32C87A" stroke="#16241B" stroke-width="4.5"/>
+                <circle cx="86" cy="26" r="18" fill="#32C87A" stroke="#16241B" stroke-width="4.5"/>
+                <ellipse cx="60" cy="54" rx="46" ry="30" fill="#32C87A" stroke="#16241B" stroke-width="4.5"/>
+                <path d="M16 40 Q60 32 104 40 L102 48 Q60 40 18 48 Z" fill="#FF3B4E" stroke="#16241B" stroke-width="3.5"/>
+                <!-- Eyes (expressions toggled via class) -->
+                <circle cx="34" cy="26" r="10.5" fill="#FFFFFF" stroke="#16241B" stroke-width="3.5"/>
+                <circle cx="86" cy="26" r="10.5" fill="#FFFFFF" stroke="#16241B" stroke-width="3.5"/>
+                <g class="frog-eyes-normal">
+                  <circle cx="36" cy="27" r="4.8" fill="#16241B"/>
+                  <circle cx="84" cy="27" r="4.8" fill="#16241B"/>
+                </g>
+                <g class="frog-eyes-happy">
+                  <path d="M28 28 Q34 21 40 28" fill="none" stroke="#16241B" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M80 28 Q86 21 92 28" fill="none" stroke="#16241B" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <g class="frog-eyes-shock">
+                  <circle cx="34" cy="26" r="3.2" fill="#FF3B4E"/>
+                  <circle cx="86" cy="26" r="3.2" fill="#FF3B4E"/>
+                  <path d="M26 19 L42 22 M94 19 L78 22" stroke="#16241B" stroke-width="2.8" stroke-linecap="round"/>
+                </g>
+                <!-- Sunglasses for Fever -->
+                <g class="frog-shades">
+                  <rect x="19" y="18" width="32" height="17" rx="5" fill="#16241B"/>
+                  <rect x="69" y="18" width="32" height="17" rx="5" fill="#16241B"/>
+                  <path d="M51 24 L69 24" stroke="#16241B" stroke-width="4.5"/>
+                  <path d="M24 22 L33 22 M74 22 L83 22" stroke="#FFD43B" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- Cheeks -->
+                <ellipse cx="29" cy="58" rx="7" ry="4" fill="#FF8C94" opacity="0.8"/>
+                <ellipse cx="91" cy="58" rx="7" ry="4" fill="#FF8C94" opacity="0.8"/>
+                <!-- Mouth -->
+                <path class="frog-mouth-smirk" d="M41 62 Q60 75 79 58" fill="none" stroke="#16241B" stroke-width="4" stroke-linecap="round"/>
+                <ellipse class="frog-mouth-shock" cx="60" cy="64" rx="9" ry="7" fill="#16241B"/>
+              </svg>
+            </div>
+
+            <div class="opponent-bubble" id="opponentBubble">
+              <div class="opponent-hand-slot" id="opponentHandSlot" aria-label="상대가 낸 손"></div>
+              <div class="opponent-hand-label" id="opponentHandLabel">바위</div>
+            </div>
+          </div>
+
+          <!-- Feedback floating line -->
+          <div class="feedback-line" id="feedbackLine" aria-live="assertive">&nbsp;</div>
+
+          <!-- Round 0.8s reaction bar -->
+          <div class="round-timer-wrap">
+            <div class="round-timer-track">
+              <div class="round-timer-fill" id="roundTimerFill"></div>
+            </div>
+            <div class="round-timer-meta">
+              <span id="roundPromptHint">상대에게 지는 손을 누르세요</span>
+              <span class="round-timer-ms" id="roundTimerText">0.80s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Big Touch / Click Hand Buttons -->
+        <div class="controls-grid" id="controlsGrid" role="group" aria-label="내 손 선택">
+          <button type="button" class="hand-btn" data-hand="scissors" id="btnScissors" aria-label="가위">
+            <span class="keycap">A / ←</span>
+            <span class="hand-btn-svg" data-svg-hand="scissors" aria-hidden="true"></span>
+            <span class="hand-btn-label">가위</span>
+          </button>
+          <button type="button" class="hand-btn" data-hand="rock" id="btnRock" aria-label="바위">
+            <span class="keycap">S / ↓</span>
+            <span class="hand-btn-svg" data-svg-hand="rock" aria-hidden="true"></span>
+            <span class="hand-btn-label">바위</span>
+          </button>
+          <button type="button" class="hand-btn" data-hand="paper" id="btnPaper" aria-label="보">
+            <span class="keycap">D / →</span>
+            <span class="hand-btn-svg" data-svg-hand="paper" aria-hidden="true"></span>
+            <span class="hand-btn-label">보</span>
+          </button>
+        </div>
+
+        <!-- Subtle footer bar during play -->
+        <div class="play-footer">
+          <span class="mini-counter" id="miniCounter">정답 0 · 오답 0 · 시간초과 0</span>
+          <button type="button" class="ghost-link-btn" id="abortBtn">중단</button>
+        </div>
+      </section>
+
+      <!-- ==================== RESULT SCREEN ==================== -->
+      <section class="screen screen-result" id="resultScreen" aria-label="결과 화면">
+        <div class="result-card">
+          <div class="result-header">
+            <span class="new-record-badge" id="newRecordBadge" hidden>NEW BEST!</span>
+            <span class="result-kicker">가위바위보 뇌지컬 성적표</span>
+          </div>
+
+          <div class="result-grade-row">
+            <div class="grade-stamp" id="resultGradeStamp">A</div>
+            <div class="grade-info">
+              <div class="grade-title" id="resultGradeTitle">청개구리 우등생</div>
+              <div class="grade-archetype" id="resultArchetype">역발상 스나이퍼</div>
+              <p class="grade-comment" id="resultComment">손가락이 뇌보다 조금 빠르네요.</p>
+            </div>
+          </div>
+
+          <div class="result-score-box">
+            <span class="result-score-label">최종 점수</span>
+            <span class="result-score-num" id="resultScore">0</span>
+            <span class="result-best-compare" id="resultBestCompare">최고 기록 0점</span>
+          </div>
+
+          <div class="result-kpi-grid">
+            <div class="kpi-cell">
+              <span class="kpi-label">최고 콤보</span>
+              <span class="kpi-val" id="resMaxCombo">0</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">정확도</span>
+              <span class="kpi-val" id="resAccuracy">0%</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">평균 반응</span>
+              <span class="kpi-val" id="resAvgMs">-</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">최단 반응</span>
+              <span class="kpi-val" id="resFastestMs">-</span>
+            </div>
+          </div>
+
+          <!-- Per-rule breakdown -->
+          <div class="breakdown-box">
+            <div class="breakdown-title">규칙별 뇌지컬 분석</div>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </div>
+
+          <!-- Inline Scorecard Preview Image -->
+          <div class="card-preview-wrap">
+            <img id="scorecardPreviewImg" class="scorecard-preview-img" alt="가위바위보 뇌지컬 성적표 PNG 미리보기" width="1080" height="1350">
+          </div>
+
+          <!-- Actions -->
+          <div class="result-actions">
+            <button type="button" class="cta-btn cta-download" id="downloadCardBtn">
+              성적표 PNG 저장 (1080×1350)
+            </button>
+            <div class="result-actions-sub">
+              <button type="button" class="sec-btn" id="copyResultBtn">기록 복사</button>
+              <button type="button" class="sec-btn sec-primary" id="retryBtn">다시 도전 ↻</button>
+            </div>
+          </div>
+          <p class="copy-toast" id="actionToast" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Offscreen canvas for PNG rendering -->
+  <canvas id="scorecardCanvas" width="1080" height="1350" hidden></canvas>
+
+  <script src="audio.js"></script>
+  <script src="ranks.js"></script>
+  <script src="card.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

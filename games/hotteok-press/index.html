@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1512">
+  <title>호떡 뒤집개 누르기 달인</title>
+<meta property="og:url" content="https://memezip.me/games/hotteok-press/">
+  <meta name="description" content="철판 위 호떡 반죽을 꾸욱 눌러 납작하고 황금빛으로! 너무 세면 꿀이 터지고, 너무 약하면 설익는 원버튼 압력·타이밍 연승 챌린지.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="호떡 뒤집개 누르기 달인">
+  <meta property="og:description" content="씨앗·꿀·치즈 호떡을 터뜨리지 않고 몇 연승까지? 지금 철판 앞에서 손맛을 증명하고 겨울 호떡 장인 인증서를 받아보세요!">
+  <meta property="og:image" content="https://memezip.me/games/hotteok-press/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="호떡 뒤집개 누르기 달인">
+  <meta name="twitter:description" content="꾸욱 눌러 황금빛으로! 터지면 끝나는 겨울 포장마차 원버튼 연승 챌린지">
+  <meta name="twitter:image" content="https://memezip.me/games/hotteok-press/og.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%23251d1a'/%3E%3Cellipse cx='32' cy='35' rx='21' ry='17' fill='%23d9862b'/%3E%3Cellipse cx='32' cy='33' rx='17' ry='13' fill='%23f2b650'/%3E%3Cellipse cx='30' cy='30' rx='10' ry='6' fill='%23ffd98a' opacity='0.7'/%3E%3Crect x='27' y='6' width='10' height='14' rx='3' fill='%23c4ccd4'/%3E%3Crect x='18' y='17' width='28' height='5' rx='2.5' fill='%23dce3e9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="gameCanvas" aria-label="호떡 뒤집개 누르기 달인 게임 화면"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud" id="hud">
+      <div class="hud-left">
+        <div class="streak-box" aria-live="polite">
+          <span class="streak-label">연승</span>
+          <strong class="streak-value" id="streakValue">0</strong>
+        </div>
+        <div class="type-pill" id="typePill" data-type="honey">
+          <span class="type-dot" id="typeDot"></span>
+          <span id="typeName">꿀 호떡</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="best-pill" title="최고 기록">
+          <span class="best-label">최고</span>
+          <strong id="hudBest">0</strong>
+        </div>
+        <button type="button" id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" aria-pressed="false" title="음소거 토글">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Play Bottom Hint -->
+    <div class="play-footer hidden" id="playFooter">
+      <div class="gauge-wrap" aria-label="압력 게이지">
+        <div class="gauge-labels">
+          <span class="g-low">설익음</span>
+          <span class="g-mid">황금 타이밍</span>
+          <span class="g-high">꿀 폭발!</span>
+        </div>
+        <div class="gauge-track" id="gaugeTrack">
+          <div class="gauge-sweet" id="gaugeSweet"></div>
+          <div class="gauge-perfect" id="gaugePerfect"></div>
+          <div class="gauge-danger" id="gaugeDanger"></div>
+          <div class="gauge-fill" id="gaugeFill"></div>
+          <div class="gauge-needle" id="gaugeNeedle"></div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="press-btn" id="pressBtn">
+          <span class="press-btn-main" id="pressBtnText">꾹 눌러서 굽기</span>
+          <span class="press-btn-sub" id="pressBtnSub">길게 누르기 / 스페이스바</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <section class="overlay title-overlay" id="titleOverlay" aria-label="게임 시작 화면">
+      <div class="title-card">
+        <div class="stall-badge">겨울밤 포장마차 챌린지</div>
+        <h1 class="game-title">
+          호떡 뒤집개<br>
+          <span>누르기 달인</span>
+        </h1>
+        <p class="game-desc">
+          반죽을 꾸욱 눌러 납작·황금빛으로!<br>
+          <strong>너무 세면 터지고</strong>, <strong>약하면 설익어요</strong>
+        </p>
+
+        <div class="type-legend" aria-label="등장 호떡 종류">
+          <span class="legend-chip chip-honey">꿀 · 기본</span>
+          <span class="legend-chip chip-seed">씨앗 · 묵직</span>
+          <span class="legend-chip chip-cheese">치즈 · 민감</span>
+        </div>
+
+        <div class="title-best" id="titleBestBox">
+          <span class="tb-caption">내 최고 기록</span>
+          <div class="tb-row">
+            <strong id="titleBestStreak">0연승</strong>
+            <span class="tb-sep">·</span>
+            <span class="tb-grade" id="titleBestGrade">철판 견습생</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="btn-primary" id="startBtn">굽기 시작</button>
+          <button type="button" class="btn-secondary hidden" id="titleCertBtn">장인 인증서 저장</button>
+        </div>
+
+        <p class="hint-line">모바일: 화면 길게 누르기 · PC: 마우스 / 스페이스바</p>
+      </div>
+    </section>
+
+    <!-- Result Overlay -->
+    <section class="overlay result-overlay hidden" id="resultOverlay" aria-label="결과 화면">
+      <div class="result-card">
+        <div class="new-record-ribbon hidden" id="newRecordRibbon">신기록 달성!</div>
+        <div class="fail-badge" id="failBadge">꿀 화산 폭발!</div>
+        <p class="fail-comment" id="failComment">조금만 더 빨리 손을 떼어보세요!</p>
+
+        <div class="result-hero">
+          <div class="result-streak-wrap">
+            <span class="result-streak-num" id="resultStreak">0</span>
+            <span class="result-streak-unit">연승</span>
+          </div>
+          <div class="result-grade-pill" id="resultGrade">철판 견습생</div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-item">
+            <span class="stat-k">최고 기록</span>
+            <strong class="stat-v" id="resultBest">0연승</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-k">완벽 성공</span>
+            <strong class="stat-v" id="resultPerfect">0회</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-k">점수</span>
+            <strong class="stat-v" id="resultScore">0점</strong>
+          </div>
+        </div>
+
+        <div class="baked-breakdown" id="bakedBreakdown">
+          <span class="bb-item bb-honey">꿀 <b id="bbHoney">0</b></span>
+          <span class="bb-item bb-seed">씨앗 <b id="bbSeed">0</b></span>
+          <span class="bb-item bb-cheese">치즈 <b id="bbCheese">0</b></span>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-primary" id="retryBtn">다시 굽기</button>
+          <button type="button" class="btn-gold" id="downloadCertBtn">인증서 PNG 저장</button>
+        </div>
+
+        <button type="button" class="btn-text" id="backTitleBtn">처음 화면으로</button>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

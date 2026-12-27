@@ -543,7 +543,7 @@
       state.lastCardUrl = card.generateCardDataUrl(state.lastSummary);
     }
     cardPreviewImg.src = state.lastCardUrl;
-    cardSaveMsg.textContent = '인스타 스토리·단톡방 자랑용 고화질 1080×1350 PNG';
+    cardSaveMsg.textContent = 'SNS 스토리·단톡방 자랑용 고화질 1080×1350 PNG';
     btnShareCard.hidden = !navigator.share;
     cardModal.hidden = false;
   }

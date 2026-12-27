@@ -8,7 +8,7 @@
 
   const TIERS = [
     { max: 174, code: "S+", title: "프로게이머 신계", color: "#00e5ff", desc: "손가락이 빛보다 빠릅니다. 상위 0.1% 괴물 반응속도!" },
-    { max: 209, code: "S", title: "F1 현역 드라이버", color: "#00e676", desc: "그리드 최선두감! 페르스타펜도 긴장할 클러치 스타트." },
+    { max: 209, code: "S", title: "F1 현역 드라이버", color: "#00e676", desc: "그리드 최선두감! 우승 후보도 긴장할 클러치 스타트." },
     { max: 244, code: "A", title: "PC방 랭커", color: "#4dd0e1", desc: "피지컬 살아있네! 웬만한 반응 싸움에선 지지 않습니다." },
     { max: 289, code: "B", title: "모범 택시 베테랑", color: "#ffd54f", desc: "안정적인 도심 주행 실력! 신호 바뀌자마자 부드럽게 출발." },
     { max: 359, code: "C", title: "신호등 1초 컷", color: "#ffb020", desc: "뒤차가 빵빵거리기 직전! 카페인 수혈이 조금 필요합니다." },

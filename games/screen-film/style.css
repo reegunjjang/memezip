@@ -1,0 +1,29 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#17202e;color:#f6f2e8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overscroll-behavior:none}
+body{display:flex;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{width:min(100%,520px);height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px}h1 em{color:#ffd54a;font-style:normal}
+#best{font-size:13px;opacity:.75}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;background:#2e3b52;color:#f6f2e8;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+button:active,button.on{filter:brightness(1.35)}
+button:disabled{opacity:.35;cursor:default}
+#mute{width:44px;height:44px;font-size:20px}
+#stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;border-radius:18px;touch-action:none;background:#8a6444}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(14,19,29,.93);border-radius:18px;text-align:center;overflow:auto}
+.overlay h2{font-size:30px;line-height:1.25}
+ol{text-align:left;padding-left:22px;line-height:1.9;font-size:16px}ol b{color:#ffd54a}
+.big{padding:14px 22px;font-size:18px;background:#ffd54a;color:#1c1c1c;touch-action:manipulation}
+.big.alt{background:#4fd1b5}
+.keys{font-size:12px;opacity:.6}
+#cert{max-width:100%;flex:1;min-height:0;object-fit:contain}
+#summary{font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#controls{display:grid;grid-template-columns:1fr 1.3fr 1.8fr 1fr;gap:8px}
+#controls button{height:58px;font-size:17px}
+#rotL,#rotR{font-size:28px!important}
+#drop{background:#ffd54a;color:#1c1c1c}
+@media (max-width:420px){.row{gap:8px;flex-wrap:nowrap}.row .big{padding:12px 14px;font-size:16px}#result{gap:10px;padding:10px}}

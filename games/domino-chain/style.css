@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f1a2e;color:#fff3d6;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px}
+.title{flex:1;display:flex;flex-direction:column;min-width:0}
+.title b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title span{font-size:12px;opacity:.65}
+.stats{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;opacity:.9}
+.stats b{font-size:15px;color:#ffd15c;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;color:#fff3d6;background:#243556;border:0;border-radius:12px;padding:12px 10px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4}
+button:focus-visible,canvas:focus-visible{outline:3px solid #7fe3ff;outline-offset:1px}
+button.primary{background:#ffd15c;color:#152238}
+#mute{width:44px;height:44px;padding:0;font-size:18px}
+#tip{font-size:13px;text-align:center;background:#1b2b49;border-radius:10px;padding:7px 8px;min-height:32px}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{display:block;border-radius:14px;touch-action:none;cursor:crosshair;background:#2f6b57}
+nav{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.keys{font-size:11px;opacity:.5;text-align:center}
+@media (pointer:coarse),(max-width:480px){.keys{display:none}}
+.hidden{display:none!important}
+#modal{position:fixed;inset:0;background:rgba(6,10,20,.82);display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+.panel{width:100%;max-width:400px;max-height:100%;overflow:auto;background:#1b2b49;border-radius:18px;padding:18px;text-align:center}
+.panel h1{font-size:22px;margin-bottom:10px}
+#mBody{font-size:14px;line-height:1.65;margin-bottom:12px}
+#mBody b{color:#ffd15c}
+#card{width:auto;max-width:100%;max-height:52vh;border-radius:8px;margin-bottom:12px}
+.actions{display:flex;flex-direction:column;gap:8px}

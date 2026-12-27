@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e39">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<title>고속도로 톨게이트 &amp; 휴게소 질주</title>
+<meta property="og:url" content="https://memezip.me/games/highway-toll/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/highway-toll/og.png">
+<meta name="description" content="톨게이트에서 결제 차로를 찾고 휴게소 커피로 졸음을 쫓자. 10개 구간을 달려 고향에 도착하는 귀성길 레이싱 게임.">
+<meta property="og:title" content="고속도로 톨게이트 &amp; 휴게소 질주">
+<meta property="og:description" content="끼어드는 차엔 빵빵! 커피 한 잔 챙겨서 고향까지 10구간 완주에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/highway-toll/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ff4627' d='M3 3h14v5h2v10H1V8h2z'/%3E%3Cpath fill='%23101e39' d='M5 5h10v4H5zM2 17h4v3H2zm12 0h4v3h-4z'/%3E%3Cpath fill='gold' d='M2 11h4v3H2zm12 0h4v3h-4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<canvas id="scene" aria-label="세 차로 고속도로 주행 화면"></canvas>
+<section id="home">
+<h1>고속도로 톨게이트 &amp; 휴게소 질주</h1>
+<div class="menu">
+<button id="go" class="primary"><svg viewBox="0 0 20 20"><path d="M4 2v16l13-8z"/></svg><b id="goText">캠페인 시작</b><span id="stageNo">01</span></button>
+<div class="row">
+<button id="select"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>단계 선택</button>
+<button id="endless"><svg viewBox="0 0 24 20"><path d="M12 10C4-5-3 17 6 15Q9 15 12 10C20-5 27 17 18 15Q15 15 12 10" stroke="currentColor" fill="none" stroke-width="3"/></svg>무한 주행</button>
+</div>
+</div>
+<div id="record"><span id="total"></span><i></i><span id="best"></span></div>
+</section>
+<section id="drive" hidden>
+<div class="hud">
+<div class="info"><span id="level"></span><strong id="distance"></strong></div>
+<div class="track"><div><b id="progress"></b></div><span id="clock"></span></div>
+<div class="fatigue"><span id="sleep"></span><div><b id="bar"></b></div></div>
+</div>
+<div id="hint"></div><div id="notice" role="status"></div>
+<div id="steer">
+<button id="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M14 2 2 12l12 10v-6h8V8h-8z"/></svg><span>왼쪽</span></button>
+<button id="horn" class="primary" aria-label="경적"><svg viewBox="0 0 24 24"><path d="M2 9h5l10-6v18L7 15H2zM19 7h2v3h-2zm0 7h2v3h-2zm1-3h4v2h-4z"/></svg><span>경적 <small>SPACE</small></span></button>
+<button id="right" aria-label="오른쪽"><span>오른쪽</span><svg viewBox="0 0 24 24"><path d="M10 2l12 10-12 10v-6H2V8h8z"/></svg></button>
+</div>
+</section>
+<div id="tools">
+<button id="help" aria-label="게임 방법">?</button>
+<button id="sound" aria-label="효과음 끄기"><svg viewBox="0 0 24 24"><path d="M2 9h4l7-6v18l-7-6H2z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+<button id="pause" aria-label="일시정지" hidden><svg viewBox="0 0 20 20"><path d="M3 2h5v16H3zm9 0h5v16h-5z"/></svg></button>
+</div>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

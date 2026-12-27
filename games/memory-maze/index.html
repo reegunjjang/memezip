@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>3초 기억력 미로 탈출 | 길찾기 천재 테스트</title>
+<meta property="og:url" content="https://memezip.me/games/memory-maze/">
+  <meta name="description" content="3초 동안 반짝이는 안전 발판을 외우고 어둠 속 함정을 피해 출구까지 탈출하세요! 4×4부터 8×8까지 10라운드 기억력 미로와 1080×1350 길찾기 천재 인증서 PNG를 받아보세요.">
+  <meta name="theme-color" content="#0B1020">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="memezip.me">
+  <meta property="og:title" content="3초 기억력 미로 탈출">
+  <meta property="og:description" content="3초만 보고 어둠 속 함정을 피해 탈출! 10라운드 기억력 테스트 & 길찾기 천재 인증서 발급">
+  <meta property="og:image" content="https://memezip.me/games/memory-maze/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3초 기억력 미로 탈출">
+  <meta name="twitter:description" content="반짝인 길은 단 3초! 기억력만으로 8×8 미로를 탈출하고 인증서를 받아보세요.">
+  <meta name="twitter:image" content="https://memezip.me/games/memory-maze/og.png">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1020'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%2334E8B0' stroke-width='3'/%3E%3Crect x='14' y='38' width='12' height='12' rx='3' fill='%2334E8B0'/%3E%3Crect x='26' y='38' width='12' height='12' rx='3' fill='%2334E8B0' opacity='0.75'/%3E%3Crect x='26' y='26' width='12' height='12' rx='3' fill='%23FFC857'/%3E%3Crect x='38' y='14' width='12' height='12' rx='3' fill='%23FFC857'/%3E%3Crect x='26' y='14' width='12' height='12' rx='3' fill='%23FFC857' opacity='0.8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">3초 기억력 미로 탈출</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="best-pill" id="bestPill" title="최고 기록">
+          <span class="best-label">BEST</span>
+          <span class="best-val" id="bestVal">-</span>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 켜기/끄기" title="효과음 켜기/끄기 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD Strip -->
+    <section class="hud" aria-label="게임 상태">
+      <div class="hud-card">
+        <span class="hud-label">라운드</span>
+        <strong class="hud-value" id="roundVal">1 / 10</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">격자</span>
+        <strong class="hud-value hud-grid" id="gridVal">4×4</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">이동 시간</span>
+        <strong class="hud-value hud-time" id="timerVal">0.0s</strong>
+      </div>
+      <div class="hud-card hud-hearts-card">
+        <span class="hud-label">생명</span>
+        <div class="hearts" id="heartsWrap" aria-label="남은 생명 3개">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Round Progress Dots -->
+    <div class="progress-rail" id="progressRail" aria-label="10라운드 진행률"></div>
+
+    <!-- Phase Banner + Countdown Bar -->
+    <div class="status-strip">
+      <div class="status-text" id="statusText">반짝이는 길을 3초간 외우고 출발하세요!</div>
+      <div class="countdown-track" id="countdownTrack" aria-hidden="true">
+        <div class="countdown-fill" id="countdownFill"></div>
+      </div>
+    </div>
+
+    <!-- Main Board Stage -->
+    <main class="stage">
+      <div class="board-frame" id="boardFrame">
+        <div class="board" id="board" role="grid" aria-label="기억력 미로 게임판"></div>
+        <svg class="path-overlay" id="pathOverlay" aria-hidden="true"></svg>
+        <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+        <div class="countdown-badge" id="countdownBadge" aria-live="polite" hidden>3</div>
+        <div class="toast-banner" id="toastBanner" aria-live="polite" hidden></div>
+
+        <!-- Start Overlay -->
+        <div class="overlay" id="startOverlay">
+          <div class="start-card">
+            <div class="hero-icon" aria-hidden="true">
+              <div class="mini-grid">
+                <span></span><span class="lit"></span><span class="exit">★</span>
+                <span></span><span class="lit"></span><span></span>
+                <span class="start">●</span><span class="lit"></span><span></span>
+              </div>
+            </div>
+            <h1 class="start-title">3초 기억력<br>미로 탈출</h1>
+            <p class="start-desc">
+              안전한 발판이 <strong>단 3초</strong> 반짝였다 꺼집니다.<br>
+              기억력만으로 함정을 피해 출구까지 건너가세요!
+            </p>
+            <div class="rule-chips">
+              <span>10라운드 (4×4 → 8×8)</span>
+              <span>생명 3개</span>
+              <span>랜턴 1회</span>
+            </div>
+            <div class="saved-record" id="startRecord">
+              <div><span>최고 돌파</span><strong id="startBestRound">-</strong></div>
+              <div><span>최단 시간</span><strong id="startBestTime">-</strong></div>
+            </div>
+            <button type="button" class="btn-primary" id="startBtn">미로 입장하기</button>
+            <p class="controls-hint">모바일: 칸 터치 · 스와이프 &nbsp;|&nbsp; PC: 방향키 · WASD · 클릭</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="controls-bar">
+      <button type="button" class="ctrl-btn lantern-btn" id="hintBtn" disabled title="1초 동안 안전 길 다시 보기 (H)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span>랜턴 <b id="hintCount">1</b></span>
+      </button>
+      <div class="step-pill" id="stepPill">발판 <strong id="stepVal">0 / 0</strong></div>
+      <button type="button" class="ctrl-btn restart-btn" id="restartBtn" disabled title="처음부터 다시 시작">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>다시</span>
+      </button>
+    </footer>
+
+    <!-- Subtle Keyboard D-pad cue on touch screens omitted to keep board huge -->
+    <div class="micro-footer">memezip.me · 기억력 챌린지 · 외부 전송 없음</div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="modal-backdrop" id="resultModal" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card">
+      <div class="result-badge" id="resultBadge">S급</div>
+      <h2 class="result-title" id="resultTitle">길찾기 천재!</h2>
+      <p class="result-sub" id="resultSub">10라운드 모든 미로를 기억력만으로 탈출했습니다.</p>
+
+      <div class="result-stats">
+        <div class="stat-box">
+          <span>돌파 라운드</span>
+          <strong id="resRound">10 / 10</strong>
+        </div>
+        <div class="stat-box">
+          <span>기록 시간</span>
+          <strong id="resTime">0.0s</strong>
+        </div>
+        <div class="stat-box">
+          <span>최고 라운드</span>
+          <strong id="resBestRound">10 / 10</strong>
+        </div>
+        <div class="stat-box">
+          <span>최단 시간</span>
+          <strong id="resBestTime">0.0s</strong>
+        </div>
+      </div>
+
+      <div class="result-meta" id="resultMeta">실수 0회 · 랜턴 미사용</div>
+
+      <div class="cert-preview-wrap">
+        <img id="certPreviewImg" alt="길찾기 천재 인증서 미리보기" width="216" height="270">
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-primary btn-cert" id="downloadCertBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>인증서 PNG 저장 (1080×1350)</span>
+        </button>
+        <button type="button" class="btn-secondary" id="playAgainBtn">다시 도전하기</button>
+      </div>
+      <div class="save-note" id="saveNote" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

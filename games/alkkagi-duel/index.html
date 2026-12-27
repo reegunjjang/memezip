@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e5">
+  <title>알까기 바둑판 한 방 승부</title>
+<meta property="og:url" content="https://memezip.me/games/alkkagi-duel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/alkkagi-duel/og.png">
+  <meta name="description" content="흑돌을 당겼다 놓아 백돌을 밀어내세요. 열 판을 돌파하고 동네 알까기 고수 단증을 받아 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="알까기 바둑판 한 방 승부">
+  <meta property="og:description" content="흑돌을 당겼다 놓아 백돌을 밀어내세요. 열 판에 도전하는 동네 알까기.">
+  <meta property="og:image" content="https://memezip.me/games/alkkagi-duel/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="나무 바둑판 위 흑돌과 백돌, 알까기 바둑판 한 방 승부">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <span class="wordmark"><i aria-hidden="true"></i> 동네 기원</span>
+      <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <section aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">알까기<span>.</span></h1>
+        <p>바둑판 한 방 승부</p>
+      </div>
+      <div class="score">
+        <div class="stage"><span id="stage-number">01</span><small> / 10판</small><strong id="stage-name">첫 알</strong></div>
+        <div class="stones" aria-label="남은 돌"><span><i></i><b id="black-count">1</b></span><span><i></i><b id="white-count">1</b></span></div>
+      </div>
+      <ol id="progress" class="progress" aria-label="판 진행도"></ol>
+      <div class="table" id="table">
+        <canvas id="board" width="720" height="720" tabindex="0" aria-label="알까기 바둑판" aria-describedby="instructions"></canvas>
+        <div id="result" class="result" hidden>
+          <div class="result-sheet">
+            <p id="result-label">승부 결과</p>
+            <h2 id="result-title"></h2>
+            <p id="result-detail"></p>
+            <button id="continue" type="button"></button>
+          </div>
+        </div>
+      </div>
+      <div class="turn-row">
+        <p id="status" role="status"></p>
+        <div class="power" aria-label="당기는 힘"><i id="power"></i></div>
+      </div>
+      <p id="instructions" class="instructions">흑돌을 뒤로 당겼다 놓으세요. 백돌을 모두 판 밖으로 보내면 승리!</p>
+      <details><summary>키보드 조작</summary><p>판에 초점을 두고 1–3번 키로 흑돌을 고르세요. 방향키로 조준 (Shift를 누르면 미세 조정), + / −로 힘 조절, 스페이스로 발사.</p></details>
+      <footer>
+        <div class="records"><span>최고 돌파 <b id="best-stage">0</b>판</span><span>최고 연승 <b id="best-streak">0</b>승</span></div>
+        <button id="certificate" type="button">단증 PNG 저장 <span aria-hidden="true">↓</span></button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

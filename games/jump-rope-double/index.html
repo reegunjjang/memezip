@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>줄넘기 2단뛰기 100개 리듬 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/jump-rope-double/">
+<meta name="twitter:image" content="https://memezip.me/games/jump-rope-double/og.png">
+<meta name="description" content="1단, 2단, 변속까지! 원터치로 줄넘기 100개 연속에 도전하고 국대 인증서를 받으세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="줄넘기 2단뛰기 100개 리듬 챌린지">
+<meta property="og:description" content="1단, 2단, 변속까지! 당신은 몇 개까지 넘을 수 있나요?">
+<meta property="og:image" content="https://memezip.me/games/jump-rope-double/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="줄넘기 2단뛰기 100개 리듬 챌린지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2a6b">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="game" width="720" height="1080" aria-label="줄넘기 게임 화면"></canvas>
+  <button id="mute" type="button" aria-label="소리 켜기 끄기">🔊</button>
+
+  <section id="start" class="panel">
+    <p class="tag">원버튼 리듬 챌린지</p>
+    <h1>줄넘기 2단뛰기<br><em>100개</em> 도전</h1>
+    <ul>
+      <li><b class="dot one"></b> 파란 공이 링에 닿으면 <b>한 번</b> 탭</li>
+      <li><b class="dot two"></b> 노란 쌍공은 <b>따닥</b> 두 번 (2단뛰기)</li>
+      <li>헛탭·놓침 한 번이면 처음부터!</li>
+    </ul>
+    <button id="startBtn" type="button" class="big">시작하기</button>
+    <p class="hint">화면 터치 · 클릭 · 스페이스바</p>
+    <p id="bestLine" class="best"></p>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <p class="tag" id="reason"></p>
+    <h2 id="score"></h2>
+    <p id="detail" class="best"></p>
+    <img id="card" alt="줄넘기 국대 인증서 미리보기">
+    <button id="retry" type="button" class="big">다시 도전</button>
+    <a id="save" class="sub" download="jump-rope-certificate.png">인증서 PNG 저장</a>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

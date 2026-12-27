@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>치약 마지막 한 방울 끝까지 짜기</title>
+<meta property="og:url" content="https://memezip.me/games/toothpaste-squeeze/">
+<meta name="description" content="납작해진 치약을 아래부터 밀어 올려 딱 정량만! 터지면 끝. 미세 압력 5라운드 절약왕 챌린지.">
+<meta name="theme-color" content="#0e7c86">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="치약 마지막 한 방울 끝까지 짜기">
+<meta property="og:description" content="0.3g만 더… 터지면 끝. 당신의 치약 절약률은 몇 %?">
+<meta property="og:image" content="https://memezip.me/games/toothpaste-squeeze/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="납작해진 치약 튜브와 칫솔">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/toothpaste-squeeze/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><small>라운드</small><b id="hRound">1/5</b></div>
+    <div><small>목표</small><b id="hTarget">-</b></div>
+    <div><small>짠 양</small><b id="hGram">0.00g</b></div>
+    <button id="mute" type="button" aria-label="소리 켜고 끄기">🔊</button>
+  </header>
+  <p id="tip" aria-live="polite"></p>
+  <div id="stage"><canvas id="cv" aria-label="치약 튜브. 길게 누르거나 스페이스바로 짜고, 누른 채 위아래로 끌어 힘을 조절합니다."></canvas></div>
+  <footer><button id="done" type="button" class="big" disabled>이대로 양치! (Enter)</button></footer>
+
+  <section id="start" class="overlay">
+    <div class="box">
+      <p class="kicker">아침 7시 · 새 치약 없음</p>
+      <h1>치약 마지막 한 방울<br><em>끝까지 짜기</em></h1>
+      <ul>
+        <li><b>꾹 누르면</b> 힘이 점점 세져요</li>
+        <li>누른 채 <b>위로 끌면 세게, 아래로 끌면 살살</b></li>
+        <li>PC는 마우스 또는 <b>스페이스바</b></li>
+        <li>목표 g에 맞추고 <b>이대로 양치!</b></li>
+        <li>힘이 빨간 칸에 머물면 <b>펑</b>, 너무 짜면 <b>철퍼덕</b></li>
+      </ul>
+      <p id="best" class="best"></p>
+      <button id="go" type="button" class="big">5라운드 시작</button>
+    </div>
+  </section>
+
+  <section id="result" class="overlay" hidden>
+    <div class="box">
+      <p class="kicker" id="rKicker"></p>
+      <h2 id="rTitle"></h2>
+      <p id="rDetail"></p>
+      <button id="next" type="button" class="big">다음 라운드</button>
+    </div>
+  </section>
+
+  <section id="end" class="overlay" hidden>
+    <div class="box">
+      <canvas id="card" width="1080" height="1350" aria-label="대한민국 절약왕 인증서"></canvas>
+      <p id="eBest" class="best"></p>
+      <button id="save" type="button" class="big">인증서 PNG 저장</button>
+      <button id="again" type="button" class="big ghost">다시 도전</button>
+    </div>
+  </section>
+</main>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/card.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

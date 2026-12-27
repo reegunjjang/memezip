@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-국밥집 뚝배기 10초 서빙 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/gukbap-master/">
+<meta name="description" content="끓기 시작하면 10초. 토렴 세 번, 고기, 파, 다대기, 새우젓까지 주문대로 담아 집게로 나르는 점심 러시 국밥집 게임. 열 번의 장사와 무한 영업, 국밥 명장 인증서.">
+<meta name="theme-color" content="#2a1611">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="K-국밥집 뚝배기 10초 서빙 타이쿤">
+<meta property="og:description" content="끓기 시작하면 10초. 넘치기 전에 집게로 나르세요.">
+<meta property="og:image" content="https://memezip.me/games/gukbap-master/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="펄펄 끓는 뚝배기를 빨간 손잡이 집게로 집는 모습과 국밥을 기다리는 손님들">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-국밥집 뚝배기 10초 서빙 타이쿤">
+<meta name="twitter:description" content="끓기 시작하면 10초. 넘치기 전에 집게로 나르세요.">
+<meta name="twitter:image" content="https://memezip.me/games/gukbap-master/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+  <section id="title" class="screen" aria-label="첫 화면">
+    <h1 class="board"><small>K-국밥집</small><b>뚝배기 10초</b><span>서빙 타이쿤</span></h1>
+    <div class="menu">
+      <p id="titleLine"></p>
+      <button class="btn main" id="startBtn" type="button">장사 시작</button>
+      <nav aria-label="메뉴">
+        <button class="btn" type="button" data-go="map">영업일 고르기</button>
+        <button class="btn" type="button" id="endlessBtn">무한 영업</button>
+        <button class="btn" type="button" data-go="cert">명장 인증서</button>
+        <button class="btn" type="button" id="helpBtn">하는 법</button>
+      </nav>
+    </div>
+    <button class="icon mute" data-mute type="button"></button>
+  </section>
+
+  <section id="map" class="screen page" aria-label="영업일 고르기">
+    <header><button class="btn" data-go="title" type="button">나가기</button><h2>점심 장사 열 번</h2><strong id="mapStars"></strong></header>
+    <div class="strips" id="strips"></div>
+    <button class="btn main" id="mapEndless" type="button"></button>
+  </section>
+
+  <section id="play" class="screen" aria-label="영업 중">
+    <div class="hud">
+      <div class="when"><strong id="clock">0:60</strong><span id="stageName"></span></div>
+      <div class="sales"><div class="bar"><i id="salesFill"></i><span id="marks"></span></div><div class="nums"><b id="won">0원</b><em id="combo"></em></div></div>
+      <button class="icon mute" data-mute type="button"></button>
+      <button class="icon" id="pauseBtn" type="button" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></svg></button>
+    </div>
+    <div id="hits"></div>
+    <p id="say" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="cert" class="screen page" aria-label="국밥 명장 인증서">
+    <header><button class="btn" data-go="title" type="button">나가기</button><h2>국밥 명장 인증서</h2></header>
+    <div class="certBody">
+      <canvas id="certCv" width="1080" height="1350" role="img" aria-label="인증서 미리보기"></canvas>
+      <div class="certSide">
+        <p id="certLine"></p>
+        <label for="nameIn">인증서에 적을 이름</label>
+        <input id="nameIn" maxlength="8" autocomplete="off" placeholder="이름 없는 단골">
+        <button class="btn main" id="saveCert" type="button">PNG로 저장</button>
+        <button class="btn" id="shareCert" type="button" hidden>친구에게 보내기</button>
+        <p id="certMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="sheet"><div id="sheetBody"></div></dialog>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/view.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/card.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

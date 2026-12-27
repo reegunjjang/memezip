@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동네 세탁소: 다림질 & 얼룩 제거 마스터 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/laundry-master/">
+<meta name="description" content="김치국물은 주방세제, 볼펜은 알코올. 솔질하고 빨고 스팀으로 다리세요. 한눈팔면 교복이 탑니다. 10단계 세탁소 게임.">
+<meta name="theme-color" content="#20315c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="동네 세탁소: 다림질 & 얼룩 제거 마스터">
+<meta property="og:description" content="다리미를 잠깐만 멈춰도 와이셔츠가 탑니다. 10단계를 버티고 세탁 명인 자격증을 받아 가세요.">
+<meta property="og:image" content="https://memezip.me/games/laundry-master/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="다리미 자국이 까맣게 탄 와이셔츠와 김을 뿜는 빨간 다리미">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 세탁소: 다림질 & 얼룩 제거 마스터">
+<meta name="twitter:description" content="다리미를 잠깐만 멈춰도 와이셔츠가 탑니다.">
+<meta name="twitter:image" content="https://memezip.me/games/laundry-master/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bottle" viewBox="0 0 32 40"><path d="M12 3h8v7h-8z" fill="#20315c"/><path d="M9 12q0-3 3-3h8q3 0 3 3 4 3 4 8v14q0 4-4 4H9q-4 0-4-4V20q0-5 4-8z" fill="currentColor"/><path d="M9 21h14v11H9z" fill="#fffdf5"/><path d="M8 17q1-3 3-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/></symbol>
+  <symbol id="i-tub" viewBox="0 0 48 34"><path d="M3 6l5 24h32l5-24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 10q5-5 9.5 0t9.5 0 9.5 0 9.5 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-steam" viewBox="0 0 32 32"><path d="M9 28c-5-6 4-9 0-15M17 28c-5-7 5-11 0-20M25 28c-5-6 4-9 0-15" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 32 32"><path d="M16 9V6a3 3 0 1 1 3 3M16 9L4 17v3h24v-3zM7 20v9h18v-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<canvas id="cv"></canvas>
+
+<section id="title" class="screen">
+  <h1 class="sr">동네 세탁소: 다림질 & 얼룩 제거 마스터</h1>
+  <div class="menu">
+    <p id="titleLine"></p>
+    <button class="btn red big" id="startBtn" type="button">셔터 올리기</button>
+    <div class="row3">
+      <button class="btn" id="mapBtn" type="button">단계 고르기</button>
+      <button class="btn" id="endlessBtn" type="button">무한 영업</button>
+      <button class="btn" id="certBtn" type="button">자격증</button>
+    </div>
+  </div>
+</section>
+
+<header id="hud">
+  <button class="ico" id="pauseBtn" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div class="who"><small id="hName"></small><b><span id="hMoney">0</span>원</b></div>
+  <div class="goal" id="goal" aria-hidden="true"><i id="goalFill"></i></div>
+  <div class="left" id="hLeft"></div>
+  <div class="hearts" id="hearts" role="img" aria-label="하트 3개"></div>
+</header>
+<button class="ico" id="muteBtn" type="button" aria-label="소리 끄기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+
+<main id="play">
+  <div id="tags" aria-label="세탁표"></div>
+  <div id="wash"></div>
+  <div id="work">
+    <div id="care"></div>
+    <div id="speech" role="status"></div>
+    <p id="hint"></p>
+  </div>
+  <div id="tray">
+    <div class="bar"><b id="barName"></b><span class="track"><i id="barFill"></i></span><b id="barNum"></b></div>
+    <div id="dets"></div>
+    <div id="courses"></div>
+    <div id="ironing">
+      <button class="btn steam" id="steamBtn" type="button"><svg><use href="#i-steam"/></svg><span>스팀 치익!</span><em id="pumps"></em><kbd>F</kbd></button>
+      <button class="btn green" id="doneBtn" type="button"><svg><use href="#i-bag"/></svg><span>포장해서 납품</span><kbd>Enter</kbd></button>
+    </div>
+  </div>
+</main>
+
+<section id="map" class="screen">
+  <div class="sheet">
+    <header><button class="btn small" id="homeBtn" type="button">처음으로</button><h2>단계별 세탁표</h2><p><svg class="st" viewBox="0 0 20 20"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z"/></svg> <b id="starSum">0</b> / 30</p></header>
+    <ol id="cells"></ol>
+    <button class="endless" id="endlessCell" type="button"></button>
+    <h3>별로 받는 장비</h3>
+    <ul id="gearList"></ul>
+  </div>
+</section>
+
+<div class="modal" id="brief" role="dialog" aria-modal="true" aria-labelledby="bTitle"><div class="card">
+  <p class="stub" id="bNo"></p><h2 id="bTitle"></h2><p id="bTip"></p><ul class="news" id="bNews"></ul><ul class="goals" id="bGoals"></ul>
+  <button class="btn red big" id="goBtn" type="button">영업 시작</button><button class="btn plain" id="bBack" type="button">단계 고르기</button>
+</div></div>
+
+<div class="modal" id="pause" role="dialog" aria-modal="true" aria-labelledby="pTitle"><div class="card">
+  <h2 id="pTitle">잠깐 쉬는 중</h2>
+  <button class="btn red big" id="resumeBtn" type="button">계속하기</button>
+  <div class="row2"><button class="btn" id="pRetry" type="button">처음부터</button><button class="btn" id="pMap" type="button">단계 고르기</button></div>
+  <dl class="keys"><div><dt>방향키 + Space</dt><dd>솔·다리미 이동, 누르고 있기</dd></div><div><dt>1~5</dt><dd>세제 고르기</dd></div><div><dt>Z X C</dt><dd>찬물, 미온수, 삶기</dd></div><div><dt>F / Enter</dt><dd>스팀 / 납품</dd></div><div><dt>A S</dt><dd>세탁표 넘기기</dd></div><div><dt>M / P / R</dt><dd>음소거 / 멈춤 / 재도전</dd></div></dl>
+</div></div>
+
+<div class="modal" id="result" role="dialog" aria-modal="true" aria-labelledby="rTitle"><div class="card">
+  <div class="stars" id="rStars"></div><h2 id="rTitle"></h2><p id="rLine"></p><dl class="bill" id="rBill"></dl>
+  <button class="btn red big" id="nextBtn" type="button"></button>
+  <div class="row2"><button class="btn" id="retryBtn" type="button">바로 재도전</button><button class="btn" id="rMap" type="button">단계 고르기</button></div>
+</div></div>
+
+<div class="modal" id="cert" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="card wide">
+  <h2 id="cTitle">세탁 명인 자격증</h2>
+  <img id="cImg" alt="세탁 명인 자격증 미리보기">
+  <div class="cside">
+    <label for="cName">자격증에 넣을 이름</label><input id="cName" maxlength="10" autocomplete="off" placeholder="빳빳 명인">
+    <p id="cNote"></p>
+    <button class="btn red big" id="saveBtn" type="button">PNG로 저장</button><button class="btn plain" id="cClose" type="button">닫기</button>
+  </div>
+</div></div>
+
+<script src="js/data.js"></script><script src="js/sim.js"></script><script src="js/audio.js"></script><script src="js/art.js"></script><script src="js/cert.js"></script><script src="js/main.js"></script>
+</body>
+</html>

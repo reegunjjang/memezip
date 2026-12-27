@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 동네 고양이 카페: 냥이 집사 생존기</title>
+<meta property="og:url" content="https://memezip.me/games/cat-cafe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/cat-cafe/og.png">
+<meta name="description" content="손님에게 음료를 내고 고양이 여섯 마리를 돌보는 픽셀 카페 경영 게임. 열흘간의 영업에 도전하고 수석 집사 임명장을 받아요.">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="우리 동네 고양이 카페: 냥이 집사 생존기">
+<meta property="og:description" content="라테 나왔어요! 잠깐, 그 화분은 안 돼! 손님과 고양이 여섯 마리를 동시에 챙겨 보세요.">
+<meta property="og:image" content="https://memezip.me/games/cat-cafe/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 여섯 마리가 반기는 우리 동네 고양이 카페">
+<meta name="theme-color" content="#663831">
+<link rel="icon" href="paw.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<section id="home" data-enter>
+<h1 class="sr">우리 동네 고양이 카페: 냥이 집사 생존기</h1>
+<picture><source media="(max-aspect-ratio: 1/1)" srcset="mobile.png"><img alt="" src="cafe.png"></picture>
+<div class="shine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav><button id="total" data-do="map" aria-label="모은 별과 단계 선택"></button><span></span><button class="sound short" data-do="sound"></button><button class="short" data-do="help" aria-label="게임 방법">?</button></nav>
+<div class="menu">
+<button id="start" class="primary" data-do="start"></button>
+<div class="pair"><button data-do="map" id="levels"></button><button data-do="endless" id="endless"></button></div>
+</div>
+</section>
+<section id="work" aria-label="카페 영업" hidden>
+<header>
+<div id="shift"></div><div id="clock"></div><div id="lives"></div>
+<button class="sound short" data-do="sound"></button><button class="short" data-do="pause" aria-label="일시 정지"></button>
+<div id="goals"></div>
+</header>
+<div class="floor">
+<div id="tables"></div>
+<div id="cats"></div>
+</div>
+<footer><div id="tip" role="status"></div><div id="tools"></div></footer>
+</section>
+</main>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<img src="sprites.png" id="sheet" hidden alt="">
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>마트 9,900원 장바구니 딱 맞추기 | 암산 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/mart-exact-price/">
+<meta name="twitter:image" content="https://memezip.me/games/mart-exact-price/og.png">
+<meta name="description" content="합계는 안 보여요. 머릿속 암산으로 9,900원에 딱 맞춰 담아보세요. 10,000원 넘으면 탈락!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마트 9,900원 장바구니 딱 맞추기">
+<meta property="og:description" content="합계 숨김! 암산으로 9,900원 딱 맞출 수 있어?">
+<meta property="og:image" content="https://memezip.me/games/mart-exact-price/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8432e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <b>🛒 9,900원 장바구니</b>
+    <button id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+  </header>
+
+  <section id="start" class="screen">
+    <p class="kicker">합계는 안 알려줍니다</p>
+    <h1><em>9,900원</em><br>딱 맞춰 담기</h1>
+    <ul class="rules">
+      <li>컨베이어 상품을 <b>톡</b> 눌러 담기</li>
+      <li>가격은 <b>머릿속으로</b> 더하기</li>
+      <li><b>10,000원</b>을 넘으면 실패!</li>
+    </ul>
+    <p id="challenge" class="challenge" hidden></p>
+    <div id="modes">
+      <button type="button" data-mode="0"><b>순한맛</b><span>100원 단위 · 천천히</span><i></i></button>
+      <button type="button" data-mode="1"><b>보통맛</b><span>1,980원 같은 마트 가격</span><i></i></button>
+      <button type="button" data-mode="2"><b>매운맛</b><span>10원 단위 · 빠른 벨트</span><i></i></button>
+    </div>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="status">
+      <div>내 예산<b>합계 ???원</b></div>
+      <div>남은 상품<b id="left">0</b></div>
+    </div>
+    <div id="belt" aria-label="컨베이어 벨트"></div>
+    <p id="msg" role="status"></p>
+    <div class="basket">
+      <h2>장바구니 <small>눌러서 빼기</small></h2>
+      <div id="cart"></div>
+    </div>
+    <button id="pay" type="button" class="primary" disabled>🧾 계산하기</button>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div class="receipt">
+      <h2>알뜰 장보기 영수증</h2>
+      <p id="rmode"></p>
+      <ol id="lines"></ol>
+      <div class="sum"><span>합계</span><b id="total">0원</b></div>
+      <div id="verdict" hidden>
+        <div id="grade"></div>
+        <p id="title"></p>
+        <p id="diff"></p>
+        <p id="best"></p>
+        <p id="answer"></p>
+      </div>
+    </div>
+    <div id="actions" hidden>
+      <button id="save" type="button" class="primary">📥 영수증 PNG 저장</button>
+      <button id="share" type="button">🔗 같은 장바구니로 도전장 보내기</button>
+      <div class="row">
+        <button id="retry" type="button">🔁 새 장바구니</button>
+        <button id="home" type="button">난이도 고르기</button>
+      </div>
+      <p id="toast" role="status"></p>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

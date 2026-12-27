@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164534">
+  <title>K-스네이크: 급식 줄 서기 대작전</title>
+<meta property="og:url" content="https://memezip.me/games/cafeteria-snake/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/cafeteria-snake/og.png">
+  <meta name="description" content="돈까스, 요구르트, 계란말이를 모아 급식실에서 가장 긴 줄을 만들어 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="K-스네이크: 급식 줄 서기 대작전">
+  <meta property="og:description" content="돈까스, 요구르트, 계란말이를 모아 급식실에서 가장 긴 줄을 만들어 보세요.">
+  <meta property="og:image" content="https://memezip.me/games/cafeteria-snake/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="초록색 급식 트레이 위로 친구들이 줄을 서 있는 게임 카드">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <div class="header-line">
+        <span class="eyebrow">점심시간 아케이드</span>
+        <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+      </div>
+      <h1>K-스네이크<span>급식 줄 서기 대작전</span></h1>
+    </header>
+
+    <dl class="stats">
+      <div><dt>점수</dt><dd id="score">0</dd></div>
+      <div><dt>줄 길이</dt><dd id="length">3</dd></div>
+      <div><dt>최고 점수</dt><dd id="best-score">0</dd></div>
+      <div><dt>최장 줄</dt><dd id="best-length">0</dd></div>
+    </dl>
+
+    <section class="tray" aria-label="급식실 게임판">
+      <div class="board">
+        <canvas id="board" width="512" height="512" aria-label="급식 줄 게임판. 방향키, 방향 버튼 또는 스와이프로 움직입니다."></canvas>
+        <div class="overlay" id="overlay">
+          <section class="ticket" aria-labelledby="ticket-title">
+            <span class="ticket-label" id="ticket-label">오늘의 급식</span>
+            <h2 id="ticket-title">급식 줄, 앞으로!</h2>
+            <p id="ticket-copy">메뉴 하나마다 친구 한 명이 합류해요.<br>벽과 우리 줄을 피해 움직이세요.</p>
+            <button id="start" class="primary" type="button">줄 서기</button>
+            <button id="save" class="secondary" type="button" hidden>상장 PNG 저장</button>
+          </section>
+        </div>
+      </div>
+      <ul class="menu" aria-label="오늘의 메뉴와 점수">
+        <li><i class="cutlet"></i>돈까스 <b>30</b></li>
+        <li><i class="yogurt"></i>요구르트 <b>10</b></li>
+        <li><i class="egg"></i>계란말이 <b>20</b></li>
+      </ul>
+    </section>
+
+    <section class="controls" aria-label="게임 조작">
+      <div class="control-copy">
+        <b>조작 방법</b>
+        <p>방향키 · WASD<br>스와이프 · 방향 버튼</p>
+      </div>
+      <div class="pad" role="group" aria-label="이동 방향">
+        <button type="button" data-dir="up" aria-label="위">▲</button>
+        <button type="button" data-dir="left" aria-label="왼쪽">◀</button>
+        <button type="button" data-dir="down" aria-label="아래">▼</button>
+        <button type="button" data-dir="right" aria-label="오른쪽">▶</button>
+      </div>
+    </section>
+    <p class="sr-only" id="announce" role="status"></p>
+  </main>
+</body>
+</html>

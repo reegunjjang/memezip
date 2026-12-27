@@ -1,0 +1,24 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#0b0d17;color:#f4f1e8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100dvh;display:flex;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+main{width:100%;max-width:440px;min-height:100dvh;display:flex;flex-direction:column;padding:12px 18px max(18px,env(safe-area-inset-bottom));touch-action:manipulation}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#9aa0bd;font-size:14px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;touch-action:manipulation}
+#mute{white-space:nowrap;background:#1b1f33;border-radius:99px;padding:8px 14px;font-size:13px}
+.screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.kicker{color:#ffd84d;font-weight:800;letter-spacing:.08em}
+h1{font-size:54px;line-height:1.1}h1 b{color:#ffd84d;font-variant-numeric:tabular-nums}
+h2{font-size:52px;font-variant-numeric:tabular-nums}
+.lead{font-size:17px;line-height:1.55;min-height:2em}
+.sub{color:#9aa0bd;font-size:13px}
+.targets{display:flex;gap:6px;list-style:none}
+.targets li{background:#1b1f33;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px}
+.targets li::after{content:"초";color:#9aa0bd;font-weight:400}
+.big{width:100%;background:#ffd84d;color:#14120a;font-weight:900;font-size:24px;border-radius:20px;padding:22px;box-shadow:0 6px 0 #a88a1f}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a88a1f}
+.big.stop{background:#ff5964;box-shadow:0 6px 0 #9c2831;color:#fff;padding:44px}
+.ghost{background:#1b1f33;border-radius:16px;padding:14px;width:100%;font-weight:700}
+.clock{width:min(70vw,260px,34dvh);aspect-ratio:1;border-radius:50%;border:8px solid #2a2f4a;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;font-variant-numeric:tabular-nums;background:#12152a}
+.clock.hidden-time{background:repeating-linear-gradient(45deg,#1b1f33 0 14px,#242945 14px 28px);border-color:#ffd84d;font-size:76px;color:#ffd84d}
+.diff{font-size:26px;font-weight:900;color:#ffd84d}
+#cert{width:auto;max-width:100%;max-height:58dvh;aspect-ratio:4/5;border-radius:14px;-webkit-touch-callout:default}

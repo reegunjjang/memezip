@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>제기차기 100개 원버튼 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/jegi-kick/">
+<meta name="twitter:image" content="https://memezip.me/games/jegi-kick/og.png">
+<meta name="description" content="탭 한 번으로 탁! 연속 100개 차고 동네 제기왕 상장을 받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="제기차기 100개 원버튼 챌린지">
+<meta property="og:description" content="바람 부는 마당에서 탁! 너는 몇 개까지 찰 수 있어?">
+<meta property="og:image" content="https://memezip.me/games/jegi-kick/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2a44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 20 7 4M16 20 16 2M16 20 25 4' stroke='%23e5484d' stroke-width='4'/%3E%3Ccircle cx='16' cy='24' r='7' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="720" height="1280" aria-label="제기차기 게임 화면"></canvas>
+  <button id="mute" type="button" aria-pressed="false" aria-label="소리 끄기">🔊</button>
+
+  <section id="start" class="panel">
+    <h1>제기차기<br><em>100개</em> 챌린지</h1>
+    <p>제기가 <b>발끝 띠</b>에 들어오면 <b>탁!</b><br>화면 탭 · 클릭 · 스페이스바</p>
+    <ul>
+      <li>너무 일찍 누르면 헛발질</li>
+      <li>✨ 황금 제기는 한 번에 <b>+3개</b></li>
+      <li>🌪 바람 돌풍이 불면 휘청!</li>
+    </ul>
+    <button id="startBtn" type="button" class="big">차기 시작</button>
+    <p class="best">내 최고 기록 <b id="bestStart">0</b>개</p>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 id="resultTitle">아이고, 떨어졌다!</h2>
+    <p class="score"><b id="score">0</b>개</p>
+    <p id="grade"></p>
+    <p class="best" id="bestLine"></p>
+    <button id="retryBtn" type="button" class="big">다시 차기</button>
+    <button id="saveBtn" type="button" class="big alt">상장 PNG 저장</button>
+    <img id="certPreview" alt="동네 제기왕 상장 미리보기">
+    <p class="hint">저장이 안 되면 상장 그림을 길게 눌러 저장하세요.</p>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

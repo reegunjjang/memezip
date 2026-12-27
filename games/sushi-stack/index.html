@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf4e9">
+  <title>회전초밥 접시 쌓기 · 타워 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/sushi-stack/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/sushi-stack/og.png">
+  <meta name="description" content="타이밍에 맞춰 초밥 접시를 쌓고, 나만의 회전초밥 탑 영수증을 받아 보세요.">
+  <meta property="og:title" content="회전초밥 접시 쌓기 · 타워 챌린지">
+  <meta property="og:description" content="정확히 놓으면 퍼펙트 콤보! 오늘의 초밥 탑은 몇 층?">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://memezip.me/games/sushi-stack/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="연어, 계란, 새우 초밥 접시가 층층이 쌓인 회전초밥 타워 챌린지">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b93436'/%3E%3Cellipse cx='16' cy='23' rx='12' ry='4' fill='%23ffcd94'/%3E%3Crect x='8' y='13' width='16' height='9' rx='4' fill='%23fff4da'/%3E%3Crect x='7' y='10' width='18' height='6' rx='3' fill='%23ff9875'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span><span>초밥 타워 챌린지</span></div>
+      <button id="sound" class="sound" type="button" aria-pressed="false"><span id="sound-icon" aria-hidden="true">♪</span><span id="sound-label">소리 켜짐</span></button>
+    </header>
+
+    <div class="layout">
+      <section class="game" aria-labelledby="game-title">
+        <div class="stage" id="stage">
+          <canvas id="field" width="560" height="410" aria-hidden="true"></canvas>
+          <div class="stage-marker" aria-hidden="true"><i></i> 회전 레일</div>
+          <div id="intro" class="intro">
+            <h1 id="game-title">회전초밥<br><strong>접시 쌓기</strong></h1>
+          </div>
+          <div id="hud" class="hud" hidden>
+            <span id="height-badge">00층</span>
+            <span id="combo-badge" hidden></span>
+          </div>
+          <div class="result-layer" id="result-layer" hidden>
+            <section class="receipt" aria-labelledby="result-title">
+              <p class="receipt-kicker" id="result-kicker">주문 마감</p>
+              <h2 id="result-title" tabindex="-1">오늘의 초밥 탑</h2>
+              <dl><div><dt>쌓은 접시</dt><dd id="result-height"></dd></div><div><dt>최고 콤보</dt><dd id="result-combo"></dd></div><div class="receipt-total"><dt>총 계산 금액</dt><dd id="result-bill"></dd></div></dl>
+              <button type="button" id="download" class="download">영수증 PNG 저장 <span aria-hidden="true">↓</span></button>
+              <p id="download-status" role="status"></p>
+            </section>
+          </div>
+        </div>
+        <button id="action" class="action" type="button"><span class="action-icon" aria-hidden="true">↓</span><span id="action-label">접시 쌓기 시작</span><kbd aria-hidden="true">SPACE</kbd></button>
+        <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel counter" aria-labelledby="records-title">
+          <h2 id="records-title"><span class="counter-icon" aria-hidden="true">▤</span> 카운터 장부</h2>
+          <dl>
+            <div class="current"><dt>이번 계산서</dt><dd id="bill">₩0</dd></div>
+            <div><dt>최고 층수</dt><dd id="best">0층</dd></div>
+            <div><dt>최고 계산액</dt><dd id="best-bill">₩0</dd></div>
+            <div><dt>누적 계산액</dt><dd id="lifetime-bill">₩0</dd></div>
+          </dl>
+        </section>
+        <section class="panel tips" aria-labelledby="tips-title">
+          <h2 id="tips-title"><span class="aim-icon" aria-hidden="true">◎</span> 쌓는 법</h2>
+          <p>접시가 겹치는 순간 <strong>탭·클릭 또는 스페이스</strong>.</p>
+          <p>겹치지 않은 부분은 떨어져요. 정확히 맞춰 <strong>퍼펙트 콤보</strong>를 이어가면 접시 폭이 회복돼요.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

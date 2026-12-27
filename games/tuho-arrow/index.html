@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172e30">
+<title>투호 화살 항아리 골인 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/tuho-arrow/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/tuho-arrow/og.png">
+<meta name="description" content="바람과 거리를 읽고, 각도와 힘을 맞춰 다섯 발의 화살을 항아리에 넣어 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="투호 화살 항아리 골인 챌린지">
+<meta property="og:description" content="다섯 발의 화살로 투호 명궁에 도전하세요.">
+<meta property="og:image" content="https://memezip.me/games/tuho-arrow/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="달빛 아래 화살이 날아가는 투호 항아리">
+<link rel="icon" href="./og.png" type="image/png">
+<link rel="stylesheet" href="./style.css">
+<script src="./game.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div>
+      <p class="eyebrow">달빛 투호장</p>
+      <h1>투호 화살 항아리<br class="mobile-break"> 골인 챌린지</h1>
+    </div>
+    <button type="button" id="mute" class="quiet" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="game" aria-label="투호 경기">
+    <div class="scoreboard">
+      <div><span>점수</span><strong id="score">0</strong></div>
+      <div><span>최고 기록</span><strong id="best">0</strong></div>
+      <div><span>연속 골인</span><strong id="streak">0</strong></div>
+      <div><span>남은 화살</span><strong id="shots">5</strong></div>
+    </div>
+    <div class="arena">
+      <canvas id="field" width="1000" height="430" aria-label="달빛 아래 화살과 투호 항아리가 있는 경기장"></canvas>
+      <div class="conditions" aria-label="경기장 조건">
+        <span id="distance"></span><span id="wind"></span>
+      </div>
+      <p id="feedback" class="feedback" role="status"></p>
+    </div>
+    <div class="controls">
+      <div class="gauges">
+        <div class="gauge" id="angle-gauge">
+          <div class="gauge-label"><span>1. 각도</span><span><b id="angle"></b> / 권장 48°</span></div>
+          <div class="track"><i id="angle-target"></i><em id="angle-needle"></em></div>
+        </div>
+        <div class="gauge" id="power-gauge">
+          <div class="gauge-label"><span>2. 힘</span><span><b id="power"></b> / 권장 <span id="aim-power"></span></span></div>
+          <div class="track"><i id="power-target"></i><em id="power-needle"></em></div>
+        </div>
+      </div>
+      <div class="action">
+        <button type="button" id="throw" class="primary">각도 고정</button>
+        <p id="instruction">금색 구간에서 버튼을 두 번 눌러요.<br> 터치 · 클릭 · 스페이스</p>
+      </div>
+    </div>
+    <section id="result" class="result" aria-labelledby="rank" hidden>
+      <div>
+        <p class="eyebrow">다섯 발의 기록</p>
+        <h2 id="rank"></h2>
+        <p id="summary"></p>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="save" class="quiet">상장 PNG 저장</button>
+        <button type="button" id="again" class="primary">다시 도전</button>
+      </div>
+      <p id="save-status" role="status" hidden></p>
+    </section>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-자취방 바퀴벌레 퇴치 특공대</title>
+<meta property="og:url" content="https://memezip.me/games/bug-hunter/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/bug-hunter/og.png">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#10192f">
+<meta name="description" content="슬리퍼, 벌레싹, 종이컵으로 내 방을 지켜라! 10단계 보스전과 무한 방역에 도전하고 자취방 방역 완료증을 받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="K-자취방 바퀴벌레 퇴치 특공대">
+<meta property="og:description" content="월세는 나만 내는데 왜 같이 살아? 슬리퍼 한 짝으로 시작하는 10단계 자취방 사수 작전!">
+<meta property="og:image" content="https://memezip.me/games/bug-hunter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤의 자취방에 나타난 왕관 쓴 바퀴벌레">
+<link rel="icon" href="data:,">
+<link rel="preload" href="pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+<script defer src="art.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+<canvas id="room" aria-hidden="true"></canvas>
+<section id="home">
+<header>
+<div id="stars" class="badge"><i data-art="star"></i><span id="sum">0</span><small>/ 30</small></div>
+<button id="help" aria-label="게임 방법">?</button>
+</header>
+<div class="hero">
+<h1><span id="k">K-자취방</span><b>바퀴벌레</b><b>퇴치 특공대</b></h1>
+<div id="king"><canvas width="112" height="70" aria-label="날개 달린 왕바퀴"></canvas></div>
+<div id="actions">
+<button class="primary" id="start"><i data-art="play"></i><span>게임 시작</span></button>
+<div class="pair"><button id="levels"><i data-art="grid"></i>단계 선택</button><button id="infinite"><i data-art="infinity"></i>무한 방역</button></div>
+</div>
+</div>
+</section>
+<button id="sound" aria-label="소리 끄기"></button>
+<section id="game" hidden>
+<header><button id="pause" aria-label="일시정지"><i data-art="pause"></i></button>
+<div class="score"><div><span id="wave"></span><span id="lives"></span></div><div id="counter"></div><div id="track"><div></div></div></div>
+</header>
+<div id="arena" aria-label="벌레가 나타나면 눌러서 퇴치하세요"></div>
+<div id="hint" role="status"></div>
+<div id="tools">
+<button data-tool="0"><kbd>1</kbd><i data-art="shoe"></i>슬리퍼</button>
+<button data-tool="1"><kbd>2</kbd><i data-art="can"></i>벌레싹<span id="gas"></span></button>
+<button data-tool="2"><kbd>3</kbd><i data-art="cup"></i>종이컵</button>
+</div>
+</section>
+<dialog id="popup" aria-labelledby="title"></dialog>
+
+</main>
+</body></html>

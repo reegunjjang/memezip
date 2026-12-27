@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>라면 면발 끊지 않고 들어올리기</title>
+<meta property="og:url" content="https://memezip.me/games/noodle-lift/">
+<meta name="twitter:image" content="https://memezip.me/games/noodle-lift/og.png">
+<meta name="description" content="뚝 끊기기 직전까지! 30초 면치기 텐션 챌린지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="라면 면발 끊지 않고 들어올리기">
+<meta property="og:description" content="뚝 끊기기 직전까지! 당신의 면발은 몇 cm?">
+<meta property="og:image" content="https://memezip.me/games/noodle-lift/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🍜%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>면발 끊지 마!</h1>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <div class="stats">
+    <div>길이 <b id="len">0</b>cm</div>
+    <div>시간 <b id="time">30.0</b></div>
+    <div>콤보 <b id="combo">0</b></div>
+    <div>최고 <b id="best">0</b>cm</div>
+  </div>
+  <div class="gauge"><span>장력</span><div class="bar tension"><i class="zone"></i><i id="tfill" class="fill"></i></div></div>
+  <div class="gauge"><span>김</span><div class="bar heat"><i class="window"></i><i id="hfill" class="fill"></i></div></div>
+  <div id="stage">
+    <canvas id="cv" width="800" height="960" aria-label="냄비에서 면발을 들어 올리는 화면"></canvas>
+    <div id="msg" role="status"></div>
+    <section id="overlay">
+      <div class="panel">
+        <h2 id="title">30초 면치기 챌린지</h2>
+        <p id="desc">꾹 누르면 면발이 올라가요. 누른 채 <b>위로 끌면 빠르게</b>, 아래로 끌면 살살.<br>
+        장력이 <em>빨간 구간</em>을 넘어 끝까지 차면 뚝! 그 판은 0cm.<br>
+        김 게이지가 <strong>파란 칸</strong>일 때 <b>후~</b> 하면 콤보(속도 UP).<br>
+        끊기기 전에 <b>후루룩!</b>으로 기록을 확정하세요. (시간이 다 되면 자동 확정)</p>
+        <p class="keys">PC: 스페이스/마우스 누르기 · F 후~ · Enter 후루룩</p>
+        <button id="start" type="button" class="big">젓가락 들기</button>
+        <button id="save" type="button" hidden>📜 인증서 PNG 저장</button>
+      </div>
+    </section>
+  </div>
+  <div class="controls">
+    <button id="blow" type="button">💨 후~</button>
+    <button id="lift" type="button">🥢 꾹 눌러 들기</button>
+    <button id="slurp" type="button">😋 후루룩!</button>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

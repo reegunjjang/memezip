@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 동네 낚시터: 월척 대어 릴링 서바이벌</title>
+<meta property="og:url" content="https://memezip.me/games/fishing-master/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/fishing-master/og.png">
+<meta name="description" content="찌가 잠기면 챔질! 장력을 조절해 피라미부터 황금 대어까지 10종을 낚고 강태공 인증서를 받아 보세요.">
+<meta name="theme-color" content="#14364b">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta property="og:title" content="우리 동네 낚시터: 월척 대어 릴링 서바이벌">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:description" content="피라미부터 황금 대어까지, 열 곳의 낚시터를 정복하고 무한 모드에서 연속 기록에 도전하세요.">
+<meta property="og:image" content="https://memezip.me/games/fishing-master/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="물 위로 뛰어오르는 왕관 쓴 황금 대어와 우리 동네 낚시터 로고">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h7l3 2 3-2h7v16h-7l-3 2-3-2H2Z" fill="#ffd457"/><path d="M4 4h5l3 2 3-2h5v13h-5l-3 2-3-2H4Z" fill="#fff8cd"/><path d="M12 6v13M6 9h3m6 0h3m-12 4h3m6 0h3" stroke="#915832" stroke-width="1.7"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/><path stroke="currentColor" fill="none" stroke-width="2.5" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/><path stroke="currentColor" stroke-width="2.5" d="m15 9 7 7m0-7-7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h3v2h4v2h3v2h3v2h3v3h-3v2h-3v2h-3v2H8v2H5Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M1 12 12 2l11 10h-3v10h-6v-7h-4v7H4V12Z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path fill="currentColor" d="M10 1h4v10h5l-7 7-7-7h5ZM2 17h3v3h14v-3h3v6H2Z"/></symbol>
+</svg>
+<main>
+<canvas id="lake" aria-hidden="true"></canvas>
+<div id="top">
+<button id="book"><svg><use href="#i-book"/></svg>도감 <b id="count"></b></button>
+<button id="pause" aria-label="일시정지" hidden><svg><use href="#i-stop"/></svg></button>
+<button id="help" aria-label="낚시 방법">?</button>
+<button id="audio" aria-label="소리 끄기"><svg><use href="#i-speaker"/></svg></button>
+</div>
+<section id="home" data-enter>
+<h1><canvas id="logo" width="108" height="62" aria-label="우리 동네 낚시터"></canvas><span>월척 대어 릴링 서바이벌</span></h1>
+<div class="start">
+<button class="gold" id="campaign"><svg><use href="#i-play"/></svg>캠페인 <small id="level"></small></button>
+<button class="blue" id="endless"><strong>∞</strong> 무한 모드 <small id="best"></small></button>
+</div>
+</section>
+<section id="play" hidden>
+<div id="mission"><b id="stage"></b><span id="target"></span></div>
+<div id="panel">
+<div id="meter" hidden>
+<div class="numbers"><span>남은 거리 <b id="distance"></b></span><span id="timer"></span></div>
+<div class="track"><div id="progress"></div></div>
+<div id="gauge"><span>느슨</span><b>안전 구간</b><span>끊김</span><i id="needle"></i></div>
+</div>
+<div id="cue" aria-live="polite"></div>
+<button id="action" class="gold"><span></span><kbd>SPACE</kbd></button>
+</div>
+</section>
+<section id="finish" class="cover" hidden>
+<div class="paper">
+<div id="resultTag" class="tag"></div>
+<h2 id="headline"></h2>
+<canvas id="catch" width="110" height="76"></canvas>
+<div id="size"></div>
+<p id="message"></p>
+<button class="gold" id="next"></button>
+<button id="save" class="blue"><svg><use href="#i-save"/></svg>강태공 인증서 저장</button>
+<button id="return" class="plain"><svg><use href="#i-home"/></svg>처음으로</button>
+</div>
+</section>
+<dialog id="pop">
+<div class="paper"><button id="close" aria-label="닫기">×</button><h2 id="heading"></h2><div id="body"></div></div>
+</dialog>
+<div id="notice" role="status"></div>
+</main>
+</body>
+</html>

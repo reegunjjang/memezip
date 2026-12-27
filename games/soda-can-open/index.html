@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>탄산 캔 따기: 거품 폭발 피하기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/soda-can-open/">
+<meta name="description" content="심하게 흔들린 탄산 캔을 톡톡 두드려 진정시키고, 압력 파형이 안전 구간에 들어온 찰나에 개봉하는 스릴 연승 챌린지!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="탄산 캔 따기: 거품 폭발 피하기">
+<meta property="og:description" content="톡! 톡! 치이이익— 거품 폭발 없이 연속 몇 캔까지 딸 수 있나요? 탄산 소믈리에 인증서 발급!">
+<meta property="og:image" content="https://memezip.me/games/soda-can-open/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="탄산 캔 따기: 거품 폭발 피하기 게임 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="탄산 캔 따기: 거품 폭발 피하기">
+<meta name="twitter:description" content="심하게 흔들린 탄산 캔 진정시키고 찰나에 개봉! 당신의 탄산 소믈리에 등급은?">
+<meta name="twitter:image" content="https://memezip.me/games/soda-can-open/og.png">
+<meta name="theme-color" content="#dff6ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="hud">
+    <div class="stat">
+      <small>연승</small>
+      <b id="hudStreak">0</b>
+    </div>
+    <div class="stat accent">
+      <small>점수</small>
+      <b id="hudScore">0</b>
+    </div>
+    <div class="stat">
+      <small>최고</small>
+      <b id="hudBest">0</b>
+    </div>
+    <div class="stat grade-chip">
+      <small>등급</small>
+      <b id="hudGrade">-</b>
+    </div>
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="효과음 켜기/끄기" title="효과음">🔊</button>
+  </header>
+
+  <section id="stageWrap">
+    <div class="stage-box">
+      <canvas id="game" width="600" height="720" aria-label="흔들린 탄산 캔을 두드리고 압력 파형이 안전 구간일 때 따는 게임 화면"></canvas>
+
+      <!-- Intro Overlay -->
+      <div id="introPanel" class="overlay">
+        <div class="card intro-card">
+          <div class="kicker">MEMEZIP · 스릴 연승 챌린지</div>
+          <h1>탄산 캔 따기<br><span class="title-sub">거품 폭발 피하기</span></h1>
+          <p class="lead">심하게 흔들린 탄산 캔!<br><b>톡톡 두드려</b> 진정시키고, 압력 파형이 <b>안전 구간</b>에 들어오는 찰나에 고리를 당기세요.</p>
+          <div class="mini-rules">
+            <div><span class="dot tap"></span><span><b>톡톡!</b> 캔 몸통 클릭 · <code>T</code></span></div>
+            <div><span class="dot open"></span><span><b>고리 따기!</b> 상단 고리 클릭 · <code>Space</code></span></div>
+          </div>
+          <div class="best-strip" id="introBestStrip">최고 기록: <b>0연승</b> · 등급 <b>-</b></div>
+          <button id="startBtn" class="primary-btn" type="button">도전 시작</button>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="resultPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+        <div class="card result-card">
+          <div class="kicker" id="resReason">거품 폭발!</div>
+          <div class="res-grade-row">
+            <div class="grade-badge" id="resGradeBadge">F</div>
+            <div class="res-title-wrap">
+              <h2 id="resTitle">물벼락 견습생</h2>
+              <p class="res-quote" id="resQuote">한 모금도 못 마시고 셔츠만 젖었습니다.</p>
+            </div>
+          </div>
+
+          <div class="res-stats">
+            <div class="res-cell"><small>연속 개봉</small><b id="resStreak">0캔</b></div>
+            <div class="res-cell"><small>총 점수</small><b id="resScore">0</b></div>
+            <div class="res-cell"><small>완벽 개봉</small><b id="resPerfect">0회</b></div>
+            <div class="res-cell"><small>최고 기록</small><b id="resBest">0캔</b></div>
+          </div>
+
+          <div class="cert-preview-wrap">
+            <canvas id="certPreview" width="360" height="450" aria-label="탄산 소믈리에 인증서 미리보기"></canvas>
+            <div class="cert-meta">
+              <span class="cert-label">탄산 소믈리에 인증서</span>
+              <small>1080 × 1350 PNG · 고해상도 저장</small>
+            </div>
+          </div>
+
+          <div class="res-actions">
+            <button id="saveCertBtn" class="save-btn" type="button">인증서 PNG 저장</button>
+            <button id="retryBtn" class="primary-btn" type="button">다시 도전</button>
+          </div>
+          <div id="saveToast" class="toast hidden" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="controls" aria-label="게임 조작 버튼">
+    <button id="tapBtn" class="ctrl-btn tap-btn" type="button" disabled>
+      <span class="ctrl-icon">👆</span>
+      <span class="ctrl-text">
+        <strong>톡톡 두드리기</strong>
+        <small>거품 진정 · T</small>
+      </span>
+    </button>
+    <button id="openBtn" class="ctrl-btn open-btn" type="button" disabled>
+      <span class="ctrl-icon">⚡</span>
+      <span class="ctrl-text">
+        <strong>고리 당기기!</strong>
+        <small>찰나 개봉 · Space</small>
+      </span>
+    </button>
+  </footer>
+</main>
+
+<script src="flavors.js"></script>
+<script src="audio.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

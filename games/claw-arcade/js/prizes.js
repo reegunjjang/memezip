@@ -185,7 +185,7 @@
     },
     {
       id: 'apollo_box',
-      name: '추억의 아폴로 세트',
+      name: '추억의 빨대과자 세트',
       rarity: 'common',
       stage: 5,
       points: 185,
@@ -257,7 +257,7 @@
     },
     {
       id: 'tamagotchi',
-      name: '다마고치 알 게임기',
+      name: '추억의 알 육성 게임기',
       rarity: 'rare',
       stage: 7,
       points: 290,
@@ -286,7 +286,7 @@
       restitution: 0.2,
       slip: 0.3,
       comY: 5,
-      desc: '9999 in 1이 적혀 있지만 사실 테트리스가 제일 재밌다.',
+      desc: '9999 in 1이 적혀 있지만 사실 블록 쌓기가 제일 재밌다.',
       colors: { main: '#f59e0b', light: '#fef3c7', accent: '#1e293b' }
     },
     {

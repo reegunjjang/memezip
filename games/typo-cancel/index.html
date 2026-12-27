@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131c1a">
+<meta name="description" content="팀장님, 거래처, 썸 상대에게 가는 오타를 전송 전에 막아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="메신저 오타 전송 1초 전 취소하기">
+<meta property="og:description" content="오타만 탭해서 취소. 정상 문장은 그대로 전송!">
+<meta property="og:image" content="https://memezip.me/games/typo-cancel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<title>메신저 오타 전송 1초 전 취소하기</title>
+<meta property="og:url" content="https://memezip.me/games/typo-cancel/">
+<meta name="twitter:image" content="https://memezip.me/games/typo-cancel/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div class="wordmark"><span class="logo" aria-hidden="true">···</span> 밈톡</div>
+    <button class="sound" id="sound" type="button" aria-pressed="false">소리 끄기</button>
+  </header>
+  <h1>메신저 오타 전송 <strong>1초 전</strong> 취소하기</h1>
+  <div class="layout">
+    <section class="phone" aria-label="밈톡 채팅">
+      <header class="room">
+        <span class="avatar" id="avatar" aria-hidden="true">팀</span>
+        <div><strong id="roomName">팀장님</strong><small>밈톡 채팅방</small></div>
+        <span class="counter" id="counter">12문장</span>
+      </header>
+      <div class="conversation">
+        <div class="incoming" id="incoming">오늘 자료 확인 부탁해요.</div>
+        <div class="compose" id="compose">
+          <div class="outgoing" id="outgoing">자료 확인했습니다. 감시합니다!</div>
+          <div class="timer" id="timer" role="progressbar" aria-label="전송 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+          <p class="feedback" id="feedback" aria-live="polite">전송 대기 중</p>
+        </div>
+        <div class="result" id="result" hidden>
+          <p>사회생활 생존증</p>
+          <h2 id="grade"></h2>
+          <p id="resultScore"></p>
+        </div>
+      </div>
+      <footer class="controls">
+        <button class="action" id="action" type="button">도전 시작</button>
+        <button class="action" id="retry" type="button" hidden>다시 도전</button>
+        <button class="download" id="download" type="button" hidden>생존증 PNG 저장</button>
+      </footer>
+    </section>
+    <aside class="sidebar" aria-label="게임 방법과 기록">
+      <section class="side-card rules">
+        <h2>게임 방법</h2>
+        <p><span class="marker" aria-hidden="true">×</span><span><strong>오타 발견</strong><br>게이지가 차기 전에 탭하거나 <kbd>Space</kbd></span></p>
+        <p><span class="marker pass" aria-hidden="true">↗</span><span><strong>문장이 정상이라면</strong><br>게이지가 찰 때까지 기다리기</span></p>
+      </section>
+      <section class="side-card stats">
+        <h2>나의 기록</h2>
+        <dl>
+          <div><dt>이번 연속 방어</dt><dd id="streak">0회</dd></div>
+          <div><dt>최고 연속 방어</dt><dd id="best">0회</dd></div>
+          <div><dt>최고 사회생활 등급</dt><dd id="bestGrade">기록 없음</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>새벽 2시 까치발 야식 잠입 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/tiptoe-snack/">
+<meta name="description" content="가족을 깨우지 않고 냉장고에서 야식을 꺼내 오는 스텔스 타이밍 게임.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="새벽 2시 까치발 야식 잠입">
+<meta property="og:description" content="삐걱! 하는 순간 끝. 가족 몰래 야식을 가져오면 '야식 닌자 인증서' 발급.">
+<meta property="og:image" content="https://memezip.me/games/tiptoe-snack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="어두운 거실 마룻바닥을 까치발로 건너 빛나는 냉장고로 가는 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/tiptoe-snack/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1020'/%3E%3Crect x='9' y='4' width='14' height='24' rx='2' fill='%23cfe8ff'/%3E%3Cpath d='M9 13h14' stroke='%230b1020' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="row">
+      <b id="hNight">1번째 밤</b>
+      <span id="hClock">새벽 2:00</span>
+      <button id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+    <div class="noise"><span>소음</span><div class="bar" role="progressbar" aria-label="소음 게이지" aria-valuemin="0" aria-valuemax="100"><i id="noiseFill"></i></div><em id="noiseNum">0</em></div>
+    <div id="goal">냉장고까지 8걸음</div>
+  </header>
+  <div id="stage"><canvas id="scene" aria-label="새벽의 어두운 거실"></canvas><div id="toast" aria-live="polite"></div></div>
+  <footer id="ctrl">
+    <canvas id="meter" width="760" height="112" aria-label="발걸음 타이밍 바"></canvas>
+    <button id="action" type="button">👣 살금… 딛기</button>
+    <p id="hint">바늘이 초록 칸에 왔을 때 누르세요 (PC는 스페이스바)</p>
+  </footer>
+
+  <section id="title" class="overlay show">
+    <div class="card">
+      <p class="eyebrow">밈집 스텔스 타이밍 게임</p>
+      <h1>새벽 2시<br>까치발 야식 잠입</h1>
+      <ul>
+        <li><b>👣 딛기</b> 바늘이 <span class="g">초록</span>일 때 탭. 가운데면 완전 무음</li>
+        <li><b>👀 뒤척임</b> 누가 눈을 뜨면 <span class="r">절대 누르지 말기</span></li>
+        <li><b>😴 코골이</b> "드르렁" 중에는 삐걱 소리가 묻혀요</li>
+        <li><b>🧊 냉장고</b> 경첩이 <span class="g">초록</span>일 때만 꾹, <span class="r">빨강</span>이면 손 떼기</li>
+      </ul>
+      <p id="best" class="best"></p>
+      <button id="start" class="big" type="button">살금살금 출발</button>
+    </div>
+  </section>
+
+  <section id="pick" class="overlay">
+    <div class="card">
+      <h2>냉장고 안… 뭘 가져갈까?</h2>
+      <p class="sub">비쌀수록 돌아가는 길이 험해요</p>
+      <div id="snacks"></div>
+    </div>
+  </section>
+
+  <section id="result" class="overlay">
+    <div class="card">
+      <p class="eyebrow" id="rEyebrow"></p>
+      <h2 id="rTitle"></h2>
+      <p id="rBody"></p>
+      <img id="certImg" alt="야식 닌자 인증서 미리보기" hidden>
+      <button id="next" class="big" type="button">다음 밤 잠입</button>
+      <button id="makeCert" class="ghost" type="button">여기서 끝내고 인증서 받기</button>
+      <a id="save" class="big" download="yasik-ninja.png" hidden>PNG 저장하기</a>
+      <button id="again" class="ghost" type="button" hidden>처음부터 다시</button>
+    </div>
+  </section>
+</main>
+<script src="audio.js"></script>
+<script src="scene.js"></script>
+<script src="cert.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

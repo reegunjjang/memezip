@@ -1,0 +1,28 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#161a2b;color:#fff;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;justify-content:center;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{width:min(100vw,460px,calc((100dvh - 250px)*.947 + 20px));min-width:min(100vw,320px);padding:8px 10px}
+header{display:flex;gap:6px;margin-bottom:6px}
+.stat{flex:1;background:#252b45;border-radius:10px;text-align:center;padding:4px 0}
+.stat small{display:block;font-size:11px;color:#aab}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;cursor:pointer;color:#161a2b;background:#ffd34d;touch-action:manipulation}
+button:disabled{opacity:.5}
+#mute{width:46px;background:#252b45;font-size:20px}
+canvas{display:block;width:100%;border-radius:16px;touch-action:none;cursor:grab}
+.meters{display:flex;gap:8px;margin:8px 0 2px}
+.meters span{flex:1;text-align:center;background:#4a2532;border-radius:8px;padding:4px;font-weight:700;font-size:14px}
+.meters span.ok{background:#1f5a41}
+.dial{display:flex;align-items:center;gap:10px;font-weight:700}
+.dial input{flex:1;height:40px;accent-color:#ffd34d}
+.buttons{display:flex;gap:10px}
+.buttons button{flex:1;padding:15px;font-size:19px}
+#flat{background:#9fd8ff}
+.hint{font-size:12px;color:#aab;text-align:center;margin-top:6px;line-height:1.5}
+.overlay{position:fixed;inset:0;background:#0b0d18e6;display:flex;overflow:auto;padding:16px;z-index:5}
+.card{margin:auto;width:min(100%,360px);text-align:center;background:#252b45;border-radius:20px;padding:20px}
+h1{font-size:30px;line-height:1.25;color:#ffd34d}
+ol{text-align:left;margin:16px 8px;padding-left:20px;line-height:2}
+.big{display:block;width:100%;padding:14px;margin-top:10px;font-size:18px}
+.alt{background:#9fd8ff}
+#cert{display:block;max-width:100%;max-height:52vh;margin:10px auto 0;border-radius:8px}

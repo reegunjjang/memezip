@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>동네 꽃집: 기념일 꽃다발 고속 포장 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/flower-shop/">
+  <meta name="description" content="장미·튤립·안개꽃·해바라기를 기념일 주문대로 조합하고 가시 정리·포장지·리본 묶기까지 완성하는 10단계 동네 꽃집 타이쿤! 플로리스트 인증서 PNG까지 저장해 보세요." />
+  <meta name="theme-color" content="#FAF5EB" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="햇살 골목 꽃집" />
+  <meta property="og:title" content="동네 꽃집: 기념일 꽃다발 고속 포장 타이쿤" />
+  <meta property="og:description" content="기념일 주문에 맞춰 꽃 조합, 가시 정리, 포장지, 리본까지 고속 포장! Stage 1~10 캠페인·무한 모드와 1080×1350 플로리스트 인증서 PNG 제공." />
+  <meta property="og:image" content="https://memezip.me/games/flower-shop/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="동네 꽃집: 기념일 꽃다발 고속 포장 타이쿤 대표 이미지" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 꽃집: 기념일 꽃다발 고속 포장 타이쿤" />
+  <meta name="twitter:description" content="10단계 기념일 꽃다발 고속 포장 타이쿤 + 나만의 플로리스트 인증서 PNG" />
+  <meta name="twitter:image" content="https://memezip.me/games/flower-shop/og.png">
+
+  <!-- Inline SVG Favicon (zero network requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF5EB'/%3E%3Cpath d='M32 54 L20 32 L44 32 Z' fill='%23D5A879'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23D93848'/%3E%3Ccircle cx='22' cy='28' r='8' fill='%23F4B41A'/%3E%3Ccircle cx='42' cy='28' r='8' fill='%23F08A5D'/%3E%3Cpath d='M25 38 Q32 42 39 38' stroke='%23D93848' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== TITLE / LOBBY SCREEN ==================== -->
+    <section id="screen-title" class="screen screen-active" aria-label="동네 꽃집 로비">
+      <div class="lobby-container">
+        <header class="lobby-topbar">
+          <div class="shop-sign">
+            <span class="shop-sign-dot" aria-hidden="true"></span>
+            <span>햇살 골목 꽃집 · SINCE 2026</span>
+          </div>
+          <div class="lobby-topbar-actions">
+            <button type="button" id="btn-help-lobby" class="icon-pill-btn" aria-label="플레이 방법">
+              <span>?</span><span class="btn-label-sm">방법</span>
+            </button>
+            <button type="button" id="btn-sound-lobby" class="icon-pill-btn" aria-label="효과음 켜기/끄기">
+              <span class="sound-icon">🔊</span><span class="btn-label-sm sound-label">소리 ON</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="hero-card">
+          <div class="hero-visual" aria-hidden="true">
+            <div id="hero-bouquet-preview" class="hero-bouquet-wrap"></div>
+          </div>
+          <div class="hero-copy">
+            <div class="hero-badge">STAGE 1~10 캠페인 · 무한 대목 모드</div>
+            <h1 class="hero-title">
+              동네 꽃집
+              <span class="hero-subtitle">기념일 꽃다발 고속 포장 타이쿤</span>
+            </h1>
+            <p class="hero-desc">
+              장미·튤립·안개꽃·해바라기를 주문대로 골라 <strong>가시 정리 → 포장지 → 리본</strong>까지
+              한 번에 완성하세요. 완벽한 손놀림으로 전설의 플로리스트 인증서를 획득해 보세요!
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" id="btn-start-campaign" class="btn btn-primary btn-lg">
+                <span>💐</span>
+                <span id="btn-start-campaign-text">Stage 1 영업 시작</span>
+              </button>
+              <button type="button" id="btn-start-endless" class="btn btn-accent btn-lg">
+                <span>♾️</span>
+                <span>무한 대목 모드</span>
+              </button>
+              <button type="button" id="btn-open-cert-lobby" class="btn btn-outline btn-lg">
+                <span>📜</span>
+                <span>플로리스트 인증서</span>
+              </button>
+            </div>
+
+            <div class="record-strip" id="lobby-record-strip" aria-label="내 최고 기록">
+              <div class="record-chip">
+                <span class="record-k">캠페인 최고</span>
+                <strong class="record-v" id="stat-max-stage">Stage 0 / 10</strong>
+              </div>
+              <div class="record-chip">
+                <span class="record-k">누적 완성</span>
+                <strong class="record-v" id="stat-total-bouquets">0 다발</strong>
+              </div>
+              <div class="record-chip">
+                <span class="record-k">무한 최고 매출</span>
+                <strong class="record-v" id="stat-best-endless">₩ 0</strong>
+              </div>
+              <div class="record-chip">
+                <span class="record-k">최고 콤보</span>
+                <strong class="record-v" id="stat-best-combo">0 COMBO</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="stage-section" aria-label="캠페인 스테이지 선택">
+          <div class="section-head">
+            <div>
+              <h2>📅 기념일 캠페인 (Stage 1 ~ 10)</h2>
+              <p class="section-sub">단계를 클리어할수록 새로운 대목 손님과 고속 포장 미션이 열립니다.</p>
+            </div>
+            <div class="stage-legend">
+              <span>★ 1~3성 평가</span>
+              <span>·</span>
+              <span>키보드 1-4 / Space / QWEA / ZXCV / Enter 지원</span>
+            </div>
+          </div>
+          <div id="stage-grid" class="stage-grid" role="list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-play" class="screen" aria-label="꽃집 작업대">
+      <header class="play-hud">
+        <div class="hud-left">
+          <button type="button" id="btn-back-lobby" class="hud-btn" title="로비로 돌아가기" aria-label="로비로 돌아가기">
+            ← 로비
+          </button>
+          <div class="hud-stage-badge">
+            <span id="hud-mode-label" class="hud-mode-tag">STAGE 1</span>
+            <strong id="hud-stage-name" class="hud-stage-title">평온한 월요일 오픈</strong>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-pill hud-goal" id="hud-goal-box">
+            <span class="hud-pill-k" id="hud-goal-label">목표</span>
+            <strong class="hud-pill-v" id="hud-goal-val">0 / 3</strong>
+          </div>
+          <div class="hud-pill hud-timer" id="hud-timer-box">
+            <span class="hud-pill-k" id="hud-timer-label">남은 시간</span>
+            <strong class="hud-pill-v" id="hud-timer-val">01:15</strong>
+          </div>
+          <div class="hud-pill hud-money">
+            <span class="hud-pill-k">매출</span>
+            <strong class="hud-pill-v" id="hud-money-val">₩ 0</strong>
+          </div>
+          <div class="hud-pill hud-combo" id="hud-combo-box">
+            <span class="hud-pill-k">콤보</span>
+            <strong class="hud-pill-v" id="hud-combo-val">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" id="btn-pause" class="hud-btn" aria-label="일시정지" title="일시정지 (P)">⏸</button>
+          <button type="button" id="btn-help-play" class="hud-btn" aria-label="단축키 안내" title="도움말">?</button>
+          <button type="button" id="btn-sound-play" class="hud-btn" aria-label="효과음 토글" title="음소거 (M)">
+            <span class="sound-icon">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Fever Banner -->
+      <div id="fever-banner" class="fever-banner" hidden>
+        ✨ 피버 타임! 팁 2배 + 가시 한 방 정리 활성 ✨
+      </div>
+
+      <main class="play-workspace">
+        <!-- LEFT COLUMN: ORDER + LIVE BOUQUET -->
+        <div class="workspace-left">
+          <!-- Customer Order Slip -->
+          <article class="order-card" id="order-card" aria-live="polite">
+            <div class="order-top">
+              <div class="customer-identity">
+                <div id="customer-avatar" class="customer-avatar" aria-hidden="true"></div>
+                <div class="customer-meta">
+                  <div class="customer-tags">
+                    <span id="order-occasion-tag" class="occasion-tag">100일 기념</span>
+                    <span id="order-vip-tag" class="vip-tag" hidden>★ VIP 팁 2배</span>
+                  </div>
+                  <div class="customer-name-line">
+                    <strong id="customer-name">설레는 연인</strong>
+                    <span id="order-price-tag" class="order-price-tag">기본 ₩15,000</span>
+                  </div>
+                </div>
+              </div>
+              <div id="next-queue-pill" class="next-queue-pill" hidden>
+                <span class="next-k">대기</span>
+                <span id="next-queue-text">다음 손님</span>
+              </div>
+            </div>
+
+            <p id="customer-quote" class="customer-quote">"빨간 장미랑 안개꽃으로 설레는 다발 부탁드려요!"</p>
+
+            <div class="patience-row">
+              <span class="patience-label">손님 여유</span>
+              <div class="patience-track" role="progressbar" aria-label="손님 기다림 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                <div id="patience-fill" class="patience-fill" style="width: 100%"></div>
+              </div>
+              <span id="patience-sec" class="patience-sec">25s</span>
+            </div>
+
+            <!-- Unmistakable Visual Recipe Checklist -->
+            <div class="recipe-strip" id="recipe-strip">
+              <div class="recipe-group">
+                <span class="recipe-label">꽃 조합</span>
+                <div id="recipe-flowers" class="recipe-pills"></div>
+              </div>
+              <div class="recipe-group-pair">
+                <div class="recipe-group">
+                  <span class="recipe-label">가시 정리</span>
+                  <div id="recipe-thorn" class="recipe-pills"></div>
+                </div>
+                <div class="recipe-group">
+                  <span class="recipe-label">포장지</span>
+                  <div id="recipe-paper" class="recipe-pills"></div>
+                </div>
+                <div class="recipe-group">
+                  <span class="recipe-label">리본</span>
+                  <div id="recipe-ribbon" class="recipe-pills"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Bouquet Workbench -->
+          <section class="workbench-card" aria-label="꽃다발 작업대">
+            <div class="step-tracker" id="step-tracker" aria-label="포장 진행 단계">
+              <span class="step-dot" data-step="flowers">① 꽃 조합</span>
+              <span class="step-arrow">›</span>
+              <span class="step-dot" data-step="thorns">② 가시 정리</span>
+              <span class="step-arrow">›</span>
+              <span class="step-dot" data-step="paper">③ 포장지</span>
+              <span class="step-arrow">›</span>
+              <span class="step-dot" data-step="ribbon">④ 리본</span>
+            </div>
+
+            <div class="bouquet-stage" id="bouquet-stage">
+              <div class="doily-ring" aria-hidden="true"></div>
+              <svg id="bouquet-svg" class="bouquet-svg" viewBox="0 0 320 330" role="img" aria-label="제작 중인 꽃다발"></svg>
+              <div id="bouquet-empty-hint" class="bouquet-empty-hint">
+                꽃을 골라 기념일 다발을 시작하세요
+              </div>
+              <div id="thorn-direct-hint" class="thorn-direct-hint" hidden>
+                ✂️ 빨간 가시를 탭하거나 <strong>[Space]</strong>로 정리!
+              </div>
+              <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+            </div>
+
+            <div class="workbench-footer">
+              <div class="bouquet-summary" id="bouquet-summary">현재 0송이</div>
+              <div class="workbench-tools">
+                <button type="button" id="btn-undo" class="tool-mini-btn" title="마지막 꽃 빼기 (Backspace)">
+                  ↩ 되돌리기 <kbd>Bksp</kbd>
+                </button>
+                <button type="button" id="btn-clear" class="tool-mini-btn tool-danger" title="작업대 비우기 (R)">
+                  🗑 비우기 <kbd>R</kbd>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: FAST PACKING CONTROL DECK -->
+        <div class="workspace-right">
+          <!-- Step 1: Flowers -->
+          <section class="deck-panel" aria-label="1단계 꽃 고르기">
+            <div class="deck-head">
+              <h3><span class="step-num">1</span> 꽃 조합하기</h3>
+              <span class="deck-hint">최대 10송이 · 키보드 1~4</span>
+            </div>
+            <div id="flower-buttons" class="flower-grid"></div>
+          </section>
+
+          <!-- Step 2: Thorn & Stem Trimming -->
+          <section class="deck-panel deck-panel-trim" aria-label="2단계 가시 정리">
+            <div class="trim-row">
+              <div class="trim-info">
+                <h3><span class="step-num">2</span> 가시·줄기 손질</h3>
+                <p id="trim-status-text" class="trim-status">장미 가시나 거친 줄기를 깔끔하게 정리하세요.</p>
+              </div>
+              <button type="button" id="btn-trim" class="btn-trim" disabled>
+                <span class="trim-icon">✂️</span>
+                <span class="trim-btn-text">
+                  <strong id="btn-trim-label">가시 정리</strong>
+                  <small id="btn-trim-sub">Space</small>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 3: Wrapping Paper -->
+          <section class="deck-panel" aria-label="3단계 포장지 선택">
+            <div class="deck-head">
+              <h3><span class="step-num">3</span> 포장지 감싸기</h3>
+              <span class="deck-hint">키보드 Q W E A</span>
+            </div>
+            <div id="paper-buttons" class="swatch-grid"></div>
+          </section>
+
+          <!-- Step 4: Ribbon -->
+          <section class="deck-panel" aria-label="4단계 리본 묶기">
+            <div class="deck-head">
+              <h3><span class="step-num">4</span> 리본 묶기</h3>
+              <span class="deck-hint">키보드 Z X C V</span>
+            </div>
+            <div id="ribbon-buttons" class="swatch-grid"></div>
+          </section>
+
+          <!-- Step 5: Deliver CTA -->
+          <div class="deliver-bar">
+            <button type="button" id="btn-deliver" class="btn-deliver" disabled>
+              <span class="deliver-emoji">💐</span>
+              <span class="deliver-copy">
+                <strong id="btn-deliver-label">꽃다발 완성 후 전달하기</strong>
+                <small id="btn-deliver-sub">포장지와 리본까지 고르고 Enter</small>
+              </span>
+              <kbd class="deliver-kbd">Enter</kbd>
+            </button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== RESULT MODAL ==================== -->
+    <div id="modal-result" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-card result-modal-card">
+        <div id="result-stars" class="result-stars" aria-label="평가 별점">★★★</div>
+        <div id="result-badge" class="result-badge">STAGE 1 CLEAR!</div>
+        <h2 id="result-title" class="result-title">영업 대성공!</h2>
+        <p id="result-subtitle" class="result-subtitle">손님들이 기념일 꽃다발에 감동했습니다.</p>
+
+        <div class="result-stats-grid">
+          <div class="result-stat">
+            <span>오늘 매출</span>
+            <strong id="res-money">₩ 0</strong>
+          </div>
+          <div class="result-stat">
+            <span>완성 꽃다발</span>
+            <strong id="res-bouquets">0 다발</strong>
+          </div>
+          <div class="result-stat">
+            <span>퍼펙트율</span>
+            <strong id="res-accuracy">0%</strong>
+          </div>
+          <div class="result-stat">
+            <span>최고 콤보</span>
+            <strong id="res-combo">0 COMBO</strong>
+          </div>
+        </div>
+
+        <div id="result-rank-banner" class="result-rank-banner">
+          <span id="res-rank-grade" class="rank-pill">S</span>
+          <span id="res-rank-comment">가시 한 올도 놓치지 않는 섬세한 손길!</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-result-next" class="btn btn-primary btn-lg">다음 스테이지 →</button>
+          <button type="button" id="btn-result-retry" class="btn btn-secondary">다시 도전</button>
+          <button type="button" id="btn-result-cert" class="btn btn-accent">📜 플로리스트 인증서 PNG</button>
+          <button type="button" id="btn-result-lobby" class="btn btn-outline">로비로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CERTIFICATE MODAL ==================== -->
+    <div id="modal-certificate" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+      <div class="modal-card cert-modal-card">
+        <div class="modal-head">
+          <div>
+            <h2 id="cert-modal-title">📜 공식 플로리스트 인증서</h2>
+            <p class="modal-sub">1080×1350 고화질 PNG 카드로 저장해 공유할 수 있습니다.</p>
+          </div>
+          <button type="button" id="btn-close-cert" class="modal-close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="cert-name-row">
+          <label for="cert-player-name">인증서 성함</label>
+          <input type="text" id="cert-player-name" maxlength="16" placeholder="햇살 플로리스트" value="햇살 플로리스트" />
+        </div>
+
+        <div class="cert-preview-shell">
+          <canvas id="cert-canvas" width="1080" height="1350" class="cert-canvas"></canvas>
+        </div>
+
+        <div class="modal-actions cert-actions">
+          <button type="button" id="btn-download-cert" class="btn btn-primary btn-lg">
+            ⬇️ 플로리스트 인증서 PNG 저장 (1080×1350)
+          </button>
+          <button type="button" id="btn-close-cert-bottom" class="btn btn-outline">닫기</button>
+        </div>
+        <p id="cert-download-status" class="cert-download-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- ==================== PAUSE MODAL ==================== -->
+    <div id="modal-pause" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-modal-card">
+        <h2 id="pause-title">⏸ 잠시 쉬어가는 중</h2>
+        <p class="modal-sub">꽃에 물을 뿌리며 숨을 고르세요.</p>
+        <div class="modal-actions vertical-actions">
+          <button type="button" id="btn-resume" class="btn btn-primary btn-lg">계속 포장하기</button>
+          <button type="button" id="btn-restart-stage" class="btn btn-secondary">처음부터 다시</button>
+          <button type="button" id="btn-quit-lobby" class="btn btn-outline">로비로 나가기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HELP MODAL ==================== -->
+    <div id="modal-help" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card help-modal-card">
+        <div class="modal-head">
+          <h2 id="help-title">💐 동네 꽃집 고속 포장 가이드</h2>
+          <button type="button" id="btn-close-help" class="modal-close-btn" aria-label="닫기">✕</button>
+        </div>
+        <ol class="help-steps">
+          <li><strong>꽃 조합 [1~4]</strong>: 주문서에 적힌 수량대로 장미·튤립·안개꽃·해바라기를 담으세요.</li>
+          <li><strong>가시·줄기 정리 [Space]</strong>: 장미나 굵은 줄기에 붙은 빨간 가시를 직접 탭하거나 가위 버튼으로 싹둑 정리하세요. 가시가 남으면 손님이 아파해요!</li>
+          <li><strong>포장지 [Q/W/E/A] &amp; 리본 [Z/X/C/V]</strong>: 주문서 색상과 똑같은 포장지와 리본을 골라 마무리하세요.</li>
+          <li><strong>전달 &amp; 콤보 [Enter]</strong>: 완벽한 꽃다발을 연속 전달하면 콤보 배수와 피버 타임(팁 2배 + 가시 원터치 정리)이 발동합니다!</li>
+        </ol>
+        <div class="help-shortcuts">
+          <span><kbd>1-4</kbd> 꽃 추가</span>
+          <span><kbd>Space</kbd> 가시 정리</span>
+          <span><kbd>Q W E A</kbd> 포장지</span>
+          <span><kbd>Z X C V</kbd> 리본</span>
+          <span><kbd>Enter</kbd> 전달</span>
+          <span><kbd>Bksp</kbd> 되돌리기</span>
+          <span><kbd>R</kbd> 비우기</span>
+          <span><kbd>P</kbd> 일시정지</span>
+          <span><kbd>M</kbd> 음소거</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-close-help-bottom" class="btn btn-primary">알겠어요!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/bouquet-svg.js"></script>
+  <script src="./js/certificate.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

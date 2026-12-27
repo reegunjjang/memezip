@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>수박 칼로 50:50 딱 쪼개기 | 밈집 미니게임</title>
+<meta property="og:url" content="https://memezip.me/games/watermelon-cut/">
+  <meta name="description" content="굴러오는 수박·멜론·참외를 정중앙 50.0:50.0으로 정확히 갈라 오차율을 겨루는 타격감 챌린지! 수박 칼각 장인 인증서 PNG 발급." />
+  <meta name="theme-color" content="#1e6e3e" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Twitter Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="밈집" />
+  <meta property="og:title" content="수박 칼로 50:50 딱 쪼개기" />
+  <meta property="og:description" content="굴러오는 수박·멜론·참외를 칼날 정중앙에 딱 맞춰 반갈죽! 평균 오차율 0%대 장인 인증서에 도전하세요." />
+  <meta property="og:image" content="https://memezip.me/games/watermelon-cut/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="수박 칼로 50:50 딱 쪼개기" />
+  <meta name="twitter:description" content="굴러오는 수박·멜론·참외를 정확히 50.0:50.0으로 갈라 오차율을 겨루는 초간단 타격감 챌린지!" />
+  <meta name="twitter:image" content="https://memezip.me/games/watermelon-cut/og.png">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="bg-pattern" aria-hidden="true"></div>
+
+    <div class="game-shell">
+      <!-- 상단 HUD -->
+      <header class="hud" aria-label="게임 상태">
+        <div class="hud-left">
+          <span class="brand-pill">50:50 챌린지</span>
+          <div class="round-dots" id="roundDots" aria-label="진행 라운드"></div>
+        </div>
+        <div class="hud-center">
+          <div class="stat-chip" id="avgChip">
+            <span class="stat-label">평균 오차</span>
+            <span class="stat-value" id="hudAvg">--%</span>
+          </div>
+          <div class="combo-chip hidden" id="comboChip">
+            <span id="comboText">x2</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 끄기/켜기" title="효과음 (M)">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn hidden" id="quickRestartBtn" aria-label="처음부터 다시하기" title="다시하기 (R)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 메인 캔버스 스테이지 -->
+      <main class="stage" id="stage">
+        <canvas id="gameCanvas" aria-label="수박 칼로 50:50 딱 쪼개기 게임 화면"></canvas>
+
+        <!-- 시작 오버레이 -->
+        <section class="overlay" id="startOverlay" aria-label="게임 시작">
+          <div class="start-card">
+            <div class="mini-badge">밈집 과일검정원 공식 종목</div>
+            <h1 class="game-title">
+              수박 칼로<br />
+              <span class="highlight">50:50</span> 딱 쪼개기
+            </h1>
+            <p class="game-sub">
+              굴러오는 수박 · 멜론 · 참외가<br />
+              중앙 칼날에 오는 순간 <strong>탭!</strong>
+            </p>
+            <div class="best-strip" id="startBestStrip">
+              <span>최고 기록</span>
+              <strong id="startBestText">도전 대기 중</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="startBtn">
+              도마 위에 올리기
+            </button>
+            <div class="controls-hint">
+              <span>모바일 터치</span> · <span>마우스 클릭</span> · <span>Space / Enter</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 결과 오버레이 -->
+        <section class="overlay hidden" id="resultOverlay" aria-label="게임 결과">
+          <div class="result-card">
+            <div class="result-top">
+              <div class="grade-medal" id="gradeMedal">S</div>
+              <div class="result-title-wrap">
+                <div class="rank-line">
+                  <span class="rank-tag" id="rankTag">장인 인증</span>
+                  <span class="new-badge hidden" id="newRecordBadge">NEW 신기록!</span>
+                </div>
+                <h2 class="rank-name" id="rankName">시장통 수박 장인</h2>
+                <p class="rank-desc" id="rankDesc">칼끝이 살아있는 완벽한 손목 스냅!</p>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box accent">
+                <span class="box-label">평균 오차율</span>
+                <strong class="box-value" id="resAvgError">0.00%</strong>
+              </div>
+              <div class="stat-box">
+                <span class="box-label">최고 한 방 컷</span>
+                <strong class="box-value" id="resBestCut">50.0 : 50.0</strong>
+              </div>
+              <div class="stat-box">
+                <span class="box-label">퍼펙트 (≤0.8%)</span>
+                <strong class="box-value" id="resPerfect">0 / 7</strong>
+              </div>
+              <div class="stat-box">
+                <span class="box-label">최대 칼각 콤보</span>
+                <strong class="box-value" id="resMaxCombo">0연속</strong>
+              </div>
+            </div>
+
+            <div class="splits-panel">
+              <div class="splits-header">
+                <span>7과일 절단 리포트</span>
+                <span id="resAccuracy">정확도 100.0%</span>
+              </div>
+              <div class="splits-strip" id="splitsStrip"></div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn-cert" id="saveCertBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                인증서 PNG 저장
+              </button>
+              <button type="button" class="btn btn-primary" id="retryBtn">다시 쪼개기</button>
+            </div>
+            <div class="result-sub-actions">
+              <button type="button" class="btn-link" id="copyScoreBtn">기록 텍스트 복사</button>
+              <span class="sep">·</span>
+              <span class="best-mini" id="resBestStored">최고 평균: --%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 플레이 중 하단 원탭 버튼 (모바일 친화 + 클릭 보조) -->
+        <div class="tap-bar hidden" id="tapBar">
+          <button type="button" class="chop-btn" id="chopBtn" aria-label="지금 칼로 쪼개기">
+            <span class="chop-main">지금 쪼개기!</span>
+            <span class="chop-sub" id="chopSub">탭 · 클릭 · Space</span>
+          </button>
+        </div>
+
+        <!-- 토스트 알림 -->
+        <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./cert.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

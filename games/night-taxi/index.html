@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-택시 심야 할증 질주</title>
+<meta property="og:url" content="https://memezip.me/games/night-taxi/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/night-taxi/og.png">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="description" content="한밤의 도로에서 손님을 태우고 신호를 지켜 달려요. 10개 코스와 무한 모드에 도전하는 픽셀 드라이빙 게임.">
+<meta property="og:title" content="K-택시 심야 할증 질주">
+<meta property="og:description" content="빨간불엔 멈추고, 할증은 챙기고! 오늘 밤 모범 택시 인증서에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://memezip.me/games/night-taxi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script><script src="game.js" defer></script><script src="main.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 8h5l5-5v18l-5-5H2z M15 7h2v2h2v6h-2v2h-2v-3h2v-4h-2zm3-4h2v2h2v3h2v8h-2v3h-2v2h-2v-3h2v-3h2V9h-2V6h-2z"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M2 8h5l5-5v18l-5-5H2z M14 8l2-2 3 4 3-4 2 2-3 4 3 4-2 2-3-4-3 4-2-2 3-4z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M6 2h12v3h3v7h-4v3h-3v2h-4v-5h4V9h3V6H7v4H3V5h3zm4 17h4v4h-4z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M4 2v20h4v-2h3v-2h3v-2h3v-2h4v-4h-4V8h-3V6h-3V4H8V2z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M4 3h6v18H4zm10 0h6v18h-6z"/></symbol>
+<symbol id="infty" viewBox="0 0 28 24"><path d="M14 12C-1-9-1 33 14 12S29 33 14 12" fill="none" stroke="currentColor" stroke-width="3.2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M5 2h14v2h4v8h-4v2h-3v2h-2v3h5v3H5v-3h5v-3H8v-2H5v-2H1V4h4zm0 4H3v4h2zm14 0v4h2V6z" fill-rule="evenodd"/></symbol>
+</svg>
+<main id="app">
+<canvas id="screen" aria-hidden="true"></canvas>
+<header>
+<div id="brand"><i></i>NIGHT TAXI</div>
+<div id="stage" hidden></div>
+<div class="tools"><button id="audio" aria-label="소리 끄기"><svg><use href="#sound"/></svg></button><button id="info" aria-label="게임 방법"><svg><use href="#help"/></svg></button></div>
+</header>
+<div id="home">
+<h1 class="sr">K-택시 심야 할증 질주</h1>
+<div class="actions">
+<button class="primary" id="campaign"><svg><use href="#play"/></svg>캠페인 시작</button>
+<button id="endless"><svg><use href="#infty"/></svg>무한 모드</button>
+</div>
+<button id="records"><svg><use href="#cup"/></svg><span>내 기록</span></button>
+</div>
+<div id="drive" hidden>
+<div id="hud">
+<div><small>남은 시간</small><strong id="time"></strong></div>
+<div><small>운행 수입</small><strong id="cash"></strong></div>
+<div><small>멀미 <span id="sick"></span></small><div class="bar"><i id="fill"></i></div></div>
+</div>
+<div id="cue"></div><div id="notice" role="status"></div>
+<div id="controls">
+<button id="left" aria-label="왼쪽 차선"><svg style="transform:scaleX(-1)"><use href="#play"/></svg><kbd>←</kbd></button>
+<button id="brake">브레이크<kbd>SPACE</kbd></button>
+<button id="right" aria-label="오른쪽 차선"><svg><use href="#play"/></svg><kbd>→</kbd></button>
+</div></div>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+</main>
+</body></html>

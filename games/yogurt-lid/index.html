@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>요거트 뚜껑 안 찢고 완벽 개봉 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/yogurt-lid/">
+<meta name="description" content="각도와 장력을 조절해 은박 뚜껑을 단 한 번에 깔끔하게! 요거트·푸딩·컵젤리·대용량 팩 연승 챌린지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="요거트 뚜껑 안 찢고 완벽 개봉">
+<meta property="og:description" content="찌이익… 퐁! 뚜껑 한 방울도 안 묻히고 몇 연승까지 뗄 수 있나요?">
+<meta property="og:image" content="https://memezip.me/games/yogurt-lid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="요거트 뚜껑 안 찢고 완벽 개봉">
+<meta name="twitter:description" content="은박 뚜껑 안 찢고 완벽 개봉 연승 챌린지! 당신의 개봉 장인 등급은?">
+<meta name="twitter:image" content="https://memezip.me/games/yogurt-lid/og.png">
+<meta name="theme-color" content="#fff6eb">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="hud">
+    <div class="stat">
+      <small>연승</small>
+      <b id="hudStreak">0</b>
+    </div>
+    <div class="stat accent">
+      <small>깔끔함</small>
+      <b id="hudScore">0</b>
+    </div>
+    <div class="stat">
+      <small>최고</small>
+      <b id="hudBest">0</b>
+    </div>
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="효과음 켜기/끄기" title="효과음">🔊</button>
+  </header>
+
+  <section id="stageWrap">
+    <div class="stage-box">
+    <canvas id="game" width="600" height="720" aria-label="은박 뚜껑을 드래그하거나 눌러서 떼어내는 게임 화면"></canvas>
+
+    <!-- Intro Overlay -->
+    <div id="introPanel" class="overlay">
+      <div class="card intro-card">
+        <div class="badge">밈집 바이럴 챌린지</div>
+        <h1>요거트 뚜껑<br>안 찢고 <span>완벽 개봉</span></h1>
+        <p class="lead">은박 손잡이를 천천히 위로 당기세요.<br><b>각도</b>와 <b>장력</b>이 빨간 구간을 넘으면 찢어집니다.</p>
+        <div class="chip-row" aria-hidden="true">
+          <span class="chip">요거트</span>
+          <span class="chip">푸딩</span>
+          <span class="chip">컵젤리</span>
+          <span class="chip">대용량 팩</span>
+        </div>
+        <button id="startBtn" class="btn primary" type="button">개봉 시작하기</button>
+        <button id="introCertBtn" class="btn ghost hidden" type="button">내 최고 기록 인증서 저장</button>
+        <p class="hint">모바일: 드래그 또는 꾹 누르기 · PC: 마우스 드래그 또는 Space 길게</p>
+        <div id="introBest" class="mini-record"></div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overPanel" class="overlay hidden">
+      <div class="card over-card">
+        <div id="overTag" class="badge danger">뚜껑 찢어짐!</div>
+        <h2 id="overTitle">손잡이만 똑 떨어짐</h2>
+        <p id="overComment" class="lead">결국 숟가락으로 뚫어서 먹었습니다.</p>
+
+        <div class="result-grid">
+          <div class="rbox highlight">
+            <small>이번 연승</small>
+            <b id="resStreak">0</b>
+          </div>
+          <div class="rbox">
+            <small>깔끔함 점수</small>
+            <b id="resScore">0</b>
+          </div>
+          <div class="rbox">
+            <small>평균 깔끔함</small>
+            <b id="resAvg">0%</b>
+          </div>
+          <div class="rbox">
+            <small>최고 연승</small>
+            <b id="resBestStreak">0</b>
+          </div>
+        </div>
+
+        <div class="rank-line">
+          <span class="rank-label">등급</span>
+          <b id="resRank">뚜껑 찢김 피해자</b>
+        </div>
+
+        <div id="resNewBest" class="new-best hidden">신기록 달성!</div>
+
+        <div class="btn-col">
+          <button id="certBtn" class="btn cert" type="button">뚜껑 개봉 장인 인증서 PNG 저장</button>
+          <button id="retryBtn" class="btn primary" type="button">다시 도전하기</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer class="tips">
+    <span id="statusTip">손잡이를 잡고 화살표 방향으로 천천히 떼어보세요</span>
+  </footer>
+</main>
+
+<script src="audio.js"></script>
+<script src="cups.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

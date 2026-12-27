@@ -139,7 +139,7 @@ function next() {
 const average = () => results.reduce((s, r) => s + r.err, 0) / results.length;
 function grade(avg) {
   if (avg <= 2) return { name: '황금비율 장인', color: '#c98a00', line: '물선이 당신 눈치를 봅니다' };
-  if (avg <= 6) return { name: '짜파게티급', color: '#5a3418', line: '버릴 물과 남길 물을 아는 사람' };
+  if (avg <= 6) return { name: '짜장라면급', color: '#5a3418', line: '버릴 물과 남길 물을 아는 사람' };
   return { name: '한강물', color: '#1668b3', line: '컵라면에서 유람선이 뜹니다' };
 }
 function showFinal() {

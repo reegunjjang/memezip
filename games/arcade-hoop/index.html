@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13131b">
+<meta name="description" content="움직이는 골대를 향해 공을 날리고, 60초 동안 클린샷 콤보로 기록을 깨세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-오락실 농구 자유투 60초 연타">
+<meta property="og:description" content="60초 안에 몇 골? 림을 건드리지 않고 클린샷 콤보를 이어 보세요.">
+<meta property="og:image" content="https://memezip.me/games/arcade-hoop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>K-오락실 농구 자유투 60초 연타</title>
+<meta property="og:url" content="https://memezip.me/games/arcade-hoop/">
+<meta name="twitter:image" content="https://memezip.me/games/arcade-hoop/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="wordmark"><span aria-hidden="true">◉</span> K-오락실</div>
+    <button id="sound" class="quiet" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <h1>농구 자유투 <em>60초 연타</em></h1>
+  <section class="machine" aria-label="자유투 게임">
+    <div class="scoreboard">
+      <div>남은 시간<strong id="time">60.0</strong></div>
+      <div>점수<strong id="score">0</strong></div>
+      <div>클린 콤보<strong id="combo">×0</strong></div>
+      <div>최고 점수<strong id="best">0</strong></div>
+    </div>
+    <div class="arena">
+      <canvas id="court" width="840" height="530" tabindex="0" aria-label="농구 코트. 공을 위로 밀거나 화살표와 스페이스 키로 던지세요."></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div id="eyebrow" class="eyebrow">FREE THROW · 60 SEC</div>
+          <h2 id="headline">60초, 몇 골?</h2>
+          <p id="summary">공을 위로 밀어 던지고<br>림에 닿지 않게 넣어 콤보를 쌓으세요.</p>
+          <div class="actions">
+            <button id="start" class="primary" type="button">게임 시작</button>
+            <button id="save" class="quiet" type="button" hidden>기록증 PNG 저장</button>
+          </div>
+          <p id="export-status" class="export-status" role="status" hidden></p>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <p><b>터치</b> 공을 위로 밀기 · <b>마우스</b> 골대 쪽 클릭 또는 밀기</p>
+      <p><b>키보드</b> ← → 각도 · ↑ ↓ 힘 · Space 슛</p>
+    </div>
+  </section>
+</main>
+<script src="game.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>냉장고 정리왕: 장본 거 다 넣기</title>
+<meta property="og:url" content="https://memezip.me/games/fridge-pack/">
+<meta name="twitter:image" content="https://memezip.me/games/fridge-pack/og.png">
+<meta name="description" content="수박, 우유팩, 계란판, 김치통… 장본 걸 빈틈없이 전부 넣어라! 10라운드 냉장고 정리 퍼즐">
+<meta property="og:type" content="website">
+<meta property="og:title" content="냉장고 정리왕: 장본 거 다 넣기">
+<meta property="og:description" content="수박 넣으면 김치통이 안 들어가… 10라운드 다 넣으면 냉장고 정리의 신 인증서!">
+<meta property="og:image" content="https://memezip.me/games/fridge-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='7' y='2' width='18' height='28' rx='4' fill='%2367c7e8'/><path d='M7 13h18M11 7v3M11 17v5' stroke='%23123' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>라운드</small><b id="round">1/10</b></div>
+    <div class="stat"><small>시간</small><b id="time">0.0</b></div>
+    <div class="stat"><small>남은 장본 것</small><b id="left">0</b></div>
+    <button id="mute" aria-label="소리 끄기" aria-pressed="false">🔊</button>
+  </header>
+  <p id="msg" aria-live="polite">장본 걸 눌러 고르고, 냉장고 칸을 누르세요</p>
+  <section id="fridge"><canvas id="board" aria-label="냉장고 칸"></canvas></section>
+  <nav>
+    <button id="rotate">↻ 회전 <small>R</small></button>
+    <button id="hint">💡 힌트 <small>+15초</small></button>
+    <button id="reset">🧺 다 빼기</button>
+  </nav>
+  <section id="tray" aria-label="장바구니"></section>
+</main>
+
+<div id="start" class="overlay">
+  <div class="card">
+    <h1>냉장고 정리왕<br><em>장본 거 다 넣기</em></h1>
+    <p>엄마: “그거 다 <b>들어가지?</b>”<br>빈칸 없이 전부 넣으면 통과. 총 10라운드!</p>
+    <ul>
+      <li>장본 것 누르기 → 냉장고 칸 누르기 (끌어다 놓기도 OK)</li>
+      <li>회전: ↻ 버튼, R키, 마우스 오른쪽 클릭</li>
+      <li>넣은 것을 누르면 다시 꺼냅니다</li>
+    </ul>
+    <p id="record" class="record"></p>
+    <button id="go" class="primary">냉장고 문 열기</button>
+  </div>
+</div>
+
+<div id="clear" class="overlay" hidden>
+  <div class="card">
+    <h2 id="clearTitle">문 닫힘!</h2>
+    <p id="clearText"></p>
+    <button id="next" class="primary">다음 장보기</button>
+    <button id="cert">인증서 보기</button>
+  </div>
+</div>
+
+<div id="result" class="overlay" hidden>
+  <div class="card">
+    <canvas id="certCanvas" width="1080" height="1350" aria-label="냉장고 정리 인증서"></canvas>
+    <button id="save" class="primary">📥 PNG 저장</button>
+    <button id="resume">이어서 하기</button>
+    <button id="again">처음부터</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

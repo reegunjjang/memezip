@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1520" />
+  <title>K-캠핑장 모닥불 &amp; 바비큐 생존기</title>
+<meta property="og:url" content="https://memezip.me/games/camping-fire/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="장작 넣고 부채질하고, 갑작스런 소나기에 타프 치고, 마시멜로와 군고구마를 황금빛으로 구워 밤새 모닥불을 지키는 한국형 캠핑 생존 퍼즐 게임!" />
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-캠핑장 모닥불 &amp; 바비큐 생존기" />
+  <meta property="og:description" content="불씨 지키랴, 타프 치랴, 마시멜로·군고구마 굽으랴! Stage 1~10 캠페인 + 무한 캠핑 모드 + 프로 캠퍼 인증서 발급" />
+  <meta property="og:image" content="https://memezip.me/games/camping-fire/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-캠핑장 모닥불 &amp; 바비큐 생존기" />
+  <meta name="twitter:description" content="밤새 모닥불을 지키고 황금빛 K-바비큐를 완성하라! Stage 1~10 + 무한 캠핑 생존기" />
+  <meta name="twitter:image" content="https://memezip.me/games/camping-fire/og.png">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Bar (Always accessible) -->
+    <header id="top-bar" class="top-bar" aria-label="상단 메뉴">
+      <div class="brand-cluster">
+        <button id="btn-home-logo" class="brand-btn" type="button" aria-label="메인 화면으로">
+          <span class="brand-flame" aria-hidden="true">🔥</span>
+          <span class="brand-title">K-캠핑장 생존기</span>
+        </button>
+        <span id="header-stage-pill" class="stage-pill hidden">STAGE 1</span>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-cert-top" class="icon-pill-btn" type="button" title="프로 캠퍼 인증서" aria-label="프로 캠퍼 인증서">
+          <span aria-hidden="true">🏅</span>
+          <span class="btn-label-desktop">인증서</span>
+        </button>
+        <button id="btn-mute" class="icon-btn" type="button" title="효과음 음소거 전환" aria-label="효과음 켜기/끄기" aria-pressed="false">
+          <span id="mute-icon" aria-hidden="true">🔊</span>
+        </button>
+        <button id="btn-pause" class="icon-btn hidden" type="button" title="일시정지" aria-label="일시정지">
+          <span aria-hidden="true">⏸</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage Container -->
+    <main class="main-stage">
+      <!-- Live Interactive Campfire Canvas (always rendered behind home & during gameplay) -->
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="game-canvas" aria-label="K-캠핑장 모닥불 게임 화면"></canvas>
+
+        <!-- In-Game Floating HUD -->
+        <div id="game-hud" class="game-hud hidden" aria-live="polite">
+          <!-- Row 1: Night Clock + Temp Meter + BBQ Quota -->
+          <div class="hud-top-grid">
+            <div class="hud-card hud-clock-card">
+              <div class="hud-label-row">
+                <span id="hud-clock-label" class="hud-kicker">🌙 밤 21:00</span>
+                <span id="hud-clock-sub" class="hud-meta">동틀 때까지</span>
+              </div>
+              <div class="progress-track">
+                <div id="hud-time-fill" class="progress-fill time-fill"></div>
+              </div>
+            </div>
+
+            <div class="hud-card hud-temp-card">
+              <div class="hud-label-row">
+                <span class="hud-kicker">🔥 불씨 온도</span>
+                <span id="hud-temp-val" class="hud-temp-num">380°C</span>
+              </div>
+              <div class="temp-track">
+                <div class="temp-zone-sweet" title="황금 화력 구간"></div>
+                <div class="temp-zone-hot" title="과열 구간"></div>
+                <div id="hud-temp-fill" class="temp-fill"></div>
+                <div id="hud-temp-marker" class="temp-marker"></div>
+              </div>
+              <div id="hud-temp-status" class="hud-temp-status">황금 불씨</div>
+            </div>
+
+            <div class="hud-card hud-goal-card">
+              <div class="hud-label-row">
+                <span id="hud-goal-title" class="hud-kicker">🍡 바비큐 목표</span>
+                <span id="hud-score-val" class="hud-score-num">0점</span>
+              </div>
+              <div id="hud-quota-chips" class="quota-chips"></div>
+            </div>
+          </div>
+
+          <!-- Weather & Alert Banner -->
+          <div id="hud-alert-banner" class="alert-banner hidden" role="status">
+            <span id="hud-alert-icon" aria-hidden="true">⛈️</span>
+            <span id="hud-alert-text">소나기 접근! 타프를 치세요!</span>
+          </div>
+
+          <!-- Combo & Hint Strip -->
+          <div class="hud-mid-strip">
+            <div id="hud-combo-badge" class="combo-badge hidden">🔥 3 COMBO</div>
+            <div id="hud-tip-pill" class="tip-pill hidden"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Dock (During Gameplay) -->
+        <div id="action-dock" class="action-dock hidden" aria-label="캠핑 조작 버튼">
+          <div class="dock-grill-hint">
+            <span id="dock-grill-guide">화로 위 슬롯을 탭(또는 숫자 1~4)해 재료를 올리고, 노릇할 때 꺼내세요!</span>
+          </div>
+          <div class="dock-buttons">
+            <button id="btn-wood" class="act-btn act-wood" type="button">
+              <span class="act-emoji" aria-hidden="true">🪵</span>
+              <span class="act-text">
+                <strong>장작 넣기</strong>
+                <small>화력 + 연료</small>
+              </span>
+              <span class="act-key">A</span>
+            </button>
+
+            <button id="btn-fan" class="act-btn act-fan" type="button">
+              <span class="act-emoji" aria-hidden="true">🪭</span>
+              <span class="act-text">
+                <strong>부채질</strong>
+                <small>불씨 살리기·스와이프</small>
+              </span>
+              <span class="act-key">SPACE</span>
+            </button>
+
+            <button id="btn-tarp" class="act-btn act-tarp" type="button" aria-pressed="false">
+              <span class="act-emoji" aria-hidden="true">⛺</span>
+              <span class="act-text">
+                <strong id="tarp-btn-label">타프 치기</strong>
+                <small id="tarp-btn-sub">소나기 방어</small>
+              </span>
+              <span class="act-key">T</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Screen Overlay: Home / Campaign Select -->
+        <section id="screen-home" class="overlay-screen" aria-label="캠핑장 메인 화면">
+          <div class="home-panel">
+            <div class="home-hero">
+              <div class="hero-badge">🏕️ 100% 오리지널 K-감성 캠핑 생존 퍼즐</div>
+              <h1 class="hero-title">K-캠핑장 모닥불<br />&amp; 바비큐 생존기</h1>
+              <p class="hero-desc">
+                장작을 넣고 부채질로 불씨를 살리며, 갑작스런 소나기엔 타프를 쳐라!<br />
+                마시멜로와 군고구마를 태우지 않고 황금빛으로 구워 새벽까지 살아남으세요.
+              </p>
+
+              <div class="hero-stats-row">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">총 획득 별</span>
+                  <strong id="home-total-stars" class="mini-stat-val">★ 0 / 30</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">현재 등급</span>
+                  <strong id="home-rank-title" class="mini-stat-val">초보 불멍러</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">무한 최고기록</span>
+                  <strong id="home-endless-best" class="mini-stat-val">00:00</strong>
+                </div>
+              </div>
+
+              <div class="hero-cta-row">
+                <button id="btn-play-next" class="primary-btn" type="button">
+                  🔥 이어서 출격 (Stage 1)
+                </button>
+                <button id="btn-play-endless" class="secondary-btn" type="button">
+                  🌌 무한 캠핑 모드
+                </button>
+              </div>
+            </div>
+
+            <!-- How to Play Quick Cards -->
+            <div class="howto-strip" aria-label="간단 조작 안내">
+              <div class="howto-item">
+                <span>🪵🪭</span>
+                <div><strong>불씨 유지</strong><small>장작·부채질로 황금 화력 유지</small></div>
+              </div>
+              <div class="howto-item">
+                <span>⛈️⛺</span>
+                <div><strong>소나기 방어</strong><small>비 올 땐 타프, 맑을 땐 접기</small></div>
+              </div>
+              <div class="howto-item">
+                <span>🍡🍠</span>
+                <div><strong>노릇 바비큐</strong><small>황금 링 뜰 때 탭해서 꺼내기</small></div>
+              </div>
+            </div>
+
+            <!-- Stage 1~10 Campaign Grid -->
+            <div class="stage-section">
+              <div class="stage-section-head">
+                <h2>캠페인 스테이지 (1~10)</h2>
+                <button id="btn-open-cert-home" class="text-action-btn" type="button">🏅 프로 캠퍼 인증서 보기</button>
+              </div>
+              <div id="stage-grid" class="stage-grid" role="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal: Pause -->
+        <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="modal-card compact-modal">
+            <h2 id="pause-title">잠시 불멍 쉬어가기</h2>
+            <p id="pause-subtitle" class="modal-sub">모닥불이 잠시 멈췄습니다.</p>
+            <div class="modal-actions-col">
+              <button id="btn-resume" class="primary-btn" type="button">▶ 계속 캠핑하기</button>
+              <button id="btn-retry-pause" class="secondary-btn" type="button">↻ 즉시 재도전 (R)</button>
+              <button id="btn-quit-pause" class="ghost-btn" type="button">🏕️ 캠페인 목록으로</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal: Result (Stage Clear / Game Over / Endless Finish) -->
+        <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="modal-card result-modal">
+            <div id="result-badge" class="result-badge">🌅 동이 텄습니다!</div>
+            <h2 id="result-title" class="result-title">STAGE 1 클리어!</h2>
+            <p id="result-reason" class="modal-sub"></p>
+
+            <div id="result-stars" class="result-stars" aria-label="획득 별점">
+              <span class="star-slot">★</span>
+              <span class="star-slot">★</span>
+              <span class="star-slot">★</span>
+            </div>
+
+            <div class="result-metrics">
+              <div class="metric-box">
+                <span>최종 점수</span>
+                <strong id="res-score">0</strong>
+              </div>
+              <div class="metric-box">
+                <span>완벽 구이</span>
+                <strong id="res-golden">0개</strong>
+              </div>
+              <div class="metric-box">
+                <span>탄 음식</span>
+                <strong id="res-burnt">0개</strong>
+              </div>
+              <div class="metric-box">
+                <span>최대 콤보</span>
+                <strong id="res-combo">0</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="btn-next-stage" class="primary-btn" type="button">🔥 다음 스테이지</button>
+              <button id="btn-retry-result" class="secondary-btn" type="button">↻ 즉시 재도전</button>
+            </div>
+            <div class="result-actions-sub">
+              <button id="btn-cert-result" class="cert-btn" type="button">🏅 프로 캠퍼 인증서 (PNG)</button>
+              <button id="btn-home-result" class="ghost-btn" type="button">🏕️ 메인으로</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal: Pro Camper Certificate (1080x1350 PNG) -->
+        <div id="modal-cert" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+          <div class="modal-card cert-modal">
+            <div class="cert-modal-head">
+              <div>
+                <h2 id="cert-modal-title">🏅 프로 캠퍼 인증서</h2>
+                <p class="modal-sub">1080×1350 고해상도 PNG로 저장해 자랑하세요.</p>
+              </div>
+              <button id="btn-close-cert" class="icon-btn" type="button" aria-label="닫기">✕</button>
+            </div>
+
+            <div class="cert-name-row">
+              <label for="cert-name-input">캠퍼 닉네임</label>
+              <input id="cert-name-input" type="text" maxlength="14" placeholder="불멍 마스터" value="불멍 마스터" />
+            </div>
+
+            <div class="cert-preview-wrap">
+              <img id="cert-preview-img" alt="프로 캠퍼 인증서 미리보기" />
+            </div>
+
+            <div class="cert-actions">
+              <button id="btn-download-cert" class="primary-btn" type="button">📥 인증서 PNG 저장 (1080×1350)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/stages.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/certificate.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+  background: #eee9d8;
+  color: #17392e;
+  --green: #194b39;
+  --cream: #fff9e7;
+  --yellow: #ffd268;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 25%, #fff8e4, transparent 72%),
+              repeating-linear-gradient(90deg, #b3956920 0 1px, transparent 1px 36px);
+}
+.game { width: min(100% - 28px, 470px); margin: auto; padding: 17px 0 15px; }
+.header-line, .controls { display: flex; align-items: center; justify-content: space-between; }
+.eyebrow { font-size: .76rem; font-weight: 850; letter-spacing: .13em; }
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid #0d69af; outline-offset: 3px; }
+.sound {
+  background: var(--cream);
+  border: 1px solid #32634e;
+  border-radius: 100px;
+  min-height: 33px;
+  font-size: .74rem;
+  font-weight: 800;
+  padding: 5px 12px;
+}
+h1 { margin: 1px 0 12px; font-size: clamp(2rem, 8vw, 2.85rem); line-height: 1; letter-spacing: -.075em; font-weight: 950; }
+h1 span { display: block; margin-top: .42em; font-size: .49em; letter-spacing: -.06em; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #89a38a;
+  border-radius: 13px;
+  background: #f9f7e8;
+  margin: 0 0 9px;
+  text-align: center;
+  overflow: hidden;
+}
+.stats div { padding: 5px 2px 6px; min-width: 0; }
+.stats div + div { border-left: 1px solid #a9b9a4; }
+.stats div:nth-child(n+3) { background: #e0ead7; }
+dt { font-size: .71rem; font-weight: 750; }
+dd { margin: 1px 0 0; font-size: 1.18rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.tray { padding: 8px; background: #86a991; border: 2px solid #204b39; border-radius: 18px; box-shadow: 0 5px 0 #204b39; }
+.board { position: relative; overflow: hidden; border-radius: 10px; background: var(--green); border: 2px solid #173c2e; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: none; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #13251976; padding: 12px; }
+[hidden] { display: none !important; }
+.ticket {
+  width: min(100%, 288px); color: #253e33; background: var(--cream); text-align: center;
+  padding: clamp(12px, 4vw, 22px); border: 1px solid #243e33; border-radius: 12px;
+  box-shadow: 0 4px 0 #142e23;
+}
+.ticket-label { font-size: .73rem; font-weight: 800; color: #7b3e26; }
+.ticket h2 { margin: 4px 0 0; line-height: 1.15; font-size: clamp(1.3rem, 6.3vw, 2rem); letter-spacing: -.06em; }
+.ticket p { font-size: .81rem; line-height: 1.5; margin: 8px 0 12px; }
+.ticket button { width: 100%; min-height: 42px; border: 1px solid #304839; border-radius: 8px; font-weight: 850; }
+.primary { background: var(--yellow); box-shadow: 0 2px 0 #304839; }
+.secondary { background: #e8eee0; margin-top: 7px; }
+.menu { display: flex; align-items: center; justify-content: space-around; gap: 3px; list-style: none; margin: 7px 0 0; padding: 6px 2px 4px; }
+.menu li { display: flex; align-items: center; gap: 5px; font-size: clamp(.61rem, 2.8vw, .77rem); font-weight: 800; white-space: nowrap; }
+.menu i { display: inline-block; width: 12px; height: 10px; border: 1px solid #3b3a26; border-radius: 3px; }
+.cutlet { background: #ed8f45; }.yogurt { background: #f9edd1; }.egg { background: #ffd55e; }
+.controls { gap: 12px; margin-top: 14px; padding: 0 3px; }
+.control-copy b { font-size: .77rem; }
+.control-copy p { font-size: .72rem; line-height: 1.55; margin: 3px 0 0; }
+.pad { display: grid; grid-template-columns: repeat(3, 50px); gap: 4px; }
+.pad button { height: 44px; background: #fff9e9; border: 1px solid #43694f; border-radius: 8px; box-shadow: 0 2px 0 #496c54; font-size: .9rem; }
+.pad button:active, .primary:active { transform: translateY(2px); box-shadow: none; background: #f8d675; }
+.pad button:first-child { grid-column: 2; }
+.pad button:nth-child(2) { grid-column: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-height: 730px) and (max-width: 500px) {
+  .game { width: min(100% - 28px, max(285px, 100svh - 270px)); }
+}

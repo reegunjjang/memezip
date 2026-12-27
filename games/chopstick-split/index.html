@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>나무젓가락 완벽 반갈죽 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/chopstick-split/">
+  <meta name="description" content="흔들리는 힘 균형 게이지가 50:50에 올 때 똑! 쪼개는 중독성 연승 챌린지. 최고 대칭률과 반갈죽 장인 인증서 PNG에 도전하세요!">
+  <meta name="theme-color" content="#f5ecda">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="나무젓가락 완벽 반갈죽 챌린지">
+  <meta property="og:description" content="50:50 정중앙에 맞춰 똑! 사선 짝짝이 없이 몇 연승까지 쪼갤 수 있을까? 반갈죽 장인 인증서 발급 중.">
+  <meta property="og:image" content="https://memezip.me/games/chopstick-split/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="나무젓가락 완벽 반갈죽 챌린지">
+  <meta name="twitter:description" content="50:50 정중앙에 맞춰 똑! 완벽 반갈죽 연승에 도전하세요.">
+  <meta name="twitter:image" content="https://memezip.me/games/chopstick-split/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5ecda'/%3E%3Cpath d='M22 10 L30 10 L28 54 L23 54 Z' fill='%23c89455' stroke='%23241c14' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M34 10 L42 10 L41 54 L36 54 Z' fill='%23d8a76a' stroke='%23241c14' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 6 L32 22' stroke='%23d9482b' stroke-width='3' stroke-linecap='round' stroke-dasharray='4 4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">50:50</span>
+        <div class="brand-text">
+          <h1>나무젓가락 반갈죽</h1>
+          <p class="subtitle">완벽 대칭 연승 챌린지</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="효과음 끄기" aria-pressed="false" title="효과음 토글 (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M11 5 6 9H3v6h3l5 4V5z"></path>
+            <path d="M22 9l-6 6"></path>
+            <path d="M16 9l6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="현재 기록">
+      <div class="stat-pill">
+        <span class="stat-label">연승</span>
+        <strong class="stat-value" id="stat-streak">0</strong>
+      </div>
+      <div class="stat-pill stat-pill-accent">
+        <span class="stat-label">최고 연승</span>
+        <strong class="stat-value" id="stat-best-streak">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">최고 대칭</span>
+        <strong class="stat-value" id="stat-best-sym">0.0%</strong>
+      </div>
+    </section>
+
+    <main class="stage-wrap">
+      <div class="stage-meta">
+        <span class="material-chip" id="material-chip">일반 나무젓가락</span>
+        <span class="goal-chip" id="goal-chip">합격 78%+</span>
+      </div>
+
+      <div class="canvas-shell" id="canvas-shell" role="button" tabindex="0" aria-label="젓가락 쪼개기 영역. 화면을 탭하거나 스페이스바를 누르세요.">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Start overlay -->
+        <div class="overlay overlay-start" id="overlay-start">
+          <div class="overlay-card start-card">
+            <div class="stamp-tag">야식 앞 필수 기술</div>
+            <h2 class="overlay-title">똑! 완벽 반갈죽</h2>
+            <p class="overlay-desc">
+              흔들리는 좌우 힘 균형이 <strong>50:50</strong> 정중앙에 왔을 때<br>
+              화면 탭 또는 <kbd>Space</kbd>로 쪼개세요.
+            </p>
+            <div class="difficulty-strip" aria-label="단계 예고">
+              <span>일반 원목</span>
+              <span>→</span>
+              <span>편의점</span>
+              <span>→</span>
+              <span>대나무</span>
+              <span>→</span>
+              <span>젖은 나무</span>
+            </div>
+            <button id="btn-start" class="btn btn-primary btn-lg" type="button">
+              바로 쪼개기 시작
+            </button>
+          </div>
+        </div>
+
+        <!-- Result overlay -->
+        <div class="overlay overlay-result" id="overlay-result" hidden>
+          <div class="overlay-card result-card">
+            <div class="result-stamp" id="result-stamp">짝짝이 대참사</div>
+            <div class="result-score-row">
+              <div class="result-big">
+                <span class="result-big-label">이번 대칭률</span>
+                <strong id="res-last-sym">0.0%</strong>
+              </div>
+              <div class="result-big result-big-accent">
+                <span class="result-big-label">최종 연승</span>
+                <strong id="res-streak">0연승</strong>
+              </div>
+            </div>
+            <p class="result-comment" id="res-comment">한쪽은 국자, 한쪽은 이쑤시개입니다.</p>
+            <div class="result-mini-grid">
+              <div class="mini-item">
+                <span>칭호</span>
+                <strong id="res-title">젓가락 파괴자</strong>
+              </div>
+              <div class="mini-item">
+                <span>최고 대칭률</span>
+                <strong id="res-best-sym">0.0%</strong>
+              </div>
+              <div class="mini-item">
+                <span>최고 연승</span>
+                <strong id="res-best-streak">0연승</strong>
+              </div>
+              <div class="mini-item">
+                <span>완벽 횟수</span>
+                <strong id="res-perfect-count">0회</strong>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button id="btn-retry" class="btn btn-primary" type="button">다시 쪼개기</button>
+              <button id="btn-cert" class="btn btn-secondary" type="button">
+                인증서 PNG 저장
+              </button>
+            </div>
+            <p class="result-hint">단축키: <kbd>Space</kbd> / <kbd>R</kbd> 다시 시작 · 1080×1350 인증서 저장</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary tactile split button + gauge readout -->
+      <div class="control-dock">
+        <div class="gauge-readout" aria-live="off">
+          <span class="side-pct left-pct">왼손 <strong id="pct-left">50</strong>%</span>
+          <span class="center-badge" id="center-badge">50:50 정중앙!</span>
+          <span class="side-pct right-pct"><strong id="pct-right">50</strong>% 오른손</span>
+        </div>
+        <button id="btn-split" class="btn btn-split" type="button" disabled>
+          <span>똑! 쪼개기</span>
+          <small>탭 / 클릭 / Space</small>
+        </button>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      <span>로컬 자동 저장 · 외부 전송 없음</span>
+      <button id="btn-cert-mini" class="text-btn" type="button">현재 기록 인증서 받기</button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

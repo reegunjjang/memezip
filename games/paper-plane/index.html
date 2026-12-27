@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3c8ce7">
+<meta name="description" content="옥상에서 발사 각도와 파워를 맞춰 종이비행기를 날리고, 상승기류와 바람 링을 타며 최고 비행 거리(m)에 도전하는 2D 물리 아케이드.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="종이비행기 옥상 멀리날리기">
+<meta property="og:description" content="각도·파워 조절부터 상승기류와 바람 링 콤보까지! 당신의 종이비행기는 몇 미터까지 날아갈까요?">
+<meta property="og:image" content="https://memezip.me/games/paper-plane/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노을빛 도시 옥상에서 바람 링을 향해 날아가는 종이비행기 일러스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="종이비행기 옥상 멀리날리기">
+<meta name="twitter:description" content="상승기류와 바람 링을 타며 최고 비행 거리에 도전하고 비행 기록증 PNG를 저장해 보세요.">
+<meta name="twitter:image" content="https://memezip.me/games/paper-plane/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233c8ce7'/%3E%3Cpath d='M5 17l22-9-8 18-4-7-10-2z' fill='%23fffdf7'/%3E%3Cpath d='M15 19l12-11-16 10 4 1z' fill='%23cfd9e6'/%3E%3C/svg%3E">
+<title>종이비행기 옥상 멀리날리기</title>
+<meta property="og:url" content="https://memezip.me/games/paper-plane/">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" class="app" data-state="title">
+  <canvas id="gameCanvas" aria-label="종이비행기 옥상 멀리날리기 게임 화면"></canvas>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-stats">
+      <div class="pill dist-pill" aria-live="polite">
+        <span class="label">거리</span>
+        <strong id="hudDist">0.0<small>m</small></strong>
+      </div>
+      <div class="pill best-pill">
+        <span class="label">최고</span>
+        <strong id="hudBest">0.0<small>m</small></strong>
+      </div>
+      <div class="pill mini-pill only-fly" id="hudAltWrap">
+        <span class="label">고도</span>
+        <strong id="hudAlt">24<small>m</small></strong>
+      </div>
+      <div class="pill mini-pill only-fly" id="hudRingWrap">
+        <span class="label">링</span>
+        <strong id="hudRings">0</strong>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btnQuickRestart" class="icon-btn only-fly" type="button" aria-label="다시 시작" title="다시 시작 (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 9.3M12 5V2L7.5 6 12 10V7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btnMute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 켜기/끄기">
+        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Combo / Wind banner -->
+  <div id="comboBadge" class="combo-badge" aria-live="polite"></div>
+
+  <!-- Aiming controls bar -->
+  <section id="aimBar" class="bottom-bar aim-bar" aria-label="발사 조작">
+    <div class="meter-group">
+      <div class="meter">
+        <span class="label">각도</span>
+        <strong id="aimAngle">32°</strong>
+      </div>
+      <div class="meter power-meter">
+        <span class="label">파워</span>
+        <div class="bar-track"><div id="aimPowerFill" class="bar-fill"></div></div>
+        <strong id="aimPower">85%</strong>
+      </div>
+    </div>
+    <button id="btnLaunch" class="primary-btn launch-btn" type="button">
+      <span>날리기</span>
+    </button>
+  </section>
+
+  <!-- Flight control hint & pitch pad -->
+  <section id="flyBar" class="bottom-bar fly-bar" aria-label="비행 조작">
+    <div class="fly-hint">
+      <span>길게 누르기 / 스페이스</span> · 기수 올리기 · <strong>위/아래 드래그</strong> 활공 조절
+    </div>
+    <div class="speed-pill">
+      <span class="label">속도</span>
+      <strong id="hudSpeed">0</strong><small>m/s</small>
+    </div>
+  </section>
+
+  <!-- Title Overlay -->
+  <div id="titleOverlay" class="overlay title-overlay">
+    <div class="title-card">
+      <div class="eyebrow">옥상 물리 아케이드</div>
+      <h1>종이비행기<br><em>옥상 멀리날리기</em></h1>
+      <p class="subtitle">각도와 파워를 맞춰 날리고,<br>상승기류와 바람 링을 타며 최고 기록에 도전하세요.</p>
+      <div class="title-best">
+        <span>나의 최고 기록</span>
+        <strong id="titleBest">0.0m</strong>
+      </div>
+      <button id="btnStart" class="primary-btn start-btn" type="button">옥상에서 출발하기</button>
+      <div class="guide-chips">
+        <span>드래그·스와이프 조준</span>
+        <span>스페이스 충전 발사</span>
+        <span>기록증 PNG 저장</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Overlay -->
+  <div id="resultOverlay" class="overlay result-overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="result-card">
+      <div id="newRecordBanner" class="new-record" hidden>신기록 달성!</div>
+      <div id="resRank" class="rank-pill">동네 바람 견습생</div>
+      <h2 id="resTitle" class="res-dist"><span id="resDistValue">0.0</span><small>m</small></h2>
+      <p id="resSub" class="res-sub">종이비행기가 무사히 착지했어요.</p>
+
+      <div class="stat-grid">
+        <div class="stat-box"><span>최고 고도</span><strong id="resMaxAlt">0m</strong></div>
+        <div class="stat-box"><span>바람 링</span><strong id="resRings">0개</strong></div>
+        <div class="stat-box"><span>상승기류</span><strong id="resUpdrafts">0회</strong></div>
+        <div class="stat-box"><span>최고 속도</span><strong id="resMaxSpeed">0m/s</strong></div>
+      </div>
+
+      <div class="result-best-row">
+        <span>최고 비행 거리</span>
+        <strong id="resBest">0.0m</strong>
+      </div>
+
+      <div class="result-actions">
+        <button id="btnRetry" class="primary-btn" type="button">다시 날리기</button>
+        <button id="btnSaveCard" class="secondary-btn" type="button">비행 기록증 저장 (PNG)</button>
+      </div>
+      <p id="saveToast" class="save-toast" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Toast for subtle tips -->
+  <div id="aimToast" class="aim-toast">비행기를 뒤로 당기거나 스페이스바를 꾹 눌러 날려 보세요!</div>
+</div>
+
+<script src="./audio.js"></script>
+<script src="./physics.js"></script>
+<script src="./render.js"></script>
+<script src="./card.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>

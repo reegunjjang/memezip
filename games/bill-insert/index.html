@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>구겨진 천원, 자판기 한 번에 넣기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/bill-insert/">
+<meta name="twitter:image" content="https://memezip.me/games/bill-insert/og.png">
+<meta name="description" content="구겨진 지폐를 펴고 각도를 맞춰 30초 동안 몇 장을 넣을 수 있을까? 자판기 마스터 인증서에 도전!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구겨진 천원, 자판기 한 번에 넣기">
+<meta property="og:description" content="위이잉… 퉤! 30초 지폐 투입 챌린지. 당신의 자판기 등급은?">
+<meta property="og:image" content="https://memezip.me/games/bill-insert/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='4' width='16' height='8' rx='1' fill='%238fbf8a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="stat"><small>남은 시간</small><b id="time">30.0</b></div>
+    <div class="stat"><small>투입</small><b id="count">0</b></div>
+    <div class="stat"><small>점수</small><b id="score">0</b></div>
+    <div class="stat"><small>연속</small><b id="combo">0</b></div>
+    <button id="mute" aria-label="음소거" aria-pressed="false">🔊</button>
+  </header>
+  <canvas id="stage" width="720" height="760" aria-label="자판기와 지폐. 지폐를 문지르면 펴집니다"></canvas>
+  <section class="controls">
+    <div class="meters">
+      <span id="mFlat">구김 100%</span>
+      <span id="mAngle">각도 차 0°</span>
+    </div>
+    <label class="dial">각도<input id="angle" type="range" min="-40" max="40" step="1" value="0"></label>
+    <div class="buttons">
+      <button id="flat">✋ 펴기</button>
+      <button id="insert">💸 투입!</button>
+    </div>
+    <p class="hint">지폐를 문질러 펴고 → 투입구 기울기에 맞추고 → 투입!<br>PC: 스페이스 펴기 · ←→ 각도 · Enter 투입 · M 소리</p>
+  </section>
+
+  <div id="startScreen" class="overlay">
+    <div class="card">
+      <h1>구겨진 천원,<br>한 번에 넣기</h1>
+      <ol>
+        <li><b>문질러서</b> 구김 펴기</li>
+        <li><b>각도</b>를 투입구에 맞추기</li>
+        <li><b>투입!</b> 틀리면 퉤! 하고 뱉어요</li>
+      </ol>
+      <p id="bestLine"></p>
+      <button id="start" class="big">30초 도전 시작</button>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay" hidden>
+    <div class="card">
+      <h2 id="endTitle">결과</h2>
+      <img id="cert" alt="자판기 마스터 인증서">
+      <button id="save" class="big">인증서 PNG 저장</button>
+      <button id="again" class="big alt">다시 도전</button>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

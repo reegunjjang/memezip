@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d2a44;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all}
+body{display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#stage{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:min(100vh,177.78vw);height:min(100dvh,177.78vw);overflow:hidden;color:#2b2118}
+#game{display:block;width:100%;height:100%;touch-action:none}
+button{font:inherit;cursor:pointer;border:0}
+#mute{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;background:#fff8e8;font-size:22px;z-index:3;box-shadow:0 3px 0 #0003}
+.panel{position:absolute;left:5%;right:5%;top:50%;transform:translateY(-50%);max-height:calc(100% - 132px);overflow-y:auto;background:#fff8e8;border:4px solid #7a4b2a;border-radius:20px;padding:18px 16px;text-align:center;box-shadow:0 12px 30px #0006;touch-action:pan-y;z-index:2}
+.panel[hidden]{display:none}
+h1{font-size:clamp(28px,9vw,40px);line-height:1.15}
+h1 em{color:#d9363e;font-style:normal}
+h2{font-size:24px}
+.panel p{margin-top:10px;line-height:1.5}
+ul{list-style:none;margin-top:10px;font-size:14px;line-height:1.7}
+.big{display:block;width:100%;margin-top:12px;padding:14px;border-radius:14px;background:#d9363e;color:#fff;font-size:20px;font-weight:800;box-shadow:0 4px 0 #8e1f26}
+.big.alt{background:#2f6f4f;box-shadow:0 4px 0 #1c4531}
+.big:active{transform:translateY(3px);box-shadow:none}
+.score{font-size:24px;font-weight:800;line-height:1}
+.score b{font-size:64px;color:#d9363e}
+.best{font-size:14px;color:#6b5844}
+#grade{font-weight:800}
+#certPreview{display:block;width:46%;margin:14px auto 0;border:1px solid #0002;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.hint{font-size:12px;color:#6b5844}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>K-헬스장 PT 지옥: 득근 타이밍 생존기</title>
+<meta property="og:url" content="https://memezip.me/games/gym-pt/">
+  <meta name="description" content="호랑이 관장의 '하나만 더!!'를 스쿼트·벤치프레스·턱걸이·런닝머신·플랭크로 버텨내는 Stage 1~10 헬스 캠페인 + 무한 득근 모드! 3대 측정 기록증 PNG 저장 지원." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-헬스장 PT 지옥: 득근 타이밍 생존기" />
+  <meta property="og:description" content="회원님 아직 1개도 안 했습니다! 스쿼트·벤치·턱걸이·런닝·플랭크 타이밍 생존 게임 & 3대 측정 기록증 발급." />
+  <meta property="og:image" content="https://memezip.me/games/gym-pt/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-헬스장 PT 지옥: 득근 타이밍 생존기" />
+  <meta name="twitter:description" content="호랑이 관장의 '하나만 더!!' 지옥 PT 10단계 완주하고 3대 측정 기록증 받기" />
+  <meta name="twitter:image" content="https://memezip.me/games/gym-pt/og.png">
+  <meta name="theme-color" content="#111418" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Compact Gym Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">K-헬스장 PT 지옥</h1>
+          <p class="brand-sub">철근휘트니스 본점 · 득근 타이밍 생존기</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-map" class="chip-btn" type="button">스테이지</button>
+        <button id="btn-retry-top" class="chip-btn" type="button" title="즉시 재도전 (R)">다시</button>
+        <button id="btn-cert-top" class="chip-btn accent" type="button">기록증</button>
+        <button id="btn-mute" class="chip-btn" type="button" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <!-- Live HUD Strip -->
+    <section class="hud-strip" aria-label="진행 상태">
+      <div class="hud-cell">
+        <span class="hud-label">진행</span>
+        <strong id="hud-stage-label" class="hud-val">STAGE 1/10</strong>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">목표</span>
+        <strong id="hud-progress" class="hud-val accent">0 / 5</strong>
+      </div>
+      <div class="hud-cell stamina-cell">
+        <div class="stamina-head">
+          <span class="hud-label">근지구력</span>
+          <strong id="hud-stamina-val" class="hud-val">100%</strong>
+        </div>
+        <div class="stamina-track">
+          <div id="hud-stamina-fill" class="stamina-fill" style="width: 100%"></div>
+        </div>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">점수 · 콤보</span>
+        <strong class="hud-val"><span id="hud-score">0</span> <small id="hud-combo" class="combo-tag">0</small></strong>
+      </div>
+    </section>
+
+    <!-- Main 60fps Gym Stage Canvas -->
+    <main class="stage-viewport">
+      <canvas id="game-canvas" width="720" height="480" aria-label="K-헬스장 PT 지옥 게임 화면"></canvas>
+
+      <!-- Home Title Overlay -->
+      <div id="home-overlay" class="overlay open">
+        <div class="home-card">
+          <div class="home-kicker">철근휘트니스 지하 1층 · 지옥 PT 등록 완료</div>
+          <h2 class="home-headline">K-헬스장 PT 지옥</h2>
+          <p class="home-desc">
+            호랑이 관장의 <strong>"하나만 더!!"</strong> 구령을 스쿼트·벤치프레스·턱걸이·런닝머신·플랭크로 버텨내세요.
+          </p>
+
+          <div class="home-stats-grid">
+            <div class="home-stat">
+              <span>현재 3대 합계</span>
+              <strong id="home-big3">120 kg</strong>
+            </div>
+            <div class="home-stat">
+              <span>캠페인 별</span>
+              <strong id="home-stars">★ 0 / 30</strong>
+            </div>
+            <div class="home-stat">
+              <span>무한 최고</span>
+              <strong id="home-endless-best">0회</strong>
+            </div>
+          </div>
+          <div id="home-rank" class="home-rank-pill">C · 체험 PT 첫날 헬린이</div>
+
+          <div class="home-cta-row">
+            <button id="btn-start-campaign" class="btn-primary" type="button">Stage 1 시작 · 체험 PT 첫날</button>
+            <button id="btn-start-endless" class="btn-secondary" type="button">무한 득근 모드</button>
+          </div>
+          <div class="home-sub-row">
+            <button id="btn-open-map-home" class="link-btn" type="button">Stage 1~10 캠페인 선택</button>
+            <button id="btn-open-cert-home" class="link-btn" type="button">3대 측정 기록증 PNG 발급</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Tiger Trainer Live Dialogue Bar -->
+    <section class="trainer-bar" aria-live="polite">
+      <span class="trainer-tag">호랑이 관장</span>
+      <p id="trainer-speech" class="trainer-speech">회원님, 오늘 안 나오실 줄 알았는데 잘 오셨습니다! 스페이스바나 버튼으로 바로 시작합시다!</p>
+    </section>
+
+    <!-- Tactile Unified Mobile/PC Action Deck -->
+    <section class="action-deck">
+      <div class="action-meta">
+        <span id="action-ex-badge" class="ex-badge">스쿼트 · 타이밍</span>
+        <span id="action-hint" class="action-hint">초록 구간에 맞춰 클릭 · 터치 · 스페이스바</span>
+      </div>
+      <button id="btn-action" class="btn-bumper" type="button">
+        <span id="btn-action-main" class="bumper-main">타이밍 맞춰 밀기</span>
+        <span class="bumper-sub">클릭 / 터치 홀드 / SPACE</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Stage 1~10 Campaign Select Modal -->
+  <div id="map-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="map-title">
+    <div class="modal-sheet wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="map-title">PT 지옥 캠페인 (Stage 1~10)</h3>
+          <p class="modal-sub">자동 저장 · 별 1~3개 획득 시 3대 측정 중량이 올라갑니다</p>
+        </div>
+        <button id="btn-close-map" class="icon-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="stage-grid" class="stage-grid"></div>
+      <div class="modal-footer">
+        <button id="btn-map-endless" class="btn-secondary full" type="button">무한 득근 모드 (5종 서킷 생존) 바로 도전</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage Clear / Fail Result Modal -->
+  <div id="result-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-sheet">
+      <div id="result-badge" class="result-badge win">STAGE 1 클리어!</div>
+      <h3 id="result-title" class="result-title">체험 PT 첫날</h3>
+      <div id="result-stars" class="result-stars"></div>
+
+      <div class="result-grid">
+        <div class="res-box"><span>획득 점수</span><strong id="res-score">0점</strong></div>
+        <div class="res-box"><span>타이밍 정확도</span><strong id="res-acc">0%</strong></div>
+        <div class="res-box"><span>최대 콤보</span><strong id="res-combo">0</strong></div>
+        <div class="res-box"><span>현재 3대 합계</span><strong id="res-big3" class="accent">120 kg</strong></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-result-next" class="btn-primary" type="button">다음 스테이지</button>
+        <button id="btn-result-retry" class="btn-secondary" type="button">즉시 재도전 (R)</button>
+      </div>
+      <div class="result-sub-actions">
+        <button id="btn-result-cert" class="link-btn accent" type="button">3대 측정 기록증 PNG 저장</button>
+        <button id="btn-result-map" class="link-btn" type="button">스테이지 목록</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1080x1350 Certificate Preview & Download Modal -->
+  <div id="cert-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cert-title">
+    <div class="modal-sheet cert-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="cert-title">3대 측정 기록증 발급</h3>
+          <p class="modal-sub">1080×1350 고해상도 PNG · SNS 공유 최적화</p>
+        </div>
+        <button id="btn-close-cert" class="icon-close" type="button" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="cert-form">
+        <label for="cert-nickname">회원명 (최대 12자)</label>
+        <input id="cert-nickname" type="text" maxlength="12" value="득근회원" placeholder="닉네임 입력" />
+      </div>
+
+      <div class="cert-preview-wrap">
+        <img id="cert-preview-img" alt="3대 측정 기록증 미리보기" />
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-download-cert" class="btn-primary full" type="button">1080×1350 기록증 PNG 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>

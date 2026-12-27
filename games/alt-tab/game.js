@@ -39,7 +39,7 @@ function audioButtons(){
   })
 }
 Pixel.mount();audioButtons();
-const apps=['유튜브','웹툰','게임','주식'];
+const apps=['동영상','웹툰','게임','주식'];
 apps.forEach((name,i)=>{
   const b=document.createElement('button');b.className='app';b.innerHTML='<i></i>'+name;
   b.firstChild.append(Pixel.icon(['video','comic','pad','stock'][i]));

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모래성 파도 막기 60초 챌린지 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/sandcastle-guard/">
+<meta name="description" content="둑을 쌓을까, 성을 올릴까? 60초 동안 파도를 막고 가장 높은 모래성을 완성하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모래성 파도 막기 60초 챌린지">
+<meta property="og:description" content="둑이냐 층수냐! 파도 12번을 버티고 내 모래성은 몇 층?">
+<meta property="og:image" content="https://memezip.me/games/sandcastle-guard/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모래성 파도 막기 60초 챌린지">
+<meta name="twitter:image" content="https://memezip.me/games/sandcastle-guard/og.png">
+<meta name="theme-color" content="#8fd6ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="hud">
+    <div><small>남은 시간</small><b id="hTime">60</b></div>
+    <div class="main"><small>층수</small><b id="hFloor">0</b></div>
+    <div><small>최고</small><b id="hBest">0</b></div>
+    <button id="mute" type="button" aria-label="효과음 켜기/끄기">🔊</button>
+  </header>
+  <section id="stage">
+    <canvas id="cv" width="720" height="720" role="img" aria-label="해변, 모래둑, 모래성"></canvas>
+    <div id="forecast" aria-live="polite"></div>
+    <div id="start" class="panel">
+      <h1>모래성 파도 막기<br><em>60초 챌린지</em></h1>
+      <p>🧱 <b>둑 보강</b>: 파도 세기만큼 채워야 막아요<br>🏰 <b>성 올리기</b>: 연타해서 층수 = 점수<br>✨ 둑을 <b>딱 맞게</b> 막으면 보너스 1층!</p>
+      <button class="big" id="startBtn" type="button">파도 맞이하기</button>
+      <small class="keys">PC: ← / A 둑 · → / D / Space 성 · M 음소거</small>
+    </div>
+    <div id="result" class="panel" hidden>
+      <h2 id="rTitle"></h2>
+      <div class="score"><b id="rFloor">0</b>층</div>
+      <p id="rInfo"></p>
+      <button class="big" id="saveBtn" type="button">📜 상장 PNG 저장</button>
+      <button class="sub" id="againBtn" type="button">다시 도전</button>
+    </div>
+  </section>
+  <footer class="controls">
+    <button id="dikeBtn" type="button"><span>🧱 둑 보강</span><i><u id="wallBar"></u><s id="wallMark"></s></i><small id="wallTxt">0 / 100</small></button>
+    <button id="buildBtn" type="button"><span>🏰 성 올리기</span><i><u id="buildBar"></u></i><small id="buildTxt">다음 층까지 4번</small></button>
+    <div class="hp"><small>성 튼튼함</small><i><u id="hpBar"></u></i></div>
+  </footer>
+</main>
+<script src="audio.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

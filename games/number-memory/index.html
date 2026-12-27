@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>인간 기억력 한계 테스트 | 숫자 플래시</title>
+<meta property="og:url" content="https://memezip.me/games/number-memory/">
+  <meta name="description" content="1자리부터 매 라운드 1자리씩 길어지는 숫자를 외우세요! 금붕어부터 암산왕, 인간 SSD, 양자 두뇌까지 당신의 기억력 한계와 공식 인증서 PNG를 받아보세요.">
+  <meta name="theme-color" content="#0B1020">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="memezip.me">
+  <meta property="og:title" content="인간 기억력 한계 테스트 (숫자 플래시)">
+  <meta property="og:description" content="금붕어 → 암산왕 → 인간 SSD! 짧은 순간 떴다 사라지는 숫자를 몇 자리까지 기억할 수 있나요?">
+  <meta property="og:image" content="https://memezip.me/games/number-memory/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="인간 기억력 한계 테스트 (숫자 플래시)">
+  <meta name="twitter:description" content="당신의 뇌는 몇 자리까지 버티나요? 1080×1350 기억력 검정 인증서 발급!">
+  <meta name="twitter:image" content="https://memezip.me/games/number-memory/og.png">
+
+  <!-- Inline SVG favicon to prevent 404 requests -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1020'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%2338F2AF' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%2338F2AF'%3E7%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-label">기억력 검정소</span>
+        <span class="brand-sub">숫자 플래시</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="best-pill" id="headerBestPill" title="최고 기록">
+          <span class="best-pill-label">최고</span>
+          <strong id="headerBestDigits">0</strong><span>자리</span>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage" id="stage">
+
+      <!-- 1. START VIEW -->
+      <section class="panel view-start" id="viewStart" aria-label="시작 화면">
+        <div class="hero-eyebrow">MEMEZIP LAB · 단기기억 한계 측정</div>
+        <h1 class="hero-title">
+          인간 기억력<br>
+          <span class="highlight">한계 테스트</span>
+        </h1>
+        <p class="hero-desc">
+          짧은 순간 떴다 사라지는 숫자를 그대로 입력하세요.<br>
+          라운드마다 <strong>+1자리</strong>씩 늘어나며, 어디까지 버티는지 측정합니다.
+        </p>
+
+        <!-- Sample animated preview digits -->
+        <div class="demo-flash-box" aria-hidden="true">
+          <div class="demo-digits" id="demoDigits">7 4 9 2 8</div>
+          <div class="demo-bar"><div class="demo-bar-fill"></div></div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="mode-switch" role="radiogroup" aria-label="난이도 모드">
+          <button type="button" class="mode-btn is-active" id="modeNormalBtn" data-mode="normal" role="radio" aria-checked="true">
+            <span class="mode-name">일반 플래시</span>
+            <span class="mode-meta">표준 노출 시간</span>
+          </button>
+          <button type="button" class="mode-btn" id="modeHardcoreBtn" data-mode="hardcore" role="radio" aria-checked="false">
+            <span class="mode-name">찰나 모드 <em class="tag-hot">×0.6</em></span>
+            <span class="mode-meta">극한 순간 기억</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-primary btn-xl" id="startBtn">
+          검정 시작하기
+        </button>
+        <div class="key-hint">PC 키보드 숫자 · Enter · Space 지원</div>
+
+        <!-- Saved Record Strip -->
+        <div class="record-card" id="startRecordCard">
+          <div class="record-main">
+            <div class="record-badge" id="startTierBadge">Lv.0</div>
+            <div class="record-info">
+              <div class="record-title" id="startTierName">아직 검정 기록이 없습니다</div>
+              <div class="record-sub" id="startRecordSub">첫 기록을 남기고 인증서를 발급받으세요</div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="startCertBtn" hidden>인증서</button>
+        </div>
+
+        <!-- Tier Ladder Preview -->
+        <div class="tier-ladder" aria-label="티어 안내">
+          <div class="ladder-chip">1~2 <strong>금붕어</strong></div>
+          <span class="ladder-arrow" aria-hidden="true">→</span>
+          <div class="ladder-chip">5 <strong>평범 뇌</strong></div>
+          <span class="ladder-arrow" aria-hidden="true">→</span>
+          <div class="ladder-chip">8 <strong>암산왕</strong></div>
+          <span class="ladder-arrow" aria-hidden="true">→</span>
+          <div class="ladder-chip">11+ <strong>인간 SSD</strong></div>
+        </div>
+      </section>
+
+      <!-- 2. FLASH VIEW -->
+      <section class="panel view-flash" id="viewFlash" aria-label="숫자 암기 화면" hidden>
+        <div class="round-header">
+          <span class="round-pill" id="flashRoundPill">ROUND 1</span>
+          <span class="mode-chip" id="flashModeChip">일반 플래시</span>
+          <span class="tier-live-pill" id="flashTierPill">도전 중</span>
+        </div>
+
+        <div class="flash-stage-card">
+          <div class="flash-instruction" id="flashInstruction">
+            <span class="digits-count" id="flashDigitsCount">1자리</span> 숫자를 기억하세요
+          </div>
+
+          <div class="flash-number-wrap">
+            <div class="flash-number" id="flashNumber" aria-live="off">7</div>
+          </div>
+
+          <div class="fuse-track" aria-hidden="true">
+            <div class="fuse-fill" id="flashFuseFill"></div>
+          </div>
+          <div class="flash-time-row">
+            <span id="flashTimeLeft">1.2초 남음</span>
+            <button type="button" class="skip-btn" id="skipFlashBtn">바로 입력 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INPUT VIEW -->
+      <section class="panel view-input" id="viewInput" aria-label="숫자 입력 화면" hidden>
+        <div class="round-header">
+          <span class="round-pill" id="inputRoundPill">ROUND 1</span>
+          <span class="mode-chip" id="inputModeChip">일반 플래시</span>
+          <span class="count-pill" id="inputCountPill">0 / 1자리</span>
+        </div>
+
+        <div class="input-card">
+          <div class="input-prompt">방금 본 <strong id="inputTargetLen">1</strong>자리 숫자를 입력하세요</div>
+
+          <div class="digit-display-box" id="digitDisplayBox" role="status" aria-live="polite">
+            <span class="digit-display-text" id="digitDisplayText"></span>
+            <span class="digit-caret" aria-hidden="true"></span>
+          </div>
+
+          <div class="slot-row" id="slotRow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Mobile-first Numeric Keypad -->
+        <div class="keypad" id="keypad" aria-label="숫자 키패드">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-fn" data-action="clear" aria-label="전체 지우기">초기화</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-fn" data-action="backspace" aria-label="한 자리 지우기">⌫</button>
+        </div>
+
+        <button type="button" class="btn-primary btn-submit" id="submitBtn">
+          정답 확인 (Enter)
+        </button>
+      </section>
+
+      <!-- 4. ROUND CLEAR VIEW -->
+      <section class="panel view-clear" id="viewClear" aria-label="라운드 성공 화면" hidden>
+        <div class="clear-burst" id="clearBurst" aria-hidden="true"></div>
+        <div class="status-tag status-ok" id="clearStatusTag">정답 통과!</div>
+
+        <div class="clear-number-card">
+          <div class="clear-label">정확히 입력한 숫자</div>
+          <div class="clear-number" id="clearNumber">7492</div>
+          <div class="clear-meta-row">
+            <span class="clear-chip" id="clearDigitsChip">4자리 성공</span>
+            <span class="clear-chip tier-chip" id="clearTierChip">새우젓 단기기억</span>
+          </div>
+        </div>
+
+        <div class="tierup-banner" id="tierUpBanner" hidden>
+          <span>티어 승급!</span> <strong id="tierUpName">암산왕</strong>
+        </div>
+
+        <p class="next-preview" id="nextPreview">다음은 <strong>5자리</strong> · 노출 3.3초</p>
+
+        <button type="button" class="btn-primary btn-xl" id="nextRoundBtn">
+          다음 라운드 도전 →
+        </button>
+        <div class="key-hint">Enter 또는 Space로 바로 다음 라운드</div>
+      </section>
+
+      <!-- 5. GAME OVER / RESULT VIEW -->
+      <section class="panel view-result" id="viewResult" aria-label="최종 결과 화면" hidden>
+        <div class="result-top-row">
+          <span class="status-tag status-end" id="resultStatusTag">검정 종료</span>
+          <span class="new-best-pill" id="newBestPill" hidden>신기록 달성!</span>
+        </div>
+
+        <div class="result-hero">
+          <div class="result-digits-line">
+            <strong class="result-digits" id="resultDigits">7</strong>
+            <span class="result-unit">자리 성공</span>
+          </div>
+          <div class="result-tier-row">
+            <span class="result-tier-badge" id="resultTierBadge">Lv.5</span>
+            <h2 class="result-tier-name" id="resultTierName">집중력 모범생</h2>
+          </div>
+          <div class="result-percentile" id="resultPercentile">추정 상위 30% · 일반 플래시</div>
+          <p class="result-comment" id="resultComment">인간 단기기억 표준 구간(7자리)을 당당하게 정복했습니다!</p>
+        </div>
+
+        <!-- Exact Diff Comparison -->
+        <div class="diff-card" id="diffCard">
+          <div class="diff-header">
+            <span id="diffRoundLabel">8자리 도전에서 오답</span>
+            <span class="diff-score" id="diffMatchCount">5 / 8 일치</span>
+          </div>
+          <div class="diff-row-group">
+            <div class="diff-label">정답</div>
+            <div class="diff-cells" id="diffTargetCells"></div>
+          </div>
+          <div class="diff-row-group">
+            <div class="diff-label">내 입력</div>
+            <div class="diff-cells" id="diffInputCells"></div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">최고 기록</span>
+            <strong class="stat-val" id="resultBestDigits">7자리</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">다음 티어</span>
+            <strong class="stat-val" id="resultNextTier">8자리 암산왕</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">누적 도전</span>
+            <strong class="stat-val" id="resultTotalPlays">1회</strong>
+          </div>
+        </div>
+
+        <!-- Nickname for Certificate -->
+        <div class="nick-row">
+          <label for="nicknameInput" class="nick-label">인증서 이름</label>
+          <input type="text" id="nicknameInput" class="nick-input" maxlength="10" placeholder="익명 도전자" autocomplete="off">
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="result-actions">
+          <button type="button" class="btn-gold btn-lg" id="downloadCertBtn">
+            인증서 PNG 저장 (1080×1350)
+          </button>
+          <div class="result-sub-actions">
+            <button type="button" class="btn-secondary" id="previewCertBtn">인증서 미리보기</button>
+            <button type="button" class="btn-primary" id="retryBtn">다시 도전하기</button>
+          </div>
+        </div>
+        <button type="button" class="text-link-btn" id="homeBtn">처음 화면으로 돌아가기</button>
+
+        <!-- Recent History -->
+        <div class="history-box" id="historyBox" hidden>
+          <div class="history-title">최근 기록</div>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer-note">
+      memezip.me · 외부 요청 없음 · 등급·백분위는 오락용 자체 기준입니다
+    </footer>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="certModalTitle">기억력 검정 인증서 (1080×1350)</h3>
+        <button type="button" class="icon-btn" id="closeCertModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-preview-wrap">
+        <img id="certPreviewImg" alt="기억력 검정 인증서 미리보기" class="cert-preview-img">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-gold" id="modalDownloadBtn">PNG 다운로드</button>
+        <button type="button" class="btn-secondary" id="modalShareBtn" hidden>공유하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="tiers.js"></script>
+  <script src="audio.js"></script>
+  <script src="card.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

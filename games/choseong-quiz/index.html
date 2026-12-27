@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101619">
+<meta name="description" content="음식, 일상 단어, 사자성어, 속담. 60초 동안 초성을 맞히고 내 성적표를 저장하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="초성 퀴즈 60초 타임어택">
+<meta property="og:description" content="ㄱㅊㅉㄱ? 60초 동안 초성을 맞히고 콤보에 도전하세요.">
+<meta property="og:image" content="https://memezip.me/games/choseong-quiz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="초성 퀴즈 60초 타임어택. 예시 초성 ㄱㅊㅉㄱ.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script>
+<script defer src="game.js"></script>
+<title>초성 퀴즈 60초 타임어택</title>
+<meta property="og:url" content="https://memezip.me/games/choseong-quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/choseong-quiz/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div><p class="kicker">60초 타임어택</p><h1>초성 퀴즈<span>.</span></h1></div>
+    <button id="sound" class="sound" type="button" aria-pressed="true">효과음 켜짐</button>
+  </header>
+  <div class="stats" aria-label="이번 판 기록">
+    <div class="time"><span>남은 시간</span><strong><span id="time">60</span><small>초</small></strong></div>
+    <div><span>점수</span><strong id="score">0</strong></div>
+    <div><span>콤보</span><strong><small>×</small><span id="combo">0</span></strong></div>
+  </div>
+  <div class="time-track" aria-hidden="true"><div id="time-bar"></div></div>
+
+  <section id="intro" class="panel intro">
+    <div class="panel-meta"><span class="tag">음식</span><span>예시 문제</span></div>
+    <div class="tiles sample" aria-label="ㄱ ㅊ ㅉ ㄱ"><span>ㄱ</span><span>ㅊ</span><span>ㅉ</span><span>ㄱ</span></div>
+    <p class="clue">묵은 김치를 넣고 끓이는 찌개</p>
+    <p class="sample-answer">정답 <strong>김치찌개</strong></p>
+    <button id="start" class="primary wide" type="button">60초 도전 시작 <span aria-hidden="true">→</span></button>
+    <p class="rules">정답 100점 · 콤보마다 +25점 · 힌트 사용 시 기본 70점</p>
+    <p class="rules">오답과 패스는 콤보를 끊어요.</p>
+  </section>
+
+  <section id="play" class="panel play" aria-label="퀴즈 문제" hidden>
+    <div class="panel-meta"><span id="category" class="tag"></span><span id="number"></span></div>
+    <div id="tiles" class="tiles"></div>
+    <p id="clue" class="clue"></p>
+    <p id="feedback" role="status" class="feedback"></p>
+    <form id="answer-form">
+      <label class="sr" for="answer">정답 입력</label>
+      <input id="answer" placeholder="정답 입력" maxlength="60" enterkeyhint="go" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="clue">
+      <button type="submit" class="primary">제출</button>
+    </form>
+    <div class="actions">
+      <button id="hint" type="button">첫 글자 힌트</button>
+      <button id="pass" type="button">패스 <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+    <div class="panel-meta"><span class="tag">도전 종료</span><span>60초 타임어택</span></div>
+    <h2 id="result-title" tabindex="-1">초성 천재 성적표</h2>
+    <p class="result-score"><strong id="result-score">0</strong><small>점</small></p>
+    <div class="result-stats"><span>맞힌 문제 <strong id="result-correct"></strong></span><span>최고 콤보 <strong id="result-combo"></strong></span></div>
+    <p id="result-note" class="feedback" role="status"></p>
+    <button id="download" class="primary wide" type="button">성적표 PNG 저장 <span aria-hidden="true">↓</span></button>
+    <button id="retry" class="wide" type="button">다시 도전 <span aria-hidden="true">→</span></button>
+  </section>
+  <footer><span>내 최고 점수 <strong id="best-score">0</strong></span><span>내 최고 콤보 <strong id="best-combo">0</strong></span></footer>
+</main>
+</body>
+</html>

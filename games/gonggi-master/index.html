@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공기놀이 5단 콤보 챌린지 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/gonggi-master/">
+<meta name="twitter:image" content="https://memezip.me/games/gonggi-master/og.png">
+<meta name="description" content="던지고, 줍고, 받고, 꺾어라! 동네 공기왕에 도전하는 손맛 리듬 게임.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공기놀이 5단 콤보 챌린지">
+<meta property="og:description" content="던지고, 줍고, 받고, 꺾어라! 너의 꺾기는 몇 년?">
+<meta property="og:image" content="https://memezip.me/games/gonggi-master/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1d14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="audio.js" defer></script>
+<script src="cert.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>공기놀이 <b>5단 콤보</b></h1>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <ol id="stages" aria-label="진행 단계"><li>1단</li><li>2단</li><li>3단</li><li>4단</li><li>꺾기</li></ol>
+  <div class="hud">
+    <div>라운드 <strong id="round">1</strong></div>
+    <div>기회 <strong id="lives">●●●</strong></div>
+    <div>꺾기 <strong id="score">0</strong>년</div>
+  </div>
+  <div class="board">
+    <canvas id="game" width="360" height="500" aria-label="공기놀이 판"></canvas>
+    <section id="start" class="overlay">
+      <h2>동네 공기왕에<br>도전!</h2>
+      <ol>
+        <li><b>던지기</b>를 눌러 공깃돌을 띄워요</li>
+        <li>떨어지기 전에 <b>바닥 돌을 톡톡</b></li>
+        <li>노란 띠에 내려오면 <b>받기</b></li>
+        <li>5단 <b>꺾기</b>: 손등에 올리고 다시 잡기</li>
+      </ol>
+      <p class="best">최고 완주 <b id="bestRound">0</b>라운드 · 연속 꺾기 <b id="bestScore">0</b>년</p>
+      <button id="startBtn" class="big" type="button">시작하기</button>
+      <p class="tip">PC는 스페이스바 하나로도 할 수 있어요</p>
+    </section>
+    <section id="over" class="overlay" hidden>
+      <h2 id="overTitle">게임 끝</h2>
+      <p id="overText"></p>
+      <canvas id="preview" width="270" height="338" aria-label="상장 미리보기"></canvas>
+      <label>상장에 쓸 이름 <input id="nick" maxlength="8" placeholder="우리 동네 꼬마" autocomplete="off"></label>
+      <div class="row">
+        <button id="save" class="big gold" type="button">상장 PNG 저장</button>
+        <button id="retry" class="big" type="button">다시 하기</button>
+      </div>
+    </section>
+  </div>
+  <p id="msg" role="status">던지기를 누르면 시작!</p>
+  <button id="action" class="big" type="button" disabled>던지기</button>
+</main>
+</body>
+</html>

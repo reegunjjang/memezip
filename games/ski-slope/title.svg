@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 304">
+<defs>
+ <linearGradient id="a" x2="0" y2="1"><stop stop-color="white"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#b6eaff"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff879"/><stop offset=".42" stop-color="#ffdf25"/><stop offset="1" stop-color="#ffae0b"/></linearGradient>
+ <g id="top">
+ <path d="M0 0H28V37L60 0H94L52 46 91 99H55L28 61V99H0Z M83 38H119V60H83Z"/>
+ <path d="M162 0H190L232 58 209 70 176 24 143 70 120 58ZM121 77H230V98H121Z"/>
+ <path d="M239 1H303V30Q303 79 246 99L234 78Q266 68 273 52L238 56V36L278 33V21H239ZM311 0H336V102H311Z"/>
+ <path fill-rule="evenodd" d="M345 1H408V20H391L413 42 396 54 377 34 357 55 340 43 362 20H345ZM415 0H439V19H454V39H439V56H415ZM399 55A43 25 0 1 1 398.99 55 M399 72A19 8 0 1 0 399.01 72"/>
+ </g>
+ <g id="base">
+ <path fill-rule="evenodd" d="M5 0H33V21H79V0H107V75H70V91H115V114H-3V91H42V75H5ZM33 42V54H79V42Z"/>
+ <path d="M128 1H235V25H156V52H236V76H128ZM123 90H241V114H123Z"/>
+ <path fill-rule="evenodd" d="M278 -5H312V3H338V18H253V3H278ZM295 18A38 16 0 1 1 294.99 18M295 29A14 5 0 1 0 295.01 29M283 48H307V54L339 52V65L252 69V55H283ZM343 0H369V24H385V45H369V69H343ZM260 72H369V102H288V107H371V121H260V90H342V85H260Z"/>
+ <path fill-rule="evenodd" d="M390 1H464Q466 53 395 68L386 47Q423 41 430 23H390ZM472 0H499V23H516V46H499V67H472ZM452 64A48 30 0 1 1 451.99 64 M452 83A21 11 0 1 0 452.01 83"/>
+ </g>
+ <g id="word"><use href="#top" x="34" fill="url(#a)"/><use href="#base" y="121" fill="url(#b)"/></g>
+ <path id="star" d="M0 -20Q2 -2 17 0Q2 2 0 20Q-2 2 -17 0Q-2 -2 0 -20" fill="white"/>
+</defs>
+<g transform="translate(58 39) skewY(-4) skewX(-10)" stroke-linejoin="round">
+<path d="M-6 30L442 53 540 103 407 114 480 184 72 198 -13 118 48 118 10 90 62 91Z" fill="#102047"/>
+<use href="#word" stroke="#102047" stroke-width="17" y="10"/>
+<use href="#word" stroke="#102047" stroke-width="16"/>
+<use href="#word"/>
+<path d="M37 -1Q37 -9 48 -8Q53 -13 60 -9L69 -8Q76 -2 68 2L56 2Q49 8 45 2Z M155 119Q159 112 167 114Q184 102 202 113Q219 110 223 119Q218 124 207 122L204 132Q201 136 198 131L197 122Q188 126 178 121L165 124Q154 124 155 119" fill="white"/>
+<use href="#star" x="12" y="10"/><use href="#star" x="515" y="53"/><use href="#star" transform="translate(494 73) scale(.5)"/>
+</g></svg>

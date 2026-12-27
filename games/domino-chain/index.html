@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>도미노 100개 연쇄 설계 퍼즐 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/domino-chain/">
+<meta name="twitter:image" content="https://memezip.me/games/domino-chain/og.png">
+<meta name="description" content="손가락으로 선을 긋고, 밀고, 종을 울려라. 10라운드 도미노 연쇄 설계 퍼즐.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도미노 100개 연쇄 설계 퍼즐">
+<meta property="og:description" content="선 긋고 톡! 100개가 차르르. 당신의 도미노 설계 자격은?">
+<meta property="og:image" content="https://memezip.me/games/domino-chain/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23152238'/%3E%3Cg fill='%23fff3d6'%3E%3Crect x='6' y='8' width='5' height='17' rx='1'/%3E%3Crect x='14' y='9' width='5' height='17' rx='1' transform='rotate(18 16 18)'/%3E%3Crect x='22' y='13' width='5' height='15' rx='1' transform='rotate(48 24 22)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="title"><b id="roundName">도미노 연쇄 설계</b><span id="roundNo">라운드 1/10</span></div>
+    <div class="stats">
+      <span>남은 도미노 <b id="left">0</b></span>
+      <span>점수 <b id="score">0</b></span>
+    </div>
+    <button id="mute" aria-label="음소거">🔊</button>
+  </header>
+  <p id="tip" role="status" aria-live="polite"></p>
+  <div id="stage">
+    <canvas id="board" width="360" height="480" aria-label="도미노 판. 손가락이나 마우스로 선을 그으세요. 키보드는 화살표로 이동, D로 선 시작과 끝." tabindex="0"></canvas>
+  </div>
+  <nav>
+    <button id="undo">↶ 되돌리기</button>
+    <button id="clear">✕ 치우기</button>
+    <button id="push" class="primary">👉 밀기!</button>
+  </nav>
+  <p class="keys">PC: 드래그로 긋기 · Space 밀기 · Z 되돌리기 · C 치우기 · M 소리 · 화살표+D 키보드 긋기</p>
+</main>
+
+<div id="modal" class="hidden" role="dialog" aria-modal="true">
+  <div class="panel">
+    <h1 id="mTitle"></h1>
+    <div id="mBody"></div>
+    <canvas id="card" width="1080" height="1350" class="hidden" aria-label="도미노 설계사 인증서"></canvas>
+    <div class="actions">
+      <button id="mMain" class="primary"></button>
+      <button id="mSave" class="hidden">🖼️ 인증서 PNG 저장</button>
+      <button id="mSub" class="hidden"></button>
+    </div>
+  </div>
+</div>
+
+<script src="sim.js"></script>
+<script src="levels.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

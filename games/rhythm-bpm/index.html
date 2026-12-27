@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인간 메트로놈 박자감 테스트 · 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/rhythm-bpm/">
+<meta name="description" content="초반 4박자 가이드가 사라진 뒤에도 같은 템포로 16박자를 계속 탭해 ms 오차를 측정하세요. 인간 메트로놈 인증서 PNG 즉시 발급!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="인간 메트로놈 박자감 테스트">
+<meta property="og:description" content="4박자 후 소리 OFF! 당신은 인간 원자시계? 오차 ms 측정 + 공식 인증서 PNG 저장">
+<meta property="og:image" content="https://memezip.me/games/rhythm-bpm/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인간 메트로놈 박자감 테스트">
+<meta name="twitter:description" content="초반 4박자 후 정적 속 16박자 탭! 내 박자 오차(ms)는 몇 점?">
+<meta name="twitter:image" content="https://memezip.me/games/rhythm-bpm/og.png">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110e'/%3E%3Cpath d='M10 26L14 6h4l4 20z' fill='%232e261f' stroke='%23d99b26' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cline x1='16' y1='23' x2='22' y2='8' stroke='%23f4c869' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='19.8' cy='13.5' r='2.3' fill='%23e24d3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grain" aria-hidden="true"></div>
+<main class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="인간 메트로놈">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">인간 메트로놈</span>
+      <span class="brand-badge">BPM TEST</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="bestChip" class="chip" type="button" title="최고 기록">최고 --</button>
+      <button id="muteBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="소리 켜기/끄기">
+        <span id="muteIcon" aria-hidden="true">🔊</span>
+        <span id="muteLabel">소리</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- INTRO SCREEN -->
+  <section id="introScreen" class="screen active" aria-labelledby="introTitle">
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="metronome-svg" viewBox="0 0 120 130" width="96" height="104">
+        <defs>
+          <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3c2f24"/>
+            <stop offset="100%" stop-color="#1f1812"/>
+          </linearGradient>
+          <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d687"/>
+            <stop offset="100%" stop-color="#b87e1b"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 114 L44 20 Q46 12 60 12 Q74 12 76 20 L96 114 Z" fill="url(#woodGrad)" stroke="url(#brassGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M36 106 L50 28 L70 28 L84 106 Z" fill="#14100d" opacity="0.72"/>
+        <rect x="57" y="34" width="6" height="58" rx="3" fill="#2c241d"/>
+        <g class="idle-pendulum">
+          <line x1="60" y1="100" x2="60" y2="26" stroke="url(#brassGrad)" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="51" y="54" width="18" height="12" rx="3" fill="#e24d3a" stroke="#f6d687" stroke-width="1.5"/>
+        </g>
+        <rect x="18" y="112" width="84" height="10" rx="5" fill="url(#brassGrad)"/>
+        <circle cx="60" cy="100" r="6" fill="url(#brassGrad)"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">초반 4박자 가이드 → 무음 16박자 블라인드</p>
+    <h1 id="introTitle" class="title">인간 메트로놈<br><span>박자감 테스트</span></h1>
+    <p class="subtitle">
+      메트로놈은 <strong>딱 4박자만</strong> 울리고 사라집니다.<br>
+      정적 속에서 같은 템포로 <strong>16박자</strong>를 계속 탭하세요.
+    </p>
+
+    <div class="bpm-picker" role="group" aria-label="목표 템포 선택">
+      <button class="bpm-btn" data-bpm="80" type="button">
+        <strong>80</strong><span>느긋</span>
+      </button>
+      <button class="bpm-btn selected" data-bpm="100" type="button" aria-pressed="true">
+        <strong>100</strong><span>표준</span>
+      </button>
+      <button class="bpm-btn" data-bpm="120" type="button">
+        <strong>120</strong><span>경쾌</span>
+      </button>
+      <button class="bpm-btn" data-bpm="140" type="button">
+        <strong>140</strong><span>질주</span>
+      </button>
+      <button class="bpm-btn random" data-bpm="random" type="button">
+        <strong>??</strong><span>랜덤</span>
+      </button>
+    </div>
+
+    <button id="startBtn" class="cta-btn" type="button">
+      <span>박자 측정 시작</span>
+      <kbd>Space</kbd>
+    </button>
+
+    <div class="intro-meta">
+      <span id="bestDetail">아직 기록 없음 · 첫 도전을 시작하세요</span>
+    </div>
+    <p class="hint-line">모바일 터치 · 마우스 클릭 · Space / Enter / J / F 키 지원</p>
+  </section>
+
+  <!-- PLAY SCREEN -->
+  <section id="playScreen" class="screen" aria-live="polite">
+    <div class="play-status-bar">
+      <div id="phaseBadge" class="phase-badge guide">가이드 4박자</div>
+      <div id="bpmReadout" class="bpm-readout">100 BPM</div>
+      <button id="abortBtn" class="text-btn" type="button">다시</button>
+    </div>
+
+    <!-- Metronome stage: visible during 4 guide beats, disappears during blind phase -->
+    <div id="stageWrap" class="stage-wrap">
+      <div id="metronomeStage" class="metronome-stage">
+        <div class="arc-track" aria-hidden="true"></div>
+        <div id="pendulumArm" class="pendulum-arm" aria-hidden="true">
+          <div class="pendulum-weight"></div>
+        </div>
+        <div class="pendulum-pivot" aria-hidden="true"></div>
+        <div id="beatRing" class="beat-ring" aria-hidden="true"></div>
+        <div id="guideNumber" class="guide-number">1</div>
+      </div>
+
+      <div id="blindCurtain" class="blind-curtain" aria-hidden="true">
+        <div class="blind-icon">🔇</div>
+        <div class="blind-count"><span id="blindCountNum">0</span><small>/ 16</small></div>
+        <div id="blindSub" class="blind-sub">소리 OFF · 머릿속 박자만 믿으세요</div>
+      </div>
+    </div>
+
+    <!-- 16 blind progress dots (static fill only, no BPM pulse) -->
+    <div id="progressRow" class="progress-row" aria-label="16박자 진행"></div>
+
+    <!-- Guide dots 1-4 -->
+    <div id="guideDots" class="guide-dots" aria-label="가이드 4박자">
+      <span class="g-dot">1</span>
+      <span class="g-dot">2</span>
+      <span class="g-dot">3</span>
+      <span class="g-dot">4</span>
+    </div>
+
+    <!-- Tactile tap pad -->
+    <button id="tapPad" class="tap-pad locked" type="button" aria-label="박자에 맞춰 탭하기">
+      <span class="tap-ripple" id="tapRipple" aria-hidden="true"></span>
+      <span class="tap-label-main" id="tapLabelMain">가이드 청취</span>
+      <span class="tap-label-sub" id="tapLabelSub">1·2·3·4 박자를 외우세요</span>
+    </button>
+
+    <p id="playHint" class="play-hint">4박자가 끝나면 화면과 소리가 모두 꺼집니다</p>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="resultScreen" class="screen" aria-labelledby="resultGradeTitle">
+    <div class="result-head">
+      <div class="result-badge-row">
+        <span id="resBpmTag" class="mini-tag">100 BPM</span>
+        <span id="newRecordTag" class="mini-tag gold hidden">★ 최고 기록 갱신</span>
+      </div>
+      <div class="grade-wrap">
+        <div id="gradeSeal" class="grade-seal">S</div>
+        <div class="grade-copy">
+          <h2 id="resultGradeTitle">마스터 드루머</h2>
+          <p id="resultQuote">녹음실 엔지니어가 울고 갈 황금 박자감!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card primary">
+        <span class="kpi-label">평균 오차 (MAE)</span>
+        <strong id="kpiMae">0.0 ms</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">정확도</span>
+        <strong id="kpiAcc">100%</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">체감 BPM</span>
+        <strong id="kpiEstBpm">100.0</strong>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <span>16박자 오차 그래프 <small>(위: 느림+ / 아래: 빠름-)</small></span>
+        <button id="replayBtn" class="replay-btn" type="button">▶ 비교 듣기</button>
+      </div>
+      <canvas id="errorChart" width="680" height="220" aria-label="16박자 오차 그래프"></canvas>
+      <div id="replayNote" class="replay-note hidden">음소거 상태 · 그래프 시각 비교 재생 중</div>
+      <div class="substats-row">
+        <div><span>성향</span><strong id="statBias">±0 ms</strong></div>
+        <div><span>최고 정박</span><strong id="statBestBeat">-</strong></div>
+        <div><span>최대 오차</span><strong id="statWorstBeat">-</strong></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button id="retryBtn" class="cta-btn compact" type="button">다시 도전 <kbd>Space</kbd></button>
+      <button id="downloadBtn" class="secondary-btn" type="button">📜 인증서 PNG 저장</button>
+    </div>
+    <div class="result-actions-sub">
+      <button id="previewCertBtn" class="text-btn subtle" type="button">인증서 미리보기</button>
+      <button id="copyBtn" class="text-btn subtle" type="button">결과 텍스트 복사</button>
+      <button id="homeBtn" class="text-btn subtle" type="button">템포 변경</button>
+    </div>
+  </section>
+</main>
+
+<!-- Certificate preview modal -->
+<div id="certModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="certModalTitle">인간 메트로놈 인증서 (1080×1350)</h3>
+      <button id="closeModalBtn" class="icon-btn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="cert-preview-wrap">
+      <canvas id="certCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="modal-foot">
+      <button id="modalDownloadBtn" class="cta-btn compact" type="button">PNG 파일 저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

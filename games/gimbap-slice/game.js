@@ -89,7 +89,7 @@ function cut(){
   if (cuts.length === CUTS) finish();
 }
 function grade(s){
-  return s>=93?'신의 칼각':s>=85?'꼬다리 장인':s>=75?'분식집 에이스':s>=62?'김밥천국 견습생':s>=45?'알바 1일차':'옆구리 터짐';
+  return s>=93?'신의 칼각':s>=85?'꼬다리 장인':s>=75?'분식집 에이스':s>=62?'동네 분식집 견습생':s>=45?'알바 1일차':'옆구리 터짐';
 }
 function judge(list){
   const edges = [0, ...list.slice().sort((a,b)=>a-b), LEN];

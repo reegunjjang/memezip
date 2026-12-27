@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>스마트폰 보호필름 기포 없이 붙이기 | 0% 기포 도전</title>
+<meta property="og:url" content="https://memezip.me/games/screen-film/">
+<meta name="twitter:image" content="https://memezip.me/games/screen-film/og.png">
+<meta name="description" content="떨리는 손으로 각도 맞추고, 내려놓고, 기포를 밀어내세요. 당신의 기포는 몇 %?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보호필름 기포 없이 붙이기, 0% 가능?">
+<meta property="og:description" content="떨리는 손 vs 기포. 10초면 이해되는 필름 장인 챌린지">
+<meta property="og:image" content="https://memezip.me/games/screen-film/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17202e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div>
+      <h1>보호필름 <em>기포 0%</em></h1>
+      <p id="best">최고 기록 없음</p>
+    </div>
+    <button id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="720" height="1000" aria-label="보호필름 붙이기 게임 화면"></canvas>
+    <section id="intro" class="overlay">
+      <h2>필름, 한 번에<br>붙일 수 있어?</h2>
+      <ol>
+        <li><b>끌어서</b> 위치, <b>⟲ ⟳</b> 로 각도 맞추기</li>
+        <li><b>내려놓기</b> 누르기 (손은 계속 떨림)</li>
+        <li>기포를 <b>문질러 밖으로</b> 밀어내기</li>
+      </ol>
+      <button id="start" type="button" class="big">도전 시작</button>
+      <p class="keys">PC: 방향키 이동 · Q/E 회전 · Shift 숨참기 · Space 내려놓기/밀기</p>
+    </section>
+    <section id="result" class="overlay" hidden>
+      <img id="cert" alt="필름 장인 인증서">
+      <p id="summary" role="status"></p>
+      <div class="row">
+        <button id="save" type="button" class="big">인증서 PNG 저장</button>
+        <button id="retry" type="button" class="big alt">다시 붙이기</button>
+      </div>
+    </section>
+  </div>
+  <nav id="controls">
+    <button id="rotL" type="button" aria-label="왼쪽으로 회전">⟲</button>
+    <button id="breath" type="button">숨 참기</button>
+    <button id="drop" type="button">내려놓기</button>
+    <button id="rotR" type="button" aria-label="오른쪽으로 회전">⟳</button>
+  </nav>
+</main>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

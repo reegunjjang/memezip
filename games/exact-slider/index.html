@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111219">
+<meta name="description" content="숨겨진 눈금을 눈대중으로 맞히는 5라운드 정밀 감각 테스트. 인간 눈금자 인증서에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="눈대중 슬라이더 딱 N% 맞추기">
+<meta property="og:description" content="숫자 없이 슬라이더를 맞혀 보세요. 당신은 인간 눈금자일까요?">
+<meta property="og:image" content="https://memezip.me/games/exact-slider/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="47% 목표와 슬라이더가 있는 눈대중 슬라이더 게임 표지">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+<title>눈대중 슬라이더 딱 N% 맞추기</title>
+<meta property="og:url" content="https://memezip.me/games/exact-slider/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/exact-slider/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="wordmark"><span class="brand-icon" aria-hidden="true">↔</span> 눈대중 슬라이더</div>
+    <button class="sound" id="sound" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="hero">
+    <h1>딱 <span>N%</span> 맞추기</h1>
+    <p>숫자 없이 슬라이더를 옮겨 목표에 맞춰 보세요.</p>
+  </section>
+  <section class="panel" id="game" aria-label="슬라이더 게임">
+    <div class="status">
+      <span id="round"></span>
+      <div class="segments" id="segments" aria-hidden="true"></div>
+    </div>
+    <div class="instrument">
+      <div class="mode"><span id="symbol" aria-hidden="true"></span><span id="mode"></span></div>
+      <div class="target"><span>목표</span><strong id="target"></strong></div>
+    </div>
+    <div class="control">
+      <div class="slider" id="slider">
+        <div class="track" aria-hidden="true"><div class="fill"></div><div class="knob"></div></div>
+        <input id="range" type="range" min="0" max="100" step="1" aria-label="눈대중 슬라이더" aria-valuetext="제출 후 공개">
+      </div>
+      <div class="endpoints" aria-hidden="true"><span>최소</span><span>최대</span></div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary" id="submit" type="button">이 위치로 확정 <span aria-hidden="true">↵</span></button>
+  </section>
+  <section class="panel result" id="result" aria-label="최종 결과" hidden>
+    <div class="result-head">
+      <p class="eyebrow">인간 눈금자 인증서</p>
+      <h2 id="grade" tabindex="-1"></h2>
+      <p class="score"><strong id="average"></strong><span> %p</span></p>
+      <p class="score-label">평균 오차</p>
+    </div>
+    <ul class="breakdown" id="breakdown"></ul>
+    <button class="primary" id="download" type="button">인증서 PNG 저장 <span aria-hidden="true">↓</span></button>
+    <p id="download-status" class="download-status" role="status" hidden></p>
+    <button class="secondary" id="retry" type="button">다시 도전</button>
+  </section>
+  <footer class="record"><span>내 최고 기록</span><strong id="best">아직 없음</strong></footer>
+</main>
+</body>
+</html>

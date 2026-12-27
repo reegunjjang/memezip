@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>종이컵 쌓기 스피드 스태킹 | memezip.me</title>
+<meta property="og:url" content="https://memezip.me/games/cup-stacking/">
+  <meta name="description" content="지시에 맞춰 3-3-3 · 3-6-3 피라미드 컵을 초고속으로 쌓고 내리는 타임어택 챌린지! 스태킹 공식 기록증 PNG를 저장해 친구와 기록을 겨뤄보세요." />
+  <meta name="theme-color" content="#1b5e4f" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="memezip.me" />
+  <meta property="og:title" content="종이컵 쌓기 스피드 스태킹 — 초고속 컵 타임어택" />
+  <meta property="og:description" content="3-3-3 · 3-6-3 · 랜덤 지시! 피라미드 종이컵을 번개처럼 쌓고 내린 뒤 기록증 PNG를 뽑아보세요." />
+  <meta property="og:image" content="https://memezip.me/games/cup-stacking/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="종이컵 쌓기 스피드 스태킹 게임 미리보기" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="종이컵 쌓기 스피드 스태킹 | memezip.me" />
+  <meta name="twitter:description" content="3-3-3 · 3-6-3 종이컵을 초고속으로 쌓고 내리는 타임어택 + 스태킹 기록증 PNG" />
+  <meta name="twitter:image" content="https://memezip.me/games/cup-stacking/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-icon" width="32" height="32" />
+        <div class="brand-text">
+          <h1>종이컵 쌓기 <span>스피드 스태킹</span></h1>
+          <p class="subtitle">memezip.me · 초고속 타임어택</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="theme-picker" role="group" aria-label="컵 색상 테마">
+          <button type="button" class="swatch is-active" data-theme="kraft" title="크래프트 코랄" aria-label="크래프트 코랄"></button>
+          <button type="button" class="swatch" data-theme="mint" title="민트 레몬" aria-label="민트 레몬"></button>
+          <button type="button" class="swatch" data-theme="berry" title="딸기 우유" aria-label="딸기 우유"></button>
+          <button type="button" class="swatch" data-theme="soda" title="블루 소다" aria-label="블루 소다"></button>
+        </div>
+        <button type="button" id="muteBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리 토글 (M)">
+          <svg class="sound-svg sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a10 10 0 0 1 0 14"/>
+          </svg>
+          <svg class="sound-svg sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button type="button" id="resetBtn" class="icon-btn" aria-label="다시 시작" title="다시 시작 (R)">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="mode-bar" role="tablist" aria-label="게임 모드 선택">
+      <button type="button" class="mode-chip is-active" role="tab" aria-selected="true" data-mode="333">
+        <strong>3-3-3</strong>
+        <small>9컵 입문</small>
+        <em class="chip-best" data-best="333">—</em>
+      </button>
+      <button type="button" class="mode-chip" role="tab" aria-selected="false" data-mode="363">
+        <strong>3-6-3</strong>
+        <small>12컵 공식</small>
+        <em class="chip-best" data-best="363">—</em>
+      </button>
+      <button type="button" class="mode-chip" role="tab" aria-selected="false" data-mode="random">
+        <strong>랜덤 지시</strong>
+        <small>순서 랜덤</small>
+        <em class="chip-best" data-best="random">—</em>
+      </button>
+      <button type="button" class="mode-chip" role="tab" aria-selected="false" data-mode="cycle">
+        <strong>연속 사이클</strong>
+        <small>3-3-3 → 3-6-3</small>
+        <em class="chip-best" data-best="cycle">—</em>
+      </button>
+    </section>
+
+    <main class="arena">
+      <div class="hud-panel">
+        <div class="timer-block" id="timerBlock">
+          <div class="timer-meta">
+            <span class="phase-pill" id="phasePill">대기 중</span>
+            <span class="best-line">최고 <strong id="bestDisplay">—</strong></span>
+          </div>
+          <div class="timer-value" id="timerDisplay" aria-live="off">0.000<span class="timer-unit">s</span></div>
+          <div class="penalty-toast" id="penaltyToast" aria-hidden="true"></div>
+        </div>
+
+        <div class="stats-mini">
+          <div class="stat-pill">
+            <span>속도</span>
+            <strong id="cpsDisplay">0.0</strong><small>/s</small>
+          </div>
+          <div class="stat-pill">
+            <span>실수</span>
+            <strong id="mistakeDisplay">0</strong><small>회</small>
+          </div>
+          <div class="stat-pill">
+            <span>페널티</span>
+            <strong id="penaltyDisplay">+0.00</strong><small>s</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="instruction-bar" id="instructionBar">
+        <span class="inst-badge" id="instBadge">준비</span>
+        <span class="inst-text" id="instText">반짝이는 구역을 터치하면 타이머가 출발합니다</span>
+        <span class="inst-step" id="instStep">0 / 15</span>
+      </div>
+
+      <div class="sequence-strip" id="sequenceStrip" aria-label="진행 순서"></div>
+
+      <div class="stack-mat" id="stackMat" data-phase="ready">
+        <div class="mat-banner" id="matBanner" aria-hidden="true"></div>
+        <div class="mat-glow-line" aria-hidden="true"></div>
+
+        <div class="lanes" id="lanes">
+          <button type="button" class="lane" data-lane="0" aria-label="왼쪽 컵 구역">
+            <div class="lane-head">
+              <span class="lane-label">왼쪽</span>
+              <span class="lane-key">Q</span>
+              <span class="lane-badge" id="laneBadge0">대기</span>
+            </div>
+            <div class="cup-stage" id="cupStage0"></div>
+            <div class="lane-foot">
+              <span class="lane-dots" id="laneDots0"></span>
+              <span class="lane-status" id="laneStatus0"></span>
+            </div>
+          </button>
+
+          <button type="button" class="lane" data-lane="1" aria-label="중앙 컵 구역">
+            <div class="lane-head">
+              <span class="lane-label">중앙</span>
+              <span class="lane-key">W</span>
+              <span class="lane-badge" id="laneBadge1">대기</span>
+            </div>
+            <div class="cup-stage" id="cupStage1"></div>
+            <div class="lane-foot">
+              <span class="lane-dots" id="laneDots1"></span>
+              <span class="lane-status" id="laneStatus1"></span>
+            </div>
+          </button>
+
+          <button type="button" class="lane" data-lane="2" aria-label="오른쪽 컵 구역">
+            <div class="lane-head">
+              <span class="lane-label">오른쪽</span>
+              <span class="lane-key">E</span>
+              <span class="lane-badge" id="laneBadge2">대기</span>
+            </div>
+            <div class="cup-stage" id="cupStage2"></div>
+            <div class="lane-foot">
+              <span class="lane-dots" id="laneDots2"></span>
+              <span class="lane-status" id="laneStatus2"></span>
+            </div>
+          </button>
+        </div>
+
+        <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
+
+        <button type="button" class="timer-pad" id="timerPad" aria-label="타이머 매트 터치">
+          <span class="hand-pad" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+              <path d="M10 15V7a1.8 1.8 0 0 1 3.6 0v6h.8V5a1.8 1.8 0 0 1 3.6 0v8h.8V6a1.8 1.8 0 0 1 3.6 0v9h.7l1.8-2.3a1.8 1.8 0 1 1 2.8 2.2l-4.2 6.8A6.5 6.5 0 0 1 18 25h-3a6 6 0 0 1-6-6v-4a1.8 1.8 0 0 1 1 0z"/>
+            </svg>
+          </span>
+          <span class="pad-center">
+            <strong id="padMainText">첫 구역을 눌러 출발!</strong>
+            <small id="padSubText">터치 · 클릭 · 키보드 Q / W / E</small>
+          </span>
+          <span class="hand-pad hand-right" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+              <path d="M10 15V7a1.8 1.8 0 0 1 3.6 0v6h.8V5a1.8 1.8 0 0 1 3.6 0v8h.8V6a1.8 1.8 0 0 1 3.6 0v9h.7l1.8-2.3a1.8 1.8 0 1 1 2.8 2.2l-4.2 6.8A6.5 6.5 0 0 1 18 25h-3a6 6 0 0 1-6-6v-4a1.8 1.8 0 0 1 1 0z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="quick-hint">
+        <strong>규칙</strong> · 빛나는 구역을 연타해 쌓기(UP) → 내리기(DOWN) → 마지막에 초록 <strong>스톱 매트</strong> 터치 · 틀리면 <strong>+0.25s</strong> · 키보드 <code>Q/W/E</code> 또는 <code>←/↓/→</code>, 정지 <code>Space</code>, 재시작 <code>R</code>
+      </p>
+    </main>
+
+    <div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="result-card">
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+        <div class="result-header">
+          <span class="record-badge" id="newBestBadge" hidden>★ 개인 신기록!</span>
+          <span class="mode-tag" id="resultModeTag">3-3-3</span>
+        </div>
+
+        <div class="rank-hero">
+          <div class="rank-stamp" id="resultRank">A</div>
+          <div class="rank-copy">
+            <h2 id="resultTitle">종이컵 장인</h2>
+            <p id="resultComment">손이 먼저 기억하고 있네요.</p>
+          </div>
+        </div>
+
+        <div class="result-time-box">
+          <span class="result-time-label">최종 기록 (페널티 포함)</span>
+          <strong class="result-time-val" id="resultTime">0.000s</strong>
+          <span class="result-time-sub" id="resultBreakdown">순수 0.000s + 페널티 0.00s</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="r-stat">
+            <span>최고 기록</span>
+            <strong id="resultBest">—</strong>
+          </div>
+          <div class="r-stat">
+            <span>초당 속도</span>
+            <strong id="resultCps">0.0/s</strong>
+          </div>
+          <div class="r-stat">
+            <span>실수</span>
+            <strong id="resultMistakes">0회</strong>
+          </div>
+          <div class="r-stat">
+            <span>총 플레이</span>
+            <strong id="resultPlays">1회</strong>
+          </div>
+        </div>
+
+        <div class="history-box" id="historyBox" hidden>
+          <div class="history-head">최근 기록 (해당 모드)</div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="saveCardBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            기록증 PNG 저장
+          </button>
+          <button type="button" class="btn btn-secondary" id="retryBtn">
+            <span aria-hidden="true">↻</span> 다시 도전 (R)
+          </button>
+        </div>
+
+        <button type="button" class="btn-link" id="closeResultBtn">매트로 돌아가기</button>
+        <p class="save-feedback" id="saveFeedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>오리지널 바닐라 미니게임 · 외부 요청 0건 · 로컬 기록 저장</span>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./card.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

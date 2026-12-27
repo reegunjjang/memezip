@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121918">
+<title>초록불 0.1초 빵빵 클락션 챌린지</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/honk-timing/og.png">
+<meta name="description" content="동그란 초록불이 켜지는 순간 빵빵! 페이크를 피해 5라운드 반응속도에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="초록불 0.1초 빵빵 클락션 챌린지">
+<meta property="og:description" content="동그란 초록불이 켜지는 순간 빵빵! 5라운드를 달리고 도로 위 번개 인증서를 받으세요.">
+<meta property="og:url" content="https://memezip.me/games/honk-timing/">
+<meta property="og:image" content="https://memezip.me/games/honk-timing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="교차로의 초록불과 초록불 0.1초 빵빵 클락션 챌린지 제목">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <span class="identity"><i aria-hidden="true"></i> 교차로 반사신경 테스트</span>
+    <button id="sound" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title"><em>초록불 0.1초</em> 빵빵 클락션 챌린지</h1>
+    <p>앞차가 출발하기 전에, 동그란 초록불만 보고 빵!</p>
+  </section>
+  <div class="layout">
+    <section class="intersection" aria-label="교차로">
+      <div class="scene-head"><span>교차로 01</span><span id="progress">라운드 0 / 5</span></div>
+      <canvas id="road" width="960" height="600" aria-hidden="true"></canvas>
+      <p id="signal" class="signal" data-light="red" aria-live="polite">정지</p>
+    </section>
+    <section class="console" aria-label="경적 조작">
+      <p class="best">최고 기록 <strong id="best">—</strong></p>
+      <div id="feedback" role="status" aria-atomic="true">
+        <h2 id="headline">출발 준비</h2>
+        <p id="detail">주황불과 좌회전 화살표에 속지 마세요.</p>
+      </div>
+      <ol id="rounds" aria-label="라운드 기록"></ol>
+      <button id="action" type="button">도전 시작</button>
+      <a id="download" download="도로 위 번개 인증서.png" hidden>도로 위 번개 인증서 저장</a>
+      <p class="hint" id="hint">터치 · 클릭 · 스페이스바</p>
+    </section>
+  </div>
+  <footer>총 5라운드 · 너무 일찍 누르거나 1.5초를 넘기면 해당 라운드 1,500 ms</footer>
+</main>
+</body>
+</html>

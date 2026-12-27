@@ -16,12 +16,16 @@ const meta = (html, kind, name, value) => {
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</title>', () => `</title>\n${tag}`);
 };
 
-for (const id of ['ramen', 'samgyeopsal', 'bungeoppang', 'dodge-poop', 'dalgona', 'alt-tab',
-  'tanghulu', 'cvs-nightshift', 'claw-arcade', 'delivery-dash', 'holiday-defense', 'hanriver-defense',
-  'reaction-f1', 'bunsik-merge', 'perfect-circle', 'elevator-close', 'wallet-mines', 'battery-1pct', 'mosquito-slap', 'gimbap-slice', 'cup-noodle-water', 'call-bell-timing', 'ac-war', 'ddakji-flip',
-  'pcbang-tycoon', 'parking-master', 'tteokbokki-cart', 'last-train-run', 'ticketing-war', 'coin-karaoke',
-  'color-eye-test', 'bus-stop-bell', 'egg-fry-timing', 'crosswalk-sprint', 'parcel-unbox', 'lunch-pinball', 'red-light-k', 'watermelon-seed', 'coin-flick', 'salary-2048', 'bungeo-sort', 'korean-speed-type']) {
+for (const id of fs.readdirSync(path.join(ROOT, 'games'))) {
   if (!fs.existsSync(file(id, 'index.html'))) continue;
+  const hasOg = fs.existsSync(file(id, 'og.png'));
+  if (!hasOg) {
+    edit(id, 'index.html', (html) => {
+      if (!/<link[^>]+rel="icon"/.test(html)) html = html.replace('</title>', () => '</title>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
+      return html;
+    });
+    continue;
+  }
   edit(id, 'index.html', (html) => {
     const image = `${SITE}/${id}/og.png`;
     html = meta(html, 'name', 'twitter:image', image);
@@ -88,14 +92,81 @@ if (fs.existsSync(file('bungeoppang', 'index.html'))) {
   fs.copyFileSync(path.join(ROOT, 'thumbs/bungeoppang.png'), file(id, 'og.png'));
   for (const f of ['index.html', 'js/card.js', 'js/game.js', 'js/core.js', 'js/art.js']) if (fs.readFileSync(file(id, f), 'utf8').includes('타이쿤')) throw new Error(`${id}/${f}에 옛 이름이 남아 있습니다`);
 }
-/* 공개 전 마지막 확인: 상대 주소 og 이미지, 자리표시, 내부망 주소가 남아 있으면 멈춥니다 */
+
+/* 실존 상표·브랜드·인물명을 복사본에서만 일반·패러디 표현으로 바꿉니다 */
+const brandSwaps = [
+  ['mosquito-slap', 'game.js', [['아디다스 모기', '삼선 줄무늬 모기']]],
+  ['reaction-f1', 'game.js', [['페르스타펜도 긴장할 클러치 스타트.', '우승 후보도 긴장할 클러치 스타트.']]],
+  ['cup-noodle-water', 'game.js', [['짜파게티급', '짜장라면급']]],
+  ['gimbap-slice', 'game.js', [['김밥천국 견습생', '동네 분식집 견습생']]],
+  ['holiday-defense', 'game.js', [['임영웅 특집 콘서트', '트로트 특집 콘서트']]],
+  ['hanriver-defense', 'js/stages.js', [['새우깡 갈매기', '새우과자 갈매기'], ['새우깡 냄새 포착', '새우과자 냄새 포착']]],
+  ['claw-arcade', 'js/prizes.js', [
+    ['추억의 아폴로 세트', '추억의 빨대과자 세트'],
+    ['다마고치 알 게임기', '추억의 알 육성 게임기'],
+    ['사실 테트리스가 제일 재밌다.', '사실 블록 쌓기가 제일 재밌다.']
+  ]],
+  ['cat-defense', 'index.html', [['맥북', '노트북']]],
+  ['cat-defense', 'js/i18n.js', [
+    ['맥북·닌텐도', '노트북·게임기'],
+    ["buds: '에어팟'", "buds: '무선 이어폰'"],
+    ["console: '닌텐도'", "console: '휴대용 게임기'"],
+    ["phone: '아이폰'", "phone: '스마트폰'"],
+    ["laptop: '맥북'", "laptop: '노트북'"],
+    ['MacBook and Nintendo', 'Laptop and handheld'],
+    ["buds: 'AirPods'", "buds: 'Earbuds'"],
+    ["console: 'Nintendo'", "console: 'Handheld'"],
+    ["phone: 'iPhone'", "phone: 'Phone'"],
+    ["laptop: 'MacBook'", "laptop: 'Laptop'"]
+  ]],
+  ['alt-tab', 'game.js', [["'유튜브'", "'동영상'"]]],
+  ['crosswalk-sprint', 'index.html', [['인스타 스토리', 'SNS 스토리']]],
+  ['crosswalk-sprint', 'js/game.js', [['인스타 스토리', 'SNS 스토리']]],
+  ['arcade-dance', 'index.html', [['동네 오락실 리듬 펌프', '동네 오락실 리듬 스텝']]],
+  ['arcade-dance', 'card.js', [['동네 오락실 리듬 펌프', '동네 오락실 리듬 스텝']]],
+  ['fridge-pack', 'index.html', [['냉장고 테트리스', '냉장고 정리왕']]],
+  ['fridge-pack', 'game.js', [['냉장고 테트리스', '냉장고 정리왕']]],
+  ['moving-tetris', 'index.html', [
+    ['K-이사 트럭 테트리스', 'K-이사 트럭 짐 쌓기'],
+    ['테트리스 적재', '칼각 적재'],
+    ['원룸 테트리스 장인', '원룸 적재 장인']
+  ]],
+  ['moving-tetris', 'js/data.js', [
+    ['1톤 용달 테트리스 심화반', '1톤 용달 적재 심화반'],
+    ['원룸 테트리스 달인이시네요', '원룸 적재 달인이시네요']
+  ]],
+  ['moving-tetris', 'js/game.js', [['원룸 테트리스 장인', '원룸 적재 장인']]],
+  ['moving-tetris', 'styles.css', [['K-이사 트럭 테트리스', 'K-이사 트럭 짐 쌓기']]],
+  ['moving-tetris', 'js/audio.js', [['K-이사 트럭 테트리스', 'K-이사 트럭 짐 쌓기']]],
+  ['moving-tetris', 'js/certificate.js', [
+    ['프로 원룸 용달 테트리스 기사', '프로 원룸 용달 적재 기사'],
+    ['원룸 테트리스 장인', '원룸 적재 장인'],
+    ['K-이사 트럭 테트리스', 'K-이사 트럭 짐 쌓기']
+  ]]
+];
+for (const [id, rel, pairs] of brandSwaps) {
+  if (!fs.existsSync(file(id, rel))) continue;
+  edit(id, rel, (txt) => pairs.reduce((acc, [from, to]) => swap(acc, from, to, `${id}/${rel}`), txt));
+}
+for (const id of ['arcade-dance', 'fridge-pack', 'moving-tetris']) {
+  const cleanThumb = path.join(ROOT, 'thumbs', `${id}.png`);
+  if (fs.existsSync(cleanThumb) && fs.existsSync(file(id, 'index.html'))) {
+    fs.copyFileSync(cleanThumb, file(id, 'og.png'));
+  }
+}
+
+/* 공개 전 마지막 확인: 상대 주소 og 이미지, 자리표시, 내부망 주소, 금지 상표가 남아 있으면 멈춥니다 */
+const bannedBrand = /아디다스 모기|페르스타펜|짜파게티|김밥천국|임영웅|새우깡|추억의 아폴로|다마고치|리듬 펌프|냉장고 테트리스|트럭 테트리스|용달 테트리스|원룸 테트리스/;
 for (const id of fs.readdirSync(path.join(ROOT, 'games'))) {
   const html = fs.readFileSync(file(id, 'index.html'), 'utf8');
   for (const m of html.matchAll(/<meta (?:property|name)="(og:image|twitter:image)" content="([^"]*)"/g)) if (!m[2].startsWith(`${SITE}/${id}/`)) throw new Error(`${id}: ${m[1]} 주소가 ${m[2]} 입니다`);
   for (const f of fs.readdirSync(path.join(ROOT, 'games', id), { recursive: true })) {
     if (!/\.(html|js|css|json|webmanifest)$/.test(f)) continue;
-    const bad = fs.readFileSync(file(id, f), 'utf8').match(/SITE_URL|https?:\/\/(?:localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/);
+    const txt = fs.readFileSync(file(id, f), 'utf8');
+    const bad = txt.match(/SITE_URL|https?:\/\/(?:localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/);
     if (bad) throw new Error(`${id}/${f}: '${bad[0]}' 가 남아 있습니다`);
+    const brand = txt.match(bannedBrand);
+    if (brand) throw new Error(`${id}/${f}: 상표 문구 '${brand[0]}' 가 남아 있습니다`);
   }
 }
 console.log('포털용 메타 태그와 표기를 맞췄습니다');

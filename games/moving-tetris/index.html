@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>K-이사 트럭 짐 쌓기: 원룸 짐 싣기 달인</title>
+<meta property="og:url" content="https://memezip.me/games/moving-tetris/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="침대·냉장고·세탁기·선풍기·라면박스·깨지기 쉬운 모니터를 1톤 트럭 짐칸에 빈틈없이 싣고 무게중심과 적재 안정도를 통과해 출발하는 K-이사 퍼즐 게임!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-이사 트럭 짐 쌓기: 원룸 짐 싣기 달인" />
+  <meta property="og:description" content="1톤 용달 트럭 짐칸에 원룸 살림을 빈틈없이 칼각 적재! 무게중심과 파손주의를 지켜 이사의 신 수료증에 도전하세요." />
+  <meta property="og:image" content="https://memezip.me/games/moving-tetris/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-이사 트럭 짐 쌓기: 원룸 짐 싣기 달인" />
+  <meta name="twitter:description" content="침대·냉장고·세탁기·모니터를 1톤 트럭에 완벽 적재! Stage 1~10 캠페인 + 무한 이사 모드" />
+  <meta name="twitter:image" content="https://memezip.me/games/moving-tetris/og.png">
+  <meta name="theme-color" content="#195DA8" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <button id="btn-home" class="brand-btn" type="button" title="타이틀로 이동">
+          <span class="brand-badge">1톤</span>
+          <span class="brand-title">K-이사 트럭 짐 쌓기</span>
+        </button>
+      </div>
+      <div class="stage-pill-wrap">
+        <span id="hud-mode-badge" class="mode-badge">캠페인</span>
+        <span id="hud-stage-name" class="stage-name">Stage 1 · 신촌 고시원 탈출</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-stages" class="icon-pill-btn" type="button" aria-label="스테이지 목록">
+          <span class="btn-emoji" aria-hidden="true">🗺️</span>
+          <span class="btn-label">스테이지</span>
+          <span id="hud-total-stars" class="star-count">★ 0/30</span>
+        </button>
+        <button id="btn-endless" class="icon-pill-btn" type="button" aria-label="무한 이사 모드">
+          <span class="btn-emoji" aria-hidden="true">♾️</span>
+          <span class="btn-label">무한</span>
+        </button>
+        <button id="btn-cert" class="icon-pill-btn cert-accent" type="button" aria-label="이사의 신 수료증">
+          <span class="btn-emoji" aria-hidden="true">📜</span>
+          <span class="btn-label">수료증</span>
+        </button>
+        <button id="btn-mute" class="icon-only-btn" type="button" aria-label="효과음 켜기/끄기" title="효과음 토글">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="game-main">
+      <!-- Telemetry Gauges -->
+      <section class="telemetry-panel" aria-label="적재 상태 계기판">
+        <div class="gauge-card cog-card">
+          <div class="gauge-head">
+            <span class="gauge-label">⚖️ 무게중심 (CoG)</span>
+            <span id="cog-status" class="status-chip chip-neutral">대기</span>
+          </div>
+          <div class="cog-track" aria-label="무게중심 게이지">
+            <div id="cog-safe-zone" class="cog-safe-zone"></div>
+            <div class="cog-center-tick"></div>
+            <div id="cog-needle" class="cog-needle" style="left: 50%;"></div>
+          </div>
+          <div class="gauge-foot">
+            <span>뒤쏠림</span>
+            <span id="cog-value" class="mono-val">50.0%</span>
+            <span>앞쏠림</span>
+          </div>
+        </div>
+
+        <div class="gauge-card stab-card">
+          <div class="gauge-head">
+            <span class="gauge-label">🛡️ 적재 안정도</span>
+            <span id="stab-status" class="status-chip chip-neutral">목표 70%</span>
+          </div>
+          <div class="stab-track">
+            <div id="stab-fill" class="stab-fill" style="width: 100%;"></div>
+            <div id="stab-threshold" class="stab-threshold" style="left: 70%;"></div>
+          </div>
+          <div class="gauge-foot">
+            <span id="stab-warnings" class="warn-text">짐을 배치해 주세요</span>
+            <span id="stab-value" class="mono-val">100%</span>
+          </div>
+        </div>
+
+        <div class="gauge-card cargo-summary-card">
+          <div class="gauge-head">
+            <span class="gauge-label">📦 적재 현황</span>
+            <span id="hud-extra-stat" class="status-chip chip-blue">0 kg</span>
+          </div>
+          <div class="summary-nums">
+            <div class="sum-item">
+              <span class="sum-k">남은 짐</span>
+              <strong id="hud-remaining" class="sum-v">4개</strong>
+            </div>
+            <div class="sum-item">
+              <span class="sum-k">공간 활용</span>
+              <strong id="hud-density" class="sum-v">0%</strong>
+            </div>
+            <div class="sum-item">
+              <span class="sum-k">예상 별점</span>
+              <strong id="hud-preview-stars" class="sum-v star-gold">☆☆☆</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Truck Stage Canvas -->
+      <section class="truck-stage-wrap">
+        <div id="driver-bubble" class="driver-bubble" role="status" aria-live="polite">
+          기사님: 짐을 끌어다 싣고, 깨지기 쉬운 모니터는 꼭 맨 위에 올리세요!
+        </div>
+        <div id="canvas-container" class="canvas-container">
+          <canvas id="truck-canvas" aria-label="1톤 트럭 짐칸 배치 화면"></canvas>
+        </div>
+      </section>
+
+      <!-- Controls Toolbar -->
+      <section class="controls-bar" aria-label="조작 버튼">
+        <div class="ctrl-left">
+          <button id="btn-rotate" class="ctrl-btn btn-secondary" type="button">
+            <span>↻ 회전</span>
+            <kbd>R</kbd>
+          </button>
+          <button id="btn-remove" class="ctrl-btn btn-secondary" type="button" title="선택한 짐을 대기열로 내리기">
+            <span>↓ 내리기</span>
+            <kbd>Del</kbd>
+          </button>
+          <button id="btn-undo" class="ctrl-btn btn-secondary" type="button">
+            <span>↩ 취소</span>
+            <kbd>Z</kbd>
+          </button>
+          <button id="btn-retry" class="ctrl-btn btn-warn" type="button">
+            <span>🔄 재도전</span>
+            <kbd>X</kbd>
+          </button>
+        </div>
+        <div class="ctrl-right">
+          <button id="btn-hint" class="ctrl-btn btn-hint" type="button" title="기사님 추천 팁">
+            <span>💡 팁</span>
+          </button>
+          <button id="btn-depart" class="ctrl-btn btn-primary btn-depart" type="button">
+            <span>🚚 출발 시동 걸기!</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cargo Waiting Dock -->
+      <section class="dock-panel" aria-label="실어야 할 짐 목록">
+        <div class="dock-header">
+          <h2 class="dock-title">📋 원룸 짐 대기열 <span id="dock-sub" class="dock-sub">(터치·드래그 또는 클릭 후 트럭 칸 선택)</span></h2>
+          <span class="kbd-legend">PC: 방향키 이동 · R/Space 회전 · Enter 배치/출발</span>
+        </div>
+        <div id="cargo-dock" class="cargo-dock" role="list"></div>
+      </section>
+    </main>
+
+    <!-- Title Screen Overlay -->
+    <div id="modal-title" class="modal-backdrop">
+      <div class="modal-card title-modal">
+        <div class="title-truck-ribbon">1톤 용달 적재 챌린지 · ORIGINAL EDITION</div>
+        <h1 class="hero-title">K-이사 트럭 짐 쌓기</h1>
+        <p class="hero-subtitle">원룸 짐 싣기 달인</p>
+        <p class="hero-desc">
+          침대·냉장고·세탁기·선풍기·라면박스·깨지기 쉬운 모니터를<br />
+          1톤 트럭 짐칸에 빈틈없이 싣고 <strong>무게중심</strong>과 <strong>적재 안정도</strong>를 통과해 출발하세요!
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-ico">🧱</div>
+            <strong>빈틈없이 회전·배치</strong>
+            <span>드래그 또는 탭으로 적재하고 R 버튼으로 90° 회전</span>
+          </div>
+          <div class="rule-box">
+            <div class="rule-ico">⚖️</div>
+            <strong>무게중심 맞추기</strong>
+            <span>무거운 가전은 아래쪽·양옆 균형 맞춰 쏠림 방지</span>
+          </div>
+          <div class="rule-box">
+            <div class="rule-ico">📺</div>
+            <strong>취급주의 보호</strong>
+            <span>깨지기 쉬운 모니터·거울 위에는 절대 짐 금지!</span>
+          </div>
+        </div>
+
+        <div class="title-stats-bar" id="title-progress-bar">
+          <span>캠페인 진행: <strong id="title-cleared-count">0/10</strong></span>
+          <span>총 별점: <strong id="title-star-count">★ 0/30</strong></span>
+          <span>무한 최고: <strong id="title-endless-best">0대</strong></span>
+        </div>
+
+        <div class="title-cta-group">
+          <button id="btn-start-campaign" class="cta-btn cta-primary" type="button">🚚 캠페인 시작하기</button>
+          <button id="btn-start-endless" class="cta-btn cta-secondary" type="button">♾️ 무한 이사 모드</button>
+          <button id="btn-open-cert-title" class="cta-btn cta-gold" type="button">📜 이사의 신 수료증</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Select Modal -->
+    <div id="modal-stages" class="modal-backdrop hidden" aria-hidden="true">
+      <div class="modal-card wide-modal">
+        <div class="modal-head">
+          <div>
+            <h2>🗺️ 캠페인 스테이지 (Stage 1~10)</h2>
+            <p class="modal-sub">스테이지를 클리어하면 다음 원룸 이사 의뢰가 잠금 해제됩니다. (자동 저장)</p>
+          </div>
+          <button class="modal-close" data-close="modal-stages" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div id="stage-grid" class="stage-grid"></div>
+        <div class="modal-foot-row">
+          <button id="btn-stages-endless" class="ctrl-btn btn-secondary" type="button">♾️ 무한 이사 모드 바로가기</button>
+          <button id="btn-reset-save" class="ctrl-btn btn-ghost-danger" type="button">진행 기록 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Modal (Clear / Fail) -->
+    <div id="modal-result" class="modal-backdrop hidden" aria-hidden="true">
+      <div class="modal-card result-modal">
+        <div id="result-stamp" class="result-stamp stamp-pass">적재 합격!</div>
+        <h2 id="result-title" class="result-title">Stage 1 클리어!</h2>
+        <div id="result-stars" class="result-stars" aria-label="획득 별점">★ ★ ★</div>
+        <p id="result-quote" class="result-quote">"기사님: 이 정도면 과속방지턱 10개도 끄떡없겠어요!"</p>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span>무게중심</span>
+            <strong id="res-cog">50.0%</strong>
+          </div>
+          <div class="metric-box">
+            <span>적재 안정도</span>
+            <strong id="res-stab">100%</strong>
+          </div>
+          <div class="metric-box">
+            <span>공간 활용률</span>
+            <strong id="res-dens">85%</strong>
+          </div>
+          <div class="metric-box">
+            <span>총 적재 중량</span>
+            <strong id="res-weight">120 kg</strong>
+          </div>
+        </div>
+
+        <ul id="result-issues" class="result-issues hidden"></ul>
+
+        <div class="result-actions">
+          <button id="btn-res-retry" class="cta-btn cta-secondary" type="button">🔄 즉시 재도전</button>
+          <button id="btn-res-next" class="cta-btn cta-primary" type="button">다음 스테이지 ➔</button>
+          <button id="btn-res-cert" class="cta-btn cta-gold hidden" type="button">📜 이사의 신 수료증 저장</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Modal (1080x1350 PNG) -->
+    <div id="modal-cert" class="modal-backdrop hidden" aria-hidden="true">
+      <div class="modal-card cert-modal">
+        <div class="modal-head">
+          <div>
+            <h2>📜 이사의 신 수료증 (1080×1350 PNG)</h2>
+            <p class="modal-sub">이름을 입력하고 고해상도 수료증 PNG 이미지를 저장해 자랑하세요!</p>
+          </div>
+          <button class="modal-close" data-close="modal-cert" type="button" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="cert-body">
+          <div class="cert-preview-wrap">
+            <canvas id="cert-preview-canvas" width="1080" height="1350" aria-label="이사의 신 수료증 미리보기"></canvas>
+          </div>
+          <div class="cert-controls">
+            <label class="field-label" for="cert-name-input">수료자 닉네임</label>
+            <input id="cert-name-input" class="text-input" type="text" maxlength="14" value="원룸 적재 장인" placeholder="닉네임 입력 (최대 14자)" />
+
+            <div class="cert-stat-summary" id="cert-stat-summary"></div>
+
+            <button id="btn-download-cert" class="cta-btn cta-primary full-w" type="button">
+              📥 수료증 PNG 저장 (1080×1350)
+            </button>
+            <p id="cert-download-msg" class="cert-dl-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Drag Ghost Layer -->
+    <canvas id="drag-ghost" class="drag-ghost hidden" width="240" height="240" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="./js/audio.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/physics.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/certificate.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

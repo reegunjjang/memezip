@@ -57,7 +57,7 @@ window.HR_DATA = (function () {
     },
     seagull: {
       id: 'seagull',
-      name: '새우깡 갈매기',
+      name: '새우과자 갈매기',
       hp: 1,
       speed: 104,
       damage: 10,
@@ -147,7 +147,7 @@ window.HR_DATA = (function () {
     },
     {
       id: 3,
-      name: '새우깡 냄새 포착',
+      name: '새우과자 냄새 포착',
       shortName: '갈매기 출현',
       theme: 'afternoon',
       duration: 22,
@@ -159,7 +159,7 @@ window.HR_DATA = (function () {
         { type: 'chonkyPigeon', weight: 2 },
         { type: 'seagull', weight: 5 }
       ],
-      introToast: '3단계: 강가에서 새우깡 갈매기가 급강하합니다! 그늘막 추천!',
+      introToast: '3단계: 강가에서 새우과자 갈매기가 급강하합니다! 그늘막 추천!',
       clearFlavor: '갈매기 편대의 첫 치킨 습격을 깔끔하게 막아냈습니다.'
     },
     {

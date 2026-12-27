@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:">
+<title>군만두 바삭하게 뒤집기 타이밍 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/dumpling-flip/og.png">
+<meta name="description" content="황금빛이 되는 순간 탭! 타기 직전의 바삭 타이밍으로 만두 굽기 장인에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="군만두 바삭하게 뒤집기 타이밍">
+<meta property="og:description" content="황금빛 순간에 탭! 당신의 만두 굽기 장인 등급은?">
+<meta property="og:url" content="https://memezip.me/games/dumpling-flip/">
+<meta property="og:image" content="https://memezip.me/games/dumpling-flip/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1710">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>군만두 <em>바삭</em> 뒤집기</h1>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+  <div id="hud">
+    <div><small>점수</small><b id="score">0</b></div>
+    <div><small>콤보</small><b id="combo">0</b></div>
+    <div><small>최고</small><b id="best">0</b></div>
+    <div><small>불판 체력</small><b id="hearts"></b></div>
+  </div>
+  <div id="stage">
+    <canvas id="pan" width="600" height="600" aria-label="군만두 6개가 올라간 팬"></canvas>
+    <section id="start" class="overlay">
+      <p class="big">만두가 <em>황금빛</em>이 되면<br>탭해서 뒤집기!</p>
+      <ul>
+        <li><i class="dot raw"></i>하얄 때 누르면 설익음</li>
+        <li><i class="dot gold"></i>금색 고리에서 탭하면 바삭!</li>
+        <li><i class="dot burnt"></i>늦으면 새까맣게 탐</li>
+      </ul>
+      <button id="play" class="primary" type="button">불 올리기</button>
+      <p class="hint">PC: 클릭, 숫자 1~6, 스페이스(가장 익은 만두)</p>
+    </section>
+    <section id="result" class="overlay" hidden>
+      <img id="certImg" alt="만두 굽기 장인 인증서">
+      <p id="summary" role="status"></p>
+      <div class="row">
+        <button id="save" class="primary" type="button">인증서 PNG 저장</button>
+        <button id="retry" type="button">다시 굽기</button>
+      </div>
+    </section>
+  </div>
+  <p id="foot">두 면 모두 구우면 접시로! 태우면 체력 −1칸, 설익게 뒤집으면 −반 칸</p>
+</main>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="cert.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
