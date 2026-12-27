@@ -82,7 +82,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; } h1, h2, h3,
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--yellow); opacity: 0; transition: opacity .12s; }
 .badges { display: flex; flex-wrap: wrap; gap: 4px; } .card .badges { margin: 8px 6px 0; }
-.badge { background: var(--ink); color: #fff; font: 700 12px/1 var(--px); padding: 4px 5px; border-radius: 2px; } .badge.hot { background: var(--red); } .badge.new { background: var(--green); }
+.badge { background: var(--ink); color: #fff; font: 700 12px/1 var(--px); padding: 4px 5px; border-radius: 2px; } .badge.hot { background: var(--red); } .badge.new { background: var(--green); } .badge.flash { background: #6d28d9; }
 .card h3 { font-size: 16px; line-height: 1.4; margin: 6px 6px 2px; }
 .card-desc { font-size: 14px; line-height: 1.5; margin: 0 6px; min-height: 42px; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 0 6px; }

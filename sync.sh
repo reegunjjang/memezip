@@ -59,6 +59,9 @@ for page in "$GAMES"/*/index.html; do
   sed -i "s#SITE_URL#https://memezip.me/games/$(basename "$(dirname "$page")")#g" "$page"
 done
 
+# WAFlash 클래식 플래시 44종(.swf)을 복사하고 Ruffle 래퍼·기록 파일을 갱신합니다
+node "$ROOT/tools/sync-waflash.mjs"
+
 # 공유 이미지 주소와 포털 표기를 복사본에만 반영합니다
 node "$ROOT/tools/patch-games.mjs"
 

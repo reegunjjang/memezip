@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스트림코 퍼즐 Strimko Set 117</title>
+<meta name="description" content="스트림코 퍼즐 Strimko Set 117 클래식 플래시게임을 Ruffle 에뮬레이터로 브라우저에서 바로 플레이하세요.">
+<meta property="og:title" content="스트림코 퍼즐 Strimko Set 117">
+<meta property="og:image" content="https://memezip.me/games/wf-16161/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://memezip.me/games/wf-16161/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/wf-16161/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0c1430; overflow: hidden; font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #dbe6fb; }
+  #stage { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+  #stage ruffle-player { width: 100%; height: 100%; display: block; }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; background: #0c1430; z-index: 2; }
+  #msg[hidden] { display: none; }
+  #msg b { display: block; font-size: 16px; color: #ffd02e; margin-bottom: 6px; }
+  #msg span { font-size: 13px; color: #b8c8e8; }
+</style>
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    publicPath: "/assets/ruffle/",
+    autoplay: "on",
+    unmuteOverlay: "visible",
+    letterbox: "on",
+    contextMenu: "rightClickOnly",
+    splashScreen: false,
+    openUrlMode: "deny",
+    scale: "showAll",
+    forceScale: true,
+    quality: "high",
+    urlRewriteRules: [
+      [/^https?:\/\/images\.hangame\.co\.kr\/.*\/(SushiJJang_RES\.swf)$/i, "./$1"],
+      [/^https?:\/\/flash\.jr\.naver\.com\/.*\/(map\d+\.xml)$/i, "./$1"],
+      [/^https?:\/\/fpdownload\.adobe\.com\/.*\/(textLayout_1\.0\.0\.595\.swz)$/i, "./$1"]
+    ]
+  };
+</script>
+<script src="/assets/ruffle/ruffle.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div id="msg"><div><b>클래식 플래시 불러오는 중…</b><span>스트림코 퍼즐 Strimko Set 117 (Strimko.swf)</span></div></div>
+</div>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    var stage = document.getElementById("stage");
+    var msg = document.getElementById("msg");
+    try {
+      var ruffle = window.RufflePlayer && window.RufflePlayer.newest();
+      if (!ruffle) throw new Error("Ruffle 런타임을 불러오지 못했습니다.");
+      var player = ruffle.createPlayer();
+      stage.appendChild(player);
+      player.load({ url: "Strimko.swf", base: "./" }).then(function () {
+        msg.hidden = true;
+      }).catch(function (err) {
+        msg.innerHTML = '<div><b>플래시 실행에 실패했어요</b><span>' + String(err && err.message || err) + '</span></div>';
+      });
+    } catch (e) {
+      msg.innerHTML = '<div><b>플래시 에뮬레이터를 시작할 수 없어요</b><span>' + String(e && e.message || e) + '</span></div>';
+    }
+  });
+</script>
+</body>
+</html>

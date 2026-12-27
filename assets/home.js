@@ -3,26 +3,28 @@
   var MZ = window.MZ, $ = function (id) { return document.getElementById(id); };
   var cards = [].slice.call(document.querySelectorAll('.card[data-id]'));
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var search = $('search'), cat = 'all', shelf = $('miniShelf');
-  var names = { all: '전체 게임', hot: '인기 BEST', mini: '미니게임·테스트', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
+  var search = $('search'), cat = 'all', shelf = $('miniShelf'), flashShelf = $('flashShelf');
+  var names = { all: '전체 게임', hot: '인기 BEST', mini: '미니게임·테스트', flash: '클래식 플래시', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
   var flat = function (s) { return s.toLowerCase().replace(/[\s.·\-]/g, ''); };
 
   function filter() {
-    var q = flat(search.value), n = 0, small = 0;
+    var q = flat(search.value), n = 0, big = 0, small = 0, retro = 0;
     cards.forEach(function (c) {
       var g = MZ.byId[c.dataset.id];
-      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : cat === 'mini' ? !!g.mini : g.category === cat);
+      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : cat === 'mini' ? !!g.mini : cat === 'flash' ? !!g.flash : g.category === cat);
       var ok = inCat && (!q || flat(g.title + g.shortDesc + g.categoryLabel + g.keywords).indexOf(q) >= 0);
       c.hidden = !ok;
-      if (ok) { n++; if (g.mini) small++; }
+      if (ok) { n++; if (g.flash) retro++; else if (g.mini) small++; else big++; }
     });
     $('listTitle').textContent = names[cat];
     $('listCount').textContent = n + '개';
-    /* 대표 게임과 미니게임이 함께 나올 때만 미니게임 칸에 따로 제목을 답니다 */
     $('miniCount').textContent = small + '개';
+    $('flashCount').textContent = retro + '개';
     shelf.hidden = !small;
     shelf.classList.toggle('no-head', small === n);
-    $('mainGrid').hidden = small === n;
+    flashShelf.hidden = !retro;
+    flashShelf.classList.toggle('no-head', retro === n);
+    $('mainGrid').hidden = !big && (small > 0 || retro > 0);
     $('empty').hidden = n > 0;
     $('emptyWord').textContent = search.value.trim();
     $('drawTile').hidden = !(cat === 'all' && !q);

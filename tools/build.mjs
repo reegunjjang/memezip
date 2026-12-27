@@ -13,7 +13,7 @@ const SITE = 'https://memezip.me';
 const MAIL = 'dlaflrjs@goedu.kr';
 const DATE = '2026년 12월 27일';
 const games = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
-const main = games.filter((g) => !g.mini), minis = games.filter((g) => g.mini);
+const main = games.filter((g) => !g.mini && !g.flash), minis = games.filter((g) => g.mini), flashes = games.filter((g) => g.flash);
 const fresh = games.filter((g) => g.badges.includes('NEW'));
 const by = Object.fromEntries(games.map((g) => [g.id, g]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -22,7 +22,7 @@ const out = (file, text) => { const f = path.join(ROOT, file); fs.mkdirSync(path
 const v = (f) => `${f}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8)}`;
 const url = (g) => `/play/${g.id}/`;
 
-const badge = (b) => `<b class="badge${/HOT|BEST/.test(b) ? ' hot' : b === 'NEW' ? ' new' : ''}">${esc(b)}</b>`;
+const badge = (b) => `<b class="badge${/HOT|BEST/.test(b) ? ' hot' : b === 'NEW' ? ' new' : b === 'FLASH' ? ' flash' : ''}">${esc(b)}</b>`;
 const like = (g) => `<button class="like" type="button" data-like="${g.id}" aria-pressed="false" aria-label="${esc(g.title)} 좋아요">${icon('heart')}</button>`;
 
 const head = ({ title, desc, link, image = '/og.png', ld, preload = '' }) => `<!DOCTYPE html>
@@ -65,7 +65,7 @@ const scripts = (own) => `<script src="/${v('games-data.js')}"></script>
 ${own ? `<script src="/${v(own)}"></script>` : ''}`;
 
 /* ---------- 홈 ---------- */
-const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : ''}" data-id="${g.id}" data-frames="${g.frames}">
+const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : g.flash ? ' is-flash' : ''}" data-id="${g.id}" data-frames="${g.frames}">
 <a class="card-link" href="${url(g)}">
 <span class="thumb"><img src="/thumbs/${g.id}.webp" alt="${esc(g.title)} 게임 화면" width="720" height="378"${i > 2 ? ' loading="lazy"' : ''}></span>
 <span class="badges">${g.badges.map(badge).join('')}</span>
@@ -96,7 +96,7 @@ const ticker = [
   ['cat-defense', '고양이 방어전 STAGE 10, 전설의 삼색냥이 노트북과 게임기를 노립니다']
 ];
 const tick = ticker.map(([id, t]) => `<a href="${id ? `/play/${id}/` : '/#list'}">${esc(t)}</a>`).join('');
-const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['mini', '미니게임·테스트'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
+const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['mini', '미니게임·테스트'], ['flash', '클래식 플래시'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
 const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 동네 빵집, K-카페 아아 폭주, 동네 치킨집, 헬스장 PT 지옥부터 알까기·공기놀이·초성 퀴즈까지 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
 
 out('index.html', `${head({
@@ -136,6 +136,12 @@ ${main.map(card).join('\n')}
 <div class="list-head"><h2 id="miniTitle">미니게임·테스트</h2><span id="miniCount">${minis.length}개</span><p>규칙 하나로 끝나는 짧은 게임들. 내 기록을 재 보세요.</p></div>
 <div class="grid grid-mini">
 ${minis.map((g) => card(g, 9)).join('\n')}
+</div>
+</section>
+<section id="flashShelf" class="shelf" aria-labelledby="flashTitle">
+<div class="list-head"><h2 id="flashTitle">클래식 플래시</h2><span id="flashCount">${flashes.length}개</span><p>추억의 플래시(.swf) 아카이브. 브라우저에서 Ruffle로 바로 실행합니다.</p></div>
+<div class="grid grid-mini">
+${flashes.map((g) => card(g, 9)).join('\n')}
 </div>
 </section>
 <div id="empty" class="empty" hidden>${mascot()}<p><b>'<span id="emptyWord"></span>' 게임은 아직 없어요</b></p><button id="emptyReset" class="btn" type="button">전체 게임 보기</button></div>
@@ -179,9 +185,11 @@ ${scripts('assets/home.js')}
 for (const g of games) {
   /* 게임마다 다른 추천이 나오도록 자기 다음 순위부터 늘어놓습니다 */
   const after = (list) => [...list.filter((x) => x.rank > g.rank), ...list.filter((x) => x.rank < g.rank)];
-  const big = after(main), small = after(minis), near = g.mini ? [small, big] : [big, small], others = [];
-  /* 단계별 게임과 미니게임을 번갈아 놓아 양쪽을 모두 발견하게 합니다 */
-  while (near[0].length || near[1].length) for (const l of near) if (l.length) others.push(l.shift());
+  const big = after(main), small = after(minis), retro = after(flashes);
+  const near = g.flash ? [retro, big, small] : g.mini ? [small, big] : [big, small];
+  const others = [];
+  /* 단계별 게임과 미니게임·플래시를 번갈아 놓아 골고루 발견하게 합니다 */
+  while (near.some((l) => l.length)) for (const l of near) if (l.length) others.push(l.shift());
   out(`play/${g.id}/index.html`, `${head({
     title: `${g.title} 바로 하기 | 밈집 오락실`, desc: `${g.shortDesc} 설치 없이 무료로 바로 플레이하고, 조작법과 공략도 확인하세요.`, link: url(g), image: `/thumbs/${g.id}.png`,
     ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: SITE + url(g), image: `${SITE}/thumbs/${g.id}.png`, description: g.intro[0], genre: g.categoryLabel, inLanguage: 'ko', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: '밈집 오락실', url: SITE + '/' } }
@@ -261,7 +269,7 @@ doc('about.html', '오락실 소개', '밈집 오락실은 설치와 회원가�
 <h2>왜 만들었나요?</h2>
 <p>2000년대 학교 컴퓨터실에는 플래시게임이 있었습니다. 주소 하나만 알면 누구나 할 수 있었고, 규칙을 설명해 줄 필요도 없었습니다. 플래시는 사라졌지만 그 즐거움은 지금도 유효하다고 생각합니다. 그래서 요즘 브라우저에서 바로 돌아가는 방식으로, 한국에 살면 한 번쯤 웃게 되는 장면들을 게임으로 만들고 있습니다.</p>
 <h2>지금 할 수 있는 게임</h2>
-<p>단계를 깨 나가는 게임 ${main.length}가지와, 규칙 하나로 짧게 끝나는 미니게임·테스트 ${minis.length}가지가 있습니다.</p>
+<p>단계를 깨 나가는 게임 ${main.length}가지, 규칙 하나로 짧게 끝나는 미니게임·테스트 ${minis.length}가지, 추억의 클래식 플래시 ${flashes.length}가지가 있습니다.</p>
 <ul>${games.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a><br>${esc(g.intro[0])}</li>`).join('\n')}</ul>
 <h2>이렇게 만듭니다</h2>
 <ul>
