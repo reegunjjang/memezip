@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>동네 코인노래방 100점 도전기</title>
+<meta property="og:url" content="https://memezip.me/games/coin-karaoke/">
+  <meta name="description" content="500원 넣고 성대 봉인해제! 음정 바 홀드·박자 치기·고음 보너스·간주 점프로 10단계 명예의 전당을 정복하고 1080×1350 노래방 점수표를 저장하세요.">
+  <meta name="theme-color" content="#0b111e">
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="동네 코인노래방 100점 도전기">
+  <meta property="og:description" content="음정 바 홀드·박자 탬버린·3단 고음 폭발·간주 점프로 10단계 명예의 전당에 도전하는 리듬 액션 웹게임! 1080×1350 노래방 점수표 PNG 저장 지원.">
+  <meta property="og:image" content="https://memezip.me/games/coin-karaoke/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="동네 코인노래방 100점 도전기 대표 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 코인노래방 100점 도전기">
+  <meta name="twitter:description" content="500원 넣고 100점 도전! 음정·박자·3단 고음·간주점프 코노 리듬게임 + 1080×1350 점수표 저장">
+  <meta name="twitter:image" content="https://memezip.me/games/coin-karaoke/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b111e'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23ffb800' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='24' font-weight='900' fill='%23ffb800' font-family='sans-serif'%3E100%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+<style>@media (max-width:599px){.result-grid{grid-template-columns:minmax(0,1fr)}.result-main,.result-card-panel{min-width:0}.nick-row input{min-width:0;width:100%}}@media (max-width:760px),(max-height:700px){.booth-app:has(#screen-play.is-active){height:100dvh;min-height:0;padding-top:8px;padding-bottom:8px}.booth-app:has(#screen-play.is-active) .booth-header{display:none}#screen-play.is-active{min-height:0;gap:8px}#screen-play .monitor-wrap{flex:1 1 0;height:0;min-height:130px}#screen-play .monitor-wrap canvas{position:absolute;inset:0}#screen-play .pad-btn{min-height:50px}.play-code{display:none}}@media (max-width:760px){.play-sub{display:none}}</style>
+</head>
+<body>
+  <div class="booth-app" id="app">
+    <!-- Top Booth Bar -->
+    <header class="booth-header">
+      <div class="brand-group">
+        <span class="booth-led" aria-hidden="true"></span>
+        <div>
+          <div class="brand-kicker">동네방네 코노 · 3번방 · K-999</div>
+          <h1 class="brand-title">동네 코인노래방 <span>100점 도전기</span></h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="chip-btn chip-gold" id="btn-hof" aria-label="명예의 전당 열기">
+          <span class="chip-dot">★</span> 명예의 전당 <strong id="hof-count">0/10</strong>
+        </button>
+        <button type="button" class="chip-btn" id="btn-help" aria-label="조작법 보기">조작법</button>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="소리 음소거 토글" title="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: LOBBY & SONGBOOK -->
+    <main class="screen screen-lobby is-active" id="screen-lobby" aria-label="선곡집 및 모드 선택">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <div class="coin-pill">500원 1곡 · 서비스 1곡 무한모드 탑재</div>
+          <h2>성대 봉인해제! <span>100점 명예의 전당</span> 정복전</h2>
+          <p>음정 바를 꾹 누르고, 탬버린 박자를 치고, 3단 고음 연타와 칼타이밍 간주점프로 동네 코노 전설을 쓰세요.</p>
+        </div>
+        <div class="hero-scoreboard">
+          <div class="mini-stat">
+            <span>정복 스테이지</span>
+            <strong id="lobby-cleared">0 / 10</strong>
+          </div>
+          <div class="mini-stat">
+            <span>100점 만점</span>
+            <strong id="lobby-perfect100">0회</strong>
+          </div>
+          <div class="mini-stat">
+            <span>무한 최고</span>
+            <strong id="lobby-endless">WAVE 0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode Tabs -->
+      <div class="mode-bar" role="tablist" aria-label="게임 모드 선택">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab is-active" id="tab-campaign" role="tab" aria-selected="true">
+            10단계 명예의 전당
+          </button>
+          <button type="button" class="mode-tab" id="tab-endless" role="tab" aria-selected="false">
+            무한 서비스 모드
+          </button>
+        </div>
+        <label class="unlock-toggle" title="잠긴 스테이지도 자유롭게 연습할 수 있습니다">
+          <input type="checkbox" id="chk-free-select">
+          <span>자유 선곡</span>
+        </label>
+      </div>
+
+      <!-- Campaign Songbook -->
+      <section class="panel-campaign" id="panel-campaign">
+        <div class="song-grid" id="song-grid" aria-label="스테이지 1부터 10 선곡 목록"></div>
+      </section>
+
+      <!-- Endless Mode Panel -->
+      <section class="panel-endless is-hidden" id="panel-endless">
+        <div class="endless-card">
+          <div class="endless-badge">ENDLESS ENCORE · 사장님 서비스 폭주</div>
+          <h3>무한 서비스 앵콜 모드</h3>
+          <p class="endless-desc">
+            한 곡을 끝낼 때마다 <strong>"서비스 1곡 추가!"</strong>가 터지며 BPM과 난이도가 끝없이 올라갑니다.
+            목청(HP)이 바닥나기 전까지 최대 몇 WAVE를 버틸 수 있는지 도전하세요!
+          </p>
+          <div class="endless-rules">
+            <div class="rule-box">
+              <strong>웨이브 상승</strong>
+              <span>매 곡마다 +6 BPM 가속 &amp; 고음 요구치 증가</span>
+            </div>
+            <div class="rule-box">
+              <strong>목청 내구도 (HP)</strong>
+              <span>박자·음정 미스 시 감소 / 간주점프·웨이브 클리어 시 회복</span>
+            </div>
+            <div class="rule-box">
+              <strong>최고 기록 자동 저장</strong>
+              <span>도달 WAVE · 누적 점수 · 점수표 PNG 저장 지원</span>
+            </div>
+          </div>
+          <div class="endless-records">
+            <div><span>최고 도달</span><strong id="endless-best-wave">WAVE 0</strong></div>
+            <div><span>최고 총점</span><strong id="endless-best-score">0점</strong></div>
+            <div><span>최대 콤보</span><strong id="endless-best-combo">0</strong></div>
+          </div>
+          <button type="button" class="btn-primary btn-lg" id="btn-start-endless">
+            500원 넣고 무한 열창 시작
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick Controls Bar -->
+      <section class="controls-legend" aria-label="핵심 조작 요약">
+        <div class="legend-item"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>음정 바 홀드 (저·중·고음)</span></div>
+        <div class="legend-item"><kbd>Space</kbd><kbd>J</kbd><span>박자 치기 (탬버린)</span></div>
+        <div class="legend-item"><kbd>K</kbd><kbd>W</kbd><span>3단 고음 폭발 연타</span></div>
+        <div class="legend-item"><kbd>E</kbd><kbd>L</kbd><span>칼타이밍 간주 점프</span></div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: KARAOKE BOOTH GAMEPLAY -->
+    <section class="screen screen-play" id="screen-play" aria-label="노래방 플레이 화면">
+      <div class="play-topbar">
+        <div class="play-song-meta">
+          <span class="play-code" id="hud-code">#00101</span>
+          <div class="play-title-wrap">
+            <div class="play-title" id="hud-title">점심메뉴 못 고르는 노래</div>
+            <div class="play-sub" id="hud-sub">직장인 김대리 · 96 BPM · 목표 75점</div>
+          </div>
+        </div>
+        <div class="play-score-group">
+          <div class="hud-metric hud-hp is-hidden" id="hud-hp-wrap">
+            <span>목청 HP</span>
+            <div class="hp-bar"><div class="hp-fill" id="hud-hp-fill"></div></div>
+          </div>
+          <div class="hud-metric">
+            <span id="hud-score-label">현재 점수</span>
+            <strong class="led-score" id="hud-score">0점</strong>
+          </div>
+          <div class="hud-metric">
+            <span>COMBO</span>
+            <strong class="led-combo" id="hud-combo">0</strong>
+          </div>
+          <div class="play-ctrl-btns">
+            <button type="button" class="mini-btn" id="btn-pause" aria-label="일시정지">⏸</button>
+            <button type="button" class="mini-btn" id="btn-quit" aria-label="노래 취소하고 나가기">취소</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karaoke TV Monitor Canvas -->
+      <div class="monitor-wrap" id="monitor-wrap">
+        <canvas id="game-canvas" aria-label="코인노래방 음정 및 박자 모니터"></canvas>
+        <!-- Pause overlay -->
+        <div class="pause-overlay is-hidden" id="pause-overlay">
+          <div class="pause-box">
+            <h3>잠시 목 축이는 중 (일시정지)</h3>
+            <p>물 한 모금 마시고 다시 열창하세요!</p>
+            <div class="pause-actions">
+              <button type="button" class="btn-primary" id="btn-resume">계속 부르기</button>
+              <button type="button" class="btn-secondary" id="btn-restart-pause">처음부터 다시</button>
+              <button type="button" class="btn-ghost" id="btn-exit-pause">선곡집으로</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karaoke Two-Line Lyrics Bar -->
+      <div class="lyrics-bar" aria-live="polite">
+        <div class="lyrics-section-tag" id="lyrics-section">전주</div>
+        <div class="lyrics-lines">
+          <div class="lyric-current-wrap">
+            <span class="lyric-base" id="lyric-current-base">500원 투입 완료! 마이크를 잡으세요...</span>
+            <span class="lyric-fill" id="lyric-current-fill">500원 투입 완료! 마이크를 잡으세요...</span>
+          </div>
+          <div class="lyric-next" id="lyric-next">다음 소절 준비</div>
+        </div>
+      </div>
+
+      <!-- Tactile Karaoke Remote Controller -->
+      <div class="remote-deck" id="remote-deck" aria-label="노래방 리모컨 컨트롤러">
+        <div class="remote-row remote-pitch-row">
+          <button type="button" class="pad-btn pad-pitch pad-low" data-lane="0" id="pad-lane-0">
+            <span class="pad-led"></span>
+            <span class="pad-name">저음 홀드</span>
+            <span class="pad-key">A / ↓</span>
+          </button>
+          <button type="button" class="pad-btn pad-pitch pad-mid" data-lane="1" id="pad-lane-1">
+            <span class="pad-led"></span>
+            <span class="pad-name">중음 홀드</span>
+            <span class="pad-key">S / ←→</span>
+          </button>
+          <button type="button" class="pad-btn pad-pitch pad-high" data-lane="2" id="pad-lane-2">
+            <span class="pad-led"></span>
+            <span class="pad-name">고음 홀드</span>
+            <span class="pad-key">D / ↑</span>
+          </button>
+        </div>
+        <div class="remote-row remote-action-row">
+          <button type="button" class="pad-btn pad-beat" id="pad-beat">
+            <span class="pad-icon">★</span>
+            <span class="pad-name">박자 치기</span>
+            <span class="pad-key">Space / J</span>
+          </button>
+          <button type="button" class="pad-btn pad-shout" id="pad-high-bonus">
+            <span class="pad-icon">▲</span>
+            <span class="pad-name">고음 폭발!</span>
+            <span class="pad-key">K / W 연타</span>
+          </button>
+          <button type="button" class="pad-btn pad-jump" id="pad-interlude">
+            <span class="pad-icon">»</span>
+            <span class="pad-name">간주 점프</span>
+            <span class="pad-key">E / L</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT SCOREBOARD & PNG CARD -->
+    <section class="screen screen-result" id="screen-result" aria-label="노래방 점수 결과 및 점수표 저장">
+      <div class="result-grid">
+        <div class="result-main">
+          <div class="result-kicker" id="res-mode-kicker">STAGE 1 · 곡번 00101</div>
+          <h2 class="result-song-title" id="res-song-title">점심메뉴 못 고르는 노래</h2>
+
+          <div class="result-score-display">
+            <div class="result-stamp" id="res-stamp">STAGE CLEAR!</div>
+            <div class="result-big-num" id="res-score-num">98<span>점</span></div>
+            <div class="result-grade-title" id="res-grade-title">동네 명예의 전당 각</div>
+            <p class="result-comment" id="res-comment">옆 방에서 기립박수 소리가 벽을 뚫고 들립니다!</p>
+          </div>
+
+          <div class="result-stats">
+            <div class="stat-tile"><span>음정 바 홀드</span><strong id="res-pitch">94%</strong></div>
+            <div class="stat-tile"><span>박자 치기</span><strong id="res-beat">91%</strong></div>
+            <div class="stat-tile"><span>3단 고음 폭발</span><strong id="res-high">118 dB</strong></div>
+            <div class="stat-tile"><span>간주 점프</span><strong id="res-jump">칼타이밍!</strong></div>
+            <div class="stat-tile"><span>최대 콤보</span><strong id="res-combo">24</strong></div>
+            <div class="stat-tile"><span>총 포인트</span><strong id="res-raw">4,820</strong></div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn-primary" id="btn-next-stage">다음 스테이지 도전 »</button>
+            <button type="button" class="btn-secondary" id="btn-retry">한 곡 더! (다시 부르기)</button>
+            <button type="button" class="btn-ghost" id="btn-back-lobby">선곡집으로</button>
+          </div>
+        </div>
+
+        <aside class="result-card-panel">
+          <div class="card-panel-head">
+            <h3>노래방 점수표 저장</h3>
+            <span class="size-badge">1080×1350 PNG</span>
+          </div>
+          <div class="nick-row">
+            <label for="input-nickname">도전자 닉네임</label>
+            <input type="text" id="input-nickname" maxlength="14" value="동네열창러" placeholder="닉네임 입력">
+          </div>
+          <div class="scorecard-preview-box">
+            <img id="scorecard-preview" alt="1080x1350 노래방 점수표 미리보기">
+          </div>
+          <button type="button" class="btn-gold btn-full" id="btn-download-png">
+            노래방 점수표 PNG 저장
+          </button>
+          <div class="download-status" id="download-status" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODAL: HALL OF FAME -->
+    <div class="modal-backdrop is-hidden" id="modal-hof" role="dialog" aria-modal="true" aria-labelledby="hof-modal-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <h2 id="hof-modal-title">동네방네 코노 명예의 전당</h2>
+          <button type="button" class="icon-btn" id="btn-close-hof" aria-label="명예의 전당 닫기">✕</button>
+        </div>
+        <div class="hof-summary" id="hof-summary"></div>
+        <div class="hof-grid" id="hof-grid"></div>
+        <div class="modal-foot">
+          <span class="save-note">모든 기록은 이 브라우저에 자동 저장됩니다.</span>
+          <button type="button" class="btn-danger-ghost" id="btn-reset-save">기록 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HELP / CONTROLS -->
+    <div class="modal-backdrop is-hidden" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="help-modal-title">코노 100점 공략 가이드</h2>
+          <button type="button" class="icon-btn" id="btn-close-help" aria-label="조작법 닫기">✕</button>
+        </div>
+        <div class="help-list">
+          <div class="help-row">
+            <div class="help-badge c-mint">1. 음정 바 홀드</div>
+            <p>모니터의 저음·중음·고음 바가 흰색 마이크 판정선을 지날 때 <strong>[A / S / D]</strong> 또는 화면 버튼을 꾹 누르고 유지하세요. 모니터 화면을 직접 터치/드래그해도 됩니다.</p>
+          </div>
+          <div class="help-row">
+            <div class="help-badge c-gold">2. 박자 치기</div>
+            <p>하단 리듬 레일의 황금 별 마커가 동그란 판정 링에 겹치는 순간 <strong>[Space / J]</strong> 또는 <strong>박자 치기</strong> 버튼을 탭하세요!</p>
+          </div>
+          <div class="help-row">
+            <div class="help-badge c-coral">3. 3단 고음 폭발</div>
+            <p>하이라이트 <strong>고음 폭발 구간</strong>이 열리면 <strong>[K / W]</strong> 또는 <strong>고음 폭발!</strong> 버튼을 빠르게 연타해 120dB 3단 고음을 돌파하세요.</p>
+          </div>
+          <div class="help-row">
+            <div class="help-badge c-sky">4. 칼타이밍 간주 점프</div>
+            <p><strong>♪ 간주 중</strong> 바가 황금 구간에 들어왔을 때 <strong>[E / L]</strong> 또는 <strong>간주 점프</strong>를 누르면 간주를 스킵하고 보너스 점수와 피버를 얻습니다.</p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-primary" id="btn-close-help-ok">이해했어요! 노래하러 가기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="audio.js"></script>
+  <script src="scorecard.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

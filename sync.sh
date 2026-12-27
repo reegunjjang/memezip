@@ -12,7 +12,7 @@ copy_game() {
     rm -rf "$dst"
     mkdir -p "$dst"
     cp -r "$src/." "$dst/"
-    find "$dst" -maxdepth 2 \( -name '*.zip' -o -name 'QA*' -o -name '*.log' -o -name 'verify.cjs' -o -name '.*' \) -exec rm -rf {} + 2>/dev/null || true
+    find "$dst" -maxdepth 2 \( -name '*.zip' -o -name 'QA*' -o -name '*.log' -o -name '*.md' -o -name 'verify.cjs' -o -name '.*' \) -exec rm -rf {} + 2>/dev/null || true
     echo "SYNCED: $dst"
   else
     echo "SKIPPED (not ready): $src"
@@ -35,12 +35,14 @@ copy_game "/home/droidian/OpenBot/Shared/meme-games/alt-tab-survivor" "$GAMES/al
 copy_game "/home/droidian/OpenBot/Shared/meme-games/tanghulu-craft" "$GAMES/tanghulu"
 
 # 원본 폴더 이름과 게임 id가 같은 단계별 게임
-for id in cvs-nightshift claw-arcade delivery-dash holiday-defense hanriver-defense; do
+for id in cvs-nightshift claw-arcade delivery-dash holiday-defense hanriver-defense \
+  pcbang-tycoon parking-master tteokbokki-cart last-train-run ticketing-war coin-karaoke; do
   copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
 done
 
 # 짧은 미니게임은 원본 폴더 이름과 게임 id가 같습니다
-for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines battery-1pct mosquito-slap gimbap-slice cup-noodle-water call-bell-timing ac-war ddakji-flip; do
+for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines battery-1pct mosquito-slap gimbap-slice cup-noodle-water call-bell-timing ac-war ddakji-flip \
+  color-eye-test bus-stop-bell egg-fry-timing crosswalk-sprint parcel-unbox lunch-pinball red-light-k watermelon-seed coin-flick salary-2048 bungeo-sort korean-speed-type; do
   copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
 done
 

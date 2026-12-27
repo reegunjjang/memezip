@@ -11,9 +11,10 @@ import '../games-data.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://memezip.me';
 const MAIL = 'dlaflrjs@goedu.kr';
-const DATE = '2026년 12월 26일';
+const DATE = '2026년 12월 27일';
 const games = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
 const main = games.filter((g) => !g.mini), minis = games.filter((g) => g.mini);
+const fresh = games.filter((g) => g.badges.includes('NEW'));
 const by = Object.fromEntries(games.map((g) => [g.id, g]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const out = (file, text) => { const f = path.join(ROOT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text.replace(/\n\s*\n/g, '\n')); };
@@ -76,7 +77,17 @@ const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : ''}" data-id
 
 const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['ramen', ['#f0443a', '#b52b27', '#ff8a7a']], ['dodge-poop', ['#f5a51d', '#bf7608', '#ffd277']]];
 const ticker = [
-  ['', `신작 6종 입고! 밈집 오락실 게임이 모두 ${games.length}가지가 됐습니다`],
+  ['', `신작 ${fresh.length}종 입고! 밈집 오락실 게임이 모두 ${games.length}가지가 됐습니다`],
+  ['pcbang-tycoon', 'PC방 알바 급구. 샷건 치는 손님을 달래 본 분 우대합니다'],
+  ['ticketing-war', '10시 정각 티켓팅 대기 중, 0.01초라도 빠르면 튕깁니다'],
+  ['last-train-run', '막차까지 90초! 야근한 고양이가 환승 통로를 달립니다'],
+  ['red-light-k', '무궁화 꽃이 피었습니다… 방금 움직이셨죠?'],
+  ['coin-karaoke', '동네 코인노래방 영업 중, 100점 나오면 명예의 전당에 올라갑니다'],
+  ['parking-master', '골목길 평행주차 시험 접수, 뒤차가 기다리고 있습니다'],
+  ['color-eye-test', '색이 다른 한 칸을 찾으세요. 60초 절대색감 테스트'],
+  ['tteokbokki-cart', '떡볶이 포장마차 개업, 핵매운맛은 4단계부터 팝니다'],
+  ['salary-2048', '인사 발령: 인턴 두 명을 합쳐 사원으로 승진시킵니다'],
+  ['lunch-pinball', '오늘 점심 메뉴는 구슬이 정합니다'],
   ['tanghulu', '한국형 탕후루 장인 개업, 0.3초 늦으면 손님 이가 나갑니다'],
   ['cvs-nightshift', '새벽 편의점 야간 알바 모집. 열흘 밤을 버티면 시급 명세서를 드려요'],
   ['claw-arcade', '동네 문방구 뽑기 기계 10대 설치 완료, 황금 왕피규어를 노리세요'],
@@ -93,7 +104,7 @@ const ticker = [
 ];
 const tick = ticker.map(([id, t]) => `<a href="${id ? `/play/${id}/` : '/#list'}">${esc(t)}</a>`).join('');
 const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['mini', '미니게임·테스트'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
-const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 월급 루팡 알트탭, 한국형 탕후루 장인, 편의점 야간 알바부터 반응속도 측정기까지 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
+const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, PC방 알바, 티켓팅 전쟁, 골목길 평행주차부터 절대색감 테스트와 한글 타자 검정까지 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
 
 out('index.html', `${head({
   title: '밈집 오락실 | 누르면 바로 시작하는 무료 밈 플래시게임 모음', desc: homeDesc, link: '/',
@@ -151,7 +162,7 @@ ${minis.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><img src="/
 <h2>밈집 오락실은 이런 곳이에요</h2>
 <div class="about-cols">
 <div><h3>쉬는 시간에 하던 그 게임들처럼</h3><p>컴퓨터실에서 선생님 몰래 하던 플래시게임을 기억하시나요? 썸네일을 누르면 바로 시작되고, 규칙은 3초면 알 수 있고, 한 판은 금방 끝나는 게임들이었습니다. 밈집 오락실은 그 가벼움을 지금의 브라우저로 옮겨 온 곳입니다.</p></div>
-<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭, 새벽 편의점 카운터와 명절 잔소리까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
+<div><h3>한국 사람이라 웃긴 게임</h3><p>맥북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭, 새벽 편의점 카운터와 명절 잔소리, 10시 정각 티켓팅과 막차까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
 <div><h3>기록은 내 기기에만</h3><p>몇 단계까지 깼는지, 최근에 무슨 게임을 했는지는 지금 쓰는 브라우저에만 저장됩니다. 회원가입이 없으니 다른 기기로 옮겨지지는 않지만, 대신 이름도 이메일도 묻지 않습니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다.</p></div>
 </div>
 <h2>게임별 한 줄 공략</h2>
@@ -285,12 +296,13 @@ doc('privacy.html', '개인정보처리방침', '밈집 오락실이 어떤 정�
 <ul>
 <li>게임별 단계, 별점, 최고 기록, 도전 횟수, 소리와 언어 설정</li>
 <li>최근에 한 게임과 플레이한 시각, 좋아요를 누른 게임</li>
-<li>삼겹살 불판 마스터 자격증, 겨울 붕어빵 포장마차 정산표, 탕후루 장인 인증서, 한강 피크닉 수호증에 적은 이름</li>
+<li>삼겹살 불판 마스터 자격증, 겨울 붕어빵 포장마차 정산표, 탕후루 장인 인증서, 한강 피크닉 수호증, K-주차의 신 면허증, 떡볶이 단골 인증서, 코인노래방 점수표, 하차벨 장인 인증서에 적은 이름</li>
+<li>K-월급 승진 게임에서 하던 판, 게임에서 모은 돈과 산 물건</li>
 <li>데굴데굴 눈사람에서 만들던 눈사람과 엽서 문구</li>
 </ul>
 <p>브라우저 설정에서 이 사이트의 데이터를 지우면 언제든 모두 삭제됩니다.</p>
 <h2>3. 게임에 입력한 내용</h2>
-<p>결과 카드에 적는 이름이나 문구, K-비밀번호 지옥에 입력한 글자는 화면 안에서만 쓰이고 전송되지 않습니다. 그래도 실제로 사용하는 비밀번호는 입력하지 마세요.</p>
+<p>결과 카드에 적는 이름이나 문구, K-비밀번호 지옥과 초고속 받아쓰기에 입력한 글자는 화면 안에서만 쓰이고 전송되지 않습니다. 그래도 실제로 사용하는 비밀번호는 입력하지 마세요.</p>
 <h2>4. 접속 기록</h2>
 <p>사이트는 GitHub Pages로 제공됩니다. GitHub은 보안을 위해 방문자의 IP 주소 등 접속 기록을 처리할 수 있으며, 자세한 내용은 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보 보호정책</a>에서 확인할 수 있습니다.</p>
 <h2>5. 광고와 쿠키</h2>

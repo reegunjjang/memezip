@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>버스 하차벨 타이밍 챌린지 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/bus-stop-bell/">
+  <meta name="description" content="정류장 안내 방송이 울리면 옆자리 승객보다 0.1초 먼저 하차벨을 눌러라! 5정거장 반응속도 대결 & 1080×1350 하차벨 장인 인증서 발급." />
+  <meta name="theme-color" content="#14532d" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="밈집" />
+  <meta property="og:title" content="버스 하차벨 타이밍 챌린지" />
+  <meta property="og:description" content="안내 방송 직후, 옆자리 승객보다 0.1초 먼저 눌러라! 하차벨 장인 인증서 발급." />
+  <meta property="og:image" content="https://memezip.me/games/bus-stop-bell/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="버스 하차벨 타이밍 챌린지" />
+  <meta name="twitter:description" content="옆자리 승객보다 0.1초 먼저 하차벨을 누르고 장인 인증서를 받아가세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/bus-stop-bell/og.png">
+
+  <link rel="stylesheet" href="style.css" />
+<style>@media (min-width:600px) and (max-height:660px){.stage-wrap{min-height:0;height:calc(100dvh - 336px);aspect-ratio:auto}}</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 상단 바: 노선번호 + 정류장 진행 + 음소거 -->
+    <header class="topbar">
+      <div class="route-badge" aria-label="노선 777번 초록달빛버스">
+        <span class="route-num">777</span>
+        <span class="route-name">초록달빛</span>
+      </div>
+
+      <div class="stop-progress" id="stopProgress" aria-label="정류장 진행 상황">
+        <span class="stop-dot" data-idx="0"></span>
+        <span class="stop-line"></span>
+        <span class="stop-dot" data-idx="1"></span>
+        <span class="stop-line"></span>
+        <span class="stop-dot" data-idx="2"></span>
+        <span class="stop-line"></span>
+        <span class="stop-dot" data-idx="3"></span>
+        <span class="stop-line"></span>
+        <span class="stop-dot" data-idx="4"></span>
+      </div>
+
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 켜기/끄기 (M)">
+        <span id="muteIcon" aria-hidden="true">🔊</span>
+      </button>
+    </header>
+
+    <!-- 버스 LED 전광판 -->
+    <section class="led-housing" aria-live="polite">
+      <div class="led-screen" id="ledScreen">
+        <div class="led-top-row">
+          <span class="led-tag" id="ledTag">탑승 대기</span>
+          <span class="led-score" id="ledScore">0 점</span>
+        </div>
+        <div class="led-main" id="ledMain">버스 하차벨 타이밍 챌린지</div>
+      </div>
+    </section>
+
+    <!-- 메인 버스 내부 스테이지 -->
+    <main class="stage-wrap">
+      <canvas id="sceneCanvas" width="720" height="440" aria-label="777번 버스 내부와 바깥 풍경"></canvas>
+
+      <!-- 안내 방송 말풍선 -->
+      <div id="announceBubble" class="announce-bubble hidden" role="status">
+        <span class="speaker-icon" aria-hidden="true">📢</span>
+        <span id="announceText">딩동! 이번 정류장은...</span>
+      </div>
+
+      <!-- 판정 플래시 오버레이 -->
+      <div id="judgeOverlay" class="judge-overlay hidden" aria-live="assertive">
+        <div class="judge-badge" id="judgeBadge">황금 0.1초!</div>
+        <div class="judge-diff" id="judgeDiff">상대보다 +102ms 앞섬</div>
+        <div class="judge-sub" id="judgeSub">내 기록 198ms · 상대 300ms</div>
+      </div>
+
+      <!-- 시작 화면 오버레이 -->
+      <div id="startOverlay" class="panel-overlay">
+        <div class="title-card">
+          <div class="eyebrow">10초 컷 반응속도 밈게임</div>
+          <h1 class="game-title">버스 하차벨<br /><span>타이밍 챌린지</span></h1>
+          <p class="game-desc">
+            정류장 방송 <strong>「딩동!」</strong>이 울리면<br />
+            옆자리 승객보다 <strong>0.1초 먼저</strong> 벨을 누르세요!<br />
+            <small class="hint-warn">※ 안전 안내 같은 <strong>훼이크 방송</strong>은 참아야 해요</small>
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="난이도 선택">
+            <button type="button" class="mode-btn active" data-mode="normal">출근길 (보통)</button>
+            <button type="button" class="mode-btn" data-mode="rush">막차 러시 (고수)</button>
+          </div>
+
+          <button id="startBtn" type="button" class="cta-btn">
+            <span>출발하기</span>
+            <span class="cta-sub">5정거장 · 약 30초</span>
+          </button>
+
+          <div class="best-strip" id="startBestStrip">
+            <div><span class="k">최고 점수</span><strong id="startBestScore">-</strong></div>
+            <div><span class="k">평균 반응</span><strong id="startBestAvg">-</strong></div>
+            <div><span class="k">도전 횟수</span><strong id="startPlays">0회</strong></div>
+          </div>
+          <p class="kb-hint">모바일 터치 · 마우스 클릭 · 키보드 <code>Space</code> / <code>Enter</code></p>
+        </div>
+      </div>
+
+      <!-- 결과 화면 오버레이 -->
+      <div id="resultOverlay" class="panel-overlay hidden">
+        <div class="result-card">
+          <div class="result-head">
+            <div class="rank-seal" id="resultRank">S</div>
+            <div class="result-head-text">
+              <div class="result-kicker" id="resultKicker">777번 공식 판정</div>
+              <h2 class="result-title" id="resultTitle">황금 0.1초 장인</h2>
+              <p class="result-quip" id="resultQuip">옆자리 아저씨가 손 뻗기 전에 이미 눌렀습니다.</p>
+            </div>
+          </div>
+
+          <div id="newBestBanner" class="new-best-banner hidden">★ 개인 최고 기록 경신! ★</div>
+
+          <div class="stat-grid">
+            <div class="stat-box primary">
+              <span class="stat-label">총점</span>
+              <strong class="stat-val" id="resScore">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">평균 반응</span>
+              <strong class="stat-val" id="resAvg">-</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">최단 반응</span>
+              <strong class="stat-val" id="resFastest">-</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">황금 0.1초</span>
+              <strong class="stat-val" id="resGolden">0 / 5</strong>
+            </div>
+          </div>
+
+          <!-- 5정거장 기록 요약 -->
+          <div class="round-list" id="resRoundList" aria-label="정거장별 기록"></div>
+
+          <!-- 인증서 닉네임 + 다운로드 -->
+          <div class="cert-controls">
+            <label class="nick-wrap" for="nicknameInput">
+              <span>인증서 이름</span>
+              <input id="nicknameInput" type="text" maxlength="10" placeholder="무명 승객" autocomplete="off" />
+            </label>
+            <button id="downloadCertBtn" type="button" class="cert-btn">
+              📄 하차벨 장인 인증서 PNG 저장 (1080×1350)
+            </button>
+          </div>
+
+          <div id="certPreviewWrap" class="cert-preview-wrap hidden">
+            <img id="certPreviewImg" alt="발급된 하차벨 장인 인증서 미리보기" />
+            <p class="cert-preview-note">저장 완료! 모바일에서는 위 이미지를 길게 눌러도 저장됩니다.</p>
+          </div>
+
+          <div class="result-actions">
+            <button id="retryBtn" type="button" class="cta-btn compact">다시 타기 (R)</button>
+            <button id="homeBtn" type="button" class="ghost-btn">처음으로</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 하단 하차벨 컨트롤 존 -->
+    <footer class="bell-dock">
+      <div class="dock-meta">
+        <div class="meta-pill">
+          <span class="pill-label">라이벌</span>
+          <strong id="rivalLabel">대기 중</strong>
+        </div>
+        <div class="meta-pill timer-pill" id="timerPill">
+          <span class="pill-label">반응</span>
+          <strong id="liveTimer">0.000s</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="pill-label">콤보</span>
+          <strong id="comboLabel">0</strong>
+        </div>
+      </div>
+
+      <div class="bell-mount">
+        <div class="pole-left" aria-hidden="true"></div>
+        <div class="pole-right" aria-hidden="true"></div>
+
+        <button id="stopBellBtn" class="stop-bell" type="button" disabled aria-label="하차벨 누르기">
+          <span class="bell-ring-fx" id="bellRingFx" aria-hidden="true"></span>
+          <span class="bell-bezel">
+            <span class="bell-cap">
+              <span class="bell-glow"></span>
+              <span class="bell-text-main">STOP</span>
+              <span class="bell-text-sub">하 차 벨</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="dock-status" id="dockStatus">
+        출발하기를 눌러 777번 버스에 탑승하세요.
+      </div>
+    </footer>
+  </div>
+
+  <!-- 결과 카드 캔버스 (화면 외 렌더링) -->
+  <canvas id="certCanvas" width="1080" height="1350" class="hidden-canvas" aria-hidden="true"></canvas>
+
+  <script src="audio.js"></script>
+  <script src="cert.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

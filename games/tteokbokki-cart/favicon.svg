@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5e1a"/>
+      <stop offset="100%" stop-color="#c91f16"/>
+    </linearGradient>
+    <linearGradient id="sauce" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8301e"/>
+      <stop offset="100%" stop-color="#9e140c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <ellipse cx="32" cy="40" rx="22" ry="11" fill="#1d9e6f" stroke="#136b4a" stroke-width="2.5"/>
+  <ellipse cx="32" cy="39" rx="17" ry="7.5" fill="url(#sauce)"/>
+  <g transform="rotate(-18 26 35)">
+    <rect x="17" y="31" width="16" height="6.5" rx="3.2" fill="#fff5e6" stroke="#c92519" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(14 37 36)">
+    <rect x="29" y="33" width="16" height="6.5" rx="3.2" fill="#ffe8cc" stroke="#c92519" stroke-width="1.5"/>
+  </g>
+  <ellipse cx="42" cy="30" rx="6" ry="7.5" fill="#fffdf7" stroke="#d9b98b" stroke-width="1.4"/>
+  <circle cx="42" cy="31" r="3.2" fill="#ffae19"/>
+  <path d="M22 20c0-4 3-5 3-9M31 18c0-4 3-5 3-9M40 20c0-4 3-5 3-9" fill="none" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+</svg>

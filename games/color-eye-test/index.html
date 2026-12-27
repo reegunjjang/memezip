@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3F1EC" id="metaThemeColor" />
+  <title>절대색감 테스트 | 60초 색감 티어 진단서</title>
+<meta property="og:url" content="https://memezip.me/games/color-eye-test/">
+  <meta name="description" content="격자 속 미묘하게 다른 색 1칸을 60초 안에 찾아보세요. 실시간 ΔE 색차 측정, 6개 색상 계열 레이더 분석, 1080×1350 색감 티어 진단서 PNG 저장." />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="밈집" />
+  <meta property="og:title" content="절대색감 테스트 | 60초 색감 티어 진단서" />
+  <meta property="og:description" content="미묘하게 다른 색 1칸 찾기 60초 챌린지. 당신의 최소 감지 색차 ΔE는 몇일까요? 결과 진단서 PNG로 친구에게 도전장을 보내세요." />
+  <meta property="og:image" content="https://memezip.me/games/color-eye-test/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="절대색감 테스트 60초 챌린지 미리보기 이미지" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="절대색감 테스트 | 60초 색감 티어 진단서" />
+  <meta name="twitter:description" content="격자 속 다른 색 1칸을 60초 안에 찾아 색감 티어 진단서 PNG를 받아보세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/color-eye-test/og.png">
+
+  <!-- Inline SVG favicon (zero external request) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318191D'/%3E%3Crect x='9' y='9' width='21' height='21' rx='6' fill='%23E15A4F'/%3E%3Crect x='34' y='9' width='21' height='21' rx='6' fill='%23E15A4F'/%3E%3Crect x='9' y='34' width='21' height='21' rx='6' fill='%23E15A4F'/%3E%3Crect x='34' y='34' width='21' height='21' rx='6' fill='%23F4958A'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./style.css" />
+<style>@media (max-width:599px) and (max-height:700px){.game-view .footer-tip{display:none}.board-wrap{min-width:0;max-width:max(200px,calc(100dvh - 340px));margin-left:auto;margin-right:auto}}@media (max-width:599px){.hero-pill,.preview-badge{display:none}.hero-card{padding:16px;gap:12px}.preview-grid{max-width:96px;gap:5px;padding:7px;border-radius:14px}.preview-tile{border-radius:6px}.hero-heading{font-size:23px}.hero-desc{font-size:14px;line-height:1.5;margin:8px 0 12px}.mode-picker{margin-bottom:10px}}@media (max-width:599px) and (max-height:600px){.hero-visual{display:none}}@media (min-width:821px) and (max-height:620px){.hero-card{padding:16px 24px}.hero-pill{display:none}.hero-heading{font-size:29px}.hero-desc{margin:8px 0 12px}.preview-grid{max-width:230px}}@media (min-width:600px) and (max-height:620px){.board-wrap{min-width:0;max-width:max(230px,calc(100dvh - 286px));margin-left:auto;margin-right:auto}}</style>
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i class="diff"></i>
+        </span>
+        <div class="brand-text">
+          <span class="brand-eyebrow">OPTICAL LAB · MEMEZIP</span>
+          <h1 class="brand-title">절대색감 테스트</h1>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="스튜디오 배경 전환" title="배경 전환 (T)">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"></path>
+          </svg>
+        </button>
+
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="효과음 켜기 또는 끄기" title="소리 토글 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- START VIEW -->
+      <section id="startView" class="view start-view active" aria-label="게임 시작 화면">
+        <div class="hero-card">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="preview-grid" id="heroPreviewGrid"></div>
+            <span class="preview-badge">ΔE 정밀 측정</span>
+          </div>
+
+          <div class="hero-copy">
+            <p class="hero-pill">60초 기록 경신 챌린지</p>
+            <h2 class="hero-heading">딱 한 칸,<br />미묘하게 다른 색을 찾으세요</h2>
+            <p class="hero-desc">
+              라운드가 오를수록 격자가 촘촘해지고 색차(ΔE)가 줄어듭니다.
+              오답은 <strong>-3초</strong> 감점! 끝나면 <strong>색감 티어 진단서</strong>를 저장할 수 있습니다.
+            </p>
+
+            <div class="mode-picker" role="radiogroup" aria-label="난이도 선택">
+              <button type="button" class="mode-chip active" data-mode="standard" role="radio" aria-checked="true">
+                <strong>표준 모드</strong>
+                <span>2×2 시작 · 단계별 확장</span>
+              </button>
+              <button type="button" class="mode-chip" data-mode="hard" role="radio" aria-checked="false">
+                <strong>하드 모드</strong>
+                <span>4×4 시작 · 초정밀 색차</span>
+              </button>
+            </div>
+
+            <div class="start-stats" id="startBestStrip">
+              <div class="mini-stat">
+                <span class="label">최고 점수</span>
+                <strong id="homeBestScore">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="label">최고 스테이지</span>
+                <strong id="homeBestStage">-</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="label">최소 감지 ΔE</span>
+                <strong id="homeBestDelta">-</strong>
+              </div>
+            </div>
+
+            <button id="startBtn" type="button" class="primary-btn start-btn">
+              <span>60초 측정 시작하기</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </button>
+
+            <p class="key-hint">PC: 클릭 또는 방향키/WASD + Enter · 1~9 빠른 선택 · R 재시작</p>
+          </div>
+        </div>
+
+        <div class="tier-strip" aria-label="색감 티어 안내">
+          <div class="tier-strip-head">
+            <span>진단 가능한 8단계 티어</span>
+            <span class="mono" id="homePlaysCount">누적 플레이 0회</span>
+          </div>
+          <div class="tier-pills" id="homeTierPills"></div>
+        </div>
+      </section>
+
+      <!-- GAME VIEW -->
+      <section id="gameView" class="view game-view" aria-label="게임 진행 화면">
+        <div class="hud-panel">
+          <div class="hud-row">
+            <div class="hud-block">
+              <span class="hud-label">STAGE</span>
+              <strong class="hud-value" id="hudStage">1</strong>
+            </div>
+            <div class="hud-block hud-timer-block">
+              <span class="hud-label">남은 시간</span>
+              <strong class="hud-value hud-timer" id="hudTime">60.0</strong>
+            </div>
+            <div class="hud-block">
+              <span class="hud-label">SCORE</span>
+              <strong class="hud-value" id="hudScore">0</strong>
+            </div>
+            <div class="hud-block">
+              <span class="hud-label">BEST</span>
+              <strong class="hud-value" id="hudBest">0</strong>
+            </div>
+          </div>
+
+          <div class="time-track" role="progressbar" aria-label="남은 시간 게이지" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" id="timeProgress">
+            <div class="time-fill" id="timeFill"></div>
+          </div>
+
+          <div class="hud-meta">
+            <span class="meta-chip" id="metaFamily">계열: -</span>
+            <span class="meta-chip mono" id="metaGrid">2×2</span>
+            <span class="meta-chip mono" id="metaDelta">ΔE -</span>
+            <span class="combo-chip" id="comboChip">COMBO x0</span>
+          </div>
+        </div>
+
+        <div class="board-wrap" id="boardWrap">
+          <div class="board" id="board" role="grid" aria-label="색감 테스트 격자"></div>
+          <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+          <div class="reveal-banner" id="revealBanner" aria-live="polite">
+            시간 종료! 놓친 정답 칸을 확인하세요
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <span class="footer-tip" id="liveTip">오답 탭 시 -3.0초 · 연속 정답 시 콤보 점수 상승</span>
+          <div class="footer-btns">
+            <button id="restartBtn" type="button" class="ghost-btn">다시 시작</button>
+            <button id="homeBtn" type="button" class="ghost-btn">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT VIEW -->
+      <section id="resultView" class="view result-view" aria-label="결과 진단서 화면">
+        <div class="result-grid">
+          <div class="result-summary">
+            <div class="result-badge-row">
+              <span class="mode-tag" id="resModeTag">표준 모드</span>
+              <span class="new-best-tag" id="resNewBest" hidden>NEW BEST</span>
+            </div>
+
+            <p class="result-eyebrow">색감 티어 진단 완료</p>
+            <h2 class="result-tier" id="resTierName">예리한 시선 탐정</h2>
+            <p class="result-comment" id="resTierComment">평균을 훌쩍 넘는 예민한 동공</p>
+
+            <div class="result-kpi-grid">
+              <div class="kpi-card">
+                <span>최종 점수</span>
+                <strong id="resScore">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span>도달 스테이지</span>
+                <strong id="resStage">STAGE 1</strong>
+              </div>
+              <div class="kpi-card">
+                <span>최소 감지 ΔE</span>
+                <strong id="resBestDelta">-</strong>
+              </div>
+              <div class="kpi-card">
+                <span>정확도 / 속도</span>
+                <strong id="resAccSpeed">-</strong>
+              </div>
+            </div>
+
+            <div class="swatch-compare" id="resSwatchBox">
+              <div class="swatch-head">
+                <span>가장 아슬아슬했던 정답 색차</span>
+                <strong class="mono" id="resSwatchDelta">ΔE -</strong>
+              </div>
+              <div class="swatch-pair">
+                <div class="swatch-item">
+                  <span class="swatch-dot" id="resBaseSwatch"></span>
+                  <div>
+                    <small>기준색</small>
+                    <strong class="mono" id="resBaseHex">#000000</strong>
+                  </div>
+                </div>
+                <span class="swatch-vs">VS</span>
+                <div class="swatch-item">
+                  <span class="swatch-dot" id="resTargetSwatch"></span>
+                  <div>
+                    <small>정답색</small>
+                    <strong class="mono" id="resTargetHex">#000000</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="family-insight">
+              <div class="insight-item strong">
+                <span>최강 계열</span>
+                <strong id="resStrongFamily">-</strong>
+              </div>
+              <div class="insight-item weak">
+                <span>보완 계열</span>
+                <strong id="resWeakFamily">-</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="downloadPngBtn" type="button" class="primary-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>진단서 PNG 저장 (1080×1350)</span>
+              </button>
+              <div class="sub-actions">
+                <button id="copyResultBtn" type="button" class="secondary-btn">결과 문구 복사</button>
+                <button id="retryBtn" type="button" class="secondary-btn accent">다시 도전하기</button>
+              </div>
+              <button id="backToStartBtn" type="button" class="text-btn">모드 선택으로 돌아가기</button>
+            </div>
+            <p class="save-note" id="saveNote" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="certificate-panel">
+            <div class="cert-frame">
+              <img id="certPreviewImg" alt="색감 티어 진단서 미리보기 이미지" />
+            </div>
+            <p class="cert-caption">모바일에서는 이미지를 길게 눌러서도 저장할 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>memezip.me · 순수 클라이언트 연산 (외부 전송 없음)</span>
+      <span id="recordStatus">기록 자동 저장됨</span>
+    </footer>
+  </div>
+
+  <!-- Offscreen high-res certificate canvas -->
+  <canvas id="certCanvas" width="1080" height="1350" hidden></canvas>
+
+  <script src="./audio.js"></script>
+  <script src="./color.js"></script>
+  <script src="./card.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

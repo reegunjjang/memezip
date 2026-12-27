@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>택배 박스 칼질 안전 개봉기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/parcel-unbox/">
+<meta name="twitter:image" content="https://memezip.me/games/parcel-unbox/og.png">
+<meta name="description" content="테이프만 빠르게 긋고 유리컵·피규어는 지켜라! 당신의 언박싱 장인 등급은?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="택배 박스 칼질 안전 개봉기">
+<meta property="og:description" content="테이프만 긋고 내용물은 사수! 몇 박스까지 안전하게 열 수 있나요?">
+<meta property="og:image" content="https://memezip.me/games/parcel-unbox/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>박스</small><b id="boxNo">1</b></div>
+    <div class="stat"><small>점수</small><b id="score">0</b></div>
+    <div class="stat"><small>최고</small><b id="best">0</b></div>
+    <button id="mute" type="button" aria-label="소리 켜고 끄기">🔊</button>
+  </header>
+  <div id="timebar"><i id="time"></i></div>
+  <div id="stage">
+    <canvas id="game" width="600" height="760" aria-label="택배 상자. 테이프 선을 따라 그어 개봉하세요"></canvas>
+    <div id="intro" class="panel">
+      <h1>택배 박스<br>칼질 안전 개봉기</h1>
+      <p class="how">✂️ <b>테이프 선</b>을 따라 쭉 긋기<br>💥 <b>유리컵·피규어</b> 긁으면 끝</p>
+      <p class="sub">빠르고 정확할수록 고득점 · 상자는 점점 험해집니다</p>
+      <button id="start" type="button">개봉 시작</button>
+      <p class="keys">PC: 마우스로 드래그 · 키보드: 스페이스(칼 내리기/떼기) + 방향키</p>
+    </div>
+    <div id="over" class="panel" hidden>
+      <h2 id="overTitle"></h2>
+      <p id="overText"></p>
+      <img id="cert" alt="언박싱 장인 인증서">
+      <div class="row">
+        <button id="save" type="button">인증서 PNG 저장</button>
+        <button id="retry" type="button">다시 뜯기</button>
+      </div>
+    </div>
+  </div>
+  <p id="hint" aria-live="polite">동그란 칼끝 ● 에서 시작하세요</p>
+</main>
+<script src="audio.js"></script>
+<script src="art.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

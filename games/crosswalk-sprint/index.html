@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>횡단보도 초록불 1초 연타 달리기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/crosswalk-sprint/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="깜빡이는 초록불 안에 왼발·오른발 번갈아 연타해 횡단보도를 돌파하세요! 1080×1350 폭주 보행자 기록증 PNG 저장 지원.">
+  <meta name="theme-color" content="#111820">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="밈집">
+  <meta property="og:title" content="횡단보도 초록불 1초 연타 달리기">
+  <meta property="og:description" content="발 꼬이면 그대로 정지선 적발! 깜빡이는 초록불 안에 건너고 폭주 보행자 기록증을 발급받으세요.">
+  <meta property="og:image" content="https://memezip.me/games/crosswalk-sprint/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="횡단보도 초록불 1초 연타 달리기">
+  <meta name="twitter:description" content="왼발·오른발 초광속 연타 챌린지! 1초 극한 & 연속 돌파 모드 + 폭주 보행자 기록증.">
+  <meta name="twitter:image" content="https://memezip.me/games/crosswalk-sprint/og.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="signal-dot" id="hudSignalDot" aria-hidden="true"></span>
+        <span class="brand-title">초록불 1초 연타</span>
+        <span class="mode-chip" id="hudModeChip">연속 돌파</span>
+      </div>
+      <div class="top-actions">
+        <div class="best-pill" id="hudBestPill" title="최고 기록">BEST 0</div>
+        <button type="button" class="icon-btn" id="btnMute" aria-label="효과음 켜기/끄기" title="효과음 토글">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Play Area -->
+    <main class="stage-wrap">
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="gameCanvas" aria-label="횡단보도 초록불 1초 연타 달리기 게임 화면"></canvas>
+
+        <!-- Floating Live HUD -->
+        <div class="live-hud" id="liveHud" hidden>
+          <div class="hud-stat">
+            <span class="hud-label" id="hudLeftLabel">교차로</span>
+            <span class="hud-val" id="hudLeftVal">1</span>
+          </div>
+          <div class="timer-pill" id="hudTimerPill">
+            <span class="timer-icon" id="hudTimerIcon"></span>
+            <span class="timer-val" id="hudTimerVal">1.60</span>
+            <span class="timer-unit">초</span>
+          </div>
+          <div class="hud-stat right">
+            <span class="hud-label" id="hudRightLabel">콤보</span>
+            <span class="hud-val" id="hudRightVal">0</span>
+          </div>
+        </div>
+
+        <!-- Subtle In-game Hint -->
+        <div class="start-cue" id="startCue" hidden>첫 발을 밟는 순간 카운트다운 시작!</div>
+
+        <!-- Traffic Camera Flash -->
+        <div class="camera-flash" id="cameraFlash" aria-hidden="true"></div>
+
+        <!-- Title Overlay -->
+        <section class="overlay overlay-start" id="startOverlay">
+          <div class="signal-badge">
+            <span class="mini-light red"></span>
+            <span class="mini-light green pulse"></span>
+            <span>실시간 보행 단속 중</span>
+          </div>
+          <h1 class="hero-title">횡단보도 초록불<br><span class="accent-green">1초 연타</span> 달리기</h1>
+          <p class="hero-sub">깜빡이는 신호 안에 <strong>왼발·오른발</strong>을 번갈아 연타하세요.<br>같은 발 두 번 누르면 <strong>발 꼬임</strong>으로 그대로 적발!</p>
+
+          <div class="mode-switch" role="tablist" aria-label="게임 모드 선택">
+            <button type="button" class="mode-btn active" id="modeStage" data-mode="stage" role="tab" aria-selected="true">
+              <strong>연속 돌파</strong>
+              <span>갈수록 넓은 차선 + 빨라지는 신호</span>
+            </button>
+            <button type="button" class="mode-btn" id="modeOneSec" data-mode="onesec" role="tab" aria-selected="false">
+              <strong>1초 극한</strong>
+              <span>딱 1.00초 동안 최대 거리 질주</span>
+            </button>
+          </div>
+
+          <button type="button" class="cta-btn" id="btnStart">질주 시작</button>
+
+          <div class="mini-stats-row" id="startStatsRow">
+            <div><span class="ms-lbl">연속 최고</span><strong id="statBestStage">0개</strong></div>
+            <div><span class="ms-lbl">1초 최고</span><strong id="statBestDist">0.0m</strong></div>
+            <div><span class="ms-lbl">누적 발걸음</span><strong id="statTotalSteps">0보</strong></div>
+          </div>
+
+          <p class="kbd-hint">PC: <kbd>A</kbd>/<kbd>D</kbd> 또는 <kbd>←</kbd>/<kbd>→</kbd> · <kbd>Z</kbd>/<kbd>X</kbd> &nbsp;|&nbsp; 모바일: 아래 왼·오 발 버튼</p>
+        </section>
+
+        <!-- Result Overlay -->
+        <section class="overlay overlay-result" id="resultOverlay" hidden>
+          <div class="result-card">
+            <div class="result-stamp" id="resStamp">적발</div>
+            <div class="result-badge-row">
+              <span class="res-mode" id="resModeTag">연속 돌파</span>
+              <span class="res-new" id="resNewTag" hidden>NEW BEST!</span>
+            </div>
+            <h2 class="res-headline" id="resHeadline">정지선 한복판 박제</h2>
+            <div class="res-main-score">
+              <span id="resMainVal">0</span>
+              <small id="resMainUnit">개 교차로 돌파</small>
+            </div>
+            <p class="res-comment" id="resComment">다음 신호엔 발 좀 풀고 뛰세요.</p>
+
+            <div class="res-grid">
+              <div class="res-cell"><span>최고 초당 연타</span><strong id="resTps">0.0/s</strong></div>
+              <div class="res-cell"><span>최대 콤보</span><strong id="resCombo">0</strong></div>
+              <div class="res-cell"><span>총 발걸음</span><strong id="resSteps">0보</strong></div>
+              <div class="res-cell"><span>발 꼬임</span><strong id="resStumbles">0회</strong></div>
+            </div>
+
+            <div class="res-actions">
+              <button type="button" class="cta-btn small" id="btnRetry">다시 뛰기</button>
+              <button type="button" class="card-btn" id="btnShowCard">폭주 보행자 기록증 PNG</button>
+            </div>
+            <button type="button" class="text-btn" id="btnBackTitle">모드 바꾸기 / 타이틀</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Dual Foot Controls -->
+    <footer class="controls-bar" aria-label="발 연타 버튼">
+      <button type="button" class="foot-btn foot-left" id="btnLeft" aria-label="왼발 (A 또는 왼쪽 화살표)">
+        <span class="foot-key">A / ←</span>
+        <span class="foot-icon" aria-hidden="true">👟</span>
+        <span class="foot-label">왼발</span>
+        <span class="next-dot" aria-hidden="true">다음!</span>
+      </button>
+      <div class="rhythm-center" aria-hidden="true">
+        <div class="tempo-meter">
+          <div class="tempo-fill" id="tempoFill"></div>
+        </div>
+        <div class="tps-readout"><span id="liveTps">0.0</span> 타/초</div>
+      </div>
+      <button type="button" class="foot-btn foot-right" id="btnRight" aria-label="오른발 (D 또는 오른쪽 화살표)">
+        <span class="foot-key">D / →</span>
+        <span class="foot-icon" aria-hidden="true">👟</span>
+        <span class="foot-label">오른발</span>
+        <span class="next-dot" aria-hidden="true">다음!</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 1080x1350 PNG Certificate Modal -->
+  <div class="modal-backdrop" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="cardModalTitle">폭주 보행자 기록증 (1080×1350)</h3>
+        <button type="button" class="icon-btn" id="btnCloseModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-preview-wrap">
+        <img id="cardPreviewImg" alt="폭주 보행자 기록증 미리보기">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="cta-btn small" id="btnDownloadCard">PNG 저장하기</button>
+        <button type="button" class="secondary-btn" id="btnShareCard" hidden>공유하기</button>
+      </div>
+      <p class="modal-note" id="cardSaveMsg">인스타 스토리·단톡방 자랑용 고화질 1080×1350 PNG</p>
+    </div>
+  </div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/card.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

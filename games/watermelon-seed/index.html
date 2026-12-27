@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'">
+<title>수박씨 멀리 뱉기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/watermelon-seed/">
+<meta name="twitter:image" content="https://memezip.me/games/watermelon-seed/og.png">
+<meta name="description" content="각도, 호흡, 바람 세 번만 맞추면 끝. 내 수박씨는 몇 미터?">
+<meta name="theme-color" content="#1f8a4c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수박씨 멀리 뱉기 🍉">
+<meta property="og:description" content="각도·호흡·바람! 3발로 겨루는 여름 평상 사격. 내 기록은 몇 m?">
+<meta property="og:image" content="https://memezip.me/games/watermelon-seed/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10h28a14 14 0 0 1-28 0z' fill='%23ff5a5f' stroke='%231f8a4c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>🍉 수박씨 멀리 뱉기</h1>
+    <button id="mute" type="button" aria-pressed="false" aria-label="소리 끄기">🔊</button>
+  </header>
+  <div id="hud">
+    <span id="shotInfo">1 / 3발</span>
+    <span id="scoreInfo">0점</span>
+    <span id="bestInfo">최고 -</span>
+  </div>
+  <div id="stage">
+    <canvas id="game" aria-label="수박씨 뱉기 경기장"></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <section id="panel">
+    <ol id="steps"><li data-s="angle">① 각도</li><li data-s="breath">② 호흡</li><li data-s="wind">③ 바람</li></ol>
+    <div id="meter" aria-hidden="true"><div id="zone"></div><div id="needle"></div></div>
+    <p id="hint"></p>
+    <button id="action" type="button"></button>
+  </section>
+</main>
+<div id="result" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-label="사격 기록증">
+    <img id="cardImg" alt="수박씨 사격 기록증">
+    <div class="row">
+      <a id="save" class="btn" download="watermelon-seed-record.png">📥 기록증 PNG 저장</a>
+      <button id="again" type="button" class="btn alt">🔁 다시 뱉기</button>
+    </div>
+  </div>
+</div>
+<script src="physics.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="card.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

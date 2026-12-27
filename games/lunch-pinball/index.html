@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>K-직장인 점심메뉴 핀볼 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/lunch-pinball/">
+<meta name="twitter:image" content="https://memezip.me/games/lunch-pinball/og.png">
+<meta name="description" content="구슬 3개로 오늘 점심을 결정하세요. 못에 튕겨 콤보를 쌓고 점심 식권을 뽑는 핀볼!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-직장인 점심메뉴 핀볼">
+<meta property="og:description" content="점심 메뉴 못 정하겠으면, 쏴! 구슬 3개로 뽑는 오늘의 점심 식권">
+<meta property="og:image" content="https://memezip.me/games/lunch-pinball/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1d4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffcf3f'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="box"><small>점수</small><b id="score">0</b></div>
+    <div class="box"><small>최고</small><b id="best">0</b></div>
+    <div class="box"><small>구슬</small><b id="balls">●●●</b></div>
+    <button id="mute" type="button" aria-label="음소거 전환">소리 켬</button>
+  </header>
+  <div id="stage">
+    <canvas id="game" tabindex="0" aria-label="점심메뉴 핀볼판. 좌우 화살표로 조준, 스페이스로 발사"></canvas>
+  </div>
+  <p id="hint">끌어서 조준 → 손 떼면 발사! <span>(키보드 ← → / Space)</span></p>
+</main>
+<div id="result" hidden role="dialog" aria-modal="true" aria-label="결과">
+  <div class="panel">
+    <h2 id="rTitle">오늘의 점심</h2>
+    <p id="rSub"></p>
+    <img id="card" alt="오늘의 점심 식권 미리보기">
+    <div class="row">
+      <button id="save" type="button">식권 PNG 저장</button>
+      <button id="again" type="button">다시 뽑기</button>
+    </div>
+  </div>
+</div>
+<script src="physics.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

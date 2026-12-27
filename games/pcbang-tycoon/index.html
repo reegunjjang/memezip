@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC방 30분 남았다! 주문·자리 사수 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/pcbang-tycoon/">
+<meta name="description" content="교대까지 30분. 짜장라면, 핫도그, 아이스티에 시간 충전, 샷건 손님 진정, 자리 청소까지 혼자 다 하는 10단계 PC방 알바 타이쿤.">
+<meta name="theme-color" content="#17323a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="PC방 30분 남았다! 주문·자리 사수 타이쿤">
+<meta property="og:description" content="교대까지 30분, 카운터에는 나 혼자. 샷건 치는 손님을 달래고 알바 명세서를 받아 가세요.">
+<meta property="og:image" content="https://memezip.me/games/pcbang-tycoon/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="키보드를 치켜든 손님과 밀린 주문 사이에 뜬 PC방 30분 남았다 알림창">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PC방 30분 남았다! 주문·자리 사수 타이쿤">
+<meta name="twitter:description" content="교대까지 30분, 카운터에는 나 혼자.">
+<meta name="twitter:image" content="https://memezip.me/games/pcbang-tycoon/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="app">
+
+  <section id="title" class="screen">
+    <div class="row" id="titleRow" aria-hidden="true"></div>
+    <div class="win alert" id="alert">
+      <header class="bar"><h2>이용 시간 알림</h2><button class="wb" id="noQuit" type="button" aria-label="닫기">×</button></header>
+      <div class="alertBody">
+        <h1><span>PC방</span> <b>30분 남았다!</b></h1>
+        <p id="titleLine">주문·자리 사수 타이쿤</p>
+        <button class="btn go" id="startBtn" type="button">출근하기</button>
+        <div class="menu">
+          <button class="btn" data-go="map" type="button">근무표</button>
+          <button class="btn" id="endlessBtn" type="button">무한 야근</button>
+          <button class="btn" data-go="shop" type="button">비품 구매</button>
+          <button class="btn" data-go="dex" type="button">단골 장부</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="screen page"><div class="win">
+    <header class="bar"><h2>10일 근무표</h2><button class="wb" data-go="title" type="button" aria-label="닫기">×</button></header>
+    <div class="body"><p class="lead" id="mapSum"></p><div class="days" id="days"></div></div>
+  </div></section>
+
+  <section id="shop" class="screen page"><div class="win">
+    <header class="bar"><h2>비품 구매</h2><button class="wb" data-go="title" type="button" aria-label="닫기">×</button></header>
+    <div class="body"><p class="lead" id="wallet"></p><div class="goods" id="goods"></div></div>
+  </div></section>
+
+  <section id="dex" class="screen page"><div class="win">
+    <header class="bar"><h2>단골 장부</h2><button class="wb" data-go="title" type="button" aria-label="닫기">×</button></header>
+    <div class="body"><p class="lead" id="dexSum"></p><div class="folks" id="folks"></div></div>
+  </div></section>
+
+  <section id="game" class="screen" aria-label="PC방 카운터">
+    <header class="hud win">
+      <div class="bar"><h2 id="stageName"></h2>
+        <button class="wb" id="pauseBtn" type="button" aria-label="일시정지"><svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg></button></div>
+      <div class="stats">
+        <div class="led"><small id="clockL">교대까지</small><b id="clock">30:00</b></div>
+        <div class="sales"><div><span>매출</span><b id="money">0원</b><em id="combo"></em></div><div class="track" id="track"><i id="fill"></i></div></div>
+        <div class="boss"><small>사장님 기분</small><div class="pips" id="pips" role="img"></div></div>
+        <div class="wait"><small>대기</small><b id="queue">0</b></div>
+      </div>
+    </header>
+    <div class="chat" id="chat" role="status"></div>
+    <div class="floor" id="floor"></div>
+    <div class="patrol" id="patrol" hidden></div>
+    <button class="router" id="router" type="button" hidden></button>
+    <div class="kitchen win" id="kitchen">
+      <div class="pots" id="pots"></div>
+      <div class="frys" id="frys"></div>
+      <button class="cook tea" id="tea" type="button" aria-label="아이스티 따르기, 길게 누르기"></button>
+      <div class="tray" id="tray" aria-label="쟁반"></div>
+    </div>
+  </section>
+
+  <button class="wb mute" id="muteBtn" type="button" aria-pressed="false" aria-label="소리 끄기"><svg viewBox="0 0 16 16"><path class="sp" d="M2 6v4h3l3 3V3L5 6z"/><path class="on" d="M10.500 6q1.500 2 0 4M12.500 4q3 4 0 8"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg></button>
+  <div class="modal" id="modal" hidden><div class="win dialog" id="dialog" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+</main>
+<noscript>이 게임은 자바스크립트가 필요해요.</noscript>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/slip.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

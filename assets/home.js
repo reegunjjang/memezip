@@ -73,8 +73,9 @@
     var n = MZ.games.length, to;
     do { to = Math.floor(Math.random() * n); } while (to === last);
     last = to;
-    var g = MZ.games[to], run = ++spinId, rounds = 2, strip = [];
-    for (var i = 0; i < rounds * n; i++) strip.push(MZ.games[i % n]);
+    var g = MZ.games[to], run = ++spinId, from = Math.floor(Math.random() * n), strip = [];
+    /* 게임이 많아져도 그림을 한꺼번에 다 부르지 않도록 24장만 돌립니다. 당첨은 전체 게임에서 고릅니다 */
+    for (var i = 0; i < 24; i++) strip.push(MZ.games[(from + i * 5) % n]);
     strip.push(g);
     reel.style.transition = 'none';
     reel.style.transform = 'none';

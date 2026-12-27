@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#251914">
+  <meta name="description" content="30초 동안 팥, 슈크림, 탄 붕어빵을 분류하고 포장마차 달인 인증서를 받아 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="붕어빵 머리파 vs 꼬리파 고속 분류">
+  <meta property="og:description" content="팥은 왼쪽, 슈크림은 오른쪽, 탄 건 버리기. 30초 포장마차 기록에 도전!">
+  <meta property="og:image" content="https://memezip.me/games/bungeo-sort/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="팥과 슈크림 붕어빵이 그려진 포장마차 게임 포스터">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+  <title>붕어빵 머리파 vs 꼬리파 고속 분류</title>
+<meta property="og:url" content="https://memezip.me/games/bungeo-sort/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/bungeo-sort/og.png">
+<style>@media (min-width:600px) and (max-height:680px){.stall{padding:10px 0 6px}.marquee{padding-bottom:8px}h1{font-size:30px}.tagline,footer{display:none}#hero{width:auto;max-width:100%;height:clamp(96px,calc(100dvh - 394px),216px);margin:0 auto}.intro-copy{margin:6px 0}.teams{margin:6px auto}.belt{height:clamp(170px,calc(100dvh - 292px),307px)}}</style>
+</head>
+<body>
+  <main class="stall">
+    <header class="marquee">
+      <p class="shop"><span></span> 오늘의 포장마차</p>
+      <button id="sound" class="sound" aria-pressed="false" type="button">소리 끄기</button>
+      <h1>붕어빵 <em>고속 분류</em></h1>
+      <p class="tagline">머리파 <b>vs</b> 꼬리파</p>
+    </header>
+    <div class="awning" aria-hidden="true"></div>
+    <section id="intro" class="paper">
+      <canvas id="hero" width="820" height="342" aria-hidden="true"></canvas>
+      <p class="intro-copy"><strong>30초</strong> 동안 붕어빵을 제자리에 보내세요.</p>
+      <div class="rules" aria-label="분류 방법">
+        <div class="red"><b>← 팥</b><small>왼쪽</small></div>
+        <div class="custard"><b>슈크림 →</b><small>오른쪽</small></div>
+        <div class="charcoal"><b>↓ 탄 붕어빵</b><small>아래로 / 버리기</small></div>
+      </div>
+      <fieldset class="teams">
+        <legend>어디부터 먹어요?</legend>
+        <label><input name="team" type="radio" value="head" checked><span>머리파</span></label>
+        <label><input name="team" type="radio" value="tail"><span>꼬리파</span></label>
+      </fieldset>
+      <button id="start" class="primary" type="button">30초 도전 시작 <span>→</span></button>
+      <p class="record">최고 기록 <strong data-best>0</strong></p>
+    </section>
+    <section id="play" class="paper live" hidden aria-label="붕어빵 분류">
+      <div class="stats">
+        <div><span>점수</span><b id="score">0</b></div>
+        <div><span>남은 시간</span><b id="time">30.0</b></div>
+        <div><span>콤보</span><b id="combo">×0</b></div>
+      </div>
+      <div class="time-track" aria-hidden="true"><i id="shift-meter"></i></div>
+      <div id="belt" class="belt" aria-label="붕어빵을 왼쪽, 오른쪽 또는 아래로 밀기" tabindex="0">
+        <span class="belt-caption" aria-hidden="true">철판에서 나오는 중</span>
+        <canvas id="next-fish" width="360" height="180" aria-hidden="true"></canvas>
+        <div class="hit-box">
+          <canvas id="fish" width="420" height="206" aria-hidden="true"></canvas>
+          <strong id="filling"></strong>
+          <div class="beat-track" aria-hidden="true"><i id="beat-meter"></i></div>
+        </div>
+        <span id="feedback" role="status" aria-live="off"></span>
+      </div>
+      <div class="controls">
+        <button class="red" data-sort="bean" type="button"><b>← 팥</b><small>왼쪽</small></button>
+        <button class="custard" data-sort="cream" type="button"><b>슈크림 →</b><small>오른쪽</small></button>
+        <button class="charcoal" data-sort="burnt" type="button"><b>↓ 버리기</b><small>탄 붕어빵</small></button>
+      </div>
+      <p class="record play-note">붕어빵을 밀거나 버튼·방향키를 누르세요.</p>
+    </section>
+    <section id="results" class="paper results" hidden>
+      <p class="finished">영업 종료 · <span id="result-team"></span></p>
+      <h2 id="result-title" tabindex="-1">포장마차 달인 인증서</h2>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-tag" class="result-tag"></p>
+      <dl class="receipt">
+        <div><dt>분류 성공</dt><dd id="result-correct"></dd></div>
+        <div><dt>최대 콤보</dt><dd id="result-combo"></dd></div>
+        <div><dt>정확도</dt><dd id="result-accuracy"></dd></div>
+      </dl>
+      <button id="download" class="primary" type="button">인증서 PNG 저장 <span>↓</span></button>
+      <div class="result-actions"><button id="retry" type="button">한 판 더</button><button id="back" type="button">진영 바꾸기</button></div>
+      <p id="save-status" role="status" hidden></p>
+      <p class="record">최고 기록 <strong data-best>0</strong></p>
+    </section>
+    <footer>갓 구운 한 판 <span aria-hidden="true">✦</span> 영업시간 30초</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>떡볶이 포장마차: 매운맛 &amp; 튀김 타이쿤 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/tteokbokki-cart/">
+  <meta name="description" content="떡·어묵·계란·튀김·순대를 순한·중간·핵매운 주문대로 빠르게 조합해 서빙하는 10단계 K-분식 포장마차 타이쿤! 무한 야시장 모드와 1080×1350 분식집 단골 인증서 PNG 저장까지.">
+  <meta name="theme-color" content="#d9381e">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="밈집 (memezip.me)">
+  <meta property="og:title" content="떡볶이 포장마차: 매운맛 &amp; 튀김 타이쿤">
+  <meta property="og:description" content="부글부글 철판 위 떡튀순 풀세트! 순한·중간·핵매운 주문대로 서빙하고 1080×1350 분식집 단골 인증서를 받아가세요.">
+  <meta property="og:image" content="https://memezip.me/games/tteokbokki-cart/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="떡볶이 포장마차: 매운맛 &amp; 튀김 타이쿤">
+  <meta name="twitter:description" content="10단계 캠페인 + 무한 야시장 분식 타이쿤! 단골 인증서 PNG 발급 지원.">
+  <meta name="twitter:image" content="https://memezip.me/games/tteokbokki-cart/og.png">
+
+  <link rel="stylesheet" href="./style.css">
+<style>@media (min-width:721px) and (max-height:640px){.play-area{padding:4px 12px 8px;gap:6px}.tip-banner,.cust-line{display:none}.canvas-stage{height:112px}.ing-btn{min-height:60px;padding:3px 4px 4px}.spice-btn{height:38px}.customer-card{padding:7px 10px;gap:5px}.cust-avatar,.cust-avatar svg{width:34px;height:34px}}</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Pojangmacha Awning Header -->
+    <header class="awning-header">
+      <div class="awning-stripes" aria-hidden="true"></div>
+      <div class="hud-bar">
+        <div class="hud-left">
+          <button id="btnHome" class="icon-btn" type="button" title="타이틀로 이동" aria-label="타이틀로 이동">🏠</button>
+          <div class="stage-pill">
+            <span id="hudStageBadge" class="stage-badge">STAGE 1</span>
+            <span id="hudStageName" class="stage-name">개업 첫날 골목길</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="metric-box sales-box">
+            <div class="metric-top">
+              <span class="metric-label">매출</span>
+              <span id="hudSalesText" class="metric-value">₩0 / ₩18,000</span>
+            </div>
+            <div class="progress-track">
+              <div id="hudSalesBar" class="progress-fill sales-fill"></div>
+            </div>
+          </div>
+
+          <div class="metric-box time-box">
+            <span class="metric-label" id="hudTimeLabel">남은 시간</span>
+            <span id="hudTimeText" class="metric-value mono">01:00</span>
+          </div>
+
+          <div class="metric-box hearts-box" aria-label="남은 평점 하트">
+            <span class="metric-label">평점</span>
+            <span id="hudHearts" class="hearts-row">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btnCertHud" class="icon-btn cert-mini-btn" type="button" title="분식집 단골 인증서" aria-label="분식집 단골 인증서">📜</button>
+          <button id="btnMute" class="icon-btn" type="button" title="효과음 켜기/끄기 (M)" aria-label="효과음 토글">🔊</button>
+          <button id="btnPause" class="icon-btn" type="button" title="일시정지 (P)" aria-label="일시정지">⏸️</button>
+        </div>
+      </div>
+
+      <!-- Fever & Combo Ribbon -->
+      <div class="fever-strip">
+        <div class="combo-tag">
+          <span>🔥 콤보</span>
+          <strong id="hudCombo">0</strong>
+        </div>
+        <div class="fever-bar-wrap">
+          <div class="fever-track">
+            <div id="hudFeverBar" class="fever-fill"></div>
+          </div>
+          <span id="hudFeverLabel" class="fever-label">단골 피버 게이지</span>
+        </div>
+        <div class="orders-tag">
+          <span>🍽️ 서빙</span>
+          <strong id="hudOrders">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Play Area -->
+    <main class="play-area">
+      <!-- Rain overlay for rainy stage -->
+      <div id="rainLayer" class="rain-layer hidden" aria-hidden="true"></div>
+
+      <!-- Customer Counter Row -->
+      <section class="customer-zone" aria-label="대기 손님 주문">
+        <div id="stageTipBanner" class="tip-banner">
+          💡 매운맛(Q·W·E) → 재료(1~5) → 손님 클릭(또는 Space)으로 서빙하세요!
+        </div>
+        <div id="customerGrid" class="customer-grid cols-2"></div>
+      </section>
+
+      <!-- Live Cooking Griddle & Green Melamine Plate -->
+      <section class="counter-zone" aria-label="조리 철판과 현재 접시">
+        <div class="canvas-stage">
+          <canvas id="plateCanvas" width="720" height="220" aria-label="부글부글 떡볶이 철판과 초록 분식 접시"></canvas>
+          <div class="plate-overlay-top">
+            <span id="plateSpiceTag" class="plate-spice-tag empty">양념 미선택</span>
+            <div id="plateItemChips" class="plate-chips">
+              <span class="chip-placeholder">재료를 담아주세요</span>
+            </div>
+          </div>
+          <div class="plate-actions">
+            <button id="btnClearPlate" class="action-btn clear-btn" type="button" title="접시 비우기 (C / Backspace)">
+              <span>비우기</span><kbd>C</kbd>
+            </button>
+            <button id="btnRefillAll" class="action-btn refill-btn" type="button" title="부족 재료 보충 (R)">
+              <span>전체 보충</span><kbd>R</kbd>
+            </button>
+            <button id="btnServeAuto" class="action-btn serve-btn" type="button" title="일치 손님 자동 서빙 (Space / Enter)">
+              <span>서빙하기</span><kbd>Space</kbd>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactile Prep Deck: Spice Base + 5 Ingredients -->
+      <section class="prep-deck" aria-label="양념 및 재료 스테이션">
+        <div class="spice-row" id="spiceRow"></div>
+        <div class="ingredient-row" id="ingredientRow"></div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Title Screen Overlay -->
+    <section id="titleScreen" class="overlay-screen">
+      <div class="title-card">
+        <div class="title-awning" aria-hidden="true"></div>
+        <div class="title-body">
+          <div class="brand-badge">MEMEZIP ORIGINAL · K-분식 타이쿤</div>
+          <h1 class="game-title">
+            <span class="title-top">떡볶이 포장마차</span>
+            <span class="title-sub">매운맛 &amp; 튀김 타이쿤</span>
+          </h1>
+          <p class="title-desc">
+            떡·어묵·계란·튀김·순대를 손님의 매운맛 주문대로 조합해 파는 10단계 포장마차 경영 게임!
+          </p>
+
+          <div class="quick-stats" id="titleStats">
+            <div class="stat-pill">
+              <span class="stat-k">클리어</span>
+              <strong id="statCleared">0 / 10</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">최고 매출</span>
+              <strong id="statBestSales">₩0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">무한 최고</span>
+              <strong id="statEndlessBest">₩0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">적립금</span>
+              <strong id="statBank">₩0</strong>
+            </div>
+          </div>
+
+          <div class="howto-strip">
+            <div class="howto-step"><strong>1</strong><span>순한·중간·핵매운 양념 선택 <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd></span></div>
+            <div class="howto-step"><strong>2</strong><span>떡·어묵·계란·튀김·순대 담기 <kbd>1</kbd>~<kbd>5</kbd></span></div>
+            <div class="howto-step"><strong>3</strong><span>맞는 손님 클릭 또는 <kbd>Space</kbd> 서빙!</span></div>
+          </div>
+
+          <div class="title-cta-group">
+            <button id="btnPlayCampaign" class="primary-cta" type="button">🔥 영업 시작하기 (Stage 1)</button>
+            <div class="secondary-cta-row">
+              <button id="btnOpenStages" class="secondary-cta" type="button">🗺️ 스테이지 (1~10)</button>
+              <button id="btnPlayEndless" class="secondary-cta endless-cta" type="button">🌙 무한 야시장</button>
+            </div>
+            <div class="secondary-cta-row">
+              <button id="btnOpenShop" class="secondary-cta shop-cta" type="button">⚡ 포장마차 업그레이드</button>
+              <button id="btnOpenCertTitle" class="secondary-cta cert-cta" type="button">📜 단골 인증서 PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Select Modal -->
+    <section id="stageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stageModalTitle">
+      <div class="modal-box wide-modal">
+        <div class="modal-head">
+          <h2 id="stageModalTitle">🗺️ 캠페인 스테이지 (1 ~ 10)</h2>
+          <button class="modal-close" data-close="stageModal" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div id="stageGrid" class="stage-grid"></div>
+        <div class="modal-foot">
+          <button id="btnStageEndless" class="secondary-cta endless-cta" type="button">🌙 무한 야시장 바로 시작</button>
+          <button class="secondary-cta" data-close="stageModal" type="button">닫기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upgrade Shop Modal -->
+    <section id="shopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2 id="shopModalTitle">⚡ 포장마차 업그레이드</h2>
+          <button class="modal-close" data-close="shopModal" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="shop-bank-banner">
+          보유 적립금 <strong id="shopBankAmount">₩0</strong>
+        </div>
+        <div id="upgradeList" class="upgrade-list"></div>
+        <div class="modal-foot">
+          <button class="secondary-cta" data-close="shopModal" type="button">돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Modal -->
+    <section id="pauseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pauseModalTitle">
+      <div class="modal-box compact-modal">
+        <div class="modal-head">
+          <h2 id="pauseModalTitle">⏸️ 잠시 영업 중지</h2>
+        </div>
+        <p class="modal-sub">철판 불을 약불로 줄여두었습니다.</p>
+        <div class="pause-actions">
+          <button id="btnResume" class="primary-cta" type="button">▶ 계속 영업하기</button>
+          <button id="btnRestartStage" class="secondary-cta" type="button">🔄 이 스테이지 다시 시작</button>
+          <button id="btnPauseHome" class="secondary-cta" type="button">🏠 타이틀 화면으로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Clear / Game Over Result Modal -->
+    <section id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-box">
+        <div class="result-header">
+          <div id="resultStars" class="result-stars">★★★</div>
+          <h2 id="resultTitle">영업 마감! 스테이지 클리어</h2>
+          <p id="resultSubtitle" class="modal-sub">손님들이 엄지를 척 올리고 갔어요!</p>
+        </div>
+        <div class="result-grid">
+          <div class="res-cell"><span>최종 매출</span><strong id="resSales">₩0</strong></div>
+          <div class="res-cell"><span>목표 매출</span><strong id="resTarget">₩0</strong></div>
+          <div class="res-cell"><span>완료 서빙</span><strong id="resOrders">0그릇</strong></div>
+          <div class="res-cell"><span>최대 콤보</span><strong id="resCombo">0콤보</strong></div>
+        </div>
+        <div id="resBankBonus" class="bank-bonus-banner">+₩0 적립금 획득!</div>
+        <div class="result-actions">
+          <button id="btnNextStage" class="primary-cta" type="button">다음 스테이지 ▶</button>
+          <button id="btnResultCert" class="secondary-cta cert-cta" type="button">📜 분식집 단골 인증서 PNG 발급</button>
+          <div class="secondary-cta-row">
+            <button id="btnRetryStage" class="secondary-cta" type="button">🔄 다시 도전</button>
+            <button id="btnResultShop" class="secondary-cta shop-cta" type="button">⚡ 업그레이드</button>
+          </div>
+          <button id="btnResultHome" class="text-link-btn" type="button">타이틀 화면으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1080x1350 Certificate PNG Modal -->
+    <section id="certModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+      <div class="modal-box cert-modal-box">
+        <div class="modal-head">
+          <h2 id="certModalTitle">📜 분식집 단골 인증서 (1080×1350)</h2>
+          <button class="modal-close" data-close="certModal" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="cert-input-row">
+          <label for="certNickname">단골/사장님 닉네임</label>
+          <input id="certNickname" type="text" maxlength="14" placeholder="예: 매운맛장인" value="골목길 단골">
+        </div>
+        <div class="cert-preview-wrap">
+          <canvas id="certCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="cert-actions">
+          <button id="btnDownloadCert" class="primary-cta" type="button">💾 PNG 인증서 저장 (1080×1350)</button>
+          <button class="secondary-cta" data-close="certModal" type="button">닫기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./card.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

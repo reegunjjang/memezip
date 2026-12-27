@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffaa00">
+  <title>계란 프라이 반숙·완숙 딱 맞추기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/egg-fry-timing/">
+  <meta name="description" content="10초 만에 익히는 극강의 타이밍 게임! 주문(반숙·촉촉·완숙)에 맞춰 노른자를 딱 건져 1080×1350 계란 장인 인증서를 받아가세요.">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="밈집 (memezip.me)">
+  <meta property="og:title" content="계란 프라이 반숙·완숙 딱 맞추기">
+  <meta property="og:description" content="주문대로 노른자 익힘 타이밍에 건져라! 1080×1350 '계란 장인 인증서' PNG 저장 지원.">
+  <meta property="og:image" content="https://memezip.me/games/egg-fry-timing/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="계란 프라이 반숙·완숙 딱 맞추기 미리보기 이미지">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="계란 프라이 반숙·완숙 딱 맞추기">
+  <meta name="twitter:description" content="주문(반숙·촉촉·완숙)에 맞춰 딱 건져 계란 장인 인증서를 발급받으세요!">
+  <meta name="twitter:image" content="https://memezip.me/games/egg-fry-timing/og.png">
+
+  <!-- Inline SVG Favicon (0 external requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2323232a'/%3E%3Cpath d='M16 34c-3-10 6-20 17-19 11 1 19 8 17 19-2 10-11 17-20 15-8-2-12-7-14-15z' fill='%23fffdf4' stroke='%23d48528' stroke-width='2.5'/%3E%3Ccircle cx='33' cy='32' r='10' fill='%23ffaa00'/%3E%3Ccircle cx='29' cy='28' r='3' fill='%23fff8d6'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+<style>@media (max-height:560px){.canvas-wrap{min-height:150px}.title-kicker,.title-best-row,.doneness-legend{display:none}.title-desc{margin:0 0 8px}}@media (max-width:400px){.topbar,.hud-pills{gap:4px}.brand-dot{display:none}.stat-pill{padding:5px 7px}.icon-btn{flex-shrink:0}}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-chip">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">계란 프라이 <strong>딱!</strong> 맞추기</span>
+      </div>
+      <div class="hud-pills">
+        <div class="stat-pill" title="현재 점수">
+          <span class="stat-label">점수</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-pill best-pill" title="최고 기록">
+          <span class="stat-label">최고</span>
+          <strong id="hud-best">0</strong>
+        </div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="효과음 켜기 또는 끄기" aria-pressed="false" title="소리 켜기/끄기 (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="stage">
+      <!-- Order Ticket Bar -->
+      <section id="order-bar" class="order-bar" aria-live="polite">
+        <div class="order-left">
+          <div class="customer-avatar" id="customer-avatar" aria-hidden="true">🍳</div>
+          <div class="order-copy">
+            <div class="order-meta">
+              <span id="order-round" class="round-chip">준비 중</span>
+              <span id="order-heat" class="heat-chip">중불</span>
+              <span id="order-customer" class="customer-name">동네 철판 주방</span>
+            </div>
+            <p id="order-line" class="order-line">반숙·촉촉·완숙 주문에 맞춰 건지세요!</p>
+          </div>
+        </div>
+        <div class="order-target-wrap">
+          <span class="target-caption">목표</span>
+          <div id="target-badge" class="target-badge target-soft">
+            <strong id="target-name">반숙</strong>
+            <span id="target-pct">30%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Round Progress Dots -->
+      <div class="progress-row" aria-label="주문 진행 상황">
+        <div id="order-dots" class="order-dots"></div>
+        <div id="combo-chip" class="combo-chip" hidden>0연속!</div>
+      </div>
+
+      <!-- Canvas Area -->
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="600" height="460" aria-label="계란 프라이 프라이팬 게임 화면"></canvas>
+        <div id="judge-banner" class="judge-banner" aria-live="assertive" hidden>
+          <strong id="judge-title">칼타이밍!</strong>
+          <span id="judge-sub">30.0% · 오차 ±0.0%</span>
+        </div>
+
+        <!-- Title Overlay -->
+        <div id="title-overlay" class="title-overlay">
+          <div class="title-card">
+            <div class="title-kicker">memezip.me · 7판 챌린지</div>
+            <h1>계란 프라이<br><span>반숙·완숙</span> 딱! 맞추기</h1>
+            <p class="title-desc">노른자 익힘 게이지와 팬 속 색을 보고<br>주문한 순간에 <strong>딱 건져</strong> 올리세요!</p>
+            <div class="doneness-legend">
+              <div class="legend-chip legend-soft">
+                <span class="dot"></span><b>반숙</b><small>30%</small>
+              </div>
+              <div class="legend-chip legend-jammy">
+                <span class="dot"></span><b>촉촉</b><small>60%</small>
+              </div>
+              <div class="legend-chip legend-hard">
+                <span class="dot"></span><b>완숙</b><small>88%</small>
+              </div>
+            </div>
+            <div class="title-best-row">
+              <span id="title-best-text">아직 기록 없음 · 첫 장인에 도전!</span>
+            </div>
+            <button id="start-btn" class="primary-btn" type="button">
+              <span>🍳 굽기 시작!</span>
+              <small>SPACE · 터치</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doneness Gauge -->
+      <section class="gauge-panel" aria-label="익힘 정도 게이지">
+        <div class="gauge-labels">
+          <span class="g-lbl">생계란</span>
+          <span class="g-lbl g-soft">반숙 30%</span>
+          <span class="g-lbl g-jammy">촉촉 60%</span>
+          <span class="g-lbl g-hard">완숙 88%</span>
+          <span class="g-lbl g-burn">탄!</span>
+        </div>
+        <div class="gauge-track" id="gauge-track">
+          <div class="gauge-bg-grad"></div>
+          <div id="gauge-good-zone" class="gauge-zone zone-good"></div>
+          <div id="gauge-perfect-zone" class="gauge-zone zone-perfect"></div>
+          <div id="gauge-target-pin" class="gauge-target-pin"></div>
+          <div id="gauge-needle" class="gauge-needle">
+            <span id="gauge-readout" class="gauge-readout">0%</span>
+          </div>
+        </div>
+        <div class="gauge-hint-row">
+          <span id="gauge-mode-hint">TIP: 탭 / 클릭 / Space 로 건지기!</span>
+          <span id="gauge-live-status" class="live-tag">대기 중</span>
+        </div>
+      </section>
+
+      <!-- Main Tactile Action Button -->
+      <button id="action-btn" class="action-btn" type="button" disabled>
+        <span id="action-btn-label">굽기 준비 중…</span>
+        <small id="action-btn-sub">프라이팬을 달구는 중입니다</small>
+      </button>
+    </main>
+
+    <footer class="micro-footer">
+      <span>오프라인 동작 · 외부 요청 없음 · 자동 기록 저장 · memezip.me</span>
+    </footer>
+  </div>
+
+  <!-- Result & 1080×1350 Certificate Modal -->
+  <div id="result-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-heading" hidden>
+    <div class="result-sheet">
+      <div class="result-head">
+        <span id="new-record-badge" class="new-record-pill" hidden>🎉 신기록 달성!</span>
+        <h2 id="result-heading">오늘의 계란 심사 완료!</h2>
+        <div class="result-score-row">
+          <div class="grade-stamp" id="result-grade">S</div>
+          <div class="score-block">
+            <div class="score-main"><strong id="result-score">0</strong><span>/ 1,000점</span></div>
+            <p id="result-title" class="result-title-line">동네 철판 명장</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="r-stat">
+          <span>평균 오차</span>
+          <strong id="stat-err">±0.0%</strong>
+        </div>
+        <div class="r-stat">
+          <span>칼타이밍</span>
+          <strong id="stat-perfect">0 / 7</strong>
+        </div>
+        <div class="r-stat">
+          <span>최고 콤보</span>
+          <strong id="stat-combo">0연속</strong>
+        </div>
+      </div>
+
+      <div class="cert-preview-wrap">
+        <img id="cert-preview" class="cert-preview" alt="계란 장인 인증서 1080x1350 미리보기 이미지">
+        <p class="cert-caption">1080×1350 PNG · 모바일에서는 이미지를 길게 눌러도 저장됩니다.</p>
+      </div>
+
+      <div id="result-breakdown" class="result-breakdown" aria-label="주문별 결과"></div>
+
+      <div class="result-actions">
+        <button id="download-cert-btn" class="primary-btn download-btn" type="button">
+          <span>📥 계란 장인 인증서 PNG 저장</span>
+        </button>
+        <div class="result-sub-actions">
+          <button id="copy-result-btn" class="secondary-btn" type="button">기록 문구 복사</button>
+          <button id="retry-btn" class="secondary-btn retry-btn" type="button">🔄 다시 굽기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Offscreen Certificate Canvas (1080×1350) -->
+  <canvas id="cert-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

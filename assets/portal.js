@@ -42,6 +42,15 @@
     'delivery-dash': stars('deliveryDashSaveV1', rows(own)),
     'holiday-defense': stars('holiday-defense-save-v1', own),
     'hanriver-defense': stars('hr_defense_save_v1', rows(function (d) { return d.stageStars; })),
+    'pcbang-tycoon': function () { var p = stars('memezip-pcbang-v1', own)(); p.unit = 'DAY '; return p; },
+    'parking-master': stars('parking-master-v1', rows(own)),
+    'tteokbokki-cart': stars('memezip_tteokbokki_cart_v1', rows(function (d) { return d.stageStars; })),
+    'ticketing-war': stars('ticket-war.01', function (d) { return d.best; }),
+    'coin-karaoke': stars('coin_karaoke_save_v1', rows(function (d) { return d.clearedStages; })),
+    'last-train-run': function () {
+      var d = read('lastTrain.run.v1', null) || {};
+      return { done: d.cleared ? 10 : Math.max(0, Math.min(9, Math.floor(+d.unlocked || 1) - 1)), total: 10, unit: 'STAGE ' };
+    },
     'dodge-poop': function () { return { done: Math.max(0, Math.min(10, Math.floor(+(read('sprout.dodge.v1', null) || {}).stage) || 0)), total: 10, unit: 'STAGE ' }; },
     'battery-1pct': function () { return { done: Math.max(0, Math.min(10, Math.floor(+read('battery-1pct-best', 0)) || 0)), total: 10, unit: 'STAGE ' }; },
     'cat-defense': function () { return { done: lead(read('catpush.stars', []), function (s) { return s > 0; }), total: 10, unit: 'STAGE ' }; },
@@ -79,7 +88,25 @@
     'cup-noodle-water': function () { var d = read('cupNoodleWater.best.v1', null); return d && typeof d.avg === 'number' ? '최고 오차 ' + d.avg.toFixed(2) + 'mm' : ''; },
     'call-bell-timing': function () { return say((read('memezip.call-bell.v1', null) || {}).best, '최고 ', '연속'); },
     'ac-war': function () { return say((read('memezip.acwar.v1', null) || {}).bestScore, '최고 ', '점'); },
-    'ddakji-flip': function () { return say(num('memezip-ddakji-best'), '최고 ', '연승'); }
+    'ddakji-flip': function () { return say(num('memezip-ddakji-best'), '최고 ', '연승'); },
+    'color-eye-test': function () {
+      var d = read('colorEyeTest.records.v1', null) || {};
+      return say(Math.max(Number((d.standard || {}).bestScore) || 0, Number((d.hard || {}).bestScore) || 0), '최고 ', '점');
+    },
+    'bus-stop-bell': function () { return say((read('bus_stop_bell_records_v1', null) || {}).bestScore, '최고 ', '점'); },
+    'egg-fry-timing': function () { return say((read('egg_fry_timing_v1', null) || {}).bestScore, '최고 ', '점'); },
+    'crosswalk-sprint': function () {
+      var d = read('memezip_crosswalk_sprint_v1', null) || {};
+      return say(d.bestStage, '최고 ', '개 연속 돌파') || say(d.bestOneSecDist, '최고 1초에 ', 'm', 1);
+    },
+    'parcel-unbox': function () { return say(num('parcelUnbox.best'), '최고 ', '점'); },
+    'lunch-pinball': function () { return say(num('memezip.lunchPinball.best'), '최고 ', '점'); },
+    'red-light-k': function () { return say(num('rlk_best'), '최고 ', 'm', 1); },
+    'watermelon-seed': function () { return say((read('wmseed.record', null) || {}).best, '최고 ', 'm', 2); },
+    'coin-flick': function () { return say((read('memezip.coin-flick.v1', null) || {}).best, '최고 ', '연승'); },
+    'salary-2048': function () { return say((read('memezip-salary-2048-v1', null) || {}).record, '최고 ', '점'); },
+    'bungeo-sort': function () { return say(num('bungeo-sort.v1.best'), '최고 ', '점'); },
+    'korean-speed-type': function () { return say(((read('korean-speed-type.v1', null) || {}).best || {}).speed, '최고 분당 ', '타'); }
   };
 
   var MZ = window.MZ = {
