@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const main=$('#main'), guide=$('#guide'), art=new Image();
-art.src='prints.png';
+art.src='prints.png?v=7e245dfa';
 const icons={
  star:'M7 1h2v3h2v1h4v3h-2v2h-2v2h1v3H9v-2H7v2H4v-3h1v-2H3V8H1V5h4V4h2z',
  play:'M3 1h2v1h2v2h3v2h3v4h-3v2H7v2H5v1H3z',

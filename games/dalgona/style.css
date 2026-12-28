@@ -1,4 +1,4 @@
-@font-face{font-family:Galm;src:url(Galmuri11-Bold.woff2) format("woff2");font-display:swap;font-weight:100 900}
+@font-face{font-family:Galm;src:url(Galmuri11-Bold.woff2?v=600fe27a) format("woff2");font-display:swap;font-weight:100 900}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 :root{--ink:#301e31;--milk:#fff4d2;--mint:#61f5cf;--gold:#ffda50;--red:#d93838;--s:max(292px,min(61dvh,94vw,660px));--outline:var(--ink)}
 body{margin:0;background:#64302a;color:var(--ink);font:16px Galm,sans-serif;overflow-x:hidden}

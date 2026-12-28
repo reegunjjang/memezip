@@ -1,6 +1,6 @@
-@font-face{font-family:"Wash Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Wash Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Wash Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Wash Sign";src:url(fonts/sign.woff2?v=ea6a5876) format("woff2");font-display:swap}
+@font-face{font-family:"Wash Text";src:url(fonts/text-500.woff2?v=ea6a5876) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Wash Text";src:url(fonts/text-700.woff2?v=ea6a5876) format("woff2");font-weight:700;font-display:swap}
 :root{--blue:#1168b3;--deep:#0c4f8b;--ink:#0f2a38;--red:#d4351f;--floor:#2b7a68;--tile:#eef4f2;--line:#c5d5d5;--sun:#ffd84a;--soft:#4b626d;--sign:"Wash Sign","Noto Sans KR",sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}

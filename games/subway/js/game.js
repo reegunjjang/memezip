@@ -1,9 +1,9 @@
-import { LEVELS, REALS, FAKES, OTHER_FAILS, STAY_LINES, RIVAL_LINES, WIN_LINES, STAND_AGAIN, STILL_STAND, gradeOf } from './data.js';
-import { CAST, PASSENGERS, Rig, backView } from './rig.js';
-import { writeScript, planRivals, rnd, pick, shuffle } from './plan.js';
-import { Scene } from './scene.js';
-import { sfx, unlock, setMuted, isMuted, setSpeed, suspend, resume } from './audio.js';
-import { makeCard } from './card.js';
+import { LEVELS, REALS, FAKES, OTHER_FAILS, STAY_LINES, RIVAL_LINES, WIN_LINES, STAND_AGAIN, STILL_STAND, gradeOf } from './data.js?v=7f0674f4';
+import { CAST, PASSENGERS, Rig, backView } from './rig.js?v=7f0674f4';
+import { writeScript, planRivals, rnd, pick, shuffle } from './plan.js?v=7f0674f4';
+import { Scene } from './scene.js?v=7f0674f4';
+import { sfx, unlock, setMuted, isMuted, setSpeed, suspend, resume } from './audio.js?v=7f0674f4';
+import { makeCard } from './card.js?v=7f0674f4';
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

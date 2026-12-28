@@ -1,6 +1,6 @@
-@font-face{font-family:"Booth Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Booth Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Booth Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Booth Sign";src:url(fonts/sign.woff2?v=0adc185b) format("woff2");font-display:swap}
+@font-face{font-family:"Booth Text";src:url(fonts/text-500.woff2?v=0adc185b) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Booth Text";src:url(fonts/text-700.woff2?v=0adc185b) format("woff2");font-weight:700;font-display:swap}
 :root{--yel:#f2c414;--yel2:#d9a900;--ink:#15181f;--in:#22303a;--in2:#2d3f4b;--mat:#7c96a2;--red:#c4202b;--paper:#fcfcf9;--soft:#56626a;--line:#d8dcdc}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}

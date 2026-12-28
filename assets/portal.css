@@ -190,4 +190,38 @@ aside { display: grid; gap: 16px; }
 }
 /* 휴대폰을 눕혔을 때 */
 @media (max-height: 480px) and (orientation: landscape) { .full-now { display: flex; width: 100%; margin-bottom: 8px; } .screen { height: 320px; } .only-wide { display: none; } }
+/* 첫머리 묶음, 미니게임 세부 분류, 더 보기 */
+.card.later { display: none; }
+#featured section { margin-bottom: 20px; }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.strip a { display: block; height: 100%; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.strip a:hover { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.strip img { width: 100%; aspect-ratio: 40 / 21; object-fit: cover; border-radius: 3px; border: 1px solid var(--ink); }
+.strip b { display: block; font-size: 13px; line-height: 1.35; padding: 4px 2px 0; }
+.list-head p a { text-decoration: underline; text-underline-offset: 3px; }
+.subs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.subs button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; font-weight: 700; font-size: 14px; }
+.subs button small { color: var(--mute); font-weight: 400; }
+.subs button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; } .subs button[aria-pressed=true] small { color: #c5d4f2; }
+.more-btn { display: block; margin: 16px auto 0; min-width: min(320px, 100%); background: var(--blue); color: #fff; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.guide-all summary { cursor: pointer; font: 700 18px/1.4 var(--px); color: var(--ink); padding: 12px 0; }
+@media (max-width: 1080px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  /* 휴대폰 첫 화면에서 게임이 바로 보이도록 간판을 한 줄로 줄입니다 */
+  .marquee::after, .cabs, .sign p, .led { display: none; }
+  .marquee .wrap { padding-block: 8px; }
+  .sign { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sign .mascot { width: 36px; } .sign h1 { font-size: 24px; text-shadow: 0 3px var(--deep); }
+  .sign .coin-btn { flex: none; min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .cols { padding-top: 10px; }
+  #featured section { margin-bottom: 12px; } #featured .list-head { margin-bottom: 6px; }
+  #featured .list-head h2, .cols .list-head h2 { font-size: 20px; }
+  #featured .list-head p { display: block; font-size: 13px; }
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -12px; padding: 1px 12px; scroll-padding-inline: 12px; }
+  .strip::-webkit-scrollbar { display: none; } .strip li { flex: 0 0 140px; scroll-snap-align: start; }
+  .subs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .subs button { flex: none; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; }
+  #mainGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #mainGrid .card-desc { display: none; } #mainGrid h3 { font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

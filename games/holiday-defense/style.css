@@ -69,7 +69,7 @@ dialog button{width:100%;min-height:48px;font-size:18px;border-radius:12px;borde
 .bar{width:23cqw;height:2.35cqw;background:#1a1023;border-radius:1em;overflow:hidden;padding:.36cqw}
 .bar i{display:block;border-radius:1em;background:#ff615f;height:100%;box-shadow:inset 0 .34cqw #ffb1a4;transition:width .2s var(--ease)}
 .low{color:#ff7c76;animation:warning .58s infinite alternate}
-.room{position:relative;flex:1;background:#ffe4b3 url(room.svg) center/cover;overflow:hidden;border-block:.38cqw solid var(--ink);container-type:size}
+.room{position:relative;flex:1;background:#ffe4b3 url(room.svg?v=e23094f6) center/cover;overflow:hidden;border-block:.38cqw solid var(--ink);container-type:size}
 #cast,#table{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:176cqh}
 #cast{bottom:8%}
 #table{width:152cqh;bottom:-5%}

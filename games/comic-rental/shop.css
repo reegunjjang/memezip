@@ -1,4 +1,4 @@
-@font-face{font-family:Books;src:url(books.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Books;src:url(books.woff2?v=050531eb) format('woff2');font-display:swap}
 :root{--ink:#3b2026;--milk:#fff1ca;--brown:#813f30;--green:#13735b;--unit:min(1dvh,1.33vw);color:var(--ink);font:16px Books,sans-serif;background:#3b2026}
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 body,h1,h2,p{margin:0}

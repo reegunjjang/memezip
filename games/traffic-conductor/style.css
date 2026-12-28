@@ -1,7 +1,7 @@
-@font-face{font-family:Bit;src:url(pixel.woff2);font-display:swap}
+@font-face{font-family:Bit;src:url(pixel.woff2?v=411532aa);font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font:16px Bit,sans-serif;--ink:#182339;--paper:#fff7da;--edge:3px solid var(--ink);--accent:#ffbf1f;--plate:#2d4059;--top:#546886;color:var(--ink);scrollbar-width:none}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#ffcc49 url(bg.png) center bottom/cover fixed;image-rendering:pixelated}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#ffcc49 url(bg.png?v=411532aa) center bottom/cover fixed;image-rendering:pixelated}
 button{border:var(--edge);background:var(--paper);color:var(--ink);border-radius:9px;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 13px 3px;height:46px;box-shadow:inset 0 -4px #d4b786,inset 0 3px #fff,0 3px var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .11s,filter .12s}
 button:disabled{cursor:default;filter:saturate(.25);opacity:.7}
 @media(hover:hover){button:enabled:hover{filter:brightness(1.1);transform:translateY(-2px)}}

@@ -1,6 +1,6 @@
-@font-face{font-family:"HC Sign";src:url(fonts/sign.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"HC Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"HC Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HC Sign";src:url(fonts/sign.woff2?v=7890f55d) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HC Text";src:url(fonts/text-500.woff2?v=7890f55d) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"HC Text";src:url(fonts/text-700.woff2?v=7890f55d) format("woff2");font-weight:700;font-display:swap}
 :root{--lacquer:#3f1a16;--frame:#54241c;--wood:#94502f;--wood-hi:#ad6540;--wall:#cfe0d8;--wall-lo:#b9d0c5;--paper:#fbf8ee;--paper-lo:#e6dfca;--ink:#231a17;--soft:#62544c;--red:#c4301c;--red-lo:#8f1f10;--brass:#e0ab3e;--jade:#1f7a63;
 --sign:"HC Sign","Noto Serif CJK KR","Noto Serif KR","AppleMyungjo",Batang,serif;--text:"HC Text","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}

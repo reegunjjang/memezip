@@ -1,6 +1,6 @@
-@font-face{font-family:"Studio Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Studio Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Studio Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Studio Sign";src:url(fonts/sign.woff2?v=975cfcc2) format("woff2");font-display:swap}
+@font-face{font-family:"Studio Text";src:url(fonts/text-500.woff2?v=975cfcc2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Studio Text";src:url(fonts/text-700.woff2?v=975cfcc2) format("woff2");font-weight:700;font-display:swap}
 :root{--wall:#204a45;--wall2:#2a5a53;--deep:#17342f;--ink:#17302d;--soft:#4b645e;--paper:#f3f5f0;--line:#cfdad3;--wood:#c98f4f;--wood2:#93602f;--wood3:#6d4522;--gold:#f3b62e;--gold2:#b57f12;--flame:#e5532d;--mint:#8fd3b4;--blue:#2f6fb2}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}

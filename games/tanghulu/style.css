@@ -1,5 +1,5 @@
-@font-face{font-family:"Bagel";src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"PlexKR";src:url(fonts/plex.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Bagel";src:url(fonts/bagel.woff2?v=9ed98f36) format("woff2");font-display:swap}
+@font-face{font-family:"PlexKR";src:url(fonts/plex.woff2?v=9ed98f36) format("woff2");font-weight:600;font-display:swap}
 :root{--red:#d3213d;--deep:#8f1129;--ink:#4a0d1c;--mute:#7d4b4a;--cream:#fffaf0;--butter:#f8ead0;--sand:#e2c79c;--green:#2f7d42;--fd:"Bagel","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--fb:"PlexKR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}

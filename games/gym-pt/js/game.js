@@ -1,10 +1,10 @@
 // K-헬스장 PT 지옥: 득근 타이밍 생존기 — 핵심 게임 엔진 & UI 컨트롤러
 
-import { EXERCISES, STAGES, pickLine, getEndlessSegment, getGradeInfo } from './stages.js';
-import { gymAudio } from './audio.js';
-import { loadSave, persistSave, recordStageClear, recordEndlessRun, getSummaryStats } from './storage.js';
-import { GymRenderer } from './renderer.js';
-import { renderCertificateCanvas, downloadCertificatePng } from './certificate.js';
+import { EXERCISES, STAGES, pickLine, getEndlessSegment, getGradeInfo } from './stages.js?v=224893b8';
+import { gymAudio } from './audio.js?v=224893b8';
+import { loadSave, persistSave, recordStageClear, recordEndlessRun, getSummaryStats } from './storage.js?v=224893b8';
+import { GymRenderer } from './renderer.js?v=224893b8';
+import { renderCertificateCanvas, downloadCertificatePng } from './certificate.js?v=224893b8';
 
 const $ = (sel) => document.querySelector(sel);
 

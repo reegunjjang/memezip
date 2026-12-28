@@ -1,5 +1,5 @@
-@font-face{font-family:WokSign;src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:WokUI;src:url(fonts/ui.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:WokSign;src:url(fonts/sign.woff2?v=62a8dda7) format("woff2");font-display:swap}
+@font-face{font-family:WokUI;src:url(fonts/ui.woff2?v=62a8dda7) format("woff2");font-weight:800;font-display:swap}
 :root{--wall:#1c2529;--steel:#33434a;--mint:#a9dcc3;--mintL:#d5f1e3;--jade:#1f6b55;--paper:#fbf5e4;--ink:#22282a;--yel:#ffd02e;--yelD:#c98a08;--red:#c92c1a;--dim:#a9b9bd;--pad:max(8px,env(safe-area-inset-left))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--wall);color:var(--paper);font:800 16px/1.4 WokUI,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}

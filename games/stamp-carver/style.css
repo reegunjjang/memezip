@@ -10,7 +10,7 @@ button:active:not(:disabled){translate:0 3px}
 @media(hover:hover){button:hover:not(:disabled){filter:brightness(1.1);translate:0 -2px}}
 button svg{width:1.05em;height:1.05em}
 #game{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden}
-#game:before,#lobby{content:"";position:absolute;inset:0;background:center/cover url(shop.png);image-rendering:pixelated;z-index:-2}
+#game:before,#lobby{content:"";position:absolute;inset:0;background:center/cover url(shop.png?v=a728e52f);image-rendering:pixelated;z-index:-2}
 #game:before{filter:brightness(.48);background-position:60%}
 #lobby{height:100svh;min-height:420px;position:relative;width:100%;display:grid;place-items:center;z-index:0;background-size:100% 100%;background-color:#613024;overflow:hidden}
 #lobby:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 54% 46%,transparent 45%,#250b1538 86%,#1e0b1266);pointer-events:none}

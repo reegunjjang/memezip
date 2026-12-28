@@ -298,19 +298,17 @@
   });
 
   /* 카드에 마우스를 올리거나 키보드로 고르면 실제 플레이 화면이 넘어갑니다 */
-  document.querySelectorAll('[data-frames]').forEach(function (card) {
-    var img = card.querySelector('.thumb img'), n = +card.dataset.frames, id = card.dataset.id;
-    if (!n) return;
-    var base = img.getAttribute('src'), timer = 0, at = 0, list = [base];
-    for (var i = 1; i <= n; i++) list.push('/thumbs/' + id + '-' + i + '.webp');
-    var loaded = false;
+  document.querySelectorAll('.card[data-id]').forEach(function (card) {
+    var img = card.querySelector('.thumb img'), g = byId[card.dataset.id];
+    if (!g || g.img.length < 2) return;
+    var list = g.img, timer = 0, at = 0, loaded = false;
     function start() {
       if (timer || MZ.calm()) return;
       if (!loaded) { loaded = true; list.slice(1).forEach(function (s) { new Image().src = s; }); }
       card.classList.add('is-live');
       timer = setInterval(function () { at = (at + 1) % list.length; img.src = list[at]; }, 650);
     }
-    function stop() { clearInterval(timer); timer = 0; at = 0; img.src = base; card.classList.remove('is-live'); }
+    function stop() { if (!timer) return; clearInterval(timer); timer = 0; at = 0; img.src = list[0]; card.classList.remove('is-live'); }
     if (matchMedia('(hover: hover)').matches) { card.addEventListener('mouseenter', start); card.addEventListener('mouseleave', stop); }
     card.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) start(); });
     card.addEventListener('focusout', stop);

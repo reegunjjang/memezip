@@ -1,5 +1,5 @@
 // 1080x1350 '출근길 눈치 성적표' PNG
-import { Rig } from './rig.js';
+import { Rig } from './rig.js?v=7f0674f4';
 
 const INK = '#1e2321', RED = '#d8371f', PAPER = '#f4efdf', AMBER = '#ffb52e';
 const DISP = '"Black Han Sans","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';

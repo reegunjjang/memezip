@@ -1,5 +1,5 @@
-@font-face { font-family: BPDisplay; src: url(fonts/display.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: BPPen; src: url(fonts/pen.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: BPDisplay; src: url(fonts/display.woff2?v=8c81e694) format('woff2'); font-display: swap; }
+@font-face { font-family: BPPen; src: url(fonts/pen.woff2?v=8c81e694) format('woff2'); font-display: swap; }
 :root { --ink: #3b1f14; --org: #f0642d; --yel: #ffd426; --cream: #fffaea; --sub: #7a5a45; --disp: BPDisplay, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --pen: BPPen, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --body: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }

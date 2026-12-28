@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { FLASH } from './config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = '/home/droidian/OpenBot/Shared/waflash-games';
@@ -195,7 +196,15 @@ for (const r of rows) {
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(dstDir, 'index.html'), wrapper);
+  /* 꺼 둔 동안에는 실행 코드 없이 안내만 둡니다 (tools/config.mjs 의 FLASH) */
+  const resting = wrapper
+    .replace(/<style>[\s\S]*<\/body>/, () => `<meta name="robots" content="noindex">
+<style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 20px; background: #0c1430; color: #dbe6fb; font-family: sans-serif; } a { color: #ffd02e; }</style>
+</head>
+<body>
+<p>이 게임은 잠시 쉬고 있어요.<br><a href="/" target="_top">밈집 오락실에서 다른 게임 고르기</a></p>
+</body>`);
+  fs.writeFileSync(path.join(dstDir, 'index.html'), FLASH ? wrapper : resting);
 
   records.push({
     postId: r.postId,
@@ -250,6 +259,7 @@ const mdLines = [
   '',
   '## 참고',
   '- 이 목록은 기존 오리지널 HTML5 게임(121종)과 구분 관리하기 위해 별도로 기록한 파일입니다.',
+  `- 현재 상태: ${FLASH ? '공개' : '비활성화 (tools/config.mjs 의 FLASH=false)'}`,
   '- 추후 일괄 제외가 필요할 경우 `wf-` 접두사 항목(`games/wf-*`, `play/wf-*`, `thumbs/wf-*`, `games-data.js`의 `flash: true` 항목)과 `assets/ruffle/`만 정리하면 됩니다.'
 ];
 fs.writeFileSync(path.join(ROOT, 'waflash-imported.md'), mdLines.join('\n') + '\n');

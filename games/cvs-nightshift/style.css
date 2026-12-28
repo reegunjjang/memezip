@@ -1,7 +1,7 @@
-@font-face{font-family:CvsSign;src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:CvsUI;font-weight:500;src:url(fonts/ui-500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:CvsUI;font-weight:700;src:url(fonts/ui-700.woff2) format("woff2");font-display:swap}
-@font-face{font-family:CvsLcd;src:url(fonts/lcd.woff2) format("woff2");font-display:swap}
+@font-face{font-family:CvsSign;src:url(fonts/sign.woff2?v=51de345a) format("woff2");font-display:swap}
+@font-face{font-family:CvsUI;font-weight:500;src:url(fonts/ui-500.woff2?v=51de345a) format("woff2");font-display:swap}
+@font-face{font-family:CvsUI;font-weight:700;src:url(fonts/ui-700.woff2?v=51de345a) format("woff2");font-display:swap}
+@font-face{font-family:CvsLcd;src:url(fonts/lcd.woff2?v=51de345a) format("woff2");font-display:swap}
 :root{
   --ink:#1d2233;--night:#1a2140;--night2:#28315a;--mint:#2a8f7c;--mintD:#1c6b5c;--coral:#ff7355;--red:#d23c2c;--paper:#fffdf4;--cream:#f7f2e4;--gold:#ffc94d;--lcd:#9ff0c4;--steel:#39415f;--steelD:#262c45;
   --ease:cubic-bezier(.2,.9,.3,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)

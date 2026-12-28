@@ -1,4 +1,4 @@
-@font-face{font-family:pixel;src:url(pixel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:pixel;src:url(pixel.woff2?v=15325a1e) format('woff2');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 :root{--ink:#090f22;--gold:#ffcb40;--paper:#fff9e3;--edge:max(14px,env(safe-area-inset-top),min(3.4vw,3vh));--btm:max(14px,env(safe-area-inset-bottom),min(4vw,3.5vh));--u:min(1vw,1.07dvh,10px)}
 html,body,main,section{margin:0;position:absolute;inset:0;overflow:hidden}

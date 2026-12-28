@@ -1,5 +1,5 @@
-@font-face{font-family:GukbapSign;src:url(fonts/sign.woff2) format("woff2");font-display:block}
-@font-face{font-family:GukbapUI;src:url(fonts/ui.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:GukbapSign;src:url(fonts/sign.woff2?v=97ae0c62) format("woff2");font-display:block}
+@font-face{font-family:GukbapUI;src:url(fonts/ui.woff2?v=97ae0c62) format("woff2");font-weight:800;font-display:swap}
 :root{--ink:#2a1611;--cream:#f7e8cb;--paper:#fffdf2;--red:#cc2f1f;--redD:#8f2a1c;--jade:#7db89b;--yel:#ffc93c;--steel:#c5ccca}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scrollbar-gutter:auto!important}

@@ -1,7 +1,7 @@
 // K-헬스장 PT 지옥 — 1080×1350 '3대 측정 기록증' PNG 생성기
 
-import { getGradeInfo } from './stages.js';
-import { getSummaryStats } from './storage.js';
+import { getGradeInfo } from './stages.js?v=224893b8';
+import { getSummaryStats } from './storage.js?v=224893b8';
 
 export function renderCertificateCanvas(save, customNickname) {
   const W = 1080;

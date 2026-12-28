@@ -1,5 +1,5 @@
-@font-face{font-family:Fry;src:url(fonts/fry.woff2) format("woff2");font-display:block}
-@font-face{font-family:Body;src:url(fonts/body.woff2) format("woff2");font-weight:500 900;font-display:block}
+@font-face{font-family:Fry;src:url(fonts/fry.woff2?v=8f741865) format("woff2");font-display:block}
+@font-face{font-family:Body;src:url(fonts/body.woff2?v=8f741865) format("woff2");font-weight:500 900;font-display:block}
 :root{--ink:#2b1710;--paper:#fff6e3;--red:#d8311f;--red-d:#a92114;--gold:#f5b120;--green:#2fa35a;--teal:#143b41;--brown:#6b3d29;--hud:50px;
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}

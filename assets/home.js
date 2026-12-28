@@ -1,47 +1,68 @@
 (function () {
   'use strict';
   var MZ = window.MZ, $ = function (id) { return document.getElementById(id); };
-  var cards = [].slice.call(document.querySelectorAll('.card[data-id]'));
+  var grid = $('mainGrid');
+  var cards = [].slice.call(grid.querySelectorAll('.card[data-id]'));
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var search = $('search'), cat = 'all', shelf = $('miniShelf'), flashShelf = $('flashShelf');
-  var names = { all: '전체 게임', hot: '인기 BEST', mini: '미니게임·테스트', flash: '클래식 플래시', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
+  var chips = [].slice.call(document.querySelectorAll('[data-sub]'));
+  var search = $('search'), cat = 'all', sub = '', extra = 0;
+  var names = { all: '전체 게임', hot: '인기 BEST', 'new': '새 게임', mini: '미니게임·테스트', flash: '클래식 플래시', action: '순발력·타이밍', brain: '눈치·두뇌', cook: '요리·장사', casual: '꾸미기·풍자' };
   var flat = function (s) { return s.toLowerCase().replace(/[\s.·\-]/g, ''); };
+  var matched = [];
 
+  /* 검색과 탭은 전체 게임이 대상이고, 화면에는 FIRST 개부터 보여 주고 '더 보기'로 STEP 개씩 늘립니다 */
+  var STEP = 30;
+  function inCat(g) {
+    if (cat === 'all') return true;
+    if (cat === 'hot') return g.rank <= 6;
+    if (cat === 'new') return !!g.fresh;
+    if (cat === 'flash') return !!g.flash;
+    if (cat === 'mini') return !!g.mini && (!sub || (sub === '60' ? !!g.s60 : g.sub === sub));
+    return g.category === cat;
+  }
   function filter() {
-    var q = flat(search.value), n = 0, big = 0, small = 0, retro = 0;
-    cards.forEach(function (c) {
+    var q = flat(search.value), home = cat === 'all' && !q, limit = (home ? 18 : STEP) + extra;
+    matched = cards.filter(function (c) {
       var g = MZ.byId[c.dataset.id];
-      var inCat = cat === 'all' || (cat === 'hot' ? g.rank <= 6 : cat === 'mini' ? !!g.mini : cat === 'flash' ? !!g.flash : g.category === cat);
-      var ok = inCat && (!q || flat(g.title + g.shortDesc + g.categoryLabel + g.keywords).indexOf(q) >= 0);
-      c.hidden = !ok;
-      if (ok) { n++; if (g.flash) retro++; else if (g.mini) small++; else big++; }
+      return inCat(g) && (!q || flat(g.title + g.shortDesc + g.categoryLabel + g.keywords).indexOf(q) >= 0);
     });
+    cards.forEach(function (c) { c.classList.remove('later'); c.hidden = true; });
+    matched.slice(0, limit).forEach(function (c) { c.hidden = false; });
+    var left = matched.length - limit;
+    $('more').hidden = left <= 0;
+    $('more').textContent = '더 보기 (' + left + '개 남음)';
+    $('featured').hidden = !home;
+    $('subs').hidden = cat !== 'mini';
     $('listTitle').textContent = names[cat];
-    $('listCount').textContent = n + '개';
-    $('miniCount').textContent = small + '개';
-    $('flashCount').textContent = retro + '개';
-    shelf.hidden = !small;
-    shelf.classList.toggle('no-head', small === n);
-    flashShelf.hidden = !retro;
-    flashShelf.classList.toggle('no-head', retro === n);
-    $('mainGrid').hidden = !big && (small > 0 || retro > 0);
-    $('empty').hidden = n > 0;
+    $('listCount').textContent = matched.length + '개';
+    grid.hidden = !matched.length;
+    $('empty').hidden = matched.length > 0;
     $('emptyWord').textContent = search.value.trim();
-    $('drawTile').hidden = !(cat === 'all' && !q);
+    $('drawTile').hidden = !home;
     $('ideaTile').hidden = !!q;
   }
   function pick(next, push) {
-    cat = names[next] ? next : 'all';
+    var p = String(next).split('-');
+    cat = names[p[0]] ? p[0] : 'all';
+    sub = cat === 'mini' && p[1] ? p[1] : '';
+    extra = 0;
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.cat === cat); });
-    if (push) history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
+    chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sub === sub); });
+    if (push) history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat + (sub ? '-' + sub : ''));
     filter();
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.dataset.cat, true); }); });
-  search.addEventListener('input', filter);
+  chips.forEach(function (b) { b.addEventListener('click', function () { pick('mini-' + b.dataset.sub, true); }); });
+  $('more').addEventListener('click', function () {
+    var shown = matched.filter(function (c) { return !c.hidden; }).length;
+    extra += STEP;
+    filter();
+    if (matched[shown]) matched[shown].querySelector('a').focus({ preventScroll: true });
+  });
+  search.addEventListener('input', function () { extra = 0; filter(); });
   $('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var shown = cards.filter(function (c) { return !c.hidden; });
-    if (search.value.trim() && shown.length === 1) location.href = '/play/' + shown[0].dataset.id + '/';
+    if (search.value.trim() && matched.length === 1) location.href = '/play/' + matched[0].dataset.id + '/';
     else $('list').scrollIntoView();
   });
   $('emptyReset').addEventListener('click', function () { search.value = ''; pick('all', true); search.focus(); });
@@ -51,7 +72,7 @@
     var d = new Date(), day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
     var g = MZ.games[(day + 1) % MZ.games.length];
     $('todayLink').href = '/play/' + g.id + '/';
-    $('todayImg').src = '/thumbs/' + g.id + '.webp';
+    $('todayImg').src = g.img[0];
     $('todayName').textContent = g.title;
     $('todayDesc').textContent = g.shortDesc;
     $('todayDate').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
@@ -62,7 +83,7 @@
     $('recentEmpty').hidden = r.length > 0;
     $('recentList').innerHTML = r.map(function (x) {
       var g = MZ.byId[x.id];
-      return '<li><a class="mini" href="/play/' + g.id + '/"><img src="/thumbs/' + g.id + '.webp" alt="" width="80" height="42"><span><b>' + g.short + '</b><small>' + MZ.ago(x.t) + ' · ' + MZ.state(g.id).text + '</small></span></a></li>';
+      return '<li><a class="mini" href="/play/' + g.id + '/"><img src="' + g.img[0] + '" alt="" width="80" height="42"><span><b>' + g.short + '</b><small>' + MZ.ago(x.t) + ' · ' + MZ.state(g.id).text + '</small></span></a></li>';
     }).join('');
     document.querySelectorAll('[data-record]').forEach(function (el) { var t = MZ.record(el.dataset.record); if (t) el.textContent = '내 ' + t; });
     MZ.paintState(document);
@@ -81,7 +102,7 @@
     strip.push(g);
     reel.style.transition = 'none';
     reel.style.transform = 'none';
-    reel.innerHTML = strip.map(function (x) { return '<img src="/thumbs/' + x.id + '.webp" alt="">'; }).join('');
+    reel.innerHTML = strip.map(function (x) { return '<img src="' + x.img[0] + '" alt="">'; }).join('');
     $('drawName').textContent = '두구두구두구…';
     go.hidden = true;
     dlg.classList.remove('is-done');
@@ -112,8 +133,7 @@
 
   /* 간판 오락기 화면과 전광판. 멈춤 버튼 하나로 둘 다 멈춥니다 */
   var screens = [].slice.call(document.querySelectorAll('.cab-screen img')).map(function (img) {
-    var id = img.dataset.id, l = ['/thumbs/' + id + '.webp'];
-    for (var i = 1; i <= MZ.byId[id].frames; i++) l.push('/thumbs/' + id + '-' + i + '.webp');
+    var l = MZ.byId[img.dataset.id].img;
     return { img: img, list: l, at: 0 };
   });
   var still = MZ.calm(), turn = 0, stopBtn = $('tickerStop');

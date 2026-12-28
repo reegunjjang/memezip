@@ -1,6 +1,6 @@
-@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format('woff2');font-display:block}
-@font-face{font-family:CafeUI;src:url(fonts/ui-600.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:CafeUI;src:url(fonts/ui-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2?v=0edd9479) format('woff2');font-display:block}
+@font-face{font-family:CafeUI;src:url(fonts/ui-600.woff2?v=0edd9479) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:CafeUI;src:url(fonts/ui-800.woff2?v=0edd9479) format('woff2');font-weight:800;font-display:swap}
 :root{--ink:#2b1712;--soft:#6a544b;--sky:#d9ebf2;--steel:#c2d0d6;--steel2:#a9bbc4;--blue:#1e4fd6;--navy:#163a9e;--red:#e23a22;--sun:#ffc32e;--paper:#fffaf0;--leaf:#23794a;--out:cubic-bezier(.2,.8,.2,1);--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}

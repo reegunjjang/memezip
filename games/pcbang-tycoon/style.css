@@ -1,6 +1,6 @@
-@font-face{font-family:Pixel;src:url(fonts/pixel.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:UI;src:url(fonts/ui.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:UI;src:url(fonts/ui-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pixel;src:url(fonts/pixel.woff2?v=6ad609f4) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:UI;src:url(fonts/ui.woff2?v=6ad609f4) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:UI;src:url(fonts/ui-bold.woff2?v=6ad609f4) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#1b212c;--face:#ddd7c7;--hi:#faf6ea;--lo:#9b9482;--desk:#17323a;--bar:#1c5560;--bar2:#2c9c8f;--yel:#ffd23f;--red:#d8392b;--org:#e8762b;--grn:#1f9d55;--room:#24343d;
  --px:Pixel,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--ui:UI,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}

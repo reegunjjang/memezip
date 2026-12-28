@@ -1,5 +1,5 @@
 // 화면과 분리된 가게 규칙: 냄비, 손님, 돈. 바뀐 일은 emit(종류, 내용)으로만 알립니다.
-import { STAGES, ZONES, BOIL, DRY, EGG_COOK, MANDU_COOK, TOPS, STAR_AT, REGULARS, recipe, priceOf } from './data.js';
+import { STAGES, ZONES, BOIL, DRY, EGG_COOK, MANDU_COOK, TOPS, STAR_AT, REGULARS, recipe, priceOf } from './data.js?v=0c357962';
 
 const zoneAt = (t) => ZONES.findIndex((z) => t < z.to);
 const same = (a, b) => TOPS.every((k) => (a[k] || 0) === (b[k] || 0));

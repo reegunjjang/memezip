@@ -1,5 +1,5 @@
-@font-face { font-family: DPDisplay; src: url(fonts/display.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: DPSerif; src: url(fonts/serif.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: DPDisplay; src: url(fonts/display.woff2?v=611f510c) format('woff2'); font-display: swap; }
+@font-face { font-family: DPSerif; src: url(fonts/serif.woff2?v=611f510c) format('woff2'); font-display: swap; }
 :root { --ink: #16130f; --sub: #5f584d; --red: #e8001c; --deep: #8f0011; --yel: #ffd400; --spd: 1; --rb: #ff2b2b, #ff9d00, #ffe600, #1fd65f, #00c2ff, #2b6bff, #ff3d9a, #ff2b2b; --disp: DPDisplay, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --body: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --serif: DPSerif, "Nanum Myeongjo", AppleMyungjo, serif; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }

@@ -1,5 +1,5 @@
-@font-face{font-family:BakeSign;src:url(fonts/sign.woff2) format('woff2');font-display:swap}
-@font-face{font-family:BakeUI;src:url(fonts/ui.woff2) format('woff2');font-display:swap}
+@font-face{font-family:BakeSign;src:url(fonts/sign.woff2?v=b9148592) format('woff2');font-display:swap}
+@font-face{font-family:BakeUI;src:url(fonts/ui.woff2?v=b9148592) format('woff2');font-display:swap}
 :root{--ink:#14265c;--blue:#1f3f94;--sky:#cfe3f3;--paper:#fffdf6;--butter:#ffd15c;--red:#d63f27;--mute:#54618c;--line:#b9c3dc;--t180:#1d7f73;--t200:#b56a00;--t220:#c5351f;--steel:#dde4ec;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--sky);color:var(--ink);font:800 16px/1.45 BakeUI,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}

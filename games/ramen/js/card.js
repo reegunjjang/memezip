@@ -1,7 +1,7 @@
 // 1080x1350 '심야 분식집 매출 정산서' PNG
-import * as A from './art.js';
-import { STAGES } from './data.js';
-import { emptyPot } from './engine.js';
+import * as A from './art.js?v=0c357962';
+import { STAGES } from './data.js?v=0c357962';
+import { emptyPot } from './engine.js?v=0c357962';
 
 const won = (n) => n.toLocaleString('ko-KR');
 export async function makeCard({ rank, best, bowls, sales, perfect, burnt, stars, review }) {

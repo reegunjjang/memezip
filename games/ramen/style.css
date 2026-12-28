@@ -1,4 +1,4 @@
-@font-face{font-family:"Jua";src:url(jua.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jua";src:url(jua.woff2?v=0c357962) format("woff2");font-display:swap}
 :root{--ink:#38231a;--red:#d8321f;--red-d:#a82414;--brass:#ffc62e;--paper:#fffaf0;--cream:#fdeec4;--green:#3fae5a;--night:#1c2c42;
 --disp:"Jua","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0}

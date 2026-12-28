@@ -83,3 +83,6 @@ node "$ROOT/tools/patch-games.mjs"
 
 # 홈, 플레이어, 안내 페이지, sitemap.xml 을 다시 만듭니다
 node "$ROOT/tools/build.mjs"
+
+# 게임 안의 그림·JS·CSS 주소에 ?v=내용해시를 붙여 Cloudflare 캐시에 옛 파일이 남지 않게 합니다
+node "$ROOT/tools/bust.mjs"

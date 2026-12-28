@@ -1,5 +1,5 @@
-@font-face{font-family:Gal;src:url(Galmuri11.woff2)}
-@font-face{font-family:Gal;font-weight:700;src:url(Galmuri11-Bold.woff2)}
+@font-face{font-family:Gal;src:url(Galmuri11.woff2?v=8ca24d82)}
+@font-face{font-family:Gal;font-weight:700;src:url(Galmuri11-Bold.woff2?v=8ca24d82)}
 :root{--u:1px;--ink:#1c1228;--cream:#fff4cf;color:var(--cream);background:#141123;font-family:Gal,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}

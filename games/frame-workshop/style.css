@@ -1,10 +1,10 @@
-@font-face{font-family:pixel;src:url(pixel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:pixel;src:url(pixel.woff2?v=7e245dfa) format('woff2');font-display:swap}
 :root{--ink:#452636;--cream:#fff0b9;--tea:#286453;--red:#ac4028;--gold:#ffbf39;--edge:3px;--unit:min(1vw,1.85dvh)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:#6d3c34;color:var(--ink);font:clamp(15px,1.35vw,21px)/1.4 pixel,sans-serif;user-select:none;word-break:keep-all;overflow-x:hidden}
 img,canvas,svg{image-rendering:pixelated}
-#room{position:fixed;z-index:-2;top:0;left:50%;transform:translateX(-50%);height:100dvh;width:max(100%,136dvh);background:url(room.png) center/100% 100%;image-rendering:pixelated}
+#room{position:fixed;z-index:-2;top:0;left:50%;transform:translateX(-50%);height:100dvh;width:max(100%,136dvh);background:url(room.png?v=7e245dfa) center/100% 100%;image-rendering:pixelated}
 #room img{position:absolute;width:16%;right:5%;bottom:15.6%;transform-origin:center bottom;animation:breathe 3.2s steps(3) infinite}
 @keyframes breathe{50%{transform:scaleY(1.035)}}
 #room i,.glint{position:absolute;background:lightyellow;clip-path:polygon(38% 0,62% 0,62% 35%,100% 35%,100% 60%,62% 60%,62% 100%,38% 100%,38% 60%,0 60%,0 35%,38% 35%);width:1.3%;aspect-ratio:1;left:24%;top:39%;animation:shimmer 3s steps(4) infinite}
@@ -54,7 +54,7 @@ strong,.red{color:var(--red)}
 .ticket{padding:26px 16px;background:#ffefbc}
 .tag{color:var(--red);font-size:.9em}
 .ticket h2{font-size:clamp(20px,2vw,29px);margin:.4em auto}
-.ticket img,.print{width:76%;margin:12px auto;aspect-ratio:4/3;display:block;background:url(prints.png) 0 0/400% 100%;image-rendering:pixelated;border:6px solid #fff9dc;outline:2px solid #925339;box-shadow:4px 6px #d4914d}
+.ticket img,.print{width:76%;margin:12px auto;aspect-ratio:4/3;display:block;background:url(prints.png?v=7e245dfa) 0 0/400% 100%;image-rendering:pixelated;border:6px solid #fff9dc;outline:2px solid #925339;box-shadow:4px 6px #d4914d}
 .ticket p{font-size:.9em;line-height:1.6;margin:1em auto .5em}
 .ticket .small{font-size:.8em;color:#744434}
 .ticket hr{margin:18px auto;border:1px dashed #c2844c}
@@ -97,7 +97,7 @@ canvas{width:100%;display:block;aspect-ratio:2/1}
 #notice{position:fixed;bottom:4%;background:#422633;color:white;padding:12px 18px;left:50%;transform:translateX(-50%);text-align:center;z-index:4;pointer-events:none}
 #notice:empty{display:none}
 @media(max-aspect-ratio:1/1){
- #room{background-image:url(portrait.png);width:max(100%,47dvh)}
+ #room{background-image:url(portrait.png?v=7e245dfa);width:max(100%,47dvh)}
  #room img{width:35%;bottom:16%;right:8%}
  #room i{width:3%;left:8%;top:39%}
  #room i:nth-child(3){left:60%;top:14%}

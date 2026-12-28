@@ -1,6 +1,6 @@
 # WAFlash 클래식 플래시게임 편입 기록
 
-- **기록일**: 2026-12-27
+- **기록일**: 2026-12-28
 - **편입 수량**: 총 44종 (원본 리소스 포함 합계 49.59 MB)
 - **원본 위치 (i-linux)**: `/home/i/Documents/Codex/2026-12-27/https-waflash-org-https-waflash-org/outputs/WAFlash`
 - **서버 보관 위치**: `/home/droidian/OpenBot/Shared/waflash-games`
@@ -59,4 +59,5 @@
 
 ## 참고
 - 이 목록은 기존 오리지널 HTML5 게임(121종)과 구분 관리하기 위해 별도로 기록한 파일입니다.
+- 현재 상태: 비활성화 (tools/config.mjs 의 FLASH=false)
 - 추후 일괄 제외가 필요할 경우 `wf-` 접두사 항목(`games/wf-*`, `play/wf-*`, `thumbs/wf-*`, `games-data.js`의 `flash: true` 항목)과 `assets/ruffle/`만 정리하면 됩니다.

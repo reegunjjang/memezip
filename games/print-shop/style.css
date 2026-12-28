@@ -1,6 +1,6 @@
-@font-face{font-family:"Print Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Print Text";font-weight:500;src:url(fonts/text-500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Print Text";font-weight:700;src:url(fonts/text-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Print Sign";src:url(fonts/sign.woff2?v=ec60be38) format("woff2");font-display:swap}
+@font-face{font-family:"Print Text";font-weight:500;src:url(fonts/text-500.woff2?v=ec60be38) format("woff2");font-display:swap}
+@font-face{font-family:"Print Text";font-weight:700;src:url(fonts/text-700.woff2?v=ec60be38) format("woff2");font-display:swap}
 :root{--k:#1d2124;--c:#0095d6;--m:#d3105f;--y:#ffd21a;--mat:#125a4d;--mat2:#0c463b;--paper:#fdfdfb;--soft:#56605f;--rule:#c9d1ce}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}

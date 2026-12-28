@@ -1,6 +1,6 @@
-@font-face{font-family:"Shop Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Shop Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Shop Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Shop Sign";src:url(fonts/sign.woff2?v=69fc182e) format("woff2");font-display:swap}
+@font-face{font-family:"Shop Text";src:url(fonts/text-500.woff2?v=69fc182e) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Shop Text";src:url(fonts/text-700.woff2?v=69fc182e) format("woff2");font-weight:700;font-display:swap}
 :root{--wall:#2b55c4;--deep:#1c3a94;--ink:#101a3c;--sun:#ffd34d;--red:#d43d24;--paper:#fffaf0;--soft:#4b5675;--line:#dcd8cc}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}

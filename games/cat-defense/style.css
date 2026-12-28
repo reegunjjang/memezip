@@ -1,6 +1,6 @@
-@font-face { font-family: Jua; src: url(fonts/jua.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: ReceiptMono; src: url(fonts/mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: ReceiptMono; src: url(fonts/mono-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Jua; src: url(fonts/jua.woff2?v=f8b9c9b2) format("woff2"); font-display: swap; }
+@font-face { font-family: ReceiptMono; src: url(fonts/mono-400.woff2?v=f8b9c9b2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: ReceiptMono; src: url(fonts/mono-700.woff2?v=f8b9c9b2) format("woff2"); font-weight: 700; font-display: swap; }
 :root { --ink: #2b1b1e; --paper: #fffcf0; --teal: #23808a; --pink: #ff86ab; --yolk: #ffd23e; --red: #d6202c; --display: Jua, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; --mono: ReceiptMono, "Noto Sans Mono CJK KR", monospace; }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
 html { scrollbar-gutter: auto !important; }

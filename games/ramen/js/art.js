@@ -1,5 +1,5 @@
 // 모든 그림은 캔버스에 직접 그립니다 (이미지 파일 없음)
-import { ZONES, BOIL } from './data.js';
+import { ZONES, BOIL } from './data.js?v=0c357962';
 
 export const INK = '#38231a';
 export const FONT = '"Jua","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';

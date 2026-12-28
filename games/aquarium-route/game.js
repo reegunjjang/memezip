@@ -1,5 +1,5 @@
 'use strict';
-const reef=new Image();reef.src='reef.png';
+const reef=new Image();reef.src='reef.png?v=ab4f909d';
 const colors=['#ff9340','#41eaff','#ff74af','#a4ef53','#ffe543'];
 const fish=['줄무늬','하늘','딸기','연두','레몬'];
 let board,active,cursor,historyStack,drag,marked,trip,round=1,roundSeed,points=0,showCursor=false,fx;

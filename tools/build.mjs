@@ -6,14 +6,22 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { mascot, coin, icon, cabinet } from './art.mjs';
+import { FLASH, POPULAR, LATEST, SUBS } from './config.mjs';
 import '../games-data.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://memezip.me';
 const MAIL = 'dlaflrjs@goedu.kr';
 const DATE = '2026년 12월 28일';
-const games = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
+const all = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
+/* 꺼 둔 플래시는 목록·추천·sitemap·게임 수 어디에도 넣지 않습니다 */
+const games = all.filter((g) => FLASH || !g.flash), off = all.filter((g) => !FLASH && g.flash);
 const main = games.filter((g) => !g.mini && !g.flash), minis = games.filter((g) => g.mini), flashes = games.filter((g) => g.flash);
+const subOf = Object.fromEntries(Object.entries(SUBS).flatMap(([k, [, ids]]) => ids.split(' ').map((id) => [id, k])));
+const lost = minis.filter((g) => !subOf[g.id]);
+if (lost.length) throw new Error(`tools/config.mjs SUBS 에 분류가 없는 미니게임: ${lost.map((g) => g.id).join(' ')}`);
+const is60 = (g) => g.mini && /(^|[^0-9])60초/.test([g.time, ...g.badges].join(' '));
+const label = (g) => (g.mini ? SUBS[subOf[g.id]][0] : g.categoryLabel);
 const fresh = games.filter((g) => g.badges.includes('NEW'));
 const by = Object.fromEntries(games.map((g) => [g.id, g]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -22,10 +30,11 @@ const out = (file, text) => { const f = path.join(ROOT, file); fs.mkdirSync(path
 const v = (f) => `${f}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8)}`;
 const url = (g) => `/play/${g.id}/`;
 
+const thumbs = (id) => `/${v(`thumbs/${id}.webp`)}`;
 const badge = (b) => `<b class="badge${/HOT|BEST/.test(b) ? ' hot' : b === 'NEW' ? ' new' : b === 'FLASH' ? ' flash' : ''}">${esc(b)}</b>`;
 const like = (g) => `<button class="like" type="button" data-like="${g.id}" aria-pressed="false" aria-label="${esc(g.title)} 좋아요">${icon('heart')}</button>`;
 
-const head = ({ title, desc, link, image = '/og.png', ld, preload = '' }) => `<!DOCTYPE html>
+const head = ({ title, desc, link, image = `/${v('og.png')}`, ld, preload = '' }) => `<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -47,7 +56,7 @@ const head = ({ title, desc, link, image = '/og.png', ld, preload = '' }) => `<!
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}${image}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/${v('favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/galmuri11-bold.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="/${v('assets/portal.css')}">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -59,21 +68,43 @@ const footer = `<footer class="foot"><div class="wrap">
 <p>© 2026 밈집 오락실 (memezip.me)</p>
 </div></footer>`;
 
-const slim = `<header class="slim"><div class="wrap"><a class="slim-logo" href="/">${mascot()}<b><em>밈집</em> 오락실</b></a><nav aria-label="주요 메뉴"><a href="/#hot">인기 BEST</a><a href="/">전체 게임</a></nav></div></header>`;
-const scripts = (own) => `<script src="/${v('games-data.js')}"></script>
+const slim = `<header class="slim"><div class="wrap"><a class="slim-logo" href="/">${mascot()}<b><em>밈집</em> 오락실</b></a><nav aria-label="주요 메뉴"><a href="/#hot">인기 BEST</a><a href="/#new">새 게임</a><a href="/">전체 게임</a></nav></div></header>`;
+const scripts = (own) => `<script src="/${v('assets/catalog.js')}"></script>
 <script src="/${v('assets/portal.js')}"></script>
 ${own ? `<script src="/${v(own)}"></script>` : ''}`;
 
+/* ---------- 브라우저가 읽는 가벼운 목록 (설명 글은 각 페이지에 이미 있습니다) ---------- */
+const catalog = games.map((g) => ({
+  id: g.id, title: g.title, short: g.short, shortDesc: g.shortDesc, category: g.category, categoryLabel: label(g), rank: g.rank,
+  ...(g.mini ? { mini: true, sub: subOf[g.id] } : {}), ...(g.flash ? { flash: true } : {}), ...(is60(g) ? { s60: true } : {}), ...(g.badges.includes('NEW') ? { fresh: true } : {}),
+  time: g.time, keywords: g.keywords,
+  img: [thumbs(g.id), ...Array.from({ length: g.frames }, (_, i) => `/${v(`thumbs/${g.id}-${i + 1}.webp`)}`)]
+}));
+out('assets/catalog.js', `/* tools/build.mjs 가 만듭니다. 직접 고치지 마세요 */\nwindow.MEMEZIP_GAMES=${JSON.stringify(catalog)};\n`);
+
 /* ---------- 홈 ---------- */
-const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : g.flash ? ' is-flash' : ''}" data-id="${g.id}" data-frames="${g.frames}">
+const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : g.flash ? ' is-flash' : ''}${i >= FIRST ? ' later' : ''}" data-id="${g.id}">
 <a class="card-link" href="${url(g)}">
-<span class="thumb"><img src="/thumbs/${g.id}.webp" alt="${esc(g.title)} 게임 화면" width="720" height="378"${i > 2 ? ' loading="lazy"' : ''}></span>
+<span class="thumb"><img src="${thumbs(g.id)}" alt="${esc(g.title)} 게임 화면" width="720" height="378" loading="lazy"></span>
 <span class="badges">${g.badges.map(badge).join('')}</span>
 <h3>${esc(g.title)}</h3>
 <p class="card-desc">${esc(g.shortDesc)}</p>
 </a>
-<div class="card-foot"><p class="state" data-state="${g.id}"><span>${esc(g.categoryLabel)}</span></p>${like(g)}</div>
+<div class="card-foot"><p class="state" data-state="${g.id}"><span>${esc(label(g))}</span></p>${like(g)}</div>
 </article>`;
+const pickTile = (id, eager) => { const g = by[id]; return `<li><a href="${url(g)}"><img src="${thumbs(id)}" alt="" width="720" height="378"${eager ? '' : ' loading="lazy"'}><b>${esc(g.short)}</b></a></li>`; };
+
+/* 첫 화면: 인기 6 + 새 게임 6 + 전체 목록 18 = 30개. 나머지는 '더 보기' (링크는 HTML에 모두 있습니다) */
+const FIRST = 18;
+const picked = new Set([...POPULAR, ...LATEST]);
+const rest = main.filter((g) => !picked.has(g.id));
+/* 미니게임은 분류를 돌아가며 뽑아 첫 줄부터 골고루 보이게 합니다 */
+const lanes = Object.keys(SUBS).map((k) => minis.filter((g) => subOf[g.id] === k && !picked.has(g.id)));
+const mixed = [];
+while (lanes.some((l) => l.length)) for (const l of lanes) if (l.length) mixed.push(l.shift());
+const order = [];
+while (rest.length || mixed.length) order.push(...rest.splice(0, 2), ...mixed.splice(0, 1));
+order.push(...flashes, ...[...picked].map((id) => by[id]));
 
 const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['ramen', ['#f0443a', '#b52b27', '#ff8a7a']], ['dodge-poop', ['#f5a51d', '#bf7608', '#ffd277']]];
 const ticker = [
@@ -100,11 +131,12 @@ const ticker = [
   ['cat-defense', '고양이 방어전 STAGE 10, 전설의 삼색냥이 노트북과 게임기를 노립니다']
 ];
 const tick = ticker.map(([id, t]) => `<a href="${id ? `/play/${id}/` : '/#list'}">${esc(t)}</a>`).join('');
-const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['mini', '미니게임·테스트'], ['flash', '클래식 플래시'], ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
+const tabs = [['all', '전체'], ['hot', '인기 BEST'], ['new', '새 게임'], ['mini', '미니게임·테스트'], ...(FLASH ? [['flash', '클래식 플래시']] : []), ['action', '순발력·타이밍'], ['brain', '눈치·두뇌'], ['cook', '요리·장사'], ['casual', '꾸미기·풍자']];
+const chips = [['', '전체', minis.length], ['60', '60초 도전', minis.filter(is60).length], ...Object.entries(SUBS).map(([k, [t]]) => [k, t, minis.filter((g) => subOf[g.id] === k).length])];
 const homeDesc = `설치도 로그인도 없이 누르면 바로 시작하는 한국 밈 웹게임 오락실. 고양이 방어전, 라면 4구 타이쿤, 동네 빵집, K-카페 아아 폭주, 동네 치킨집, 헬스장 PT 지옥부터 알까기·공기놀이·초성 퀴즈까지 ${games.length}가지 게임을 PC와 휴대폰에서 무료로 즐기세요.`;
 
 out('index.html', `${head({
-  title: '밈집 오락실 | 누르면 바로 시작하는 무료 밈 플래시게임 모음', desc: homeDesc, link: '/',
+  title: `밈집 오락실 | 누르면 바로 시작하는 무료 밈 ${FLASH ? '플래시게임' : '웹게임'} 모음`, desc: homeDesc, link: '/',
   ld: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebSite', name: '밈집 오락실', alternateName: 'MEMEZIP', url: SITE + '/', inLanguage: 'ko', description: homeDesc },
     { '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: SITE + url(g) })) }] }
@@ -119,7 +151,7 @@ out('index.html', `${head({
 <button class="btn coin-btn" type="button" data-draw>${coin()}<span>아무 게임!</span></button>
 </div>
 <div class="cabs" aria-label="간판 게임">
-${cabs.map(([id, c]) => `<a class="cab" href="/play/${id}/">${cabinet(c)}<b>${esc(by[id].short)}</b><span class="cab-screen"><img src="/thumbs/${id}.webp" data-id="${id}" alt="" width="720" height="378"></span></a>`).join('\n')}
+${cabs.map(([id, c]) => `<a class="cab" href="/play/${id}/">${cabinet(c)}<b>${esc(by[id].short)}</b><span class="cab-screen"><img src="${thumbs(id)}" data-id="${id}" alt="" width="720" height="378"></span></a>`).join('\n')}
 </div>
 </div></div>
 <div class="led"><div class="wrap"><b>알림</b><div class="led-view"><div class="led-run"><span>${tick}</span><span aria-hidden="true">${tick.replaceAll('<a ', '<a tabindex="-1" ')}</span></div></div><button id="tickerStop" type="button" aria-pressed="false" aria-label="전광판 멈추기">${icon('pause')}${icon('play')}</button></div></div>
@@ -130,33 +162,29 @@ ${cabs.map(([id, c]) => `<a class="cab" href="/play/${id}/">${cabinet(c)}<b>${es
 </div></nav>
 <div class="wrap cols">
 <main id="list">
+<div id="featured">
+<section aria-labelledby="popTitle"><div class="list-head"><h2 id="popTitle">인기 게임</h2><p>밈집지기 선정</p></div>
+<ul class="strip">${POPULAR.map((id, i) => pickTile(id, i < 3)).join('')}</ul></section>
+<section aria-labelledby="newTitle"><div class="list-head"><h2 id="newTitle">새 게임</h2><p><a href="#new">모두 보기</a></p></div>
+<ul class="strip">${LATEST.map((id) => pickTile(id)).join('')}</ul></section>
+</div>
 <div class="list-head"><h2 id="listTitle">전체 게임</h2><span id="listCount" role="status">${games.length}개</span></div>
+<div id="subs" class="subs" role="group" aria-label="미니게임 분류" hidden>${chips.map(([k, t, n]) => `<button type="button" data-sub="${k}" aria-pressed="${!k}">${t} <small>${n}</small></button>`).join('')}</div>
 <div class="grid" id="mainGrid">
-${main.map(card).join('\n')}
+${order.map(card).join('\n')}
+</div>
+<button id="more" class="btn more-btn" type="button" hidden>더 보기</button>
+<noscript><style>.card.later{display:flex}</style></noscript>
+<div id="empty" class="empty" hidden>${mascot()}<p><b>'<span id="emptyWord"></span>' 게임은 아직 없어요</b></p><button id="emptyReset" class="btn" type="button">전체 게임 보기</button></div>
+<div class="tiles">
 <button id="drawTile" class="tile tile-draw" type="button" data-draw>${coin()}<b>뭐 할지 모르겠다면</b><span>동전 넣고 아무 게임 뽑기</span></button>
 <a id="ideaTile" class="tile tile-idea" href="mailto:${MAIL}?subject=${encodeURIComponent('밈집 게임 제보')}">${mascot()}<b>다음 게임, 뭐가 좋을까요?</b><span>아이디어 보내기</span></a>
 </div>
-<section id="miniShelf" class="shelf" aria-labelledby="miniTitle">
-<div class="list-head"><h2 id="miniTitle">미니게임·테스트</h2><span id="miniCount">${minis.length}개</span><p>규칙 하나로 끝나는 짧은 게임들. 내 기록을 재 보세요.</p></div>
-<div class="grid grid-mini">
-${minis.map((g) => card(g, 9)).join('\n')}
-</div>
-</section>
-<section id="flashShelf" class="shelf" aria-labelledby="flashTitle">
-<div class="list-head"><h2 id="flashTitle">클래식 플래시</h2><span id="flashCount">${flashes.length}개</span><p>추억의 플래시(.swf) 아카이브. 브라우저에서 Ruffle로 바로 실행합니다.</p></div>
-<div class="grid grid-mini">
-${flashes.map((g) => card(g, 9)).join('\n')}
-</div>
-</section>
-<div id="empty" class="empty" hidden>${mascot()}<p><b>'<span id="emptyWord"></span>' 게임은 아직 없어요</b></p><button id="emptyReset" class="btn" type="button">전체 게임 보기</button></div>
 </main>
-<aside aria-label="순위와 내 기록">
-<section class="box today"><h2>오늘의 추천 픽 <small id="todayDate"></small></h2><a id="todayLink" href="${url(games[0])}"><img id="todayImg" src="/thumbs/${games[0].id}.webp" alt="" width="720" height="378"><b id="todayName">${esc(games[0].title)}</b><span id="todayDesc">${esc(games[0].shortDesc)}</span></a></section>
-<section class="box"><h2>인기 순위 TOP 5 <small>밈집지기 선정</small></h2><ol class="rank">
-${games.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><i>${g.rank}</i><img src="/thumbs/${g.id}.webp" alt="" width="80" height="42" loading="lazy"><span><b>${esc(g.short)}</b><small>${esc(g.categoryLabel)}</small></span></a></li>`).join('\n')}
-</ol></section>
+<aside aria-label="추천과 내 기록">
+<section class="box today"><h2>오늘의 추천 픽 <small id="todayDate"></small></h2><a id="todayLink" href="${url(games[0])}"><img id="todayImg" src="${thumbs(games[0].id)}" alt="" width="720" height="378"><b id="todayName">${esc(games[0].title)}</b><span id="todayDesc">${esc(games[0].shortDesc)}</span></a></section>
 <section class="box side-mini"><h2>기록 재기 좋은 미니게임</h2><ul class="recent">
-${minis.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><img src="/thumbs/${g.id}.webp" alt="" width="80" height="42" loading="lazy"><span><b>${esc(g.short)}</b><small data-record="${g.id}">${esc(g.time)}</small></span></a></li>`).join('\n')}
+${['reaction-f1', 'perfect-circle', 'number-memory', 'speed-1to25', 'color-eye-test'].map((id) => by[id]).map((g) => `<li><a class="mini" href="${url(g)}"><img src="${thumbs(g.id)}" alt="" width="80" height="42" loading="lazy"><span><b>${esc(g.short)}</b><small data-record="${g.id}">${esc(g.time)}</small></span></a></li>`).join('\n')}
 </ul></section>
 <section class="box"><h2>최근 내가 한 게임</h2><ul id="recentList" class="recent"></ul><p id="recentEmpty" class="box-empty">아직 없어요. 게임을 시작하면 여기에 쌓입니다.</p></section>
 </aside>
@@ -168,8 +196,8 @@ ${minis.slice(0, 5).map((g) => `<li><a class="mini" href="${url(g)}"><img src="/
 <div><h3>한국 사람이라 웃긴 게임</h3><p>노트북을 미는 고양이, 2호선 빈자리 눈치싸움, 회식 자리의 삼겹살 굽기, 부장님 몰래 누르는 알트탭, 새벽 편의점 카운터와 명절 잔소리, 10시 정각 티켓팅과 동네 빵집·국밥집·치킨집까지. 누구나 한 번쯤 겪은 장면을 게임으로 만들었습니다. 결과는 영수증, 성적표, 자격증, 진단서 같은 이미지로 저장해 친구에게 보낼 수 있습니다.</p></div>
 <div><h3>기록은 내 기기에만</h3><p>몇 단계까지 깼는지, 최근에 무슨 게임을 했는지는 지금 쓰는 브라우저에만 저장됩니다. 회원가입이 없으니 다른 기기로 옮겨지지는 않지만, 대신 이름도 이메일도 묻지 않습니다. 브라우저의 사이트 데이터를 지우면 기록도 함께 사라집니다.</p></div>
 </div>
-<h2>게임별 한 줄 공략</h2>
-<dl class="oneline">${games.map((g) => `<div><dt><a href="${url(g)}">${esc(g.title)}</a></dt><dd><b>${esc(g.tips[0][0])}.</b> ${esc(g.tips[0][1])}</dd></div>`).join('\n')}</dl>
+<details class="guide-all"><summary>게임별 한 줄 공략 ${games.length}개 펼치기</summary>
+<dl class="oneline">${games.map((g) => `<div><dt><a href="${url(g)}">${esc(g.title)}</a></dt><dd><b>${esc(g.tips[0][0])}.</b> ${esc(g.tips[0][1])}</dd></div>`).join('\n')}</dl></details>
 </div></section>
 ${footer}
 <dialog id="draw" class="draw" aria-labelledby="drawTitle"><div class="draw-in">
@@ -195,8 +223,8 @@ for (const g of games) {
   /* 단계별 게임과 미니게임·플래시를 번갈아 놓아 골고루 발견하게 합니다 */
   while (near.some((l) => l.length)) for (const l of near) if (l.length) others.push(l.shift());
   out(`play/${g.id}/index.html`, `${head({
-    title: `${g.title} 바로 하기 | 밈집 오락실`, desc: `${g.shortDesc} 설치 없이 무료로 바로 플레이하고, 조작법과 공략도 확인하세요.`, link: url(g), image: `/thumbs/${g.id}.png`,
-    ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: SITE + url(g), image: `${SITE}/thumbs/${g.id}.png`, description: g.intro[0], genre: g.categoryLabel, inLanguage: 'ko', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: '밈집 오락실', url: SITE + '/' } }
+    title: `${g.title} 바로 하기 | 밈집 오락실`, desc: `${g.shortDesc} 설치 없이 무료로 바로 플레이하고, 조작법과 공략도 확인하세요.`, link: url(g), image: `/${v(`thumbs/${g.id}.png`)}`,
+    ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: SITE + url(g), image: `${SITE}/${v(`thumbs/${g.id}.png`)}`, description: g.intro[0], genre: g.categoryLabel, inLanguage: 'ko', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: '밈집 오락실', url: SITE + '/' } }
   })}
 <body class="play" data-game="${g.id}">
 <a class="skip" href="#gameFrame">게임으로 건너뛰기</a>
@@ -219,7 +247,7 @@ ${slim}
 <div class="leave-bar"><b>${esc(g.short)}</b><button id="leave" type="button">${icon('close')}<span>전체화면 끝내기</span></button></div>
 <div class="screen"><p class="loading" aria-hidden="true">${coin()}<span>게임 불러오는 중</span></p><iframe id="gameFrame" src="/games/${g.id}/" title="${esc(g.title)} 게임" allow="autoplay; fullscreen; clipboard-write"></iframe></div>
 </div>
-<div class="under"><p class="state" data-state="${g.id}"><span>${esc(g.categoryLabel)}</span></p><p class="badges">${g.badges.map(badge).join('')}</p>${like(g)}</div>
+<div class="under"><p class="state" data-state="${g.id}"><span>${esc(label(g))}</span></p><p class="badges">${g.badges.map(badge).join('')}</p>${like(g)}</div>
 <article class="guide">
 <h2>조작법</h2>
 <dl class="keys">${g.controls.map(([k, t]) => `<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}<div><dt>길이</dt><dd>${esc(g.time)}</dd></div></dl>
@@ -234,12 +262,27 @@ ${g.faq && g.faq.length ? `<h2>자주 묻는 질문</h2>\n<dl class="faq">${g.fa
 <aside class="more" aria-labelledby="moreTitle">
 <h2 id="moreTitle">이 게임도 재밌어요!</h2>
 <ul id="moreList">
-${others.slice(0, 18).map((x) => `<li data-id="${x.id}"><a href="${url(x)}"><img src="/thumbs/${x.id}.webp" alt="" width="720" height="378" loading="lazy"><b>${esc(x.title)}</b></a><p class="state" data-state="${x.id}"><span>${esc(x.categoryLabel)}</span></p></li>`).join('\n')}
+${others.slice(0, 18).map((x) => `<li data-id="${x.id}"><a href="${url(x)}"><img src="${thumbs(x.id)}" alt="" width="720" height="378" loading="lazy"><b>${esc(x.title)}</b></a><p class="state" data-state="${x.id}"><span>${esc(label(x))}</span></p></li>`).join('\n')}
 </ul>
 </aside>
 </div>
 ${footer}
 ${scripts('assets/play.js')}
+</body>
+</html>
+`);
+}
+
+/* 꺼 둔 게임의 주소는 실행 화면 대신 안내 페이지가 됩니다 */
+for (const g of off) {
+  out(`play/${g.id}/index.html`, `${head({ title: '잠시 쉬는 게임 | 밈집 오락실', desc: '이 게임은 지금 쉬고 있습니다. 밈집 오락실 홈에서 다른 게임을 골라 보세요.', link: url(g), preload: '<meta name="robots" content="noindex">\n' })}
+<body>
+${slim}
+<main class="wrap doc"><h1>이 게임은 잠시 쉬고 있어요</h1>
+<p>점검 중이라 지금은 실행할 수 없습니다. 홈에서 다른 게임을 골라 보세요.</p>
+<p><a class="btn" href="/">오락실 홈으로</a></p>
+</main>
+${footer}
 </body>
 </html>
 `);
@@ -273,7 +316,7 @@ doc('about.html', '오락실 소개', '밈집 오락실은 설치와 회원가�
 <h2>왜 만들었나요?</h2>
 <p>2000년대 학교 컴퓨터실에는 플래시게임이 있었습니다. 주소 하나만 알면 누구나 할 수 있었고, 규칙을 설명해 줄 필요도 없었습니다. 플래시는 사라졌지만 그 즐거움은 지금도 유효하다고 생각합니다. 그래서 요즘 브라우저에서 바로 돌아가는 방식으로, 한국에 살면 한 번쯤 웃게 되는 장면들을 게임으로 만들고 있습니다.</p>
 <h2>지금 할 수 있는 게임</h2>
-<p>단계를 깨 나가는 게임 ${main.length}가지, 규칙 하나로 짧게 끝나는 미니게임·테스트 ${minis.length}가지, 추억의 클래식 플래시 ${flashes.length}가지가 있습니다.</p>
+<p>단계를 깨 나가는 게임 ${main.length}가지, 규칙 하나로 짧게 끝나는 미니게임·테스트 ${minis.length}가지${FLASH ? `, 추억의 클래식 플래시 ${flashes.length}가지` : ''}가 있습니다.</p>
 <ul>${games.map((g) => `<li><a href="${url(g)}">${esc(g.title)}</a><br>${esc(g.intro[0])}</li>`).join('\n')}</ul>
 <h2>이렇게 만듭니다</h2>
 <ul>
@@ -309,8 +352,14 @@ doc('privacy.html', '개인정보처리방침', '밈집 오락실이 어떤 정�
 <p>브라우저 설정에서 이 사이트의 데이터를 지우면 언제든 모두 삭제됩니다.</p>
 <h2>3. 게임에 입력한 내용</h2>
 <p>결과 카드에 적는 이름이나 문구, K-비밀번호 지옥과 초고속 받아쓰기에 입력한 글자는 화면 안에서만 쓰이고 전송되지 않습니다. 그래도 실제로 사용하는 비밀번호는 입력하지 마세요.</p>
-<h2>4. 접속 기록</h2>
-<p>사이트는 GitHub Pages로 제공됩니다. GitHub은 보안을 위해 방문자의 IP 주소 등 접속 기록을 처리할 수 있으며, 자세한 내용은 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보 보호정책</a>에서 확인할 수 있습니다.</p>
+<h2>4. 접속 기록과 방문 통계</h2>
+<ul>
+<li>사이트는 운영자의 서버에서 제공되며, 모든 접속은 Cloudflare를 거칩니다. Cloudflare는 전달과 보안을 위해 방문자의 IP 주소, 브라우저 정보 같은 접속 정보를 처리할 수 있습니다.</li>
+<li>어떤 페이지가 얼마나 열리는지 알기 위해 Cloudflare Web Analytics를 사용합니다. 쿠키나 브라우저 저장소를 쓰지 않는 방문 통계이며, 운영자는 개인을 알아볼 수 없는 합계 수치를 봅니다.</li>
+<li>운영자의 서버는 접속 기록(액세스 로그)을 남기지 않도록 설정되어 있습니다.</li>
+<li>서버를 옮기는 동안에는 일부 접속이 이전 호스팅인 GitHub Pages로 연결될 수 있으며, 이 경우 GitHub이 IP 주소 등 접속 기록을 처리할 수 있습니다.</li>
+</ul>
+<p>자세한 내용은 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보 보호정책</a>과 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보 보호정책</a>에서 확인할 수 있습니다.</p>
 <h2>5. 광고와 쿠키</h2>
 <ul>
 <li>사이트는 운영을 위해 Google AdSense 등 제3자 광고를 게재할 수 있습니다.</li>
@@ -366,4 +415,4 @@ out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${['/', ...games.map(url), '/about.html', '/terms.html', '/privacy.html'].map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-console.log(`만들었습니다: 홈, 플레이어 ${games.length}개, 안내 페이지, sitemap (${day})`);
+console.log(`만들었습니다: 홈, 플레이어 ${games.length}개, 쉬는 게임 안내 ${off.length}개, 안내 페이지, sitemap (${day})`);

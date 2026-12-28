@@ -1,5 +1,5 @@
 // 한 역의 대본: 누가 언제 어떤 신호와 페이크를 보일지, 옆사람이 언제 어디를 노릴지
-import { CAST, actLength } from './rig.js';
+import { CAST, actLength } from './rig.js?v=7f0674f4';
 
 export const rnd = (a, b) => a + Math.random() * (b - a);
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];

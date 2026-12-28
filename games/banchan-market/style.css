@@ -1,4 +1,4 @@
-@font-face{font-family:Pixel;src:url(pixel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Pixel;src:url(pixel.woff2?v=cd21ac2d) format('woff2');font-display:swap}
 :root{--ink:#38202a;--paper:#fff3ce;--dark:#692e28;--red:#c82f26;--teal:#096651;--u:1px}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.45 Pixel,sans-serif;color:var(--ink);background:#6a322d;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}

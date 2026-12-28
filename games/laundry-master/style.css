@@ -1,5 +1,5 @@
-@font-face{font-family:Sign;src:url(fonts/sign.woff2) format("woff2");font-display:block}
-@font-face{font-family:Text;src:url(fonts/text.woff2) format("woff2");font-weight:500 900;font-display:block}
+@font-face{font-family:Sign;src:url(fonts/sign.woff2?v=3facd61e) format("woff2");font-display:block}
+@font-face{font-family:Text;src:url(fonts/text.woff2?v=3facd61e) format("woff2");font-weight:500 900;font-display:block}
 :root{--navy:#20315c;--red:#df3b2c;--red-d:#b32719;--mint:#d9ebe5;--paper:#fffdf5;--yel:#ffdc7c;--green:#15805a;--gray:#5c6a86;--dh:74px;--ch:50px;--hud:50px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scrollbar-gutter:auto!important}

@@ -1,7 +1,7 @@
-@font-face{font-family:Bit;src:url(pixel.woff2);font-display:swap}
+@font-face{font-family:Bit;src:url(pixel.woff2?v=ab4f909d);font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font:16px Bit,sans-serif;--ink:#182339;--paper:#fff7da;--edge:3px solid var(--ink);--accent:#ffbf1f;--plate:#2d4059;--top:#546886;color:var(--ink);scrollbar-width:none}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#ffcc49 url(bg.png) center bottom/cover fixed;image-rendering:pixelated}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#ffcc49 url(bg.png?v=ab4f909d) center bottom/cover fixed;image-rendering:pixelated}
 button{border:var(--edge);background:var(--paper);color:var(--ink);border-radius:9px;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 13px 3px;height:46px;box-shadow:inset 0 -4px #d4b786,inset 0 3px #fff,0 3px var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .11s,filter .12s}
 button:disabled{cursor:default;filter:saturate(.25);opacity:.7}
 @media(hover:hover){button:enabled:hover{filter:brightness(1.1);transform:translateY(-2px)}}
@@ -125,7 +125,7 @@ h1 img{width:65px}
 #roster button{background:#07374f;padding:0;border:2px solid #116d7f;box-shadow:none;display:flex;flex-direction:column;gap:0;height:clamp(65px,10vh,88px);color:#d4ecff;font-size:13px;min-width:0}
 #roster button.selected{background:#135477;border-color:#ffe582;color:#fff5a0}
 #roster button.done{background:#0d786d;color:#adffbe;border-color:#51c89d}
-#roster i{width:min(100%,49px);aspect-ratio:1;background:url(reef.png) 0 0/600% 200%;pointer-events:none}
+#roster i{width:min(100%,49px);aspect-ratio:1;background:url(reef.png?v=ab4f909d) 0 0/600% 200%;pointer-events:none}
 .bar{height:14px;border:2px solid var(--ink);background:#032b44;border-radius:6px;overflow:hidden}
 #fill{height:100%;background:#27e8cc;box-shadow:inset 0 3px #9dfff7;transition:width .15s}
 #tools{display:flex;gap:10px}

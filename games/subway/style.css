@@ -1,4 +1,4 @@
-@font-face{font-family:"Black Han Sans";src:url(blackhan.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(blackhan.woff2?v=7f0674f4) format("woff2");font-display:swap}
 :root{--ink:#1e2321;--line:#00a84d;--line-d:#00743a;--green:#00a84d;--green-d:#00743a;--paper:#f4efdf;--steel:#b9c2c0;--steel-d:#94a09d;--amber:#ffb52e;--red:#d8371f;--u:76px;--feet:180px;
 --disp:"Black Han Sans","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
 --body:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}

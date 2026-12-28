@@ -1,8 +1,8 @@
-import { ITEMS, STAGES, ZONES, BOIL, SAY, rankOf, menuName } from './data.js';
-import { Shop } from './engine.js';
-import * as A from './art.js';
-import { sfx, unlock, setMuted, isMuted, suspend, resume, boiling, setMusic, musicTick } from './audio.js';
-import { makeCard } from './card.js';
+import { ITEMS, STAGES, ZONES, BOIL, SAY, rankOf, menuName } from './data.js?v=0c357962';
+import { Shop } from './engine.js?v=0c357962';
+import * as A from './art.js?v=0c357962';
+import { sfx, unlock, setMuted, isMuted, suspend, resume, boiling, setMusic, musicTick } from './audio.js?v=0c357962';
+import { makeCard } from './card.js?v=0c357962';
 
 const $ = (id) => document.getElementById(id);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];

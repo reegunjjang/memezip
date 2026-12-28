@@ -1,6 +1,6 @@
-@font-face { font-family: 'PG Sign'; src: url('./fonts/sign.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'PG Text'; src: url('./fonts/text-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'PG Text'; src: url('./fonts/text-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'PG Sign'; src: url('./fonts/sign.woff2?v=02f48566') format('woff2'); font-display: swap; }
+@font-face { font-family: 'PG Text'; src: url('./fonts/text-500.woff2?v=02f48566') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'PG Text'; src: url('./fonts/text-700.woff2?v=02f48566') format('woff2'); font-weight: 700; font-display: swap; }
 :root {
   --ink: #17324d; --ink2: #4b6479; --tile: #79c3b3; --tile2: #d3ebe5; --red: #d9351f; --red2: #b92a17; --yel: #f6c12d; --blue: #2f6fd0; --line: #cfdde2; --paper: #fff;
   --sign: 'PG Sign', 'PG Text', sans-serif; --text: 'PG Text', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;

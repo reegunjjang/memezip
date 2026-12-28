@@ -1,6 +1,6 @@
-@font-face{font-family:'Do Hyeon';src:url(fonts/road.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Plex KR';font-weight:500;src:url(fonts/ui-500.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Plex KR';font-weight:700;src:url(fonts/ui-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Do Hyeon';src:url(fonts/road.woff2?v=4c0d9bd8) format('woff2');font-display:block}
+@font-face{font-family:'Plex KR';font-weight:500;src:url(fonts/ui-500.woff2?v=4c0d9bd8) format('woff2');font-display:swap}
+@font-face{font-family:'Plex KR';font-weight:700;src:url(fonts/ui-700.woff2?v=4c0d9bd8) format('woff2');font-display:swap}
 :root{--paint:#f4f3ec;--ink:#191d22;--blue:#1d5bb8;--yel:#f2c230;--red:#d2371f;--dash:#22262a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#5b6268;overscroll-behavior:none}

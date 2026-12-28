@@ -12,7 +12,7 @@ i canvas{width:100%;height:100%}
 [hidden]{display:none!important}
 #game{position:relative;isolation:isolate;width:min(100vw,190dvh);height:min(100dvh,68vw);container-type:size;overflow:hidden;background:#0f0632}
 section,.art{position:absolute;inset:0}
-.art{background:url(office.webp) center center/100% 100% no-repeat}
+.art{background:url(office.webp?v=04ad52eb) center center/100% 100% no-repeat}
 .top,header{display:flex;align-items:center;gap:clamp(6px,1cqw,14px);position:relative}
 .top{position:absolute;inset:4.2% 3.4% auto}
 .wallet,#time,.bar span,.income>div,.taskbar,.bar{display:flex;align-items:center}
@@ -150,7 +150,7 @@ dialog button{font-size:17px;min-height:50px;width:100%}
 @media(min-aspect-ratio:6/5){
  .top{right:1.6%}
  .top .small{width:max(38px,3.9cqw);height:max(38px,3.9cqw);min-height:38px}
- .desk:before,.desk:after{content:"";position:absolute;width:12%;height:50%;top:35%;background:url(desk.svg) left center/200% 100% no-repeat;image-rendering:pixelated}
+ .desk:before,.desk:after{content:"";position:absolute;width:12%;height:50%;top:35%;background:url(desk.svg?v=04ad52eb) left center/200% 100% no-repeat;image-rendering:pixelated}
  .desk:before{left:0}.desk:after{right:0;background-position:right center}
  .menu{padding-top:3%}
 }

@@ -1,8 +1,8 @@
-@font-face{font-family:"Bath Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Bath Body";font-weight:500;src:url(fonts/body-500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Bath Body";font-weight:800;src:url(fonts/body-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bath Sign";src:url(fonts/sign.woff2?v=6a5a225d) format("woff2");font-display:swap}
+@font-face{font-family:"Bath Body";font-weight:500;src:url(fonts/body-500.woff2?v=6a5a225d) format("woff2");font-display:swap}
+@font-face{font-family:"Bath Body";font-weight:800;src:url(fonts/body-800.woff2?v=6a5a225d) format("woff2");font-display:swap}
 /* 자격증 이름용 한글 전체. 자격증 화면에서만 내려받는다 */
-@font-face{font-family:"Bath Name";src:url(fonts/name.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bath Name";src:url(fonts/name.woff2?v=6a5a225d) format("woff2");font-display:swap}
 :root{--ink:#16324a;--white:#fbfdf8;--cobalt:#24549c;--red:#d0392a;--mint:#7cc4be;--floor:#e9f0e6;--banana:#f5cd45;--soft:#4b6072;--sign:"Bath Sign","Noto Serif CJK KR",serif;--body:"Bath Body","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}

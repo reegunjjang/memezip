@@ -366,7 +366,7 @@
 
   // Preload boss image for certificate canvas
   const bossImg = new Image();
-  bossImg.src = 'boss.png';
+  bossImg.src = 'boss.png?v=a728e52f';
 
   // --- Toast ---
   let toastTimer = null;

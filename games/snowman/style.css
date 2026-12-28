@@ -1,6 +1,6 @@
-@font-face { font-family: Bagel; src: url(fonts/bagel.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Gowun; src: url(fonts/gowun.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Pen; src: url(fonts/pen.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Bagel; src: url(fonts/bagel.woff2?v=d1ae166a) format("woff2"); font-display: swap; }
+@font-face { font-family: Gowun; src: url(fonts/gowun.woff2?v=d1ae166a) format("woff2"); font-display: swap; }
+@font-face { font-family: Pen; src: url(fonts/pen.woff2?v=d1ae166a) format("woff2"); font-display: swap; }
 
 :root { --ink: #2a2927; --soft: #65635d; --sheet: #f1f0ec; --well: #e0dfda; --line: #cfcdc7; --tile: #d5dadb; --title: #2a2927; --red: #d97757; --red-d: #b3573c; --on-red: #1c1a18; --ease: cubic-bezier(.22, 1, .36, 1); --panel-w: 384px; }
 body[data-scene="dusk"] { --ink: #f0e8df; --soft: #b5b5b2; --sheet: #333b41; --well: #434c53; --line: #556069; --tile: #d9cec4; --title: #f0e8df; }

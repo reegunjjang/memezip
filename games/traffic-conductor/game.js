@@ -1,7 +1,7 @@
 'use strict';
 const city=new Image(),cars=new Image(),dirs=['북쪽','동쪽','남쪽','서쪽'],keys=['↑','→','↓','←'];
 let state,traffic,frame,flash,begin;
-city.src='street.png';cars.src='car.png';
+city.src='street.png?v=411532aa';cars.src='car.png?v=411532aa';
 function restart(){
  cancelAnimationFrame(frame);traffic=null;flash=null;
  state=rush(stage,free,free?Math.floor(Math.random()*1e9):stage*700);
