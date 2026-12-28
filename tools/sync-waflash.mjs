@@ -198,6 +198,7 @@ for (const r of rows) {
 `;
   /* 꺼 둔 동안에는 실행 코드 없이 안내만 둡니다 (tools/config.mjs 의 FLASH) */
   const resting = wrapper
+    .replace(/<meta name="description"[^>]*>\n/, '')
     .replace(/<style>[\s\S]*<\/body>/, () => `<meta name="robots" content="noindex">
 <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 20px; background: #0c1430; color: #dbe6fb; font-family: sans-serif; } a { color: #ffd02e; }</style>
 </head>
