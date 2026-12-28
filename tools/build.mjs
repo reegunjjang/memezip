@@ -11,7 +11,7 @@ import '../games-data.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://memezip.me';
-const MAIL = 'dlaflrjs@goedu.kr';
+const MAIL = 'contact@memezip.me';
 const DATE = '2026년 12월 28일';
 const all = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
 /* 꺼 둔 플래시는 목록·추천·sitemap·게임 수 어디에도 넣지 않습니다 */
