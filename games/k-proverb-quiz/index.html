@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f3e5">
+  <meta name="description" content="60초 동안 우리 속담의 뒷구절을 맞혀 보세요. 연속 정답으로 콤보를 쌓고 속담 박사 상장에 기록을 남기세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="K-속담 뒷구절 60초 스피드 퀴즈">
+  <meta property="og:description" content="가는 말이 고와야? 60초 동안 속담의 뒷구절을 맞혀 보세요.">
+  <meta property="og:image" content="https://memezip.me/games/k-proverb-quiz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="K-속담 뒷구절 60초 스피드 퀴즈와 60초 타이머 그림">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316302d'/%3E%3Cpath d='M10 13h12M10 19h12' stroke='%23f9f3e5' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="proverbs.js" defer></script>
+  <script src="game.js" defer></script>
+  <title>K-속담 뒷구절 60초 스피드 퀴즈</title>
+<meta property="og:url" content="https://memezip.me/games/k-proverb-quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/k-proverb-quiz/og.png">
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <span class="edition">K-속담</span>
+      <button id="sound" type="button" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <main>
+      <section class="sheet intro" id="intro" aria-labelledby="title">
+        <div class="introTop">
+          <div>
+            <p class="tag">60초 스피드 퀴즈</p>
+            <h1 id="title">속담<br>뒷구절</h1>
+          </div>
+          <div class="stamp" aria-hidden="true"><span>60</span><small>초</small></div>
+        </div>
+        <p class="example">가는 말이 고와야 <span>______.</span></p>
+        <p class="lead">앞구절을 읽고 뒷구절을 고르세요.<br>연속으로 맞히면 콤보 점수가 붙어요.</p>
+        <button type="button" class="primary" id="start">퀴즈 시작 <span aria-hidden="true">↗</span></button>
+        <p class="record" id="intro-record"></p>
+      </section>
+
+      <section class="sheet play" id="play" aria-label="속담 퀴즈" hidden>
+        <div class="hud">
+          <div><span>남은 시간</span><strong id="time">60<span>초</span></strong></div>
+          <div><span>점수</span><strong id="score">0</strong></div>
+          <div><span>콤보</span><strong id="combo">0</strong></div>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+        <div class="question">
+          <p class="tag" id="question-number"></p>
+          <h2 id="prompt" tabindex="-1"></h2>
+          <span class="blank" aria-hidden="true"></span>
+        </div>
+        <div class="choices" id="choices" aria-label="보기">
+          <button type="button" data-index="0"><kbd>1</kbd><span></span></button>
+          <button type="button" data-index="1"><kbd>2</kbd><span></span></button>
+          <button type="button" data-index="2"><kbd>3</kbd><span></span></button>
+          <button type="button" data-index="3"><kbd>4</kbd><span></span></button>
+        </div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <p class="hint">선택지를 누르거나 숫자 1~4 키를 사용하세요.</p>
+      </section>
+
+      <section class="sheet result" id="result" aria-labelledby="result-title" hidden>
+        <p class="tag" id="result-why"></p>
+        <h2 id="result-title" tabindex="-1">60초 도전 결과</h2>
+        <div class="result-score"><strong id="final-score"></strong><span>점</span></div>
+        <div class="result-stats">
+          <p><span>맞힌 문제</span><strong id="accuracy"></strong></p>
+          <p><span>이번 최고 콤보</span><strong id="final-combo"></strong></p>
+        </div>
+        <p class="record" id="final-record"></p>
+        <button type="button" class="primary" id="save">속담 박사 상장 PNG 저장 <span aria-hidden="true">↓</span></button>
+        <button type="button" class="secondary" id="retry">다시 도전</button>
+        <p class="save-status" id="save-status" role="status"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지하철 기관사: 스크린도어 정위치 정차 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/subway-driver/">
+<meta name="description" content="가속·타력주행·브레이크 단수 조절로 승객 멀미 없이 스크린도어 0cm 정위치에 정확히 정차하세요! 10개 노선 캠페인과 무한 순환선 도전.">
+<meta property="og:title" content="지하철 기관사: 스크린도어 정위치 정차 마스터">
+<meta property="og:description" content="0cm 칼정차에 도전하세요! 출퇴근 지연 만회, 우천 미끄럼, 급구배 구간까지 완주하고 베스트 기관사 면허증을 받으세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://memezip.me/games/subway-driver/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="지하철 기관사: 스크린도어 정위치 정차 마스터">
+<meta name="twitter:description" content="승객 멀미 없이 스크린도어 0cm 정위치에 정차하는 지하철 운전 마스터 게임!">
+<meta name="twitter:image" content="https://memezip.me/games/subway-driver/og.png">
+<meta name="theme-color" content="#0f1724">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="audio.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- HOME SCREEN -->
+  <section id="home" class="screen" aria-label="메인 화면">
+    <canvas id="homeBg" aria-hidden="true"></canvas>
+    <header class="home-nav">
+      <div class="line-pill"><span class="line-dot"></span>도심순환철도 · 바람선</div>
+      <div class="nav-actions">
+        <button id="btnCertHome" class="icon-btn" type="button" aria-label="기관사 면허증" title="기관사 면허증">🪪</button>
+        <button id="btnHelpHome" class="icon-btn" type="button" aria-label="운행 안내" title="운행 안내">?</button>
+        <button class="icon-btn sound-btn" type="button" aria-label="소리 끄기" title="소리 켜기/끄기"></button>
+      </div>
+    </header>
+
+    <div class="home-hero">
+      <div class="hero-badge">SCREEN DOOR 0cm CHALLENGE</div>
+      <h1 class="hero-title">지하철 기관사<br><span>스크린도어 정위치 정차 마스터</span></h1>
+      <p class="hero-sub">가속 · 타력 · 제동 단수를 조절해 승객 멀미 없이<br>스크린도어 <strong>0cm</strong> 정지선에 딱 맞춰 세우세요.</p>
+
+      <div class="home-stats" id="homeStats">
+        <div class="stat-chip"><span>돌파 노선</span><strong id="statCleared">0 / 10</strong></div>
+        <div class="stat-chip"><span>최고 정밀도</span><strong id="statBestErr">-</strong></div>
+        <div class="stat-chip"><span>무한 순환</span><strong id="statEndless">0역</strong></div>
+      </div>
+
+      <div class="home-cta">
+        <button id="btnStart" class="btn primary lg" type="button">
+          <span class="play-tri" aria-hidden="true"></span>
+          <span id="startLabel">1단계 운행 시작</span>
+        </button>
+        <div class="cta-row">
+          <button id="btnStages" class="btn secondary" type="button">노선 선택 (1~10)</button>
+          <button id="btnEndless" class="btn accent" type="button">∞ 무한 순환선</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      <span>PC: ↑/↓(W/S) 단수 · Space 타력 · E 비상제동</span>
+      <span>모바일: 레버 터치·드래그</span>
+    </footer>
+  </section>
+
+  <!-- GAME CAB SCREEN -->
+  <main id="game" class="screen" hidden>
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btnPause" class="icon-btn sm" type="button" aria-label="일시정지">Ⅱ</button>
+        <div class="station-box">
+          <span id="hudStage" class="stage-tag">1단계</span>
+          <strong id="hudStation">솔바람역</strong>
+        </div>
+      </div>
+      <div id="hudConditions" class="cond-badges" aria-label="운행 조건"></div>
+      <div class="hud-right">
+        <button id="btnRetryQuick" class="icon-btn sm" type="button" aria-label="즉시 재도전" title="즉시 재도전 (R)">↻</button>
+        <button class="icon-btn sm sound-btn" type="button" aria-label="소리 끄기"></button>
+      </div>
+    </header>
+
+    <!-- LED Matrix Ticker -->
+    <div id="ledStrip" role="status" aria-live="polite">
+      <span class="led-dot"></span>
+      <span id="ledText">이번 역은 솔바람역입니다. 스크린도어 정위치에 정차하세요.</span>
+    </div>
+
+    <!-- Front Windshield Canvas -->
+    <section id="viewWrap">
+      <canvas id="cabCanvas" aria-label="전동차 운전실 전방 시야"></canvas>
+      <div id="banner" hidden></div>
+      <div id="passengerToast" hidden></div>
+    </section>
+
+    <!-- Instrument Cluster + Master Controller -->
+    <section id="console" aria-label="운전실 계기판 및 마스콘">
+      <div class="gauges">
+        <div class="gauge g-speed">
+          <span class="g-label">속도</span>
+          <div class="g-val"><strong id="valSpeed">0.0</strong><small>km/h</small></div>
+          <div class="g-bar"><i id="barSpeed"></i></div>
+        </div>
+        <div class="gauge g-dist">
+          <span class="g-label">정지선까지</span>
+          <div class="g-val"><strong id="valDist">340.0</strong><small id="unitDist">m</small></div>
+          <div class="g-meta"><span>목표 <b id="valTime">32.0s</b></span><span id="valGrade">0‰ 평지</span></div>
+        </div>
+        <div class="gauge g-comfort">
+          <span class="g-label">승객 승차감</span>
+          <div class="g-val"><span id="faceComfort" aria-hidden="true">😊</span><strong id="valComfort">100%</strong></div>
+          <div class="g-bar comfort"><i id="barComfort"></i></div>
+        </div>
+      </div>
+
+      <div class="mascon-wrap">
+        <div class="mascon-head">
+          <span class="mascon-title">마스콘 레버 <b id="valNotch">N · 타력주행</b></span>
+          <div class="quick-steps">
+            <button id="btnStepBrake" class="mini-btn brake" type="button" aria-label="제동 한 단 높이기">▼ 제동</button>
+            <button id="btnStepNeutral" class="mini-btn neutral" type="button" aria-label="타력 중립">N 타력</button>
+            <button id="btnStepPower" class="mini-btn power" type="button" aria-label="가속 한 단 높이기">▲ 가속</button>
+          </div>
+        </div>
+        <div id="notchRail" class="notch-rail" role="radiogroup" aria-label="마스콘 단수 선택">
+          <button type="button" class="notch eb" data-notch="-5" aria-checked="false"><b>EB</b><span>비상</span></button>
+          <button type="button" class="notch brk" data-notch="-4" aria-checked="false"><b>B4</b><span>강함</span></button>
+          <button type="button" class="notch brk" data-notch="-3" aria-checked="false"><b>B3</b><span>제동</span></button>
+          <button type="button" class="notch brk" data-notch="-2" aria-checked="false"><b>B2</b><span>보통</span></button>
+          <button type="button" class="notch brk" data-notch="-1" aria-checked="false"><b>B1</b><span>약함</span></button>
+          <button type="button" class="notch neu active" data-notch="0" aria-checked="true"><b>N</b><span>타력</span></button>
+          <button type="button" class="notch pwr" data-notch="1" aria-checked="false"><b>P1</b><span>약가속</span></button>
+          <button type="button" class="notch pwr" data-notch="2" aria-checked="false"><b>P2</b><span>가속</span></button>
+          <button type="button" class="notch pwr" data-notch="3" aria-checked="false"><b>P3</b><span>풀가속</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div id="modalCard"></div>
+</dialog>
+<div id="storageNotice" hidden></div>
+</body>
+</html>

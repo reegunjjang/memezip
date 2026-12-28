@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<title>동네 목공방 · 대패질과 짜맞춤 가구 제작</title>
+<meta property="og:url" content="https://memezip.me/games/woodshop-craft/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/woodshop-craft/og.png">
+<meta name="description" content="고양이가 졸고 있는 골목 목공방. 톱질부터 오일 마감까지, 내 손으로 가구 열 점을 완성해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="동네 목공방 · 대패질과 짜맞춤 가구 제작">
+<meta property="og:description" content="스툴부터 여섯 식구의 식탁까지. 별 30개에 도전하고 나만의 가구 제작 인증서를 남겨 보세요.">
+<meta property="og:image" content="https://memezip.me/games/woodshop-craft/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR"><meta name="theme-color" content="#4c2b26">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script><script src="game.js" defer></script>
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+<header>
+<button class="stats" id="stats" aria-label="별과 동전 · 작업대 확장"></button>
+<div class="row">
+<button id="sound" class="icon"></button>
+<button id="help" class="icon" aria-label="게임 방법">?</button>
+<button id="pause" class="icon" aria-label="일시 정지" hidden></button>
+</div>
+</header>
+<main>
+<section id="home">
+<div id="sign">
+<h1>동네 목공방</h1>
+<p>대패질과 짜맞춤 가구 제작</p>
+</div>
+<div class="paper" id="ticket">
+<div class="clip"></div>
+<div class="bar"><button class="arrow" id="prev" aria-label="이전 주문">‹</button><button id="orders"></button><button class="arrow" id="next" aria-label="다음 주문">›</button></div>
+<div class="detail">
+<div class="blue"><canvas id="plan" width="320" height="160" aria-label="가구 도면"></canvas></div>
+<div class="story"><h2 id="name"></h2><p id="request"></p></div>
+</div>
+<div class="spec" id="spec"></div>
+<button class="primary" id="start"></button>
+<div id="modes" class="row"><button id="list"></button><button id="endless"></button></div>
+</div>
+</section>
+<section id="work" hidden>
+<div class="paper workbench">
+<div class="between"><b id="job"></b><strong id="time"></strong></div>
+<div id="track"><i></i></div>
+<div class="row" id="steps"></div>
+<div class="between"><h2 id="action"></h2><b id="progress"></b></div>
+<p id="hint" aria-live="polite"></p>
+<div class="surface"><canvas id="board" width="800" height="384" tabindex="0" role="application" aria-label="가공할 목재"></canvas></div>
+<div class="between" id="notice"><span id="feedback"></span><b id="score"></b></div>
+<div class="row" id="controls"><button id="left" aria-label="왼쪽">←</button><button class="primary" id="apply"></button><button id="right" aria-label="오른쪽">→</button></div>
+<p id="keyhint"></p>
+</div>
+</section>
+</main>
+<dialog id="pop" class="paper"></dialog>
+<output id="msg" hidden></output>
+</body>
+</html>

@@ -1,0 +1,61 @@
+:root{color-scheme:dark;--page:#1e3028;--ink:#f7eed9;--muted:#c2cbb7;--lime:#e0f08a;--orange:#ffa365;--line:#567062;font-family:system-ui,"Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#33483a,transparent 55%),var(--page);color:var(--ink)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.shell{width:min(100%,700px);margin:auto;padding:20px 18px 28px}
+.top,.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top{border-bottom:1px solid var(--line);padding-bottom:12px}
+.ticket{font-weight:750;font-size:.83rem;letter-spacing:.08em}
+.ticket span{margin-left:5px;color:var(--lime)}
+.sound,.secondary{border:1px solid #829180;border-radius:8px;background:#24392e;color:var(--ink);padding:7px 12px;font-size:.85rem;min-height:44px}
+.intro{padding:16px 0 17px}
+h1{font-size:clamp(2.3rem,8vw,4.2rem);letter-spacing:-.085em;line-height:1.13;margin:0;font-weight:900}
+h1 span,.intro strong{color:var(--lime)}
+.intro p{color:var(--muted);font-size:clamp(.82rem,3.5vw,1.02rem);margin:8px 0 0}
+.machine{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#192821;box-shadow:0 12px 28px #111a1566}
+.hud{min-height:43px;padding:0 15px;color:var(--muted);font-size:clamp(.72rem,3vw,.85rem)}
+.hud b{margin-left:5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.scene{position:relative;height:clamp(180px,34svh,300px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 16% 20%,#ac865b 0,transparent 63%),repeating-linear-gradient(178deg,#795735 0 2px,#856341 2px 6px,#896745 6px 38px);user-select:none}
+.edge{position:absolute;inset:0 0 0 85%;background:repeating-linear-gradient(135deg,#16231d 0 8px,#202e24 8px 16px);border-left:6px solid #e6b882;box-shadow:-7px 0 12px #40291480}
+.edge span{position:absolute;inset:auto 0 12px 0;text-align:center;font-size:.64rem;color:var(--ink);writing-mode:vertical-rl;margin:auto;width:max-content;letter-spacing:.16em}
+.track{position:absolute;inset:70% 15% auto 26%;border-top:1px dashed #f4d6a980}
+.cup{position:absolute;left:8%;top:15%;width:58px;aspect-ratio:1;border-radius:50%;background:#dfd1ab;box-shadow:3px 7px 10px #35241590;transform:rotate(-24deg)}
+.cup:after{content:"";position:absolute;left:45px;top:23px;width:23px;height:13px;border:5px solid #ded0ac;border-radius:50%;z-index:-1}
+.cup i{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(ellipse at 57% 47%,#e3c098 0 19%,#c49465 21% 28%,#63371d 33%);border:3px solid #f2e2be}
+.other,.phone{position:absolute;top:15%;display:grid;justify-items:center;gap:3px;color:#fff5df;font-size:.67rem;font-weight:750}
+.other{left:43%;transform:rotate(-9deg)}
+.phone{left:65%;transform:rotate(9deg)}
+.other i,.phone i{display:block;border:2px solid #829084;box-shadow:3px 5px 5px #32271988;background:#29382e}
+.other i{width:36px;height:30px;border-radius:8px}
+.phone i{width:22px;height:38px;border-radius:5px}
+.pager{position:absolute;left:29%;top:70%;width:clamp(68px,13vw,96px);height:clamp(55px,10vw,72px);transform:translate(-50%,-50%) rotate(-12deg);border:2px solid #a5b09c;border-radius:13px;background:linear-gradient(155deg,#405247,#192c23 68%);box-shadow:3px 8px 0 #17201b,5px 12px 17px #352619aa;padding:17px 9px 0;line-height:1}
+.pager strong{font-size:clamp(.76rem,3vw,1rem)}
+.pager small{display:block;font-size:.63rem;margin-top:4px;color:#c6d0bc}
+.led{position:absolute;top:7px;left:9px;width:9px;height:5px;border-radius:3px;background:#809980}
+.speaker{position:absolute;right:7px;top:7px;width:16px;height:6px;background:repeating-linear-gradient(90deg,#0b1610 0 2px,transparent 2px 4px)}
+.scene[data-phase=real] .pager{animation:slide 1s linear forwards}
+.scene[data-phase=real] .led{background:#ffc476;box-shadow:0 0 13px 4px #ff974f}
+.scene[data-phase=other] .other i,.scene[data-phase=phone] .phone i{background:#e6c983;box-shadow:0 0 12px 3px #ffe08c;animation:wiggle .16s linear 3}
+.scene[data-phase=caught] .pager{left:var(--catch-position,50%);transform:translate(-50%,-86%) rotate(-17deg);border-color:var(--lime);box-shadow:4px 8px 23px #192019aa}
+.scene[data-phase=drop] .pager{animation:drop .34s ease-in forwards}
+@keyframes slide{0%{left:29%;transform:translate(-50%,-50%) rotate(-12deg)}25%{transform:translate(-50%,-52%) rotate(-7deg)}51%{transform:translate(-50%,-47%) rotate(-4deg)}75%{transform:translate(-50%,-50%) rotate(4deg)}100%{left:84%;transform:translate(-50%,-50%) rotate(13deg)}}
+@keyframes drop{from{left:84%;transform:translate(-50%,-50%) rotate(13deg)}to{left:105%;transform:translate(-50%,110%) rotate(65deg);opacity:0}}
+@keyframes wiggle{50%{transform:rotate(12deg)}}
+.meter{height:5px;background:#405247}
+.meter i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--orange)}
+.scene[data-phase=real]+.meter i{animation:countdown 1s linear forwards}
+@keyframes countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.console{text-align:center;padding:12px 14px 10px}
+.cue{font-size:clamp(1.17rem,5vw,1.65rem);font-weight:850;line-height:1.2;margin:0;min-height:1.2em}
+.scene[data-phase=real]~.console .cue{color:var(--orange)}
+.hint,.controls,#stats{color:var(--muted);font-size:.79rem}
+.hint{margin:5px 0 10px;min-height:1.2em}
+.primary{width:min(100%,380px);min-height:48px;background:var(--lime);color:#182518;border:0;border-radius:8px;font-weight:850;font-size:1rem;padding:8px 16px}
+.primary:active{filter:brightness(.88)}
+.controls{margin:7px 0 0}
+kbd{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+#stats{margin:8px 0}
+[hidden]{display:none!important}
+@media(max-height:680px){.shell{padding-top:10px}.intro{padding:10px 0 12px}.scene{height:clamp(148px,32svh,210px)}}
+@media(prefers-reduced-motion:reduce){.scene[data-phase=other] .other i,.scene[data-phase=phone] .phone i{animation:none}.scene[data-phase=drop] .pager{animation:none;opacity:0}.scene[data-phase=real] .pager{animation-name:slide-steady}@keyframes slide-steady{to{left:84%}}}

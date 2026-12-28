@@ -1,0 +1,51 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:#fff4e2;color:#3a2317;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#app{max-width:460px;margin:0 auto;padding:10px 14px 16px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px}h1 em{color:#d93a2b;font-style:normal}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+#mute{font-size:22px;background:#fff;border-radius:12px;width:44px;height:44px}
+.hero{font-size:72px;margin-top:2vh}
+.lead{font-size:23px;font-weight:700;line-height:1.4;margin:8px 0 14px}
+ol{text-align:left;background:#fff;border-radius:16px;padding:14px 14px 14px 34px;line-height:1.8;font-size:15px}
+.g{color:#178a43;font-weight:800}
+.keys{font-size:13px;opacity:.7;margin:10px}
+.big,.sub{display:block;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:19px;margin-top:10px}
+.big{background:#d93a2b;color:#fff;box-shadow:0 5px 0 #8f1f15}
+.sub{background:#fff;border:2px solid #d93a2b;font-size:16px;padding:12px}
+.best{margin-top:14px;font-size:14px}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin:6px 2px}
+.broth{position:relative;height:22px;background:#fff;border-radius:11px;overflow:hidden}
+.broth i{position:absolute;inset:0 auto 0 0;background:#e8553f}
+.broth b{position:relative;font-size:12px;line-height:22px}
+#stage{position:relative;width:min(100%,56vh,420px);min-width:250px;aspect-ratio:1;margin:10px auto;touch-action:none}
+#tub{position:absolute;inset:17%}
+#lid{position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle at 35% 30%,#d9f3ff,#9fd3ea);border:6px solid #5aa9c9;display:grid;place-items:center;box-shadow:0 8px 0 #3d7f99;transition:transform .15s}
+#label{background:#d93a2b;color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:17px;line-height:1.4;max-width:80%}
+#spill{position:absolute;inset:-12px;border-radius:34px;background:#d93a2b;z-index:-1;opacity:0;transition:.2s}
+.flap{position:absolute;background:#2f7fa3;color:#fff;font-weight:800;font-size:18px;touch-action:none;transition:transform .12s,background .12s}
+.flap span{pointer-events:none;white-space:pre-line}
+.flap[data-s="0"]{left:22%;right:22%;top:1%;height:17%;border-radius:18px 18px 4px 4px;--open:translateY(-6px)}
+.flap[data-s="2"]{left:22%;right:22%;bottom:1%;height:17%;border-radius:4px 4px 18px 18px;--open:translateY(6px)}
+.flap[data-s="1"]{top:22%;bottom:22%;right:1%;width:17%;border-radius:4px 18px 18px 4px;--open:translateX(6px)}
+.flap[data-s="3"]{top:22%;bottom:22%;left:1%;width:17%;border-radius:18px 4px 4px 18px;--open:translateX(-6px)}
+.flap{transform:var(--open)}
+.flap.hold{transform:scale(.93);background:#e59a14}
+.flap.locked{transform:none;background:#178a43}
+.flap.next{animation:blink .7s infinite alternate}
+.flap.bounce{animation:boing .45s}
+@keyframes blink{to{box-shadow:0 0 0 7px #ffd23f}}
+@keyframes boing{30%{transform:scale(1.25) rotate(8deg);background:#d93a2b}60%{transform:scale(.9) rotate(-5deg)}}
+#lid.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translate(-8px,3px) rotate(-3deg)}75%{transform:translate(8px,-3px) rotate(3deg)}}
+#pop{position:absolute;left:0;right:0;top:66%;font-size:19px;font-weight:900;pointer-events:none;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}
+.gauge{position:relative;height:34px;background:#fff;border:3px solid #3a2317;border-radius:10px;overflow:hidden}
+.gauge i{position:absolute;top:0;bottom:0}
+#zone{background:#6fd28f}
+#force{left:0;width:0;background:#3a2317;opacity:.75}
+#hint{font-size:14px;margin-top:8px;min-height:40px}
+#cert{width:min(100%,42vh);aspect-ratio:4/5;border-radius:12px;box-shadow:0 4px 18px #0003}
+#endStat{margin:8px 0 0;font-size:14px}
+@media (prefers-reduced-motion:reduce){.flap.next{animation:none;box-shadow:0 0 0 6px #ffd23f}}

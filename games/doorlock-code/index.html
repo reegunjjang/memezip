@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>도어락 비밀번호 남 안 보이게 빠르게 누르기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/doorlock-code/og.png">
+<meta name="description" content="뒤에 이웃 서 있다… 허수 누르고, 손으로 가리고, 7번 문 열고 귀가하기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도어락 비밀번호 남 안 보이게 빠르게 누르기">
+<meta property="og:description" content="뒤에 이웃 서 있다… 허수 누르고, 손으로 가리고, 7번 문 열고 귀가하기">
+<meta property="og:url" content="https://memezip.me/games/doorlock-code/">
+<meta property="og:image" content="https://memezip.me/games/doorlock-code/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔐</text></svg>">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-phase="title" data-gaze="away">
+<main id="app">
+  <header>
+    <div class="stat">라운드 <b id="hRound">1/7</b></div>
+    <div class="stat" id="hHearts" aria-label="남은 기회">♥♥♥</div>
+    <div class="stat">점수 <b id="hScore">0</b></div>
+    <button id="mute" type="button" aria-pressed="false" aria-label="소리 끄기">🔊</button>
+  </header>
+
+  <section id="scene">
+    <div class="lamp"></div>
+    <svg id="neighbor" viewBox="0 0 200 190" aria-hidden="true">
+      <path d="M40 190c0-50 26-72 60-72s60 22 60 72z" fill="#5b6b8c"/>
+      <g id="head">
+        <circle cx="100" cy="76" r="48" fill="#f2c9a0"/>
+        <path d="M52 72c-4-40 24-56 50-56s52 16 46 56c-8-22-22-30-48-30s-40 8-48 30z" fill="#2b2320"/>
+        <g class="face away">
+          <path d="M112 82q8 5 16 0M136 80q5 3 9 0" stroke="#2b2320" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M118 104q9 4 16 0" stroke="#8a4b3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="face look">
+          <circle cx="80" cy="80" r="13" fill="#fff"/><circle cx="120" cy="80" r="13" fill="#fff"/>
+          <circle cx="80" cy="83" r="6" fill="#111"/><circle cx="120" cy="83" r="6" fill="#111"/>
+          <path d="M66 60l26 6M134 60l-26 6" stroke="#2b2320" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="100" cy="108" rx="9" ry="7" fill="#8a4b3b"/>
+        </g>
+      </g>
+      <g id="phone"><rect x="128" y="132" width="30" height="48" rx="6" fill="#15181f"/><rect x="132" y="137" width="22" height="36" rx="2" fill="#9ed8ff"/></g>
+    </svg>
+    <div id="bubble">이웃: 폰 보는 중</div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="lock">
+    <div id="timebar"><i></i></div>
+    <div id="screen"><span id="memoLabel">비밀번호</span><div id="code"></div></div>
+    <div id="padwrap">
+      <div id="pad"></div>
+      <div id="hand" aria-hidden="true">✋ 가리는 중</div>
+    </div>
+    <button id="cover" type="button"><span>✋ 손으로 가리기</span><small>꾹 누르기 · 짧게 누르면 켜고 끄기 · PC는 스페이스</small><i id="stamina"></i></button>
+  </section>
+
+  <div id="title" class="overlay">
+    <div class="card">
+      <p class="tag">새벽 1시 12분, 현관 앞</p>
+      <h1>도어락 비밀번호<br><em>남 안 보이게</em><br>빠르게 누르기</h1>
+      <ul>
+        <li>🧠 <b>비밀번호를 외우고</b> 그대로 누르면 문이 열려요</li>
+        <li>👀 이웃이 <b>볼 때</b> 진짜 숫자를 누르면 유출!</li>
+        <li>🎭 볼 때는 <b>다른 숫자(허수)</b>를 눌러 속이면 보너스</li>
+        <li>✋ 급하면 <b>손으로 가리고</b> 누르기 (팔 힘 소모)</li>
+      </ul>
+      <p class="best" id="bestLine"></p>
+      <button id="start" type="button" class="primary">귀가 시작 (7라운드)</button>
+    </div>
+  </div>
+
+  <div id="result" class="overlay" hidden>
+    <div class="card">
+      <p class="tag" id="rTag"></p>
+      <h2 id="rTitle"></h2>
+      <p id="rDesc"></p>
+      <div class="score" id="rScore"></div>
+      <p id="rStats"></p>
+      <p class="best" id="rBest"></p>
+      <button id="retry" type="button" class="primary">바로 재도전 (R)</button>
+      <button id="save" type="button">📜 인증서 PNG 저장</button>
+    </div>
+  </div>
+</main>
+<script src="game.js?v=2"></script>
+</body>
+</html>

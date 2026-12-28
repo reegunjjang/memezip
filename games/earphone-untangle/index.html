@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18273c" />
+  <title>이어폰 줄 엉킴 30초 탈출 퍼즐 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/earphone-untangle/">
+  <meta name="description" content="주머니에서 꺼낸 유선 이어폰 줄, 30초 안에 교차 0개로 풀어보세요! PC 마우스·키보드·모바일 터치 완벽 지원, 마스터 인증서 PNG 발급." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="이어폰 줄 엉킴 30초 탈출 퍼즐" />
+  <meta property="og:description" content="주머니 속 마법의 매듭, 드래그로 30초 안에 교차 0개로 해체하고 마스터 인증서를 받으세요!" />
+  <meta property="og:image" content="https://memezip.me/games/earphone-untangle/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="이어폰 줄 엉킴 30초 탈출 퍼즐" />
+  <meta name="twitter:description" content="주머니 속 마법의 매듭, 드래그로 30초 안에 교차 0개로 해체하세요!" />
+  <meta name="twitter:image" content="https://memezip.me/games/earphone-untangle/og.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318273c'/%3E%3Cpath d='M16 44 C18 22, 46 42, 48 20' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='44' r='7' fill='%23f8fafc' stroke='%230ea5e9' stroke-width='3'/%3E%3Ccircle cx='48' cy='20' r='7' fill='%23f8fafc' stroke='%23ff5a5f' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-badge">MEMEZIP</span>
+        <h1 class="brand-title">이어폰 줄 엉킴 30초 탈출</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="음소거 전환" title="음소거 (M)">
+          <span id="mute-icon" aria-hidden="true">🔊</span>
+          <span class="btn-label" id="mute-label">효과음</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud-strip" aria-label="게임 상태">
+      <div class="hud-card" id="hud-round-card">
+        <span class="hud-label">ROUND</span>
+        <strong class="hud-value" id="hud-round">1 / 5</strong>
+      </div>
+      <div class="hud-card hud-timer" id="hud-timer-card">
+        <span class="hud-label">TIME</span>
+        <strong class="hud-value" id="hud-time">30.0s</strong>
+      </div>
+      <div class="hud-card hud-cross" id="hud-cross-card">
+        <span class="hud-label">교차</span>
+        <strong class="hud-value" id="hud-crossings">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">이동 / 콤보</span>
+        <strong class="hud-value"><span id="hud-moves">0</span> <small id="hud-combo" class="combo-pill">0x</small></strong>
+      </div>
+      <div class="hud-card hud-score-card">
+        <span class="hud-label">점수</span>
+        <strong class="hud-value" id="hud-score">0</strong>
+      </div>
+    </section>
+
+    <div class="timer-track" aria-hidden="true">
+      <div class="timer-fill" id="timer-fill"></div>
+    </div>
+
+    <main class="board-stage" id="board-stage">
+      <canvas id="game-canvas" tabindex="0" aria-label="이어폰 줄 퍼즐 보드. 매듭 노드를 드래그하거나 방향키로 움직여 교차선을 0개로 만드세요."></canvas>
+
+      <div class="status-toast" id="status-toast" aria-live="polite"></div>
+
+      <!-- Title Overlay -->
+      <div class="overlay" id="overlay-title">
+        <div class="modal-card title-card">
+          <div class="pocket-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 96" class="emblem-svg">
+              <path d="M22 68 C48 16, 128 84, 158 24" fill="none" stroke="#ff5252" stroke-width="7" stroke-linecap="round"/>
+              <path d="M22 26 C64 88, 122 10, 158 68" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="91" cy="48" r="10" fill="#fff1f2" stroke="#ff5252" stroke-width="3"/>
+              <path d="M87 44 L95 52 M95 44 L87 52" stroke="#ff5252" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="22" cy="26" r="12" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+              <text x="22" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">L</text>
+              <circle cx="22" cy="68" r="12" fill="#ffffff" stroke="#e11d48" stroke-width="4"/>
+              <text x="22" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">R</text>
+              <rect x="148" y="16" width="20" height="14" rx="5" fill="#334155"/>
+              <rect x="168" y="20" width="9" height="6" rx="2" fill="#f59e0b"/>
+              <circle cx="158" cy="68" r="9" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/>
+            </svg>
+          </div>
+          <p class="eyebrow">주머니에서 꺼냈을 뿐인데...</p>
+          <h2 class="modal-title">이어폰 줄 엉킴<br />30초 탈출 퍼즐</h2>
+          <p class="modal-desc">
+            <span class="pill-red">빨간 선</span>은 엉킨 교차선,
+            <span class="pill-green">초록 선</span>은 풀린 선!<br />
+            매듭을 드래그해 <strong>교차 0개</strong>로 만들면 라운드 클리어입니다.
+          </p>
+
+          <div class="best-banner" id="title-best-banner">
+            <div class="best-item">
+              <span>최고 점수</span>
+              <strong id="title-best-score">-</strong>
+            </div>
+            <div class="best-item">
+              <span>최단 완주</span>
+              <strong id="title-best-time">-</strong>
+            </div>
+            <div class="best-item">
+              <span>최소 이동</span>
+              <strong id="title-best-moves">-</strong>
+            </div>
+          </div>
+
+          <button id="btn-start" class="btn-primary btn-lg" type="button">탈출 시작하기</button>
+
+          <ul class="quick-tips">
+            <li>마우스 / 터치로 매듭 드래그</li>
+            <li>키보드: <code>Tab</code> 선택 · <code>방향키</code> 이동 · <code>H</code> 힌트</li>
+            <li>5라운드 연속 클리어 · 라운드당 30초</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Round Clear Overlay -->
+      <div class="overlay hidden" id="overlay-round-clear">
+        <div class="modal-card compact-card">
+          <div class="clear-badge">PERFECT!</div>
+          <h2 class="modal-title" id="clear-title">1라운드 탈출 성공</h2>
+          <div class="mini-stats">
+            <div><span>남은 시간</span><strong id="clear-time-left">+0.0s</strong></div>
+            <div><span>이동 횟수</span><strong id="clear-moves">0회</strong></div>
+            <div><span>라운드 점수</span><strong id="clear-points">+0</strong></div>
+          </div>
+          <div class="auto-bar"><div class="auto-bar-fill" id="auto-next-fill"></div></div>
+          <button id="btn-next-round" class="btn-primary" type="button">다음 라운드 →</button>
+        </div>
+      </div>
+
+      <!-- Final Result / Timeout Overlay -->
+      <div class="overlay hidden" id="overlay-result">
+        <div class="modal-card result-card">
+          <div class="result-rank" id="result-rank">S</div>
+          <p class="eyebrow" id="result-kicker">전 라운드 탈출 완료!</p>
+          <h2 class="modal-title" id="result-heading">주머니 마법 해체자</h2>
+          <p class="new-record hidden" id="result-new-record">🏆 새 최고 기록 경신!</p>
+
+          <div class="result-grid">
+            <div class="stat-box"><span>총 점수</span><strong id="res-score">0</strong></div>
+            <div class="stat-box"><span>총 소요 시간</span><strong id="res-time">0.0s</strong></div>
+            <div class="stat-box"><span>총 이동 횟수</span><strong id="res-moves">0회</strong></div>
+            <div class="stat-box"><span>최대 콤보</span><strong id="res-combo">0x</strong></div>
+          </div>
+
+          <div class="best-banner compact">
+            <div class="best-item"><span>최고 점수</span><strong id="res-best-score">-</strong></div>
+            <div class="best-item"><span>최단 완주</span><strong id="res-best-time">-</strong></div>
+            <div class="best-item"><span>최소 이동</span><strong id="res-best-moves">-</strong></div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-cert" class="btn-gold" type="button">인증서 PNG 저장</button>
+            <button id="btn-retry-round" class="btn-secondary hidden" type="button">이 라운드 재도전</button>
+            <button id="btn-restart" class="btn-primary" type="button">처음부터 다시</button>
+          </div>
+          <p class="cert-note" id="cert-note">1080×1350 마스터 인증서 PNG가 즉시 저장됩니다.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="control-bar">
+      <div class="legend">
+        <span class="legend-dot red"></span><span class="legend-text">교차</span>
+        <span class="legend-dot green"></span><span class="legend-text">풀림</span>
+        <span class="legend-hint" id="kb-hint">드래그 또는 방향키</span>
+      </div>
+      <div class="bar-buttons">
+        <button id="btn-hint" class="btn-ghost" type="button" title="힌트 (H)">힌트 <span id="hint-count">1</span></button>
+        <button id="btn-rescramble" class="btn-ghost" type="button" title="현재 라운드 재배치 (R)">다시 꼬기</button>
+        <button id="btn-home" class="btn-ghost" type="button">처음</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="puzzle.js"></script>
+  <script src="certificate.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

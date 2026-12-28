@@ -1,0 +1,118 @@
+@font-face{font-family:"Shop Sign";src:url(fonts/sign.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Shop Text";src:url(fonts/text-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Shop Text";src:url(fonts/text-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--wall:#2b55c4;--deep:#1c3a94;--ink:#101a3c;--sun:#ffd34d;--red:#d43d24;--paper:#fffaf0;--soft:#4b5675;--line:#dcd8cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:500 16px/1.5 "Shop Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--wall);-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+ol{list-style:none}canvas{display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.btn{min-height:56px;padding:8px 18px;border-radius:10px;background:var(--paper);font-weight:700;font-size:17px;line-height:1.25;box-shadow:inset 0 -4px 0 rgba(16,26,60,.18);transition:background-color .12s,transform .08s}
+.btn small{display:block;font-weight:500;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.btn.main{background:var(--sun)}.btn.main small{color:#5a4708}
+.btn:active{transform:translateY(2px)}
+@media(hover:hover){.btn:hover{background:#ebe4d2}.btn.main:hover{background:#ffde78}}
+.tool{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+.tool svg{width:24px;height:24px}
+
+/* 가게 벽 */
+#home{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:0 max(12px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:radial-gradient(circle at 50% 50%,rgba(16,26,60,.38) 0 2.4px,transparent 3px) 50% 0/24px 24px var(--wall)}
+.sign{position:relative;margin:0 -12px;background:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 64px 12px 18px}
+.sign h1{font:400 clamp(30px,8.6vw,58px)/1.1 "Shop Sign",sans-serif;color:var(--sun);text-wrap:balance}
+.sign p{color:#fff;font-weight:700;font-size:clamp(15px,2vw,19px)}
+.sign .sound{position:absolute;right:12px;top:calc(14px + env(safe-area-inset-top));background:#2c3a6b}
+#rack{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;padding:14px 0;align-content:center}
+#rack li{display:grid}
+.slot{position:relative;display:grid;grid-template-rows:1fr auto;justify-items:center;border-radius:10px;padding-bottom:6px;min-width:0}
+.slot canvas{width:100%;max-width:118px;height:auto;aspect-ratio:78/196;transform-origin:50% 12px;transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+.slot[disabled]{cursor:default}.slot[disabled] canvas{filter:brightness(.42) saturate(.5)}
+@media(hover:hover){.slot:not([disabled]):hover canvas{transform:rotate(-3deg)}}
+.slot.next{background:rgba(255,211,77,.24);box-shadow:inset 0 0 0 3px var(--sun)}
+.tag{background:var(--paper);border-radius:6px;min-width:50px;padding:4px 5px 5px;text-align:center;line-height:1}
+.tag b{font:400 19px/1 "Shop Sign",sans-serif;display:block}
+.slot[disabled] .tag{background:#a9b4d6}
+.stars{display:flex;gap:1px;justify-content:center;margin-top:3px;color:#cbc6b8}
+.stars svg{width:13px;height:13px}.stars .on{color:#e09a00}
+.tag>svg{width:13px;height:13px;margin-top:3px;color:#38436b}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.desk .main{grid-column:1/-1}
+
+/* 작업대 */
+#work{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 124px minmax(0,1fr) auto;overflow:hidden;background:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.bar .tool{background:#2c3a6b}
+.due{position:relative;flex:1;height:44px;border-radius:10px;background:#2c3a6b;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;font-weight:700}
+#fuse{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--sun);transform-origin:0 50%}
+#clock{font:400 24px/1 "Shop Sign",sans-serif;font-variant-numeric:tabular-nums}
+.bar.late .due{background:#a52a15}
+.side{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 8px 8px}
+.guest{position:relative;background:#8fc3f0;border-radius:10px;overflow:hidden}
+#guest{position:absolute;inset:0;width:100%;height:100%}
+.say{display:none}
+.till{position:absolute;left:0;right:0;bottom:0;background:rgba(16,26,60,.88);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.till span{display:flex;gap:3px}.till i{width:9px;height:9px;border-radius:50%;background:#5c6890}.till i.on{background:#ff6a4d}
+.gauge{position:relative;min-width:0}
+#meter{position:absolute;inset:0;width:100%;height:100%}
+#ref{position:absolute;right:6px;top:6px;width:44px;height:44px}
+.bench{position:relative;min-height:0;overflow:hidden;background:var(--wall)}
+#bench{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+#bench:focus-visible{box-shadow:none}
+#act{position:absolute;left:50%;bottom:12px;translate:-50% 0;min-width:180px;box-shadow:inset 0 -4px 0 rgba(16,26,60,.2),0 4px 0 var(--ink)}
+.foot{background:var(--paper);padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;align-content:start;min-height:102px}
+#chips{display:flex;gap:4px}
+#chips li{flex:1;text-align:center;font-weight:700;font-size:14px;line-height:28px;border-radius:6px;background:#e9e4d6;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+#chips li.now{background:var(--ink);color:#fff}#chips li.did{background:#bfe8cf;color:#0b4d30}
+#hint{font-weight:700;font-size:16px;line-height:1.4;text-align:center;min-height:45px;display:grid;place-items:center}
+#tray{position:absolute;left:50%;bottom:12px;translate:-50% 0;width:min(100% - 24px,480px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.pack{display:grid;justify-items:center;box-shadow:0 4px 0 var(--ink);border-radius:10px;padding:6px 4px;border:2px solid var(--ink);background:#fff;line-height:1.2;font-weight:700;font-size:18px}
+.pack small{white-space:nowrap;font-size:13px;font-weight:500;color:var(--soft)}
+.pack svg{width:56px;height:40px}
+@media(hover:hover){.pack:hover{background:#fff0c2}}
+
+/* 종이 */
+#veil{position:fixed;inset:0;background:rgba(10,16,42,.68);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:14px;overflow:hidden auto;z-index:5}
+#sheet{width:min(100%,430px);background:var(--paper);border-radius:14px;padding:20px;outline:0;overflow:hidden;animation:rise .2s cubic-bezier(.2,.8,.3,1)}
+#sheet:focus-visible{box-shadow:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#sheet h2{font:400 28px/1.2 "Shop Sign",sans-serif;text-wrap:balance}
+#sheet>p{margin-top:6px}
+#sheet .pic{margin:14px -20px;background:var(--wall);display:grid;grid-template-columns:104px 1fr;align-items:end;overflow:hidden}
+#sheet .pic canvas{width:100%}
+#sheet .big{display:flex;gap:6px;color:#d8d3c5;margin:2px 0 4px}
+#sheet .big svg{width:42px;height:42px}#sheet .big .on{color:#e9a400;animation:pop .3s backwards}
+@keyframes pop{from{transform:scale(1.7);opacity:0}}
+.list{margin:10px 0 0;font-variant-numeric:tabular-nums}
+.list li{display:grid;grid-template-columns:78px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline;font-size:15px}
+.list li b:last-child{font-size:18px}.list span{color:var(--soft)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.acts .wide{grid-column:1/-1}
+.acts .btn:not(.main){background:#ebe5d6}
+.field{display:grid;gap:4px;font-weight:700;font-size:14px;margin-top:12px}
+.field input{width:100%;min-width:0;height:46px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:0 12px;font-size:17px;-webkit-user-select:text;user-select:text}
+#paper{width:auto;height:auto;max-width:100%;max-height:46vh;margin:12px auto 0;border:1px solid var(--line)}
+
+@media(min-width:820px){
+  .sign{padding:16px 80px 14px 28px;display:flex;align-items:baseline;gap:18px}.sign .sound{top:50%;translate:0 -50%;right:24px}
+  #rack{grid-template-columns:repeat(10,1fr);max-width:1240px;width:100%;margin:0 auto;gap:8px}
+  .slot canvas{max-width:none}
+  .desk{grid-template-columns:1.5fr 1fr 1fr;max-width:1000px;width:100%;margin:0 auto 10px}.desk .main{grid-column:auto}
+}
+@media(min-width:820px) and (min-height:480px){
+  #work{grid-template-columns:minmax(0,1fr) clamp(290px,27vw,380px);grid-template-rows:auto minmax(0,1fr) auto}
+  .bar{grid-column:1/-1;padding:8px 12px}
+  .bench{grid-area:2/1}.side{grid-area:2/2;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(150px,42%);gap:12px;padding:0 12px 12px}
+  .say{display:block;position:absolute;left:12px;right:12px;top:12px;background:var(--paper);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.4;font-weight:700}
+  .say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-9px;border:solid transparent;border-width:12px 9px 0;border-top-color:var(--paper)}
+  .till{padding:6px 14px;font-size:19px}.till i{width:14px;height:14px}
+  .foot{grid-column:1/-1;grid-template-columns:minmax(300px,420px) 1fr;align-items:center;align-content:center;min-height:72px;padding:10px 16px;gap:20px}#hint{min-height:0;text-align:left;place-items:center start;font-size:18px}
+}
+/* 가로로 눕힌 휴대폰 */
+@media(max-height:479px) and (orientation:landscape){
+  #work{grid-template-columns:minmax(0,1fr) 220px;grid-template-rows:auto minmax(0,1fr) auto}
+  .bar{grid-column:1/-1;padding-block:4px}.bench{grid-area:2/1}.side{grid-area:2/2;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 112px;padding:0 8px 6px}
+  .foot{grid-column:1/-1;grid-template-columns:auto 1fr;min-height:0;padding:5px 10px;gap:10px;align-items:center}#chips li{padding:0 8px}#hint{min-height:0;font-size:14px}
+  .pack{padding:2px 10px;font-size:15px}.pack svg{display:none}
+  #rack{grid-template-columns:repeat(10,1fr)}#home{display:block}.desk{grid-template-columns:1.4fr 1fr 1fr}.desk .main{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

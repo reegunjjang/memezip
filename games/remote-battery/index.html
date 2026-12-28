@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>리모컨 건전지 극성 맞춰 빠르게 갈아 끼우기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/remote-battery/og.png">
+<meta name="description" content="드라마 클라이맥스 직전, 리모컨이 죽었다! 멀쩡한 건전지만 골라 +/- 맞춰 끼우는 7라운드 생활 공감 게임">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하필 지금 리모컨이 죽었다 🔋">
+<meta property="og:description" content="멀쩡한 건전지만 골라 +/- 맞춰 끼우세요. 7라운드, 1분 컷.">
+<meta property="og:url" content="https://memezip.me/games/remote-battery/">
+<meta property="og:image" content="https://memezip.me/games/remote-battery/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%94%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div id="hRound">준비</div>
+    <div id="hHearts" aria-label="남은 기회"></div>
+    <div id="hScore">0점</div>
+    <button id="mute" type="button" aria-label="음소거">🔊</button>
+  </header>
+
+  <section id="tv" class="off">
+    <div id="screen"><div id="scene"></div><div id="subtitle"></div></div>
+    <div id="timer"><i id="bar"></i><b id="secs"></b></div>
+  </section>
+
+  <section id="remote">
+    <div id="rname"></div>
+    <div id="bay">
+      <div id="slots"></div>
+      <button id="lid" type="button"><span>▼ 뒷뚜껑을 아래로 밀어 열기</span><small>터치·클릭 / Space</small></button>
+    </div>
+  </section>
+
+  <p id="msg" role="status"></p>
+
+  <section id="drawer">
+    <div id="tray"></div>
+    <button id="flip" type="button">🔄 뒤집기 <small>F</small></button>
+  </section>
+
+  <div id="start" class="overlay">
+    <div class="card">
+      <div class="big">📺🔋</div>
+      <h1>하필 지금<br>리모컨이 죽었다</h1>
+      <p>드라마 클라이맥스 직전! 뒷뚜껑을 열고 <b>멀쩡한 건전지</b>만 골라 끼우세요.</p>
+      <ul>
+        <li>🌀 <b>스프링 쪽이 −</b>, 튀어나온 꼭지가 +</li>
+        <li>🟩 초록 3칸은 새것, 🟥 빨강 1칸은 방전</li>
+        <li>🚫 녹·누액·찌그러짐·크기 다름은 탈락</li>
+        <li>👆 건전지를 <b>한 번 더 누르면 뒤집힘</b></li>
+      </ul>
+      <button id="go" class="primary" type="button">7라운드 시작</button>
+      <p class="best"></p>
+      <p class="keys">키보드: 1~8 건전지 · F 뒤집기 · Q W E R 칸에 끼우기</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card">
+      <canvas id="cert" width="1080" height="1350" aria-label="결과 상장"></canvas>
+      <button id="again" class="primary" type="button">바로 재도전 (R)</button>
+      <button id="save" type="button">상장 PNG 저장</button>
+      <p class="best"></p>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

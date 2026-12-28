@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3efe7" />
+  <title>단톡방 읽씹 금지: 60초 눈치 답장 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/group-chat-reply/">
+  <meta name="description" content="가족 단톡방·직장 팀방·동창회방·동호회방 4개 채팅방을 60초 안에 오발송 없이 칼답으로 정복하는 한국 공감 스피드 퀴즈! 1080×1350 눈치 만렙 인증서 PNG 발급 지원." />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="단톡방 읽씹 금지: 60초 눈치 답장 챌린지" />
+  <meta property="og:description" content="직장 팀방에 반말 오발송하면 대참사! 4개 단톡방 48종 공감 시나리오를 60초 안에 칼답으로 돌파하고 눈치 만렙 인증서를 받아보세요." />
+  <meta property="og:image" content="https://memezip.me/games/group-chat-reply/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="단톡방 읽씹 금지 60초 눈치 답장 챌린지 대표 이미지" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="단톡방 읽씹 금지: 60초 눈치 답장 챌린지" />
+  <meta name="twitter:description" content="가족·직장·동창회·동호회 4개 단톡방 60초 스피드 눈치 챌린지! 오발송 대참사를 피하고 인증서를 저장하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/group-chat-reply/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M16 18h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-10 8v-8h-4a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z' fill='%23fff'/%3E%3Ccircle cx='24' cy='31' r='3' fill='%232563eb'/%3E%3Ccircle cx='32' cy='31' r='3' fill='%23e85d3f'/%3E%3Ccircle cx='40' cy='31' r='3' fill='%230d9488'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- ==================== 시작 화면 ==================== -->
+    <section class="screen screen-start active" id="startScreen" aria-label="게임 시작 화면">
+      <div class="start-card">
+        <div class="start-topbar">
+          <span class="pill-badge">60초 스피드 눈치 퀴즈</span>
+          <button class="icon-btn mute-toggle" id="muteBtnStart" type="button" aria-label="소리 켜기/끄기" title="소리 토글 (M)">🔊</button>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="game-title">단톡방 읽씹 금지<span class="title-sub">60초 눈치 답장 챌린지</span></h1>
+          <p class="hero-desc">4개 단톡방 알림이 쉴 새 없이 울립니다.<br /><strong>방 헷갈리지 말고</strong> 센스 있는 칼답을 보내세요!</p>
+        </div>
+
+        <!-- 살아있는 미니 채팅 프리뷰 -->
+        <div class="preview-chat" aria-hidden="true">
+          <div class="preview-row">
+            <span class="preview-tag work">💼 직장 팀방</span>
+            <span class="preview-bubble">다들 주말 잘 보내셨죠?^^</span>
+          </div>
+          <div class="preview-row preview-row-right">
+            <span class="preview-bubble danger">아 월요일 실화냐 집 가고 싶다ㅋㅋ</span>
+          </div>
+          <div class="preview-stamp">🚨 오발송 대참사 · 7명 모두 읽음!</div>
+        </div>
+
+        <div class="room-chip-grid" aria-label="등장 채팅방">
+          <div class="room-chip family"><span>🏠</span>가족 단톡방</div>
+          <div class="room-chip work"><span>💼</span>직장 팀방 <em>주의</em></div>
+          <div class="room-chip alumni"><span>🎓</span>동창회방</div>
+          <div class="room-chip club"><span>⚡</span>동호회방</div>
+        </div>
+
+        <div class="rule-strip">
+          <span><strong>48종</strong> 공감 시나리오</span>
+          <span><strong>1~4</strong> 키보드 지원</span>
+          <span><strong>인증서</strong> PNG 발급</span>
+        </div>
+
+        <div class="best-banner" id="startBestBanner">
+          <span class="best-label">내 최고 기록</span>
+          <strong class="best-value" id="startBestScore">0점</strong>
+          <span class="best-rank" id="startBestRank">도전 전</span>
+        </div>
+
+        <button class="primary-btn start-cta" id="startBtn" type="button">
+          <span>지금 도전 시작</span>
+          <span class="cta-sub">60.0초</span>
+        </button>
+
+        <p class="foot-note">PC(클릭 / 숫자 1~4) · 모바일 터치 · 효과음 및 기록은 브라우저에만 저장됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 플레이 화면 ==================== -->
+    <section class="screen screen-game" id="gameScreen" aria-label="게임 플레이 화면">
+      <!-- 상단 HUD -->
+      <header class="hud-bar">
+        <div class="hud-stat hud-time-wrap">
+          <div class="hud-time-top">
+            <span class="hud-label">남은 시간</span>
+            <strong class="hud-time" id="timeDisplay">60.0s</strong>
+          </div>
+          <div class="time-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+            <div class="time-fill" id="timeFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-right-group">
+          <div class="hud-stat compact">
+            <span class="hud-label">점수</span>
+            <strong class="hud-value" id="scoreDisplay">0</strong>
+          </div>
+          <div class="hud-stat compact">
+            <span class="hud-label">콤보</span>
+            <strong class="hud-value combo-val" id="comboDisplay">0</strong>
+          </div>
+          <button class="icon-btn mute-toggle" id="muteBtnGame" type="button" aria-label="소리 켜기/끄기" title="소리 토글 (M)">🔊</button>
+        </div>
+      </header>
+
+      <!-- 새 메시지 토스트 (다른 방 예고) -->
+      <div class="ping-banner" id="pingBanner" aria-live="polite" hidden></div>
+
+      <!-- 본문: 데스크톱 2열 / 모바일 세로 -->
+      <div class="game-layout">
+        <!-- 4개 채팅방 리스트 / 탭 -->
+        <aside class="room-sidebar" aria-label="단톡방 목록">
+          <div class="sidebar-title">
+            <span>내 단톡방</span>
+            <span class="sidebar-count" id="solvedCount">0건 답장</span>
+          </div>
+          <div class="room-list" id="roomList"></div>
+          <div class="fever-box" id="feverBox">
+            <div class="fever-label">
+              <span id="feverText">칼답 보너스</span>
+              <strong id="multiplierText">×1.0</strong>
+            </div>
+            <div class="fever-track">
+              <div class="fever-fill" id="feverFill"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 활성 채팅방 -->
+        <main class="chat-panel" id="chatPanel">
+          <div class="chat-header" id="chatHeader">
+            <div class="chat-header-left">
+              <div class="room-avatar" id="roomAvatar">🏠</div>
+              <div class="room-header-info">
+                <div class="room-header-name-row">
+                  <h2 id="roomName">가족 단톡방</h2>
+                  <span class="room-members" id="roomMembers">4명</span>
+                  <span class="risk-badge" id="riskBadge" hidden>오발송 고위험</span>
+                </div>
+                <p class="room-tagline" id="roomTagline">엄마·아빠·동생</p>
+              </div>
+            </div>
+            <div class="chat-header-right">
+              <span class="read-indicator" id="readIndicator">읽씹 주의</span>
+            </div>
+          </div>
+
+          <!-- 메시지 타임라인 -->
+          <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+          <!-- 인내심(읽씹 타이머) 바 -->
+          <div class="patience-bar-wrap">
+            <div class="patience-meta">
+              <span id="patienceLabel">답장 제한 시간</span>
+              <span id="patienceText">7.0s</span>
+            </div>
+            <div class="patience-track">
+              <div class="patience-fill" id="patienceFill"></div>
+            </div>
+          </div>
+
+          <!-- 4지선다 답장 영역 -->
+          <div class="reply-deck" id="replyDeck" role="group" aria-label="답장 선택지"></div>
+
+          <!-- 플로팅 점수 팝업 & 오발송 대참사 오버레이 -->
+          <div class="float-popup" id="floatPopup" aria-hidden="true"></div>
+          <div class="disaster-overlay" id="disasterOverlay" aria-hidden="true" hidden>
+            <div class="disaster-stamp">
+              <div class="disaster-siren">🚨 오발송 대참사!</div>
+              <div class="disaster-sub" id="disasterSub">모두가 읽었습니다 · 삭제 기능 고장</div>
+              <div class="disaster-pen" id="disasterPenalty">-4.5초 · 콤보 초기화</div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ==================== 결과 화면 ==================== -->
+    <section class="screen screen-result" id="resultScreen" aria-label="게임 결과 화면">
+      <div class="result-card">
+        <div class="result-header">
+          <span class="pill-badge result-pill" id="resultBadge">60초 챌린지 종료</span>
+          <span class="new-best-pill" id="newBestPill" hidden>NEW 최고 기록!</span>
+        </div>
+
+        <div class="result-hero">
+          <div class="rank-seal" id="rankSeal">
+            <strong id="rankGrade">S</strong>
+            <span id="rankSealText">눈치만렙</span>
+          </div>
+          <div class="result-score-box">
+            <h2 class="result-title" id="resultTitle">눈치 만렙 마스터</h2>
+            <p class="result-subtitle" id="resultSubtitle">사회생활 9단 공식 인증</p>
+            <div class="result-score" id="resultScore">0점</div>
+            <div class="result-best-line">최고 기록 <strong id="resultBestScore">0점</strong></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">최대 칼답 콤보</span>
+            <strong class="stat-value" id="statMaxCombo">0연속</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">칼답 성공률</span>
+            <strong class="stat-value" id="statBestRate">0%</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">평균 반응 속도</span>
+            <strong class="stat-value" id="statAvgTime">-</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">오발송 / 읽씹</span>
+            <strong class="stat-value" id="statErrors">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="verdict-box" id="verdictBox">
+          <span class="verdict-kicker" id="verdictKicker">심사평</span>
+          <p class="verdict-text" id="verdictText"></p>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn cert-btn" id="downloadCertBtn" type="button">
+            <span>인증서 PNG 저장</span>
+            <span class="cta-sub">1080×1350</span>
+          </button>
+          <div class="secondary-action-row">
+            <button class="secondary-btn" id="copyResultBtn" type="button">기록 문구 복사</button>
+            <button class="secondary-btn retry-btn" id="retryBtn" type="button">다시 도전</button>
+          </div>
+        </div>
+
+        <p class="action-toast" id="actionToast" aria-live="polite" hidden></p>
+
+        <div class="cert-preview-wrap" id="certPreviewWrap">
+          <div class="cert-preview-head">
+            <span>인증서 미리보기 (1080×1350)</span>
+            <button class="link-btn" id="togglePreviewBtn" type="button">접기</button>
+          </div>
+          <img id="certPreviewImg" alt="단톡방 눈치 만렙 인증서 미리보기" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./scenarios.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./certificate.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

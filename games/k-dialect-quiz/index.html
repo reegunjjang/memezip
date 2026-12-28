@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>전국 팔도 사투리 60초 번역 퀴즈</title>
+<meta property="og:url" content="https://memezip.me/games/k-dialect-quiz/">
+  <meta name="description" content="경상·전라·충청·강원·제주 5개 지역 진짜 생활 사투리 75문항! 60초 안에 표준어 뜻을 맞히고 팔도 사투리 통역관 인증서(PNG)를 받아가세요.">
+  <meta name="theme-color" content="#FBF6EC">
+
+  <!-- Open Graph / Twitter Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="전국 팔도 사투리 60초 번역 퀴즈">
+  <meta property="og:description" content="단디 해라, 허벌나게, 괜찮유, 잘하드래요, 혼저 옵서예! 5개 지역 사투리 75문항을 60초 안에 해독하고 통역관 인증서를 발급받으세요.">
+  <meta property="og:image" content="https://memezip.me/games/k-dialect-quiz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="전국 팔도 사투리 60초 번역 퀴즈 대표 이미지">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전국 팔도 사투리 60초 번역 퀴즈">
+  <meta name="twitter:description" content="경상·전라·충청·강원·제주 5개 지역 사투리 75문항 스피드 퀴즈! 내 팔도 해독률과 1080×1350 인증서 PNG 확인하기.">
+  <meta name="twitter:image" content="https://memezip.me/games/k-dialect-quiz/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF6EC' stroke='%231E2430' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23C93B3B' stroke-width='3.5' stroke-dasharray='4 2'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-size='22' font-weight='900' fill='%23C93B3B' text-anchor='middle'%3E%ED%8C%94%EB%8F%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=2">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-bubble b1">단디 해라</span>
+    <span class="bg-bubble b2">허벌나게</span>
+    <span class="bg-bubble b3">괜찮유</span>
+    <span class="bg-bubble b4">잘하드래요</span>
+    <span class="bg-bubble b5">혼저 옵서예</span>
+    <span class="bg-bubble b6">폭삭 속았수다</span>
+  </div>
+
+  <main class="app-shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar">
+      <button type="button" id="btn-home" class="brand-chip" aria-label="처음 화면으로 이동">
+        <span class="brand-seal">팔도</span>
+        <span class="brand-text">사투리 60초</span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" id="btn-mute" class="icon-btn" aria-label="효과음 끄기" aria-pressed="false" title="효과음 켜기/끄기 (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="screen active" aria-label="시작 화면">
+      <div class="hero-card">
+        <div class="hero-eyebrow">
+          <span class="ticket-dot"></span>
+          <span>전국 팔도 언어능력평가 · 75문항</span>
+          <span class="ticket-dot"></span>
+        </div>
+
+        <div class="hero-map-wrap" aria-hidden="true">
+          <svg class="korea-map" viewBox="0 0 140 160" width="108" height="124">
+            <path d="M62 12 C74 10 88 18 93 30 C100 44 106 57 104 75 C103 88 99 102 90 112 C81 122 65 123 54 121 C44 119 36 112 37 100 C38 89 45 80 44 68 C43 56 38 45 45 31 C50 21 55 14 62 12 Z" fill="#F2E7D0" stroke="#1E2430" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="64" cy="143" rx="16" ry="7.5" fill="#F2E7D0" stroke="#1E2430" stroke-width="3"/>
+            <circle class="pin pin-gw" cx="80" cy="36" r="6.5" fill="#5A4A8A" stroke="#1E2430" stroke-width="2"/>
+            <circle class="pin pin-cc" cx="58" cy="66" r="6.5" fill="#2B7A5B" stroke="#1E2430" stroke-width="2"/>
+            <circle class="pin pin-gs" cx="86" cy="84" r="6.5" fill="#1D5B9E" stroke="#1E2430" stroke-width="2"/>
+            <circle class="pin pin-jl" cx="54" cy="100" r="6.5" fill="#D45A23" stroke="#1E2430" stroke-width="2"/>
+            <circle class="pin pin-jj" cx="64" cy="143" r="5.5" fill="#C97A0A" stroke="#1E2430" stroke-width="2"/>
+          </svg>
+          <div class="stamp-tilt" aria-hidden="true">60초<br>특급</div>
+        </div>
+
+        <h1 class="hero-title">
+          전국 팔도 사투리<br>
+          <span class="title-accent">60초 번역 퀴즈</span>
+        </h1>
+        <p class="hero-subtitle">
+          진짜 생활 사투리의 표준어 뜻을 맞히세요.<br>
+          연속 정답 콤보 보너스 · 오답 즉시 1줄 해설!
+        </p>
+
+        <div class="region-chips" id="start-region-chips" aria-label="출제 지역 안내"></div>
+
+        <div class="best-strip" aria-label="내 최고 기록">
+          <div class="best-item">
+            <span class="best-label">최고 점수</span>
+            <strong class="best-value" id="start-best-score">0점</strong>
+          </div>
+          <div class="best-divider"></div>
+          <div class="best-item">
+            <span class="best-label">최고 콤보</span>
+            <strong class="best-value" id="start-best-combo">0콤보</strong>
+          </div>
+          <div class="best-divider"></div>
+          <div class="best-item">
+            <span class="best-label">누적 도전</span>
+            <strong class="best-value" id="start-play-count">0회</strong>
+          </div>
+        </div>
+
+        <button type="button" id="btn-start" class="btn btn-primary btn-start">
+          <span>60초 번역 도전 시작</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m13 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="controls-hint">
+          <span>PC: 마우스 클릭 또는 숫자키 <kbd>1</kbd>~<kbd>4</kbd></span>
+          <span class="dot-sep">·</span>
+          <span>모바일: 터치</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY SCREEN -->
+    <section id="screen-play" class="screen" aria-label="퀴즈 진행 화면">
+      <div class="hud">
+        <div class="hud-left">
+          <span class="hud-pill" id="hud-qnum">Q1</span>
+          <span class="hud-combo hidden" id="hud-combo">2콤보</span>
+        </div>
+        <div class="hud-score-wrap">
+          <span class="hud-label">점수</span>
+          <strong class="hud-score" id="hud-score">0</strong>
+          <span class="float-pop" id="score-pop" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="timer-card" aria-label="남은 시간">
+        <div class="timer-track">
+          <div class="timer-bar" id="timer-bar"></div>
+        </div>
+        <div class="timer-meta">
+          <span class="timer-status" id="timer-status">남은 시간</span>
+          <strong class="timer-text" id="timer-text">60.0초</strong>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="q-top">
+          <span class="region-badge" id="q-region-badge">경상도</span>
+          <span class="q-category" id="q-category">일상</span>
+          <div class="mini-map-wrap" aria-hidden="true">
+            <svg class="mini-korea-map" viewBox="0 0 140 160" width="32" height="36">
+              <path d="M62 12 C74 10 88 18 93 30 C100 44 106 57 104 75 C103 88 99 102 90 112 C81 122 65 123 54 121 C44 119 36 112 37 100 C38 89 45 80 44 68 C43 56 38 45 45 31 C50 21 55 14 62 12 Z" fill="#EFE6D3" stroke="#1E2430" stroke-width="5"/>
+              <ellipse cx="64" cy="143" rx="16" ry="7.5" fill="#EFE6D3" stroke="#1E2430" stroke-width="5"/>
+              <circle id="mini-pin-gw" cx="80" cy="36" r="10" fill="#D8CFBE" stroke="#1E2430" stroke-width="3"/>
+              <circle id="mini-pin-cc" cx="58" cy="66" r="10" fill="#D8CFBE" stroke="#1E2430" stroke-width="3"/>
+              <circle id="mini-pin-gs" cx="86" cy="84" r="10" fill="#D8CFBE" stroke="#1E2430" stroke-width="3"/>
+              <circle id="mini-pin-jl" cx="54" cy="100" r="10" fill="#D8CFBE" stroke="#1E2430" stroke-width="3"/>
+              <circle id="mini-pin-jj" cx="64" cy="143" r="9" fill="#D8CFBE" stroke="#1E2430" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="q-guide">표준어 뜻으로 알맞은 것은?</p>
+        <h2 class="q-word" id="q-word">"단디 해라"</h2>
+        <div class="q-sub-feedback" id="q-sub-feedback" aria-live="polite"></div>
+      </article>
+
+      <div class="choices-grid" id="choices-grid" role="group" aria-label="4지선다 보기">
+        <button type="button" class="choice-btn" data-index="0">
+          <span class="choice-key">1</span>
+          <span class="choice-text"></span>
+        </button>
+        <button type="button" class="choice-btn" data-index="1">
+          <span class="choice-key">2</span>
+          <span class="choice-text"></span>
+        </button>
+        <button type="button" class="choice-btn" data-index="2">
+          <span class="choice-key">3</span>
+          <span class="choice-text"></span>
+        </button>
+        <button type="button" class="choice-btn" data-index="3">
+          <span class="choice-key">4</span>
+          <span class="choice-text"></span>
+        </button>
+      </div>
+
+      <!-- Immediate 1-line Explanation Banner (shown on wrong or quick review) -->
+      <div class="explain-banner hidden" id="explain-banner" role="status" aria-live="polite">
+        <div class="explain-content">
+          <span class="explain-badge" id="explain-badge">1줄 해설</span>
+          <p class="explain-text" id="explain-text"></p>
+        </div>
+        <button type="button" id="btn-next-now" class="btn-skip">다음 →</button>
+        <div class="explain-progress" id="explain-progress"></div>
+      </div>
+
+      <div class="play-footer">
+        <span id="play-streak-info">연속 정답 시 +20점씩 콤보 가산</span>
+        <button type="button" id="btn-finish-early" class="link-btn">결과 보기</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="screen" aria-label="결과 리포트 화면">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-title-area">
+            <span class="result-eyebrow">60초 번역 결과 보고서</span>
+            <h2 class="result-grade-title" id="result-grade-title">팔도 유랑 통역관</h2>
+            <p class="result-grade-desc" id="result-grade-desc">전국 어르신들과 밥 한 끼 뚝딱 통하는 실력!</p>
+            <div class="new-record-badge hidden" id="new-record-badge">신기록 달성!</div>
+          </div>
+          <div class="result-stamp" id="result-stamp" aria-label="통역 등급">A</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box kpi-score">
+            <span class="kpi-label">최종 점수</span>
+            <strong class="kpi-val" id="res-score">0점</strong>
+            <span class="kpi-sub" id="res-best-score">최고 0점</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">정답 / 풀이</span>
+            <strong class="kpi-val" id="res-correct">0/0</strong>
+            <span class="kpi-sub" id="res-acc">정답률 0%</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">최고 콤보</span>
+            <strong class="kpi-val" id="res-combo">0</strong>
+            <span class="kpi-sub" id="res-best-combo">역대 0콤보</span>
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="block-head">
+            <h3>5개 지역별 사투리 해독률</h3>
+            <span class="block-hint">맞힘 / 출제</span>
+          </div>
+          <div class="region-bars" id="region-bars"></div>
+        </div>
+
+        <div class="report-block">
+          <div class="block-head">
+            <h3>틀린 사투리 오답 요약</h3>
+            <span class="block-hint" id="missed-count">0개</span>
+          </div>
+          <div class="missed-list" id="missed-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-download-cert" class="btn btn-primary btn-cert">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>통역관 인증서 PNG 저장 (1080×1350)</span>
+          </button>
+
+          <div class="result-actions-row">
+            <button type="button" id="btn-retry" class="btn btn-secondary">다시 도전</button>
+            <button type="button" id="btn-copy-result" class="btn btn-outline">결과 문구 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=2"></script>
+  <script src="./game.js?v=2"></script>
+</body>
+</html>

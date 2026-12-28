@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9eddb">
+<meta name="description" content="유리병을 기울여 톡톡. 7접시에 소스를 딱 맞춰 내보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="유리병 케첩 안 터지게 톡톡 두드려 딱 짜기">
+<meta property="og:description" content="톡톡 두드려 7접시에 소스를 딱 맞춰 보세요. 한꺼번에 나오면 퍽!">
+<meta property="og:url" content="https://memezip.me/games/sauce-bottle/">
+<meta property="og:image" content="https://memezip.me/games/sauce-bottle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="유리 소스병과 오므라이스가 그려진 톡톡 딱! 게임 표지">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./game.js"></script>
+<title>유리병 케첩 안 터지게 톡톡 두드려 딱 짜기</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/sauce-bottle/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <span class="mark"><span aria-hidden="true">✦</span> 밈집 분식</span>
+    <button id="mute" class="mute" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <div class="title">
+    <h1>톡톡 <em>딱!</em></h1>
+    <p>유리병 케첩 안 터지게 톡톡 두드려 딱 짜기</p>
+  </div>
+  <section class="cabinet" aria-label="소스 짜기 게임">
+    <div class="board">
+      <span id="round">접시 1 / 7</span>
+      <span id="food">오므라이스 · 케첩</span>
+      <span>최고 <strong id="best">0</strong></span>
+    </div>
+    <div id="stage" class="stage">
+      <canvas id="scene" width="880" height="392" aria-hidden="true"></canvas>
+      <div id="feedback" class="feedback" aria-hidden="true"></div>
+      <div id="intro" class="overlay">
+        <div class="ticket">
+          <h2>마지막 한 방울이 어렵다!</h2>
+          <p>병을 초록 구간으로 기울이고,<br>리듬이 초록색일 때 톡톡 두드리세요.</p>
+          <button id="start" class="primary" type="button">첫 접시 시작</button>
+        </div>
+      </div>
+      <div id="results" class="overlay" hidden>
+        <div class="ticket result">
+          <h2 id="grade"></h2>
+          <p id="report"></p>
+          <div class="result-actions">
+            <button id="again" class="primary" type="button">즉시 재도전</button>
+            <button id="save" class="secondary" type="button">상장 PNG</button>
+          </div>
+          <span id="download-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="metrics">
+        <div><div class="readout"><label for="angle">기울기</label><span id="angle-number"></span></div><div class="angle-track"><i id="sweet"></i><input id="angle" type="range" min="15" max="85" step="1" value="43" aria-describedby="keys"></div></div>
+        <div><div class="readout"><span>소스 양</span><span id="volume"></span></div><div class="meter"><i id="fill"></i><b id="zone"></b></div></div>
+      </div>
+      <div class="controls">
+        <button id="tap" class="primary" type="button">병 바닥 톡!</button>
+        <button id="serve" class="secondary" type="button">접시 내기</button>
+      </div>
+      <div class="foot">
+        <p id="keys">← → 기울기 · 스페이스 톡 · Enter 접시 내기</p>
+        <span id="time">7.2초</span>
+      </div>
+      <div class="timebar" aria-hidden="true"><i id="remaining"></i></div>
+      <p id="hint" role="status">소스 양이 초록 구간에 들어오면 접시를 내세요.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

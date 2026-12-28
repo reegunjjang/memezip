@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>햇빛 따라 블라인드 각도 조절</title>
+<meta property="og:url" content="https://memezip.me/games/blind-angle/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/blind-angle/og.png"><meta name="description" content="움직이는 햇빛에 맞춰 블라인드를 조절하는 18초 도전.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="햇빛 따라 블라인드 각도 조절"><meta property="og:description" content="너무 눈부시지도, 어둡지도 않게. 18초 동안 햇빛을 맞춰 보세요."><meta property="og:image" content="https://memezip.me/games/blind-angle/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
+<body><main>
+<header><strong>창가 햇빛 맞추기</strong><button id="sound" type="button" aria-pressed="false">소리 켜짐</button></header>
+<section id="intro">
+<div class="tag">18초 도전</div><h1>햇빛 따라<br>블라인드 조절</h1><p id="instructions">해와 구름이 움직이면 적정 각도도 바뀌어요. 블라인드 각도를 초록 구간에 오래 유지하세요.</p>
+<button class="action" id="start" type="button">창가 도전 시작 <span aria-hidden="true">↗</span></button><p class="record" id="best"></p>
+</section>
+<section id="play" hidden aria-label="블라인드 각도 조절">
+<div class="hud"><span>남은 시간 <b id="time"></b></span><span>적정 각도 <b id="score"></b></span></div>
+<canvas id="stage" width="720" height="400" role="img" aria-label="해와 구름이 움직이는 블라인드 창문"></canvas>
+<div id="control">
+<div class="angle-head"><label for="angle">블라인드 각도</label><output id="readout" for="angle"></output></div>
+<div class="rail"><span id="target" aria-hidden="true"></span><input id="angle" type="range" min="0" max="90" step="1" value="45" aria-describedby="cue"></div>
+</div>
+<p id="cue" class="cue"></p><p class="record">막대를 밀거나 방향키 ← →로 각도를 바꾸세요.</p>
+</section>
+<section id="result" hidden>
+<div class="tag">18초 종료</div><h2 id="result-title" tabindex="-1">햇빛 조절 결과</h2><p id="final" class="final"></p><p id="detail"></p><p class="record" id="result-best"></p><button class="action" id="retry" type="button">다시 도전 <span aria-hidden="true">↗</span></button><button class="secondary" id="save" type="button">햇빛 조절 인증서 PNG 저장 ↓</button><p class="record" id="download" role="status"></p>
+</section></main></body></html>

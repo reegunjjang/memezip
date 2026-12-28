@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko" data-type="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>항구 크레인 · 컨테이너 균형 쌓기</title>
+<meta property="og:url" content="https://memezip.me/games/harbor-crane/"><meta name="description" content="컨테이너를 내려놓고 화물선의 균형을 지켜요. 10개 항로와 무한 적재에 도전하세요.">
+<meta name="site-kind" content="gaming"><meta name="page-type" content="software">
+<meta property="og:title" content="항구 크레인 · 컨테이너 균형 쌓기"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:description" content="컨테이너를 내려놓고 화물선의 균형을 지켜요. 10개 항로와 무한 적재에 도전하세요."><meta property="og:image" content="https://memezip.me/games/harbor-crane/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="항구 크레인 · 컨테이너 균형 쌓기"><meta name="twitter:description" content="컨테이너를 내려놓고 화물선의 균형을 지켜요. 10개 항로와 무한 적재에 도전하세요."><meta name="twitter:image" content="https://memezip.me/games/harbor-crane/og.png">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="common.js"></script><script defer src="game.js"></script></head>
+<body><main>
+<canvas id="scene" aria-label="항구 크레인 · 컨테이너 균형 쌓기"></canvas>
+<nav><button id="levels"><span class="gold">★</span> <span id="sum"></span>　단계 선택</button><button id="pause" aria-label="일시정지" hidden>Ⅱ</button>
+<button id="sound" aria-label="효과음 끄기"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h5l6-6v20l-6-6H3Z" fill="currentColor"/><path id="wave" d="M19 10q4 4 0 8m4-12q7 8 0 16"/></svg></button></nav>
+<section id="intro"><h1>항구 크레인 · 컨테이너 균형 쌓기</h1><button id="go" class="main"></button><button id="inf">∞　무한 모드 <small id="best"></small></button></section>
+<section id="play" hidden><div id="hud"><b id="route"></b><span id="counter"></span></div><div id="bottom"><div id="hint"></div><button class="main" id="drop">▼　내려놓기</button></div></section>
+<dialog id="sheet" aria-labelledby="title"><button id="close" aria-label="닫기">×</button><div id="label"></div><h2 id="title"></h2><div id="info"></div><div id="buttons"></div></dialog>
+<p id="toast" role="status"></p>
+</main></body></html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6ee" />
+  <title>K-돌려말하기 눈치 번역 60초 퀴즈</title>
+<meta property="og:url" content="https://memezip.me/games/office-slang-quiz/">
+  <meta name="description" content="직장·학교·일상 속 겉말과 속뜻이 완전히 다른 K-돌려말하기 60종을 60초 안에 번역하는 폭소 공감 스피드 퀴즈! 오답 현실 해설 팁과 1080×1350 눈치 인증서 PNG 다운로드 지원." />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-돌려말하기 눈치 번역 60초 퀴즈" />
+  <meta property="og:description" content="「긍정적으로 검토해 보겠습니다」의 진짜 속뜻은? 60초 안에 K-돌려말하기 60종을 해독하고 사회생활 눈치 인증서를 받아보세요." />
+  <meta property="og:image" content="https://memezip.me/games/office-slang-quiz/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K-돌려말하기 눈치 번역 60초 퀴즈 대표 이미지" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-돌려말하기 눈치 번역 60초 퀴즈" />
+  <meta name="twitter:description" content="직장·학교·일상 겉말 vs 속뜻 60종! 60초 스피드 번역 퀴즈로 당신의 진짜 눈치 레벨을 확인하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/office-slang-quiz/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Cpath d='M12 16h40a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H29l-11 9v-9h-6a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z' fill='%23faf6ee'/%3E%3Cpath d='M19 26h26M19 34h16' stroke='%232563eb' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='34' r='4.5' fill='%23e11d48'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <main class="app-shell" id="appShell">
+
+    <!-- ==================== 시작 화면 ==================== -->
+    <section class="screen screen-start active" id="startScreen" aria-label="게임 시작 화면">
+      <div class="paper-card start-card">
+        <div class="top-row">
+          <div class="brand-pills">
+            <span class="pill pill-ink">60초 스피드 퀴즈</span>
+            <span class="pill pill-soft">총 60문장 수록</span>
+          </div>
+          <button class="icon-btn mute-btn" id="muteBtnStart" type="button" aria-label="효과음 켜기 또는 끄기" title="소리 토글 (M)">
+            <span class="mute-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+
+        <header class="hero">
+          <p class="hero-kicker">겉말 믿었다가 큰일 나는</p>
+          <h1 class="game-title">
+            K-돌려말하기
+            <span class="title-accent">눈치 번역 60초 퀴즈</span>
+          </h1>
+          <p class="hero-desc">
+            직장·학교·일상에서 날아오는 애매한 말들,<br />
+            <strong>60초 안에 진짜 속뜻으로 번역</strong>하세요.
+          </p>
+        </header>
+
+        <!-- 미니 번역 미리보기 -->
+        <div class="demo-translator" aria-hidden="true">
+          <div class="demo-col">
+            <span class="demo-label">겉말</span>
+            <p class="demo-surface" id="demoSurface">“긍정적으로 검토해 보겠습니다”</p>
+          </div>
+          <div class="demo-arrow">▼ 속뜻 해독</div>
+          <div class="demo-col demo-col-real">
+            <span class="demo-stamp" id="demoStamp">해독 완료</span>
+            <p class="demo-real" id="demoReal">사실상 안 한다는 정중한 거절</p>
+          </div>
+        </div>
+
+        <!-- 최고 기록 요약 -->
+        <div class="best-strip" aria-label="최고 기록">
+          <div class="best-box">
+            <span class="best-label">최고 점수</span>
+            <strong class="best-value" id="startBestScore">0점</strong>
+          </div>
+          <div class="best-divider" aria-hidden="true"></div>
+          <div class="best-box">
+            <span class="best-label">최고 콤보</span>
+            <strong class="best-value" id="startBestCombo">0콤보</strong>
+          </div>
+          <div class="best-divider" aria-hidden="true"></div>
+          <div class="best-box">
+            <span class="best-label">누적 도전</span>
+            <strong class="best-value" id="startPlays">0회</strong>
+          </div>
+        </div>
+
+        <!-- 범위 선택 -->
+        <div class="mode-selector" role="radiogroup" aria-label="출제 범위 선택">
+          <button class="mode-chip active" type="button" data-category="ALL" role="radio" aria-checked="true">전체 60종</button>
+          <button class="mode-chip" type="button" data-category="직장" role="radio" aria-checked="false">직장</button>
+          <button class="mode-chip" type="button" data-category="학교" role="radio" aria-checked="false">학교</button>
+          <button class="mode-chip" type="button" data-category="일상" role="radio" aria-checked="false">일상</button>
+        </div>
+
+        <button class="btn-primary start-btn" id="startBtn" type="button">
+          <span>60초 눈치 번역 시작</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="shortcut-hint">PC: 숫자키 <kbd>1</kbd>~<kbd>4</kbd> 선택 · <kbd>Enter</kbd> 시작/넘김 · <kbd>M</kbd> 음소거</p>
+      </div>
+    </section>
+
+    <!-- ==================== 플레이 화면 ==================== -->
+    <section class="screen screen-play" id="playScreen" aria-label="퀴즈 플레이 화면">
+      <div class="hud">
+        <div class="hud-top">
+          <div class="hud-stat timer-stat" id="timerStat">
+            <span class="hud-label">남은 시간</span>
+            <strong class="hud-value timer-num" id="timerText">60</strong><span class="hud-unit">초</span>
+          </div>
+
+          <div class="hud-stat score-stat">
+            <span class="hud-label">점수</span>
+            <strong class="hud-value" id="scoreText">0</strong>
+          </div>
+
+          <div class="hud-stat combo-stat" id="comboStat">
+            <span class="hud-label">콤보</span>
+            <strong class="hud-value" id="comboText">0</strong>
+          </div>
+
+          <div class="hud-actions">
+            <button class="icon-btn icon-btn-sm mute-btn" id="muteBtnPlay" type="button" aria-label="효과음 켜기 또는 끄기" title="소리 토글 (M)">
+              <span class="mute-icon" aria-hidden="true">🔊</span>
+            </button>
+            <button class="icon-btn icon-btn-sm" id="quitBtn" type="button" aria-label="처음으로 돌아가기" title="처음으로">↺</button>
+          </div>
+        </div>
+        <div class="timer-track" aria-hidden="true">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+      </div>
+
+      <article class="paper-card quiz-card" id="quizCard">
+        <div class="quiz-meta">
+          <div class="meta-left">
+            <span class="cat-badge" id="categoryBadge">직장</span>
+            <span class="role-text" id="roleText">부장님 · 회의 끝자락</span>
+          </div>
+          <div class="meta-right">
+            <span class="danger-badge" id="dangerBadge" title="돌려말하기 위험도">위험도 ●●○</span>
+            <span class="progress-badge" id="progressText">1 / 60</span>
+          </div>
+        </div>
+
+        <div class="quote-stage">
+          <div class="quote-tag">겉말 원문</div>
+          <p class="quote-text" id="surfaceText">“긍정적으로 검토해 보겠습니다”</p>
+          <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">해독 완료!</div>
+          <div class="float-score" id="floatScore" aria-hidden="true">+100</div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid" role="group" aria-label="속뜻 4지선다">
+          <button class="option-btn" type="button" data-idx="0">
+            <span class="keycap">1</span>
+            <span class="option-text"></span>
+          </button>
+          <button class="option-btn" type="button" data-idx="1">
+            <span class="keycap">2</span>
+            <span class="option-text"></span>
+          </button>
+          <button class="option-btn" type="button" data-idx="2">
+            <span class="keycap">3</span>
+            <span class="option-text"></span>
+          </button>
+          <button class="option-btn" type="button" data-idx="3">
+            <span class="keycap">4</span>
+            <span class="option-text"></span>
+          </button>
+        </div>
+
+        <!-- 정답/오답 피드백 배너 (오답 시 1줄 현실 해설 팁 즉시 노출) -->
+        <div class="feedback-bar" id="feedbackBar" aria-live="polite">
+          <div class="feedback-head">
+            <strong class="feedback-title" id="feedbackTitle"></strong>
+            <button class="next-skip-btn" id="nextSkipBtn" type="button">다음 →</button>
+          </div>
+          <p class="feedback-tip" id="feedbackTip"></p>
+          <div class="feedback-progress" aria-hidden="true">
+            <div class="feedback-progress-fill" id="feedbackProgressFill"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 결과 화면 ==================== -->
+    <section class="screen screen-result" id="resultScreen" aria-label="퀴즈 결과 화면">
+      <div class="paper-card result-card">
+        <div class="top-row">
+          <span class="pill pill-ink" id="resultBadgePill">번역 종료</span>
+          <button class="icon-btn mute-btn" id="muteBtnResult" type="button" aria-label="효과음 켜기 또는 끄기" title="소리 토글 (M)">
+            <span class="mute-icon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+
+        <header class="result-hero">
+          <div class="rank-seal" id="rankSeal">눈치 공인</div>
+          <p class="result-kicker" id="resultKicker">당신의 K-사회생활 눈치 등급</p>
+          <h2 class="result-rank" id="resultRank">K-사회생활 눈치 만렙</h2>
+          <p class="result-comment" id="resultComment">완벽합니다. 행간을 넘어 상대 영혼까지 읽어내는 수준입니다.</p>
+        </header>
+
+        <div class="result-score-grid">
+          <div class="stat-tile stat-tile-main">
+            <span class="stat-label">최종 점수 <em class="new-badge" id="newScoreBadge" hidden>NEW!</em></span>
+            <strong class="stat-val" id="resScore">0점</strong>
+            <span class="stat-sub" id="resBestScore">최고 0점</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">정답률</span>
+            <strong class="stat-val" id="resAccuracy">0%</strong>
+            <span class="stat-sub" id="resSolved">0 / 0 정답</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">최고 콤보 <em class="new-badge" id="newComboBadge" hidden>NEW!</em></span>
+            <strong class="stat-val" id="resMaxCombo">0</strong>
+            <span class="stat-sub" id="resBestCombo">역대 0콤보</span>
+          </div>
+        </div>
+
+        <!-- 영역별 눈치 지표 -->
+        <div class="category-breakdown" id="categoryBreakdown">
+          <h3 class="section-title">영역별 눈치 해독률</h3>
+          <div class="cat-bars" id="catBars"></div>
+        </div>
+
+        <!-- 내가 속은 돌려말하기 요약 -->
+        <div class="mistake-section">
+          <div class="section-head">
+            <h3 class="section-title" id="mistakeTitle">내가 속은 돌려말하기 요약</h3>
+            <span class="mistake-count" id="mistakeCount">0건</span>
+          </div>
+          <div class="mistake-list" id="mistakeList"></div>
+        </div>
+
+        <!-- 인증서 미리보기 및 저장 -->
+        <div class="cert-section">
+          <div class="section-head">
+            <h3 class="section-title">인증서 PNG 발급 (1080×1350)</h3>
+            <span class="cert-spec">4:5 세로형</span>
+          </div>
+          <div class="cert-preview-wrap">
+            <canvas id="certCanvas" width="1080" height="1350" aria-label="K-사회생활 눈치 인증서 미리보기"></canvas>
+          </div>
+          <div class="result-actions">
+            <button class="btn-primary" id="downloadCertBtn" type="button">
+              <span>인증서 PNG 저장</span>
+            </button>
+            <button class="btn-secondary" id="copyResultBtn" type="button">
+              <span>결과 문구 복사</span>
+            </button>
+            <button class="btn-outline" id="retryBtn" type="button">
+              <span>다시 도전하기</span>
+            </button>
+          </div>
+          <p class="toast-msg" id="toastMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./questions.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

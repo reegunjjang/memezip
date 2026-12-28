@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#132629" />
+  <title>모기향 나선 분리 챌린지 | 안 부러뜨리고 5라운드 완주</title>
+<meta property="og:url" content="https://memezip.me/games/mosquito-coil/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="여름밤 평상과 캠핑장의 추억! 꽉 맞물린 초록색 모기향 나선을 똑 부러뜨리지 않고 중심에서 바깥으로 분리하는 5라운드 정밀 손끝 챌린지. 장인 인증서 PNG까지 저장해 보세요." />
+
+  <!-- Open Graph / Twitter Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="모기향 나선 분리 챌린지" />
+  <meta property="og:description" content="사각사각 긴장감 폭발! 2개가 맞물린 모기향을 부러뜨리지 않고 5라운드까지 분리해 장인 인증서를 받아보세요." />
+  <meta property="og:image" content="https://memezip.me/games/mosquito-coil/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="여름밤 등불 아래 2개의 초록색 모기향 나선을 정밀하게 분리하는 게임 일러스트" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="모기향 나선 분리 챌린지" />
+  <meta name="twitter:description" content="여름밤 추억 100%! 흔들림과 장력을 조절해 모기향을 무파손으로 분리하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/mosquito-coil/og.png">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Subtle atmospheric background canvas (fireflies, lantern flicker) -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Compact Top HUD (shown during play / round transition) -->
+    <header id="hud" class="hud hidden" aria-label="게임 현황">
+      <div class="hud-left">
+        <div class="hud-pill round-pill">
+          <span class="hud-label">ROUND</span>
+          <strong id="hud-round">1/5</strong>
+        </div>
+        <div class="hud-pill lives-pill" aria-label="남은 모기향 기회">
+          <span id="hud-lives" class="lives-dots"></span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-pill score-pill">
+          <span class="hud-label">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div id="hud-combo-wrap" class="hud-pill combo-pill hidden">
+          <span class="hud-label">콤보</span>
+          <strong id="hud-combo">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="hud-timer-pill" class="hud-pill timer-pill">
+          <span class="hud-label">남은시간</span>
+          <strong id="hud-timer">28.0s</strong>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="음소거 전환" title="소리 켜기/끄기 (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Play Stage -->
+    <main id="stage" class="stage">
+      <!-- Round meta strip & tension bar (shown during play) -->
+      <div id="round-info" class="round-info hidden">
+        <div class="round-title-line">
+          <span id="round-badge" class="round-badge">R1</span>
+          <strong id="round-name">평상 위 기본향</strong>
+          <span id="round-trait" class="round-trait">균일한 저항</span>
+        </div>
+        <div id="wobble-alert" class="wobble-alert hidden" role="status" aria-live="polite">
+          테이블 흔들림 주의!
+        </div>
+      </div>
+
+      <div id="canvas-shell" class="canvas-shell">
+        <canvas id="game-canvas" aria-label="모기향 분리 플레이 영역"></canvas>
+        <!-- Minimal floating feedback overlay inside canvas shell -->
+        <div id="floating-tip" class="floating-tip hidden">
+          손가락·마우스로 <b>반짝이는 점</b>을 따라 돌리거나 <b>스페이스바</b>를 길게 눌러 보세요
+        </div>
+        <div id="danger-vignette" class="danger-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Tension & Progress Meters (shown during play) -->
+      <section id="meters" class="meters hidden" aria-label="장력 및 분리 진행도">
+        <div class="meter-row">
+          <div class="meter-head">
+            <span class="meter-title">장력 위험도</span>
+            <span id="tension-status" class="meter-value safe">안정 0%</span>
+          </div>
+          <div class="meter-track tension-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tension-bar-wrap">
+            <div class="meter-zone zone-warn"></div>
+            <div class="meter-zone zone-danger"></div>
+            <div id="tension-fill" class="meter-fill tension-fill"></div>
+          </div>
+        </div>
+
+        <div class="meter-row compact-row">
+          <div class="meter-head">
+            <span class="meter-title">분리 진행도</span>
+            <span id="progress-value" class="meter-value progress-text">0%</span>
+          </div>
+          <div class="meter-track progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div id="progress-fill" class="meter-fill progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <button id="btn-hold-peel" class="touch-action-btn peel-btn" type="button">
+            <span>꾹 눌러 분리</span>
+          </button>
+          <button id="btn-hold-calm" class="touch-action-btn calm-btn" type="button">
+            <span>눌러서 진정</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Title Overlay -->
+    <section id="screen-title" class="overlay screen-title" aria-label="게임 시작 화면">
+      <div class="title-card">
+        <div class="title-top-row">
+          <span class="vintage-tag">초록밤 여름 추억 챌린지</span>
+          <button id="btn-mute-title" class="icon-btn small-icon-btn" type="button" aria-label="음소거 전환" title="소리 켜기/끄기 (M)">
+            <svg id="title-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="title-sound-off" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="game-title">
+          <span class="title-sub">똑! 부러뜨리지 말고 끝까지</span>
+          모기향 나선<br />분리 챌린지
+        </h1>
+
+        <p class="game-desc">
+          2개가 꽉 맞물린 초록 모기향을 중심에서 바깥까지<br />
+          흔들림과 장력을 조절하며 깔끔하게 2개로 분리하세요.
+        </p>
+
+        <div class="best-banner" id="title-best-banner">
+          <div class="best-item">
+            <span class="best-label">최고 기록</span>
+            <strong id="title-best-score">0점</strong>
+          </div>
+          <div class="best-divider"></div>
+          <div class="best-item">
+            <span class="best-label">최고 등급</span>
+            <strong id="title-best-title">도전 전</strong>
+          </div>
+          <div class="best-divider"></div>
+          <div class="best-item">
+            <span class="best-label">무파손 콤보</span>
+            <strong id="title-best-combo">0</strong>
+          </div>
+        </div>
+
+        <div class="round-preview-chips" aria-label="5라운드 구성">
+          <span>R1 평상</span>
+          <span>R2 바삭</span>
+          <span>R3 눅눅</span>
+          <span>R4 극세</span>
+          <span>R5 야영흔들</span>
+        </div>
+
+        <button id="btn-start" class="primary-btn start-btn" type="button">
+          분리 시작하기
+        </button>
+
+        <p class="tiny-guide">PC: 마우스 드래그 또는 스페이스바 · 모바일: 터치 드래그 / 하단 버튼</p>
+      </div>
+    </section>
+
+    <!-- Round Clear Interstitial Banner -->
+    <section id="screen-round-clear" class="overlay overlay-clear hidden" aria-label="라운드 클리어">
+      <div class="clear-card">
+        <span id="clear-badge" class="clear-badge">ROUND 1 깔끔 분리!</span>
+        <h2 id="clear-heading" class="clear-heading">사각사각 완벽 성공</h2>
+        <div class="clear-stats" id="clear-stats"></div>
+        <button id="btn-next-round" class="primary-btn" type="button">다음 라운드 →</button>
+      </div>
+    </section>
+
+    <!-- Break Retry Toast -->
+    <div id="snap-toast" class="snap-toast hidden" role="alert">
+      <strong>똑! 부러졌습니다</strong>
+      <span id="snap-detail">콤보 초기화 · 여분 모기향 교체 중...</span>
+    </div>
+
+    <!-- Final Result / Certificate Screen -->
+    <section id="screen-result" class="overlay screen-result hidden" aria-label="최종 결과 및 인증서">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-rank-wrap">
+            <span id="result-rank-badge" class="rank-badge">S</span>
+            <div>
+              <div class="result-kicker">
+                <span id="result-status-tag">챌린지 완료</span>
+                <span id="result-new-best" class="new-best-pill hidden">NEW BEST!</span>
+              </div>
+              <h2 id="result-title-name" class="result-title">모기향 분리 장인</h2>
+            </div>
+          </div>
+          <div class="result-score-box">
+            <span class="hud-label">최종 점수</span>
+            <strong id="result-score">0</strong>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-box">
+            <span>통과 라운드</span>
+            <strong id="result-rounds">0 / 5</strong>
+          </div>
+          <div class="stat-box">
+            <span>최고 기록</span>
+            <strong id="result-best">0점</strong>
+          </div>
+          <div class="stat-box">
+            <span>최대 콤보</span>
+            <strong id="result-combo">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>총 소요 시간</span>
+            <strong id="result-time">0.0s</strong>
+          </div>
+        </div>
+
+        <!-- Certificate live preview -->
+        <div class="cert-preview-wrap">
+          <canvas id="cert-preview-canvas" width="540" height="675" aria-label="모기향 분리 장인 인증서 미리보기"></canvas>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-download-cert" class="primary-btn cert-btn" type="button">
+            인증서 PNG 저장 (1080×1350)
+          </button>
+          <button id="btn-retry" class="secondary-btn" type="button">
+            다시 도전하기
+          </button>
+        </div>
+        <p id="download-feedback" class="download-feedback hidden" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Hidden full-res certificate canvas (1080×1350) -->
+    <canvas id="cert-export-canvas" width="1080" height="1350" class="sr-only" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

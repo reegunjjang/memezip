@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>주차장 정산기 할인 바코드 1초 만에 딱 찍기</title>
+<meta name="twitter:image" content="https://memezip.me/games/barcode-scan/og.png">
+<meta name="description" content="뒤차는 빵빵, 바코드는 안 읽힌다. 7번의 출차를 버텨라!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주차장 할인 바코드, 1초 만에 딱 찍을 수 있어?">
+<meta property="og:description" content="뒤차는 빵빵, 바코드는 안 읽힌다. 7번의 출차를 버텨라!">
+<meta property="og:url" content="https://memezip.me/games/barcode-scan/">
+<meta property="og:image" content="https://memezip.me/games/barcode-scan/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23f'/%3E%3Cpath d='M6 7v18M11 7v18M14 7v18M20 7v18M26 7v18' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M2 16h28' stroke='red' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>출차</small><b id="round">1/7</b></div>
+    <div class="stat"><small>점수</small><b id="score">0</b></div>
+    <div class="stat"><small>최고</small><b id="best">-</b></div>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+  <div id="patience"><i></i></div>
+  <div id="stage"><canvas id="cv" width="720" height="760" aria-label="정산기 스캔 화면"></canvas></div>
+  <div id="chips">
+    <span id="cPos">위치</span><span id="cDist">거리</span><span id="cAng">각도</span>
+  </div>
+  <div id="controls">
+    <label><span>거리</span><em>멀리</em><input id="dist" type="range" min="0" max="100" step="1" value="50"><em>가까이</em></label>
+    <label><span>각도</span><em>↺</em><input id="ang" type="range" min="-60" max="60" step="1" value="0"><em>↻</em></label>
+    <button id="action" type="button" disabled>바코드를 빨간 선에!</button>
+  </div>
+
+  <section id="intro" class="overlay">
+    <div class="panel">
+      <p class="tag">뒤차 대기 중… 빵!</p>
+      <h1>주차장 할인 바코드<br><mark>1초 만에</mark> 딱 찍기</h1>
+      <ul>
+        <li>👆 바코드를 <b>끌어서</b> 빨간 선에 맞추기</li>
+        <li>🔍 <b>거리</b>를 맞춰 흐릿함 없애기</li>
+        <li>🔄 <b>각도</b>를 반듯하게</li>
+      </ul>
+      <p class="keys">PC: 드래그 · 휠(거리) · Shift+휠(각도)<br>방향키 · W/S · Q/E · Space<br>모바일: 드래그 · 두 손가락 · 아래 막대</p>
+      <button id="start" class="big" type="button">출차 시작 (7대)</button>
+    </div>
+  </section>
+
+  <section id="result" class="overlay" hidden>
+    <div class="panel">
+      <p class="tag" id="newbest"></p>
+      <h2 id="title"></h2>
+      <p id="summary"></p>
+      <img id="cardimg" alt="정산 인증서 미리보기">
+      <button id="retry" class="big" type="button">바로 다시 도전 (R)</button>
+      <a id="download" class="big sub" download="parking-barcode-certificate.png">인증서 PNG 저장</a>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

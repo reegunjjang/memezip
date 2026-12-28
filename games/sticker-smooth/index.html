@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8edff">
+<title>스티커 기포 없이 붙이기</title>
+<meta property="og:url" content="https://memezip.me/games/sticker-smooth/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/sticker-smooth/og.png">
+<meta name="description" content="선을 따라 한 번에 밀어 기포를 쫓아내세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스티커 기포 없이 붙이기">
+<meta property="og:description" content="선을 따라 한 번에 밀어 기포를 쫓아내세요.">
+<meta property="og:image" content="https://memezip.me/games/sticker-smooth/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="design.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">문구실 실습</p><h1>스티커 기포 없이 붙이기</h1></div><button id="mute" type="button" aria-pressed="false">소리 켜짐</button></header>
+<section id="play" class="card" aria-label="게임">
+<div class="status"><b id="round"></b><span id="name"></span><span id="best"></span></div>
+<div class="work"><canvas id="scene" width="640" height="360" aria-label="선을 따라 한 번에 밀어 기포를 쫓아내세요."></canvas></div>
+<div class="body">
+<p id="hint" aria-live="polite"></p>
+<div class="meter" aria-hidden="true"><i id="fill"></i></div>
+<div id="arrows" class="arrows" aria-label="방향 버튼"></div>
+<button id="next" class="primary" type="button" hidden></button>
+<p id="help">그림 위를 드래그하거나 방향 버튼·방향키를 사용하세요.</p>
+</div>
+</section>
+<section id="results" class="card body" aria-labelledby="grade" hidden>
+<p class="eyebrow">도전 결과</p><h2 id="grade" tabindex="-1"></h2>
+<p id="score"></p><p id="summary"></p><ol id="detail"></ol>
+<button id="save" class="primary" type="button">인증서 PNG 저장</button>
+<button id="retry" type="button">다시 도전</button><p id="notice" aria-live="polite"></p>
+</section>
+</main>
+</body>
+</html>

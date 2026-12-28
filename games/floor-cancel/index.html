@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>엘리베이터 잘못 누른 층 빠르게 취소하기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/floor-cancel/og.png">
+<meta name="description" content="출근길, 버튼은 뒤섞였고 손은 미끄러졌다. 잘못 누른 층만 더블탭·길게 눌러 취소하는 7라운드 순발력 게임.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="엘리베이터 잘못 누른 층, 빠르게 취소하기">
+<meta property="og:description" content="지각 직전, 쓸데없이 켜진 층을 전부 꺼라. 7라운드 도전!">
+<meta property="og:url" content="https://memezip.me/games/floor-cancel/">
+<meta property="og:image" content="https://memezip.me/games/floor-cancel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#14171d;color:#f2efe6;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100%}
+body{display:flex;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+main{width:100%;max-width:460px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#aab}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.chip{background:#252a34;border-radius:99px;padding:7px 12px}
+.display{background:#050608;border:3px solid #4a505c;border-radius:14px;padding:10px 14px;text-align:center}
+.display small{color:#8b93a3;display:block;font-size:13px}
+#dest{font-size:34px;font-weight:900;color:#6dff9c;line-height:1.25}
+#msg{font-size:14px;color:#ffcf5a;min-height:20px}
+.bar{height:12px;background:#252a34;border-radius:9px;overflow:hidden}
+#fill{height:100%;width:100%;background:#6dff9c;transform-origin:left}
+.panel{position:relative;background:linear-gradient(160deg,#c9ced6,#8d949f);border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:center;flex:1;min-height:340px;overflow:hidden}
+.fl{position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:#3b414d;border:4px solid #e9ecf1;box-shadow:0 4px 0 #5c626d;font-size:clamp(18px,6vw,26px);font-weight:800;touch-action:none}
+.fl.on{background:#ffb627;color:#231a00;border-color:#fff3c4;box-shadow:0 0 18px #ffb627,0 4px 0 #8a6416}
+.fl kbd{position:absolute;bottom:3px;left:0;right:0;font:600 10px ui-monospace,monospace;opacity:.55}
+.fl.hold::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid #ff5a5a;animation:hold .45s linear forwards}
+@keyframes hold{from{transform:scale(1.25);opacity:.2}to{transform:scale(1);opacity:1}}
+.fl.pop{animation:pop .25s}
+@keyframes pop{50%{transform:scale(.82)}}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#6b727e,#aab1bc,#6b727e);transition:transform .32s ease-in;z-index:3;pointer-events:none}
+.door.l{left:0;transform:translateX(-101%);border-right:2px solid #333}.door.r{right:0;transform:translateX(101%);border-left:2px solid #333}
+.shut .door{transform:none;pointer-events:auto}
+#stamp{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:900;color:#14171d;pointer-events:none;white-space:pre-line}
+.help{font-size:12px;color:#8b93a3;text-align:center;line-height:1.5}
+.screen{position:fixed;inset:0;background:rgba(10,12,16,.96);display:flex;align-items:center;justify-content:center;z-index:10;padding:18px;overflow:auto}
+.screen[hidden]{display:none}
+.card{width:100%;max-width:400px;text-align:center;margin:auto}
+h1{font-size:30px;line-height:1.3;margin-bottom:12px;word-break:keep-all}
+.card p{color:#c3c8d2;line-height:1.7;margin-bottom:12px;word-break:keep-all}
+.big{display:block;width:100%;background:#ffb627;color:#231a00;font-weight:900;font-size:19px;padding:15px;border-radius:14px;margin-top:9px}
+.big.alt{background:#2c323e;color:#f2efe6}
+#cert{width:auto;max-width:100%;max-height:44vh;border-radius:10px}
+</style>
+</head>
+<body>
+<main>
+<header><span class="chip" id="round">1 / 7라운드</span><span class="chip" id="score">0점</span><button class="chip" id="mute" aria-pressed="false">🔊 소리</button></header>
+<div class="display"><small>내가 진짜 가야 하는 층</small><div id="dest">?</div><div id="msg">&nbsp;</div></div>
+<div class="bar"><div id="fill"></div></div>
+<div class="panel" id="panel"><div class="door l"></div><div class="door r"></div><div id="stamp"></div></div>
+<div class="help">잘못 켜진 층: <b>더블탭</b> 또는 <b>길게 누르기</b>로 취소<br>PC: 더블클릭·길게 클릭, 버튼 밑 글자 키 2번·길게 · M 음소거</div>
+</main>
+
+<div class="screen" id="start"><div class="card">
+<h1>🛗 잘못 누른 층<br>빠르게 취소하기</h1>
+<p>지각 직전 출근길. 버튼 배열은 뒤죽박죽이고 엉뚱한 층이 잔뜩 켜졌다.<br><b>목적지만 남기고 전부 끄세요.</b> 총 7라운드.</p>
+<p>취소는 <b>더블탭</b>이나 <b>길게 누르기</b>.<br>목적지를 꺼버렸다면 한 번 눌러 다시 켜기!</p>
+<p id="bestStart"></p>
+<button class="big" id="go">출근하기 (Enter)</button>
+</div></div>
+
+<div class="screen" id="end" hidden><div class="card">
+<canvas id="cert" width="1080" height="1350" aria-label="결과 인증서"></canvas>
+<p id="bestEnd"></p>
+<button class="big" id="again">바로 재도전 (Enter)</button>
+<button class="big alt" id="save">인증서 PNG 저장</button>
+</div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="floorCancel.best.v1", KEYS="1234qwerasdfzxcv";
+const LABELS=["B3","B2","B1","로비","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"];
+// [버튼 수, 잘못 켜진 수, 목적지 수, 제한(초), 중간에 섞기]
+const ROUNDS=[[8,2,1,8,0],[12,3,1,8,0],[12,4,1,8,0],[16,4,1,8,0],[16,5,1,8.5,1],[16,6,2,9,0],[16,8,2,10,1]];
+const STORY=["월요일 8시 52분","손에 커피를 든 채 팔꿈치로 눌렀다","뒤에서 사람이 밀려 들어온다","안경에 김이 서렸다","누가 패널을 바꿔 놓은 것 같다","동료 층도 남겨 주세요!","9시 정각 직전, 최후의 정리"];
+
+let muted=false,ac=null;
+try{muted=localStorage.getItem("floorCancel.muted")==="1"}catch(e){}
+function loadBest(){try{return Number(localStorage.getItem(KEY))||0}catch(e){return 0}}
+function saveBest(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
+
+function audio(){
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}
+  if(ac&&ac.state==="suspended")ac.resume();
+}
+function tone(f,dur,type,delay,vol){
+  if(muted||!ac)return;
+  const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur);
+}
+const sfx={
+  beep:()=>tone(880,.09,"square",0,.07),
+  cancel:()=>{tone(1320,.12);tone(1760,.22,"sine",.07)},
+  error:()=>{tone(150,.22,"sawtooth");tone(110,.25,"sawtooth",.1)},
+  door:()=>{tone(90,.4,"triangle",0,.3);tone(988,.35,"sine",.3);tone(784,.5,"sine",.5)}
+};
+function paintMute(){$("mute").textContent=muted?"🔇 음소거":"🔊 소리";$("mute").setAttribute("aria-pressed",muted)}
+function toggleMute(){muted=!muted;try{localStorage.setItem("floorCancel.muted",muted?"1":"0")}catch(e){}paintMute();audio();sfx.beep()}
+
+let S=null,buttons=[],raf=0,timer=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const floorName=l=>l==="로비"?"로비":l.startsWith("B")?"지하 "+l.slice(1)+"층":l+"층";
+
+function start(){
+  audio();clearTimeout(timer);cancelAnimationFrame(raf);
+  S={r:0,score:0,cleared:0,cancels:0,mistakes:0,used:0,live:false};
+  $("start").hidden=true;$("end").hidden=true;
+  round();
+}
+function round(){
+  const [n,wrong,goal,limit,mix]=ROUNDS[S.r];
+  // 지하 1곳, 로비, 고층은 항상 섞이도록 뽑는다
+  const base=shuffle(["B3","B2","B1"])[0];
+  const labels=shuffle([base,"로비",...shuffle(LABELS.filter(l=>l!==base&&l!=="로비")).slice(0,n-2)]);
+  const lit=shuffle(labels.map((_,i)=>i)).slice(0,wrong+goal);
+  buttons.forEach(b=>b.el.remove());
+  buttons=labels.map((label,i)=>{
+    const el=document.createElement("button");
+    el.className="fl";el.dataset.floor=label;
+    const b={el,label,on:lit.includes(i),target:lit.indexOf(i)>-1&&lit.indexOf(i)<goal,last:0,guard:0,press:null};
+    el.addEventListener("pointerdown",e=>{if(e.button>0)return;e.preventDefault();down(b)});
+    for(const t of["pointerup","pointercancel","pointerleave"])el.addEventListener(t,()=>up(b));
+    el.addEventListener("contextmenu",e=>e.preventDefault());
+    // Enter/Space로 버튼에 직접 조작
+    el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();down(b)}});
+    el.addEventListener("keyup",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();up(b)}});
+    return b;
+  });
+  mount();
+  S.limit=limit;S.left=limit;S.mix=mix;S.live=false;
+  $("round").textContent=(S.r+1)+" / 7라운드";$("score").textContent=S.score+"점";
+  $("dest").textContent=buttons.filter(b=>b.target).map(b=>floorName(b.label)).join(" + ");
+  $("msg").textContent=STORY[S.r];$("stamp").textContent="";
+  $("fill").style.transform="scaleX(1)";
+  $("panel").classList.remove("shut");
+  timer=setTimeout(()=>{S.live=true;S.t=performance.now();tick()},450);
+}
+function mount(){
+  buttons.forEach((b,i)=>{
+    b.el.innerHTML="";b.el.append(b.label);
+    const k=document.createElement("kbd");k.textContent=KEYS[i].toUpperCase();b.el.append(k);
+    b.el.classList.toggle("on",b.on);b.el.setAttribute("aria-pressed",b.on);
+    b.el.setAttribute("aria-label",floorName(b.label)+(b.on?" 켜짐":" 꺼짐"));
+    $("panel").append(b.el);
+  });
+}
+function paint(b){
+  b.el.classList.toggle("on",b.on);b.el.setAttribute("aria-pressed",b.on);
+  b.el.setAttribute("aria-label",floorName(b.label)+(b.on?" 켜짐":" 꺼짐"));
+  b.el.classList.remove("pop");void b.el.offsetWidth;b.el.classList.add("pop");
+}
+function down(b){
+  if(!S||!S.live||b.press!==null)return;
+  const now=performance.now();
+  if(now<b.guard)return;           // 취소 직후 세 번째 탭이 다시 켜지 않게
+  if(!b.on){
+    b.on=true;b.last=0;b.guard=now+250;paint(b);sfx.beep();
+    if(b.target)say("목적지 복구!");else{S.mistakes++;S.left-=.5;say("그 층을 왜 눌러요! −0.5초");sfx.error()}
+    check();return;
+  }
+  if(now-b.last<420){cancel(b);return}
+  b.last=now;b.el.classList.add("hold");sfx.beep();
+  b.press=setTimeout(()=>{b.press=null;b.el.classList.remove("hold");cancel(b)},450);
+}
+function up(b){
+  if(b.press!==null){clearTimeout(b.press);b.press=null}
+  b.el.classList.remove("hold");
+}
+function cancel(b){
+  if(!S.live||!b.on)return;
+  up(b);b.on=false;b.last=0;b.guard=performance.now()+300;paint(b);
+  if(b.target){S.mistakes++;S.left-=1;say("목적지를 껐어요! 한 번 눌러 다시 켜기 −1초");sfx.error()}
+  else{S.cancels++;say(floorName(b.label)+" 취소 ✔");sfx.cancel()}
+  check();
+}
+const say=t=>{$("msg").textContent=t};
+function check(){
+  if(buttons.every(b=>b.on===b.target))finishRound(true);
+  else if(S.mix&&buttons.filter(b=>b.on&&!b.target).length<=ROUNDS[S.r][1]/2){
+    S.mix=0;buttons.forEach(up);shuffle(buttons);mount();say("덜컹! 버튼 위치가 바뀌었다");
+  }
+}
+function tick(){
+  if(!S.live)return;
+  const now=performance.now(),dt=(now-S.t)/1000;S.t=now;S.left-=dt;
+  const p=Math.max(0,S.left/S.limit);
+  $("fill").style.transform="scaleX("+p+")";$("fill").style.background=p<.3?"#ff5a5a":p<.6?"#ffcf5a":"#6dff9c";
+  if(S.left<=0){finishRound(false);return}
+  raf=requestAnimationFrame(tick);
+}
+function finishRound(ok){
+  S.live=false;cancelAnimationFrame(raf);buttons.forEach(up);
+  S.used+=S.limit-Math.max(0,S.left);
+  if(ok){const gain=500+Math.round(Math.max(0,S.left)*100);S.score+=gain;S.cleared++;S.lastGain=gain}
+  $("score").textContent=S.score+"점";
+  say(ok?"깔끔하게 정리 완료":"문이 닫혔다… 층층마다 정차합니다");
+  $("panel").classList.add("shut");$("stamp").textContent=ok?"띵! 통과\n+"+S.lastGain:"😱 전 층 정차\n+0";
+  sfx.door();if(!ok)sfx.error();
+  timer=setTimeout(()=>{S.r++;S.r<ROUNDS.length?round():finish()},1100);
+}
+function grade(){
+  const c=S.cleared;
+  if(c===7&&S.mistakes===0&&S.score>=6000)return["S","패널의 지배자"];
+  if(c===7)return["A","칼출근 취소 장인"];
+  if(c>=5)return["B","눈치 빠른 직장인"];
+  if(c>=3)return["C","층마다 서는 사람"];
+  return["D","전 층 정차 유발자"];
+}
+function drawCert(best){
+  const x=$("cert").getContext("2d"),[g,title]=grade(),F=' system-ui,"Noto Sans KR",sans-serif';
+  const text=(t,y,size,color,w)=>{x.font=(w||800)+" "+size+"px"+F;x.fillStyle=color;x.textAlign="center";x.fillText(t,540,y,900)};
+  x.fillStyle="#f6efdc";x.fillRect(0,0,1080,1350);
+  x.strokeStyle="#9b7a2f";x.lineWidth=18;x.strokeRect(36,36,1008,1278);x.lineWidth=4;x.strokeRect(64,64,952,1222);
+  text("🛗 층 취소 능력 인증서",190,66,"#3a2c0c",900);
+  text("위 탑승자는 출근길 엘리베이터에서",270,34,"#6b5a33",600);
+  x.beginPath();x.arc(540,470,140,0,7);x.fillStyle="#ffb627";x.fill();x.lineWidth=12;x.strokeStyle="#9b7a2f";x.stroke();
+  text(g,532,180,"#231a00",900);
+  text(title,710,72,"#3a2c0c",900);
+  text(S.score.toLocaleString("ko-KR")+"점",850,110,"#c0392b",900);
+  text("통과 "+S.cleared+" / 7라운드",945,44,"#3a2c0c");
+  text("취소 "+S.cancels+"개 · 실수 "+S.mistakes+"번 · "+S.used.toFixed(1)+"초",1015,40,"#3a2c0c",600);
+  text("최고 기록 "+best.toLocaleString("ko-KR")+"점",1085,36,"#6b5a33",600);
+  text("의 실력을 보였기에 이 증서를 수여합니다.",1170,34,"#6b5a33",600);
+  text("밈집 memezip.me",1245,32,"#9b7a2f");
+}
+function finish(){
+  const old=loadBest(),best=Math.max(old,S.score);if(S.score>old)saveBest(S.score);
+  drawCert(best);
+  $("bestEnd").textContent=S.score>old?"🎉 최고 기록 갱신!":"최고 기록 "+best.toLocaleString("ko-KR")+"점";
+  $("end").hidden=false;
+  S.over=performance.now();
+}
+function save(){
+  $("cert").toBlob(blob=>{
+    if(!blob)return;
+    const a=document.createElement("a"),u=URL.createObjectURL(blob);
+    a.href=u;a.download="floor-cancel-certificate.png";document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+  },"image/png");
+}
+$("go").onclick=start;$("again").onclick=start;$("save").onclick=save;$("mute").onclick=toggleMute;
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==="KeyM"){if(!e.repeat)toggleMute();return}
+  if(e.key==="Enter"&&!e.repeat&&!(e.target instanceof HTMLButtonElement)){
+    if(!$("start").hidden)start();else if(!$("end").hidden&&performance.now()-S.over>500)start();
+    return;
+  }
+  const i=codeIndex(e.code);
+  if(i>-1&&buttons[i]&&!e.repeat){audio();down(buttons[i])}
+});
+addEventListener("keyup",e=>{const i=codeIndex(e.code);if(i>-1&&buttons[i])up(buttons[i])});
+// 한글 입력 상태에서도 동작하도록 물리 키 코드 사용
+function codeIndex(c){return KEYS.indexOf(c.replace(/^(Key|Digit|Numpad)/,"").toLowerCase()||"-")}
+addEventListener("blur",()=>buttons.forEach(up));
+paintMute();
+$("bestStart").textContent=loadBest()?"내 최고 기록 "+loadBest().toLocaleString("ko-KR")+"점":"";
+</script>
+</body>
+</html>

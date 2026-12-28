@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>동네 안경점: 시력검사·렌즈 도수·코받침 교정 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/optician-shop/">
+  <meta name="description" content="흐릿한 시력검사판 초점 맞추기부터 도수·코팅 렌즈 절삭, 삐뚤어진 코받침 수평 교정, 초음파 세척·광택까지 직접 해내는 생활 밀착형 동네 안경사 아케이드.">
+  <meta name="theme-color" content="#162A38">
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="맑은눈 안경원">
+  <meta property="og:title" content="동네 안경점: 시력검사·렌즈 도수·코받침 교정 마스터">
+  <meta property="og:description" content="시력검사, 렌즈 깎기, 코받침 수평 교정, 초음파 세척까지! 제한 시간 안에 동네 손님들의 안경을 완벽하게 고쳐주세요.">
+  <meta property="og:image" content="https://memezip.me/games/optician-shop/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 안경점: 시력검사·렌즈 도수·코받침 교정 마스터">
+  <meta name="twitter:description" content="시력검사·렌즈 도수 절삭·코받침 수평 교정·초음파 세척을 한 번에 즐기는 정밀 안경사 타이쿤.">
+  <meta name="twitter:image" content="https://memezip.me/games/optician-shop/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162A38'/%3E%3Ccircle cx='21' cy='33' r='11' fill='none' stroke='%23F6F3EC' stroke-width='4'/%3E%3Ccircle cx='43' cy='33' r='11' fill='none' stroke='%23F6F3EC' stroke-width='4'/%3E%3Cpath d='M32 33h0M10 31l-4-2M54 31l4-2' stroke='%23C97A16' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='33' r='3' fill='%2325A6A3'/%3E%3Ccircle cx='43' cy='33' r='3' fill='%2325A6A3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Header -->
+    <header class="topbar" role="banner">
+      <button type="button" id="brandBtn" class="brand-mark" aria-label="홈 화면으로 이동">
+        <svg class="brand-icon" viewBox="0 0 40 24" aria-hidden="true">
+          <circle cx="11" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="29" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M18.5 11.5c1-1.6 2-1.6 3 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M3.5 11L1 9.5M36.5 11L39 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="11" cy="12" r="2" fill="var(--accent-teal)"/>
+          <circle cx="29" cy="12" r="2" fill="var(--accent-teal)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">맑은눈 안경원</span>
+          <span class="brand-sub">동네 안경 마이스터</span>
+        </div>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" id="certHeaderBtn" class="icon-btn" title="마이스터 인증서 보기" aria-label="마이스터 인증서">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16.5" cy="16.5" r="2.2" fill="none" stroke="var(--accent-amber)" stroke-width="1.8"/>
+          </svg>
+          <span class="btn-label">인증서</span>
+        </button>
+
+        <button type="button" id="helpBtn" class="icon-btn" title="조작 방법" aria-label="조작 방법">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="17.2" r="1" fill="currentColor"/>
+          </svg>
+          <span class="btn-label">도움말</span>
+        </button>
+
+        <button type="button" id="muteBtn" class="icon-btn" title="효과음 켜기/끄기" aria-label="효과음 토글" aria-pressed="false">
+          <svg id="muteIconOn" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h4l5-4v13l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16.5 8.8a5 5 0 0 1 0 6.4M19.2 6.5a8.4 8.4 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg id="muteIconOff" viewBox="0 0 24 24" class="hidden" aria-hidden="true">
+            <path d="M4 9.5h4l5-4v13l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-label" id="muteLabel">소리 켬</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME / LOBBY -->
+    <main id="viewHome" class="view view-home active" aria-label="메인 로비">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="status-dot"></span>
+            <span>동네 정밀 검안·수리 공방</span>
+          </div>
+          <h1 class="hero-title">동네 안경점</h1>
+          <p class="hero-subtitle">시력검사·렌즈 도수·코받침 교정 마스터</p>
+          <p class="hero-desc">흐린 시력검사판 초점을 맞추고, 도수·코팅 렌즈를 정밀하게 깎아 삐뚤어진 안경다리와 코받침을 교정한 뒤 초음파 세척으로 마무리하세요.</p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="startCampaignBtn" class="btn btn-primary btn-lg">
+              <span>캠페인 시작</span>
+              <span class="cta-meta" id="homeNextStageMeta">Stage 1</span>
+            </button>
+            <button type="button" id="startInfiniteBtn" class="btn btn-secondary btn-lg">
+              <span>무한 영업</span>
+              <span class="cta-meta" id="homeInfiniteMeta">최고 0점</span>
+            </button>
+          </div>
+
+          <div class="hero-stats-strip" aria-label="누적 기록">
+            <div class="stat-pill">
+              <span class="stat-k">캠페인 별</span>
+              <span class="stat-v tabular" id="homeStarsVal">0 / 30</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">무한 최고점</span>
+              <span class="stat-v tabular" id="homeBestScoreVal">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">최대 연속 손님</span>
+              <span class="stat-v tabular" id="homeMaxStreakVal">0명</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">누적 응대</span>
+              <span class="stat-v tabular" id="homeTotalServedVal">0명</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="bench-display">
+            <div class="bench-chart-mini">
+              <div class="mini-chart-head">
+                <span>1.0</span>
+                <span>맑은눈 검안판</span>
+              </div>
+              <div class="mini-chart-rows">
+                <span class="r1">가 나 다</span>
+                <span class="r2">라 마 바 사</span>
+                <span class="r3">3 5 8 9</span>
+              </div>
+            </div>
+            <svg class="hero-glasses-svg" viewBox="0 0 320 130">
+              <!-- Alignment mat grid -->
+              <line x1="20" y1="68" x2="300" y2="68" stroke="#0E7C7B" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+              <line x1="160" y1="16" x2="160" y2="118" stroke="#0E7C7B" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>
+              <!-- Temples -->
+              <path d="M46 56 L22 48 L16 64" fill="none" stroke="#162A38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M274 56 L298 48 L304 64" fill="none" stroke="#162A38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Lenses -->
+              <rect x="46" y="34" width="96" height="68" rx="24" fill="#DDF3F2" fill-opacity="0.55" stroke="#162A38" stroke-width="6"/>
+              <rect x="178" y="34" width="96" height="68" rx="24" fill="#DDF3F2" fill-opacity="0.55" stroke="#162A38" stroke-width="6"/>
+              <!-- Lens glare -->
+              <path d="M64 46 L86 46 L70 86 L58 86 Z" fill="#FFFFFF" opacity="0.55"/>
+              <path d="M196 46 L218 46 L202 86 L190 86 Z" fill="#FFFFFF" opacity="0.55"/>
+              <!-- Bridge & Nose pads -->
+              <path d="M142 60 Q160 48 178 60" fill="none" stroke="#C97A16" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="147" cy="74" rx="5" ry="9" transform="rotate(14 147 74)" fill="#F6F3EC" stroke="#C97A16" stroke-width="2.2"/>
+              <ellipse cx="173" cy="74" rx="5" ry="9" transform="rotate(-14 173 74)" fill="#F6F3EC" stroke="#C97A16" stroke-width="2.2"/>
+              <!-- Reticle calibration marks -->
+              <circle cx="94" cy="68" r="14" fill="none" stroke="#0E7C7B" stroke-width="1.2" opacity="0.55"/>
+              <circle cx="226" cy="68" r="14" fill="none" stroke="#0E7C7B" stroke-width="1.2" opacity="0.55"/>
+            </svg>
+            <div class="bench-steps-preview">
+              <div class="mini-step"><b>01</b><span>시력검사</span></div>
+              <div class="mini-step"><b>02</b><span>렌즈 절삭</span></div>
+              <div class="mini-step"><b>03</b><span>수평 교정</span></div>
+              <div class="mini-step"><b>04</b><span>초음파 광택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campaign Stage Map Preview -->
+      <section class="stage-section" aria-labelledby="stageMapTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="stageMapTitle">캠페인 Stage 1 ~ 10</h2>
+            <p class="section-sub">스테이지를 클리어해 다음 공정과 단골 손님을 해금하세요</p>
+          </div>
+          <button type="button" id="openCertFromHomeBtn" class="btn btn-outline">
+            마이스터 인증서 (1080×1350 PNG)
+          </button>
+        </div>
+        <div id="stageGrid" class="stage-grid" role="list"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: GAMEPLAY WORKBENCH -->
+    <main id="viewGame" class="view view-game" aria-label="안경원 작업대">
+      <!-- Game HUD Bar -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <button type="button" id="exitToLobbyBtn" class="btn btn-ghost btn-sm" title="로비로 돌아가기">
+            <svg viewBox="0 0 24 24" class="ico-sm" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>로비</span>
+          </button>
+          <div class="hud-badge">
+            <span id="hudModeLabel">Stage 1</span>
+            <span class="hud-sep">·</span>
+            <span id="hudQueueLabel" class="tabular">손님 1 / 2</span>
+          </div>
+        </div>
+
+        <div class="hud-timer-wrap" aria-label="남은 시간">
+          <div class="timer-top">
+            <span class="timer-label">남은 시간</span>
+            <span id="hudTimeVal" class="timer-val tabular">75.0초</span>
+          </div>
+          <div class="timer-track">
+            <div id="hudTimeBar" class="timer-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-metric">
+            <span class="metric-k">점수</span>
+            <span id="hudScoreVal" class="metric-v tabular">0</span>
+          </div>
+          <div class="hud-metric combo-metric">
+            <span class="metric-k">콤보</span>
+            <span id="hudComboVal" class="metric-v tabular">x1.0</span>
+          </div>
+          <button type="button" id="quickRetryBtn" class="btn btn-ghost btn-sm" title="즉시 재도전 (R)">
+            <svg viewBox="0 0 24 24" class="ico-sm" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.4 5.7M4 12V7m0 5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="hide-xs">재도전</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Workbench Grid -->
+      <div class="workbench-layout">
+        <!-- Left / Top Customer Order Card -->
+        <aside class="order-card" aria-label="손님 주문서">
+          <div class="customer-head">
+            <div id="customerAvatar" class="customer-avatar" aria-hidden="true"></div>
+            <div class="customer-meta">
+              <div class="customer-name-row">
+                <h2 id="customerName" class="customer-name">손님</h2>
+                <span id="customerTag" class="customer-tag">일반</span>
+              </div>
+              <p id="customerQuote" class="customer-quote">안경이 자꾸 흘러내리고 글씨가 흐려요</p>
+            </div>
+          </div>
+
+          <!-- Order Spec Ticket -->
+          <div class="spec-ticket">
+            <div class="spec-row">
+              <span class="spec-k">처방 도수</span>
+              <span id="specDiopter" class="spec-v tabular">검안 필요</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">요청 코팅</span>
+              <span id="specCoating" class="spec-v">투명 기본</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">프레임</span>
+              <span id="specFrame" class="spec-v">원형 메탈</span>
+            </div>
+          </div>
+
+          <!-- 4-Step Process Stepper -->
+          <ol id="stepPipeline" class="step-pipeline" aria-label="진행 공정"></ol>
+        </aside>
+
+        <!-- Right / Main Active Station Area -->
+        <section class="station-panel" aria-live="polite">
+          <div class="station-header">
+            <div>
+              <span id="stationStepTag" class="station-tag">STEP 1</span>
+              <h3 id="stationTitle" class="station-title">시력검사판 초점 맞추기</h3>
+            </div>
+            <div id="stationHint" class="station-hint">다이얼로 글자를 선명하게 맞춘 뒤 정답 기호를 선택하세요</div>
+          </div>
+
+          <!-- Floating Feedback Banner -->
+          <div id="stationToast" class="station-toast" aria-live="assertive"></div>
+
+          <!-- STATION 1: EYE EXAM -->
+          <div id="stationExam" class="station-body hidden">
+            <div class="exam-board-wrap">
+              <div class="exam-lightbox">
+                <div class="lightbox-meta">
+                  <span>맑은눈 정밀 시력표</span>
+                  <span class="tabular" id="examTargetLineLabel">목표 시력 1.0</span>
+                </div>
+                <div id="examChartCanvas" class="exam-chart-content">
+                  <div class="exam-row row-top" id="examRowTop">가 나 다</div>
+                  <div class="exam-row row-mid" id="examRowMid">라 마 바 사</div>
+                  <div class="exam-row row-target" id="examRowTarget">
+                    <span class="target-pointer">▶</span>
+                    <span id="examTargetGlyph" class="target-glyph">C</span>
+                    <span class="target-pointer">◀</span>
+                  </div>
+                </div>
+                <div class="exam-customer-cue">
+                  <span class="cue-dot" id="examCueDot"></span>
+                  <span id="examCustomerFeedback">아직 글씨가 많이 번져 보여요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exam-controls">
+              <div class="diopter-control-box">
+                <div class="diopter-readout-row">
+                  <span class="ctrl-label">초점 다이얼 (디옵터)</span>
+                  <span id="examDiopterVal" class="diopter-val tabular">-2.00 D</span>
+                </div>
+                <div class="dial-slider-row">
+                  <button type="button" id="dialDecBtn" class="btn btn-dial" aria-label="도수 0.25 감소">-0.25</button>
+                  <input type="range" id="examDiopterRange" min="-600" max="300" step="25" value="-150" class="optical-slider" aria-label="초점 도수 조절">
+                  <button type="button" id="dialIncBtn" class="btn btn-dial" aria-label="도수 0.25 증가">+0.25</button>
+                </div>
+                <div class="keycap-hint">
+                  <kbd>←</kbd><kbd>→</kbd> 다이얼 조절 · <kbd>1</kbd>~<kbd>4</kbd> 정답 선택
+                </div>
+              </div>
+
+              <div class="exam-answer-box">
+                <div class="ctrl-label" id="examAnswerPrompt">선명해진 목표 기호(열린 방향/글자) 선택</div>
+                <div id="examChoices" class="exam-choices"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATION 2: LENS EDGING & COATING -->
+          <div id="stationLens" class="station-body hidden">
+            <div class="lens-workspace">
+              <div class="edger-stage">
+                <canvas id="edgerCanvas" width="380" height="270" aria-label="렌즈 절삭 기계 화면"></canvas>
+                <div class="edger-gauges">
+                  <div class="gauge-item">
+                    <div class="gauge-head">
+                      <span>절삭 진행도</span>
+                      <span id="grindProgressVal" class="tabular">0%</span>
+                    </div>
+                    <div class="gauge-bar progress-bar">
+                      <div id="grindSweetZone" class="sweet-zone"></div>
+                      <div id="grindProgressFill" class="gauge-fill"></div>
+                    </div>
+                  </div>
+                  <div class="gauge-item">
+                    <div class="gauge-head">
+                      <span>마찰 열기</span>
+                      <span id="grindHeatVal" class="tabular">안정</span>
+                    </div>
+                    <div class="gauge-bar heat-bar">
+                      <div id="grindHeatFill" class="gauge-fill heat-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lens-controls">
+                <div class="control-block">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label">1. 렌즈 도수 확인</span>
+                    <span id="lensTargetDiopterHint" class="mini-badge tabular">목표 -2.50 D</span>
+                  </div>
+                  <div class="diopter-stepper">
+                    <button type="button" id="lensDiopterMinus" class="btn btn-dial">-0.25</button>
+                    <span id="lensCurrentDiopter" class="stepper-val tabular">-2.50 D</span>
+                    <button type="button" id="lensDiopterPlus" class="btn btn-dial">+0.25</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label">2. 코팅 선택</span>
+                    <span id="lensTargetCoatingHint" class="mini-badge">블루쉴드</span>
+                  </div>
+                  <div id="coatingPicker" class="coating-grid"></div>
+                </div>
+
+                <div class="control-block">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label">3. 프레임에 맞춰 절삭 (초록 구간 정지)</span>
+                  </div>
+                  <div class="grind-action-row">
+                    <button type="button" id="grindHoldBtn" class="btn btn-primary btn-hold">
+                      <span>렌즈 깎기</span> <kbd>Space</kbd>
+                    </button>
+                    <button type="button" id="grindConfirmBtn" class="btn btn-accent" disabled>
+                      <span>장착 확정</span> <kbd>Enter</kbd>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATION 3: ALIGNMENT (TEMPLES & NOSE PADS) -->
+          <div id="stationAlign" class="station-body hidden">
+            <div class="align-stage">
+              <div class="spirit-level-bar" aria-label="기포 수평계">
+                <span class="level-label">수평 밸런스</span>
+                <div class="level-tube">
+                  <div class="level-center-marks"></div>
+                  <div id="levelBubble" class="level-bubble"></div>
+                </div>
+                <span id="levelStatusText" class="level-status tabular">편차 12.0°</span>
+              </div>
+
+              <div class="align-svg-wrap">
+                <svg id="alignSvg" viewBox="0 0 460 220" class="align-svg" role="img" aria-label="안경 수평 교정 작업판">
+                  <!-- Precision mat grid -->
+                  <defs>
+                    <pattern id="matGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0E7C7B" stroke-width="0.6" opacity="0.16"/>
+                    </pattern>
+                  </defs>
+                  <rect width="460" height="220" rx="12" fill="#F2F6F5"/>
+                  <rect width="460" height="220" rx="12" fill="url(#matGrid)"/>
+                  <!-- Horizontal target guide line -->
+                  <line x1="20" y1="108" x2="440" y2="108" stroke="#0E7C7B" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <line x1="230" y1="20" x2="230" y2="200" stroke="#0E7C7B" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+                  <text x="26" y="102" fill="#0E7C7B" font-size="11" font-weight="600">0.0° 수평선</text>
+
+                  <!-- Left Temple Group -->
+                  <g id="svgLeftTemple" transform="rotate(0 116 108)">
+                    <path d="M116 108 L40 108 L32 122" fill="none" stroke="#162A38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle id="handleLeftTemple" class="drag-handle" cx="46" cy="108" r="14"/>
+                    <text x="46" y="112" text-anchor="middle" class="handle-text">L</text>
+                  </g>
+
+                  <!-- Right Temple Group -->
+                  <g id="svgRightTemple" transform="rotate(0 344 108)">
+                    <path d="M344 108 L420 108 L428 122" fill="none" stroke="#162A38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle id="handleRightTemple" class="drag-handle" cx="414" cy="108" r="14"/>
+                    <text x="414" y="112" text-anchor="middle" class="handle-text">R</text>
+                  </g>
+
+                  <!-- Frame Center -->
+                  <g id="svgFrameBody">
+                    <rect x="116" y="70" width="96" height="74" rx="22" fill="#DDF3F2" fill-opacity="0.5" stroke="#162A38" stroke-width="6"/>
+                    <rect x="248" y="70" width="96" height="74" rx="22" fill="#DDF3F2" fill-opacity="0.5" stroke="#162A38" stroke-width="6"/>
+                    <path d="M212 96 Q230 84 248 96" fill="none" stroke="#C97A16" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Nose Pads Group -->
+                  <g id="svgNosePad" transform="translate(0 0) rotate(0 230 116)">
+                    <line x1="215" y1="104" x2="219" y2="118" stroke="#C97A16" stroke-width="3"/>
+                    <line x1="245" y1="104" x2="241" y2="118" stroke="#C97A16" stroke-width="3"/>
+                    <ellipse cx="218" cy="121" rx="6" ry="11" transform="rotate(12 218 121)" fill="#FFFDF8" stroke="#C97A16" stroke-width="2.5"/>
+                    <ellipse cx="242" cy="121" rx="6" ry="11" transform="rotate(-12 242 121)" fill="#FFFDF8" stroke="#C97A16" stroke-width="2.5"/>
+                    <circle id="handleNosePad" class="drag-handle nose-handle" cx="230" cy="154" r="14"/>
+                    <text x="230" y="158" text-anchor="middle" class="handle-text">코</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="align-controls">
+              <div class="align-slider-grid">
+                <div class="align-slider-item" data-part="left">
+                  <div class="align-item-head">
+                    <span>왼쪽 다리 (L)</span>
+                    <span id="alignLeftVal" class="tabular">+12°</span>
+                  </div>
+                  <input type="range" id="alignLeftRange" min="-24" max="24" step="1" value="12" class="optical-slider" aria-label="왼쪽 안경다리 각도">
+                </div>
+
+                <div class="align-slider-item" data-part="nose">
+                  <div class="align-item-head">
+                    <span>코받침 수평</span>
+                    <span id="alignNoseVal" class="tabular">-10°</span>
+                  </div>
+                  <input type="range" id="alignNoseRange" min="-24" max="24" step="1" value="-10" class="optical-slider" aria-label="코받침 수평 교정">
+                </div>
+
+                <div class="align-slider-item" data-part="right">
+                  <div class="align-item-head">
+                    <span>오른쪽 다리 (R)</span>
+                    <span id="alignRightVal" class="tabular">-14°</span>
+                  </div>
+                  <input type="range" id="alignRightRange" min="-24" max="24" step="1" value="-14" class="optical-slider" aria-label="오른쪽 안경다리 각도">
+                </div>
+              </div>
+
+              <div class="align-footer">
+                <div class="keycap-hint">
+                  핸들 드래그 또는 <kbd>Tab</kbd> 부위 전환 · <kbd>←</kbd><kbd>→</kbd> 미세 교정 · <kbd>Enter</kbd> 확정
+                </div>
+                <button type="button" id="alignConfirmBtn" class="btn btn-primary">
+                  수평 교정 완료 (<kbd>Enter</kbd>)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATION 4: ULTRASONIC CLEANING & POLISHING -->
+          <div id="stationClean" class="station-body hidden">
+            <!-- Subphase A: Ultrasonic Bath -->
+            <div id="cleanPhaseBath" class="clean-subphase">
+              <div class="bath-visual">
+                <canvas id="bathCanvas" width="440" height="210" aria-label="초음파 세척기 화면"></canvas>
+                <div class="gauge-item">
+                  <div class="gauge-head">
+                    <span>초음파 세척 게이지 (초록 구간에서 정지)</span>
+                    <span id="bathVal" class="tabular">0%</span>
+                  </div>
+                  <div class="gauge-bar bath-bar">
+                    <div class="sweet-zone bath-sweet"></div>
+                    <div id="bathFill" class="gauge-fill"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="bath-actions">
+                <button type="button" id="bathHoldBtn" class="btn btn-primary btn-lg btn-hold">
+                  누르고 있어 초음파 세척 (<kbd>Space</kbd>)
+                </button>
+              </div>
+            </div>
+
+            <!-- Subphase B: Microfiber Polish -->
+            <div id="cleanPhasePolish" class="clean-subphase hidden">
+              <div class="polish-head">
+                <span>극세사 천으로 양쪽 렌즈 얼룩을 문질러 닦으세요</span>
+                <span id="polishPct" class="polish-pct tabular">광택 0%</span>
+              </div>
+              <div class="polish-canvas-wrap">
+                <canvas id="polishCanvas" width="460" height="210" aria-label="렌즈 극세사 광택 작업판"></canvas>
+              </div>
+              <div class="polish-foot">
+                <div class="keycap-hint">마우스·손가락 문지르기 또는 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 방향키 광택</div>
+                <div class="polish-progress-track">
+                  <div id="polishBarFill" class="polish-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- MODAL: STAGE / INFINITE RESULT -->
+    <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-card result-card">
+        <div class="result-badge" id="resultBadge">영업 완료</div>
+        <h2 id="resultTitle" class="modal-title">Stage 1 클리어</h2>
+        <div id="resultStars" class="result-stars" aria-label="획득 별점"></div>
+        <p id="resultSubtitle" class="result-sub">손님들이 또렷한 시야에 대만족했습니다</p>
+
+        <div class="result-grid">
+          <div class="res-stat">
+            <span>최종 점수</span>
+            <strong id="resScore" class="tabular">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>응대 손님</span>
+            <strong id="resServed" class="tabular">0명</strong>
+          </div>
+          <div class="res-stat">
+            <span>평균 정밀도</span>
+            <strong id="resAccuracy" class="tabular">0%</strong>
+          </div>
+          <div class="res-stat">
+            <span>최고 기록</span>
+            <strong id="resBest" class="tabular">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="resultNextBtn" class="btn btn-primary">다음 스테이지</button>
+          <button type="button" id="resultRetryBtn" class="btn btn-secondary">다시 도전</button>
+          <button type="button" id="resultCertBtn" class="btn btn-outline">인증서 PNG</button>
+          <button type="button" id="resultHomeBtn" class="btn btn-ghost">로비로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: CERTIFICATE (1080x1350 PNG) -->
+    <div id="certModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+      <div class="modal-card cert-modal-card">
+        <div class="modal-head-row">
+          <div>
+            <h2 id="certModalTitle" class="modal-title">동네 안경 마이스터 인증서</h2>
+            <p class="modal-desc">1080×1350 고해상도 상장 PNG를 저장해 기록을 자랑하세요</p>
+          </div>
+          <button type="button" id="closeCertModalBtn" class="icon-close" aria-label="닫기">×</button>
+        </div>
+
+        <div class="cert-name-row">
+          <label for="certHolderInput" class="ctrl-label">수여자 이름 (선택)</label>
+          <input type="text" id="certHolderInput" maxlength="16" placeholder="예: 맑은눈 원장" class="text-input">
+          <button type="button" id="refreshCertBtn" class="btn btn-outline btn-sm">적용</button>
+        </div>
+
+        <div class="cert-preview-box">
+          <canvas id="certPreviewCanvas" width="1080" height="1350" aria-label="1080x1350 안경 마이스터 인증서 미리보기"></canvas>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="downloadCertBtn" class="btn btn-primary">1080×1350 PNG 다운로드</button>
+          <button type="button" id="closeCertBottomBtn" class="btn btn-ghost">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HELP / CONTROLS -->
+    <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="modal-card help-modal-card">
+        <div class="modal-head-row">
+          <h2 id="helpModalTitle" class="modal-title">안경사 업무 안내 및 단축키</h2>
+          <button type="button" id="closeHelpBtn" class="icon-close" aria-label="닫기">×</button>
+        </div>
+        <ol class="help-list">
+          <li><strong>① 시력검사판:</strong> 초점 다이얼(<kbd>←</kbd><kbd>→</kbd> 또는 슬라이더)로 흐린 글씨를 선명하게 맞춘 뒤, 목표 줄의 기호(<kbd>1</kbd>~<kbd>4</kbd>)를 클릭하세요.</li>
+          <li><strong>② 렌즈 도수·코팅 절삭:</strong> 처방 도수와 요청 코팅을 고르고 절삭 버튼(<kbd>Space</kbd>)을 꾹 눌러 초록색 정밀 구간에서 멈춘 뒤 장착 확정(<kbd>Enter</kbd>)하세요.</li>
+          <li><strong>③ 안경다리·코받침 수평 교정:</strong> 삐뚤어진 L·R 다리와 코받침 핸들을 드래그하거나 슬라이더(<kbd>Tab</kbd> 전환, <kbd>←</kbd><kbd>→</kbd> 조절)로 0.0° 수평을 맞추세요.</li>
+          <li><strong>④ 초음파 세척·광택:</strong> 초음파 버튼(<kbd>Space</kbd>)을 초록 구간까지 누른 뒤, 양쪽 렌즈를 문질러(<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 드래그) 반짝이게 닦아 마무리하세요.</li>
+        </ol>
+        <div class="help-note">모든 캠페인 기록, 무한 모드 최고 점수·연속 손님, 소리 설정은 브라우저에 자동 저장됩니다.</div>
+        <div class="modal-actions">
+          <button type="button" id="closeHelpBottomBtn" class="btn btn-primary">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="certificate.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

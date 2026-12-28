@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4e9">
+  <meta name="description" content="은박 끝을 꾹, 압력이 맞으면 톡. 알약 7개를 손바닥 위로 받아 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="알약 은박 포장지 안 부서지게 톡 꺼내기">
+  <meta property="og:description" content="은박 끝을 꾹, 압력이 맞으면 톡. 알약 7개를 손바닥 위로 받아 보세요.">
+  <meta property="og:url" content="https://memezip.me/games/pill-pop/">
+  <meta property="og:image" content="https://memezip.me/games/pill-pop/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="은박 포장에서 톡 튀어나온 분홍 알약과 게임 제목">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <title>알약 은박 포장지 안 부서지게 톡 꺼내기</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/pill-pop/og.png">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <span class="wordmark"><i aria-hidden="true"></i> 손끝 오락실</span>
+      <button type="button" id="mute" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <div class="layout">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">알약 은박지 <br>안 부서지게<br><em>톡 꺼내기<span>.</span></em></h1>
+        <p>은박 끝을 꾹, 압력이 맞으면 톡.<br>알약 7개를 손바닥 위로 받아 보세요.</p>
+        <div class="record"><span>최고 기록</span><strong><b id="best">0</b><small> / 700</small></strong></div>
+      </section>
+
+      <section class="console" aria-label="알약 꺼내기 게임">
+        <header class="roundbar">
+          <div><span id="round">01 / 07</span><strong id="type">둥근 정제</strong></div>
+          <ol id="trail" aria-label="라운드 진행 상태"></ol>
+        </header>
+        <div class="stage" id="stage">
+          <canvas id="scene" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="edges" id="edges" aria-label="누를 가장자리">
+            <button type="button" data-edge="0" aria-label="위쪽 가장자리" aria-keyshortcuts="ArrowUp">↑</button>
+            <button type="button" data-edge="1" aria-label="오른쪽 가장자리" aria-keyshortcuts="ArrowRight">→</button>
+            <button type="button" data-edge="2" aria-label="아래쪽 가장자리" aria-keyshortcuts="ArrowDown">↓</button>
+            <button type="button" data-edge="3" aria-label="왼쪽 가장자리" aria-keyshortcuts="ArrowLeft">←</button>
+          </div>
+          <div id="outcome" class="outcome" aria-hidden="true"></div>
+          <section id="result" class="overlay result" hidden aria-labelledby="award">
+            <span class="result-label">7라운드 완료</span>
+            <h2 id="award" tabindex="-1"></h2>
+            <strong id="total"></strong>
+            <p id="breakdown"></p>
+            <div class="actions">
+              <button class="primary" type="button" id="again">다시 도전</button>
+              <button type="button" id="save">상장 PNG 저장</button>
+            </div>
+            <p id="download-note" role="status" hidden></p>
+          </section>
+        </div>
+        <div class="controls">
+          <div class="pressure-title"><label for="pressure">누르는 힘</label><span id="reading" aria-hidden="true">0%</span></div>
+          <div class="meter" aria-hidden="true"><div id="fill"></div><div id="target"></div><div id="needle"></div></div>
+          <meter id="pressure" class="sr-only" min="0" max="100" value="0"></meter>
+          <p id="hint" role="status">초록 화살표를 꾹 누르고, 초록 구간에서 떼세요.</p>
+          <button class="primary start" type="button" id="start">1라운드 시작 <span aria-hidden="true">↗</span></button>
+          <p class="key-help">키보드 <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> <kbd>←</kbd> 길게 누르고 떼기</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>프린터 용지 걸림, 찢지 말고 빼내기</title>
+<meta name="twitter:image" content="https://memezip.me/games/paper-jam/og.png">
+<meta name="description" content="마감 직전 복합기에 낀 종이를 살살 당겨 통째로 구출하는 6라운드 오피스 미니게임">
+<meta property="og:type" content="website">
+<meta property="og:title" content="프린터 용지 걸림, 찢지 말고 빼내기">
+<meta property="og:description" content="마감 3분 전, 또 걸렸다. 6장을 통째로 구출해 보세요.">
+<meta property="og:url" content="https://memezip.me/games/paper-jam/">
+<meta property="og:image" content="https://memezip.me/games/paper-jam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='2' fill='%23fff' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>용지 걸림 구조대</h1>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <div class="hud">
+    <span id="round">1/6장</span>
+    <span id="time">마감 75초</span>
+    <span id="warn">경고 0/3</span>
+    <span id="best">최고 0</span>
+  </div>
+  <div class="stage">
+    <canvas id="game" width="360" height="520" aria-label="복합기에 낀 종이. 끌어서 당기거나 스페이스와 방향키로 조작"></canvas>
+    <section id="overlay" aria-live="polite">
+      <div class="card">
+        <p class="tag" id="tag">마감 직전, 복합기 2번</p>
+        <h2 id="title">또 걸렸다</h2>
+        <p id="body">아무 데나 <b>누른 채 화살표 방향으로 살살</b> 끌어요.<br>게이지를 <b>초록 칸</b>에 두면 종이가 나옵니다.<br>확 당기거나 각도가 틀어지면 찢어져요.</p>
+        <p class="keys">키보드: <kbd>Space</kbd>/<kbd>↓</kbd> 당기기 · <kbd>←</kbd><kbd>→</kbd> 각도</p>
+        <button id="primary" type="button" class="main">구출 시작</button>
+        <button id="cert" type="button" hidden>인증서 PNG 저장</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

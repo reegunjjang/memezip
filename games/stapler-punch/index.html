@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>호치키스 심 안 구부러지게 서류 찍기</title>
+<meta name="twitter:image" content="https://memezip.me/games/stapler-punch/og.png">
+<meta name="description" content="회의 1분 전! 심 안 구부러지게 서류 7묶음을 철할 수 있나요?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="호치키스 심 안 구부러지게 서류 찍기">
+<meta property="og:description" content="회의 1분 전! 각도 맞추고, 힘 조절하고, 심은 제때 채우기.">
+<meta property="og:url" content="https://memezip.me/games/stapler-punch/">
+<meta property="og:image" content="https://memezip.me/games/stapler-punch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>회의까지</small><b id="time">60.0</b></div>
+    <div class="stat"><small>서류</small><b id="round">0/7</b></div>
+    <div class="stat"><small>점수</small><b id="score">0</b></div>
+    <button id="mute" type="button" aria-label="소리 켜기/끄기" aria-pressed="false">🔊</button>
+  </header>
+
+  <section id="stage">
+    <canvas id="cv" width="720" height="600" aria-label="서류 책상. 끌어서 호치키스 각도를 돌립니다"></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="controls">
+    <div class="row">
+      <button class="sm" id="left" type="button" aria-label="반시계로 돌리기">⟲</button>
+      <input id="angle" type="range" min="-90" max="90" step="1" value="0" aria-label="호치키스 각도">
+      <button class="sm" id="right" type="button" aria-label="시계로 돌리기">⟳</button>
+    </div>
+    <div id="gauge" aria-hidden="true"><i id="zone"></i><i id="fill"></i><span id="gtext">누르는 힘</span></div>
+    <div class="row">
+      <button id="reload" type="button">심 <b id="ammo">●●●</b><small>재장전 (R)</small></button>
+      <button id="press" type="button">꾹 눌렀다 떼기<small>스페이스</small></button>
+    </div>
+  </section>
+
+  <div id="intro" class="overlay">
+    <div class="card">
+      <h1>📎 호치키스 심<br>안 구부러지게 서류 찍기</h1>
+      <p>회의 시작 <b>1분 전</b>. 서류 7묶음을 깔끔하게 철하세요.</p>
+      <ol>
+        <li><b>각도</b>: 호치키스를 빨간 점선과 나란히 (끌기 · ⟲⟳ · ←→)</li>
+        <li><b>힘</b>: 버튼을 꾹 누르다 <b>초록 구간</b>에서 떼기</li>
+        <li><b>심</b>: 떨어지면 재장전. 초록 칸에서 밀어 넣기</li>
+      </ol>
+      <p class="best" id="bestIntro"></p>
+      <button class="big" id="start" type="button">출근 (시작)</button>
+    </div>
+  </div>
+
+  <div id="reloadBox" class="overlay" hidden>
+    <div class="card">
+      <h2>심 재장전</h2>
+      <p>막대가 초록 칸에 올 때 <b>밀어 넣기!</b></p>
+      <div id="track"><i id="sweet"></i><i id="cursor"></i></div>
+      <button class="big" id="push" type="button">밀어 넣기 (스페이스)</button>
+      <p id="jam" role="status"></p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card">
+      <canvas id="cert" width="1080" height="1350" aria-label="결과 상장"></canvas>
+      <p class="best" id="bestEnd"></p>
+      <button class="big" id="retry" type="button">바로 다시 (Enter)</button>
+      <button class="big alt" id="save" type="button">상장 PNG 저장</button>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

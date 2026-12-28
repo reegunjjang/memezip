@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e5">
+  <meta name="description" content="선풍기 바람이 내 자리로 올 때 딸깍! 7번의 기회로 여름 타이밍에 도전하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="회전 선풍기 내 자리 정면으로 딱 멈추기">
+  <meta property="og:description" content="선풍기 바람이 내 자리로 올 때 딸깍! 7번의 여름 타이밍 승부.">
+  <meta property="og:image" content="https://memezip.me/games/fan-aim/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="한여름 거실의 민트색 선풍기와 ‘내 자리로, 딱!’ 문구">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+  <title>회전 선풍기 내 자리 정면으로 딱 멈추기</title>
+<meta property="og:url" content="https://memezip.me/games/fan-aim/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/fan-aim/og.png">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <span><i></i> 여름방학 생활체육</span>
+      <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="음소거">소리 켜짐</button>
+    </header>
+    <div class="intro">
+      <p class="kicker">회전 선풍기 멈추기</p>
+      <h1>내 자리로, <em>딱!</em></h1>
+      <p class="lead">바람이 내 자리로 올 때 회전 버튼을 눌러요.</p>
+    </div>
+    <section class="console" aria-label="선풍기 게임">
+      <div class="stats">
+        <div>라운드 <strong id="round">1 / 7</strong></div>
+        <ol id="marks" aria-label="라운드별 판정"></ol>
+        <div>최고 <strong id="best">0점</strong></div>
+      </div>
+      <div class="scene">
+        <canvas id="room" width="760" height="340" aria-hidden="true"></canvas>
+        <span id="room-label" class="room-label">한여름 거실</span>
+        <span class="seat-label">내 자리</span>
+        <div id="result" class="result" hidden>
+          <p>7라운드 결과</p>
+          <h2 id="rank"></h2>
+          <strong id="total"></strong>
+          <span id="result-info"></span>
+          <button id="download" type="button">상장 PNG 저장 ↓</button>
+        </div>
+      </div>
+      <div id="controls" class="controls">
+        <div class="meter-labels"><span>왼쪽</span><span>내 자리</span><span>오른쪽</span></div>
+        <div class="meter" aria-hidden="true">
+          <div id="zone" class="zone"></div><div id="needle" class="needle"></div>
+        </div>
+        <p id="status" role="status">초록 구간을 향할 때 딸깍! 관성으로 조금 더 돌아요.</p>
+      </div>
+      <div class="actions">
+        <button id="action" class="action" type="button">시작하기</button>
+        <span class="keyboard"><kbd>Space</kbd> 키로도 조작</span>
+        <p id="download-status" class="download-status" role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

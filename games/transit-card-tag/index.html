@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>지하철 개찰구 교통카드 0.1초 태그 러시</title>
+<meta property="og:url" content="https://memezip.me/games/transit-card-tag/">
+  <meta name="description" content="출근길 뒤에서 밀려오는 인파! 지갑 속 사원증·도서관증·포인트카드 사이에서 진짜 교통카드를 골라 0.1초 만에 태그하는 60초 스피드 아케이드. 겹친 카드 떼기, 빠른 충전, 예비 카드 교체, 1080×1350 인증서 PNG 저장 지원.">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="memezip.me">
+  <meta property="og:title" content="지하철 개찰구 교통카드 0.1초 태그 러시">
+  <meta property="og:description" content="카드를 한 장만 대주세요! 잔액이 부족합니다! 이미 처리된 카드입니다! 출근길 개찰구 60초 스피드 아케이드">
+  <meta property="og:image" content="https://memezip.me/games/transit-card-tag/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="지하철 개찰구 교통카드 0.1초 태그 러시">
+  <meta name="twitter:description" content="지갑 속 진짜 교통카드를 골라 60초 동안 무정차 통과 콤보에 도전하세요!">
+  <meta name="twitter:image" content="https://memezip.me/games/transit-card-tag/og.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='10' y='18' width='44' height='28' rx='6' fill='%2310b981'/%3E%3Crect x='16' y='26' width='12' height='9' rx='2' fill='%23fde047'/%3E%3Cpath d='M40 26a8 8 0 0 1 0 12M45 22a13 13 0 0 1 0 20' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Station Line Bar -->
+    <div class="line-ribbon" aria-hidden="true">
+      <span class="seg-green"></span>
+      <span class="seg-blue"></span>
+      <span class="seg-amber"></span>
+      <span class="seg-red"></span>
+    </div>
+
+    <!-- HUD Header -->
+    <header class="hud-header">
+      <div class="hud-stat timer-box" id="timerBox">
+        <span class="hud-label">남은 시간</span>
+        <span class="hud-value" id="timerText">60.0</span>
+      </div>
+      <div class="hud-stat score-box">
+        <span class="hud-label">점수</span>
+        <span class="hud-value" id="scoreText">0</span>
+      </div>
+      <div class="hud-stat combo-box" id="comboBox">
+        <span class="hud-label">콤보</span>
+        <span class="hud-value" id="comboText">0x</span>
+      </div>
+      <div class="hud-stat best-box">
+        <span class="hud-label">최고</span>
+        <span class="hud-value" id="bestText">0</span>
+      </div>
+      <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 음소거 토글" title="효과음 켜기/끄기">
+        <span id="muteIcon">🔊</span>
+      </button>
+    </header>
+
+    <!-- Main Concourse Arena -->
+    <main class="arena" id="arena">
+      <!-- Impatient Crowd Strip -->
+      <section class="crowd-lane" aria-label="대기 인파 압박 게이지">
+        <div class="crowd-meta">
+          <span class="crowd-title">뒤쪽 대기줄</span>
+          <div class="crowd-avatars" id="crowdAvatars" aria-hidden="true">
+            <span class="commuter c1"></span>
+            <span class="commuter c2"></span>
+            <span class="commuter c3"></span>
+            <span class="commuter c4"></span>
+            <span class="commuter c5"></span>
+          </div>
+          <span class="crowd-bubble" id="crowdBubble" aria-live="polite">출근길 08:47</span>
+        </div>
+        <div class="pressure-track">
+          <div class="pressure-fill" id="pressureFill"></div>
+        </div>
+      </section>
+
+      <!-- Turnstile Gate Stage -->
+      <section class="gate-stage" id="gateStage">
+        <!-- Station Sign Header -->
+        <div class="station-sign">
+          <span class="gate-badge" id="gateNumBadge">GATE #1</span>
+          <span class="mode-badge" id="modeBadge">일반 통과</span>
+          <span class="speed-badge" id="lastSpeedBadge">-</span>
+        </div>
+
+        <!-- Turnstile Machine -->
+        <div class="turnstile-wrap" id="turnstileWrap">
+          <!-- Animated Side Glass Flaps -->
+          <div class="flap flap-left" aria-hidden="true"></div>
+          <div class="flap flap-right" aria-hidden="true"></div>
+
+          <!-- Center Turnstile Unit -->
+          <div class="turnstile-body" id="turnstileBody">
+            <!-- LED Matrix Screen -->
+            <div class="led-screen" id="ledScreen" role="status" aria-live="assertive">
+              <div class="led-main" id="ledMain">교통카드를 대주세요</div>
+              <div class="led-sub" id="ledSub">진짜 카드를 클릭·터치하거나 위로 드래그!</div>
+            </div>
+
+            <!-- Glowing NFC Reader Pad -->
+            <div class="reader-pad" id="readerPad" role="button" tabindex="-1" aria-label="개찰구 NFC 단말기">
+              <div class="reader-ring"></div>
+              <div class="reader-core">
+                <svg class="nfc-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="5" fill="currentColor"></circle>
+                  <path d="M22 22a14 14 0 0 0 0 20M42 22a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+                  <path d="M14 14a25 25 0 0 0 0 36M50 14a25 25 0 0 1 0 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity="0.72"></path>
+                </svg>
+                <span class="reader-label" id="readerLabel">여기에 태그</span>
+              </div>
+
+              <!-- Event Overlay Inside/Over Reader (Overlap peel or Recharge) -->
+              <div class="event-overlay hidden" id="overlapOverlay">
+                <button type="button" class="overlap-stack" id="peelBtn" aria-label="겹친 가짜 카드 떼어내기">
+                  <span class="overlap-under">달빛패스</span>
+                  <span class="overlap-top" id="overlapTopCard">
+                    <strong id="overlapTopName">포인트카드</strong>
+                    <small>겹침! 눌러서·밀어서 떼기</small>
+                  </span>
+                </button>
+                <div class="event-hint">클릭 · 스와이프 · <kbd>Space</kbd></div>
+              </div>
+
+              <div class="event-overlay hidden" id="rechargeOverlay">
+                <button type="button" class="recharge-btn" id="rechargeBtn" aria-label="빠른 충전 탭">
+                  <span class="recharge-badge">잔액 300원</span>
+                  <strong class="recharge-title">빠른 충전 +5,000원</strong>
+                  <div class="recharge-dots" id="rechargeDots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </div>
+                  <small class="recharge-count" id="rechargeCount">3번 빠르게 탭! (Space)</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gate Floor Arrow Indicator -->
+            <div class="gate-arrow" id="gateArrow" aria-hidden="true">▲</div>
+          </div>
+
+          <!-- Floating Feedback Toast & Particle Layer -->
+          <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Wallet Card Deck -->
+      <section class="wallet-section" aria-label="내 지갑 카드 목록">
+        <div class="wallet-header">
+          <span class="wallet-title">내 지갑 <small>(클릭·터치 · 드래그 · 숫자키 1~5)</small></span>
+          <span class="wallet-tip" id="walletTip">진짜 교통카드를 찾으세요!</span>
+        </div>
+        <div class="wallet-grid" id="walletGrid" role="group" aria-label="카드 선택"></div>
+      </section>
+    </main>
+
+    <!-- Start Overlay -->
+    <div class="modal-backdrop" id="startScreen">
+      <div class="modal-card start-card">
+        <div class="pill-tag">60초 출근길 스피드 아케이드</div>
+        <h1 class="game-title">
+          지하철 개찰구 교통카드<br>
+          <span class="accent">0.1초 태그 러시</span>
+        </h1>
+        <p class="game-desc">
+          뒤에서 출근 인파가 밀려온다! 지갑 속 가짜 카드 사이에서<br>
+          <strong>진짜 교통카드</strong>를 골라 개찰구에 번개처럼 태그하세요.
+        </p>
+
+        <div class="mini-guide">
+          <div class="guide-item">
+            <span class="gi-icon g-mint">달빛</span>
+            <span>진짜 교통카드<br><small>빠르게 태그!</small></span>
+          </div>
+          <div class="guide-item">
+            <span class="gi-icon g-amber">겹침</span>
+            <span>한 장만 대주세요<br><small>가짜 떼고 태그</small></span>
+          </div>
+          <div class="guide-item">
+            <span class="gi-icon g-red">잔액</span>
+            <span>잔액 부족 경고<br><small>3번 빠른 충전</small></span>
+          </div>
+          <div class="guide-item">
+            <span class="gi-icon g-sky">예비</span>
+            <span>이미 처리된 카드<br><small>구름카드 교체</small></span>
+          </div>
+        </div>
+
+        <div class="best-strip" id="startBestStrip">
+          <span>내 최고 기록</span>
+          <strong id="startBestVal">0점</strong>
+          <span class="sep">·</span>
+          <span>최단 속도</span>
+          <strong id="startFastVal">-</strong>
+        </div>
+
+        <button type="button" class="primary-btn" id="startBtn">출근 러시 시작! (Space)</button>
+        <p class="control-footnote">PC: 마우스 클릭/드래그 · 숫자키 1~5 · Space &nbsp;|&nbsp; 모바일: 터치 · 위로 스와이프</p>
+        <p class="brand-note">창작 카드 디자인 사용 · 외부 요청 없음 · memezip.me</p>
+      </div>
+    </div>
+
+    <!-- Result / Game Over Overlay -->
+    <div class="modal-backdrop hidden" id="resultScreen">
+      <div class="modal-card result-card">
+        <div class="result-top">
+          <span class="rank-pill" id="resultRankPill">등급 S</span>
+          <span class="new-best-badge hidden" id="newBestBadge">NEW BEST!</span>
+        </div>
+        <h2 class="result-title" id="resultTitle">출근길 개찰구 스피드왕</h2>
+        <p class="result-subtitle" id="resultSubtitle">막힘없는 무정차 태그로 열차 탑승 성공!</p>
+
+        <div class="result-stats">
+          <div class="r-box highlight">
+            <span>최종 점수</span>
+            <strong id="resScore">0</strong>
+          </div>
+          <div class="r-box">
+            <span>개찰구 통과</span>
+            <strong id="resPassed">0회</strong>
+          </div>
+          <div class="r-box">
+            <span>최고 콤보</span>
+            <strong id="resCombo">0x</strong>
+          </div>
+          <div class="r-box">
+            <span>최단 태그</span>
+            <strong id="resFastest">-</strong>
+          </div>
+          <div class="r-box">
+            <span>돌발 해결</span>
+            <strong id="resEvents">0회</strong>
+          </div>
+          <div class="r-box">
+            <span>삐빅 실수</span>
+            <strong id="resMistakes">0회</strong>
+          </div>
+        </div>
+
+        <div class="best-strip">
+          <span>저장된 최고 기록</span>
+          <strong id="resBestScore">0점</strong>
+          <span class="sep">·</span>
+          <span>역대 최단</span>
+          <strong id="resBestFast">-</strong>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="primary-btn" id="retryBtn">다시 출근 도전 (R)</button>
+          <button type="button" class="secondary-btn" id="certBtn">🏆 1080×1350 인증서 PNG 저장</button>
+        </div>
+
+        <div class="cert-feedback hidden" id="certFeedback" role="status" aria-live="polite">
+          <span>인증서 PNG(1080×1350) 저장 완료!</span>
+          <img id="certPreviewImg" alt="발급된 출근길 개찰구 스피드왕 인증서 미리보기">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="certificate.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

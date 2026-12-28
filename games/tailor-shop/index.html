@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#286358">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<title>동네 수선집, 바짓단부터 지퍼까지</title>
+<meta property="og:url" content="https://memezip.me/games/tailor-shop/">
+<meta name="description" content="고양이 재봉사와 핀을 꽂고, 한 땀씩 선을 따라 꿰매고, 지퍼를 맞춰 보세요. 10단계와 무한 수선에 도전하세요.">
+<meta property="og:title" content="동네 수선집, 바짓단부터 지퍼까지">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:description" content="한 땀 한 땀, 고양이 재봉사와 함께하는 10단계 수선 게임">
+<meta property="og:image" content="https://memezip.me/games/tailor-shop/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="재봉틀을 돌리는 고양이와 동네 수선집 간판">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://memezip.me/games/tailor-shop/og.png">
+<meta name="twitter:title" content="동네 수선집, 바짓단부터 지퍼까지">
+<meta name="twitter:description" content="핀부터 지퍼까지 고양이와 함께하는 수선 게임">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M4 12h5l8-7v22l-8-7H4Z" fill="currentColor"/><path d="M21 11q5 5 0 10m4-14q9 9 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="off" viewBox="0 0 32 32"><path d="M4 12h5l8-7v22l-8-7H4Z" fill="currentColor"/><path d="M22 12l7 8m0-8l-7 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="M16 2l4.4 9 10 1.5-7.2 7 1.7 10L16 25l-8.9 4.5 1.7-10-7.2-7 10-1.5Z" fill="#ffc94e" stroke="#854722" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="infinite" viewBox="0 0 32 32"><path d="M16 16C6-2-4 24 9 22C15 21 17 10 23 10C36 9 26 34 16 16Z" stroke="currentColor" fill="none" stroke-width="3.3"/></symbol>
+<symbol id="lock" viewBox="0 0 32 32"><path d="M9 14V9a7 7 0 0 1 14 0v5" stroke="currentColor" stroke-width="3.5" fill="none"/><rect x="5" y="12" width="22" height="17" rx="5" fill="currentColor"/><path d="M16 19v4" stroke="#fff5dc" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main>
+<section id="home" data-enter>
+<div class="title"><h1><img src="sign.svg" alt="동네 수선집"></h1><p>바짓단부터 지퍼까지</p></div>
+<div id="hero"><img src="cat.svg" alt="민트색 재봉틀 앞에서 청바지를 수선하는 고양이"></div>
+<div class="actions">
+<button class="primary" id="start">수선 시작</button>
+<button id="endless"><svg><use href="#infinite"/></svg>무한 수선 <small id="best"></small></button>
+</div>
+</section>
+<section id="work" hidden>
+<header><button id="pause" aria-label="일시정지">Ⅱ</button><strong id="stage"></strong><span id="lives"></span><span class="soundSpace"></span></header>
+<div id="clock"><i></i></div>
+<div class="order"><span id="garment"></span><b id="timer"></b></div>
+<div id="tabs"></div>
+<div class="instruction" aria-live="polite"><h2 id="task"></h2><p id="tip"></p></div>
+<canvas id="board" width="1440" height="920" aria-label="수선 작업대"></canvas>
+<div id="controls"><button id="prevPin" aria-label="1cm 줄이기">−</button><button id="act" class="primary"></button><button id="nextPin" aria-label="1cm 늘리기">+</button></div><p id="keys"></p><aside id="guide"><img src="cat.svg" alt=""><p id="advice"></p></aside>
+</section>
+</main>
+<div id="top"><button id="map" aria-label="단계 선택"><svg><use href="#star"/></svg><span id="stars"></span> <b>단계 선택</b></button>
+<button id="sound" aria-label="효과음 끄기"><svg><use href="#audio"/></svg></button></div>
+<dialog id="sheet" aria-labelledby="heading"><div class="paper">
+<button id="close" aria-label="닫기">×</button>
+<div id="tag"></div><h2 id="heading"></h2><div id="body"></div><div id="options"></div>
+</div></dialog>
+<div id="notice" role="status"></div>
+</body></html>

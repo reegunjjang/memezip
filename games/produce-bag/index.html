@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>마트 비닐봉투 손가락으로 비벼 열기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/produce-bag/og.png">
+<meta name="description" content="채소 코너 그 얇은 비닐, 45초 안에 7장 열 수 있어?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마트 비닐봉투 손가락으로 비벼 열기">
+<meta property="og:description" content="채소 코너 그 얇은 비닐, 45초 안에 7장 열 수 있어?">
+<meta property="og:url" content="https://memezip.me/games/produce-bag/">
+<meta property="og:image" content="https://memezip.me/games/produce-bag/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%A5%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>남은 시간</small><b id="time">45.0</b></div>
+    <div class="stat"><small>봉투</small><b id="round">1/7</b></div>
+    <div class="stat"><small>최고 점수</small><b id="best">-</b></div>
+    <button id="mute" type="button" aria-label="소리 끄기">🔊</button>
+  </header>
+  <div class="gauges">
+    <label>벌어짐<span class="bar"><i id="gOpen"></i></span></label>
+    <label>찢어짐<span class="bar"><i id="gTear"></i></span></label>
+    <label>촉촉<span class="bar" id="wetBar"><em id="sweet"></em><i id="gWet"></i></span></label>
+  </div>
+  <div id="stage">
+    <canvas id="cv" aria-label="비닐봉투. 좌우로 비벼서 여세요"></canvas>
+    <section id="start" class="overlay">
+      <p class="kicker">채소 코너의 최종 보스</p>
+      <h1>마트 비닐봉투<br>손가락으로 비벼 열기</h1>
+      <ul>
+        <li><b>비비기</b> 봉투 위를 좌우로 박자 맞춰 슥슥</li>
+        <li><b>촉촉</b> 손끝이 마르면 얼음물 콕! (너무 젖으면 미끌)</li>
+        <li><b>주의</b> 너무 빠르거나 세면 찢어짐</li>
+      </ul>
+      <p class="keys">키보드: ← → 번갈아 비비기 · 스페이스 얼음물 · M 소리 · R 재시작</p>
+      <button class="big" id="go" type="button">45초 도전!</button>
+    </section>
+    <section id="result" class="overlay" hidden>
+      <canvas id="cert" width="1080" height="1350" aria-label="결과 상장"></canvas>
+      <div class="row">
+        <button class="big" id="again" type="button">다시 하기</button>
+        <button class="big alt" id="save" type="button">상장 PNG 저장</button>
+      </div>
+    </section>
+  </div>
+  <button id="wet" type="button">🧊 얼음물 콕 <small>(Space)</small></button>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

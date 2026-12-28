@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아파트 단수 대작전</title>
+<meta property="og:url" content="https://memezip.me/games/apartment-water/">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#6ac4f9">
+<meta name="description" content="배관을 돌리고 밸브를 조절해 모든 동에 물을 보내세요. 10단계와 무한 모드에 도전하는 아파트 배관 퍼즐.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 아파트 단수 대작전">
+<meta property="og:description" content="샤워 중에 물이 끊겼다! 배관을 돌려 모든 동에 물을 보내는 픽셀 퍼즐.">
+<meta property="og:image" content="https://memezip.me/games/apartment-water/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="우리 아파트 단수 대작전">
+<meta name="twitter:description" content="지금 우리 동에 물이 안 나와요! 10단계와 무한 모드에 도전하세요.">
+<meta name="twitter:image" content="https://memezip.me/games/apartment-water/og.png">
+<link rel="icon" href="boss.png">
+<link rel="preload" href="pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script defer src="maps.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+ <header>
+  <h1><img src="boss.png" alt=""><span>우리 아파트 <strong>단수 대작전</strong></span></h1>
+  <nav>
+   <button id="menu" aria-label="단계 선택 및 무한 모드"><svg viewBox="0 0 16 16"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><span>단계</span></button>
+   <button id="help" aria-label="게임 방법">?</button>
+   <button id="sound" aria-label="효과음"><svg viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z"/><path id="waves" d="M12 6h2v2h2v4h-2v2h-2v-2h2V8h-2zM14 2h2v2h2v2h2v8h-2v2h-2v2h-2v-2h2v-2h2V6h-2V4h-2z"/><path id="muted" d="M12 6h2v2h3V6h2v2h-2v4h2v2h-2v-2h-3v2h-2v-2h2V8h-2z"/></svg></button>
+  </nav>
+ </header>
+ <section class="console" aria-label="급수 조작반">
+  <div id="board" aria-label="아파트 배관도"></div>
+  <aside>
+   <div id="level"><b id="num"></b><h2 id="name"></h2></div>
+   <div class="panel">
+    <div class="readings">
+     <div><span><i class="drop"></i>연결한 동</span><b id="count"></b></div>
+     <div><span><i class="rotate"></i>조작 횟수</span><b id="moves">0</b></div>
+    </div>
+    <div class="goal"><span class="stars">★★★</span><span id="target"></span></div>
+    <div class="tank">
+     <label for="levelbar">남은 물</label><div id="levelbar" role="meter" aria-label="남은 물" aria-valuemin="0" aria-valuemax="100"><div></div></div><b id="percent">100%</b>
+    </div>
+    <div class="pressure"><div>수압 조절 <span>목표 <b id="desired"></b>단</span></div>
+     <div class="controls"><button id="minus" aria-label="수압 낮추기">−</button><div id="meter"><div id="bars"><i></i><i></i><i></i><i></i><i></i></div><b id="power"></b></div><button id="plus" aria-label="수압 높이기">+</button></div>
+    </div>
+   </div>
+   <div id="prompt" role="status"></div>
+   <div class="action"><button id="retry" title="다시 도전 (R)" aria-label="다시 도전"><svg viewBox="0 0 20 20"><path d="M3 1h3v3h2V2h7v2h2v2h2v8h-2v2h-2v2H7v-2H5v-2H3v-3h3v2h2v2h6v-2h2V7h-2V5H9v2h2v2H3z"/></svg></button><button id="open"></button></div>
+  </aside>
+ </section>
+ <footer><button id="infinite">∞ 무한 모드</button><button id="badge"><svg viewBox="0 0 16 16"><path d="M1 1h14v11h-2V3H3v7h4v2H1zM5 5h6v1H5zm4 3h3v1h1v3h-1v4l-2-2-2 2v-4H7V9h2z"/></svg>인증서</button></footer>
+</main>
+<dialog aria-labelledby="title"><div class="dialogTop"><h2 id="title"></h2><button id="close" aria-label="닫기">×</button></div><div id="inside"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>동네 약국: 처방전 3초 조제·복약지도 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/neighborhood-pharmacy/">
+  <meta name="description" content="감기·소화불량·피로회복·어린이 시럽 손님이 몰리는 우리동네 똑딱약국! 처방전을 보고 알약 담기, 시럽 눈금 맞추기, 복용법 스티커, 복약지도까지 3초 컷 조제에 도전하세요.">
+  <meta name="theme-color" content="#0F9D76">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="우리동네 똑딱약국">
+  <meta property="og:title" content="동네 약국: 처방전 3초 조제·복약지도 마스터">
+  <meta property="og:description" content="알약 색깔·개수 담기 → 시럽 눈금 맞추기 → 복용법 스티커 부착 → 주의사항 한마디 체크! Stage 1~10 캠페인 & 무한 야간 당번 모드.">
+  <meta property="og:image" content="https://memezip.me/games/neighborhood-pharmacy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="동네 약국: 처방전 3초 조제·복약지도 마스터 대표 이미지">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 약국: 처방전 3초 조제·복약지도 마스터">
+  <meta name="twitter:description" content="처방전 보고 3초 컷 조제! 알약·시럽·복용법 스티커·복약지도까지 완벽 마스터하고 동네 명의 약사 인증서를 받으세요.">
+  <meta name="twitter:image" content="https://memezip.me/games/neighborhood-pharmacy/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F9D76'/%3E%3Cpath d='M25 14h14v11h11v14H39v11H25V39H14V25h11z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Persistent Bar -->
+    <header class="topbar" aria-label="약국 상단 바">
+      <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" aria-label="메인 화면으로 이동">
+        <span class="pharmacy-cross" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22">
+            <rect width="28" height="28" rx="7" fill="#0F9D76"/>
+            <path d="M11 6h6v5h5v6h-5v5h-6v-5H6v-6h5z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong>우리동네 똑딱약국</strong>
+          <span>3초 조제·복약지도 마스터</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnCertTop" class="btn-chip" title="동네 명의 약사 인증서 발급">
+          <span class="chip-dot" aria-hidden="true">🏅</span>
+          <span>명의 인증서</span>
+        </button>
+        <button type="button" id="btnSoundToggle" class="btn-icon" aria-label="효과음 켜기 또는 끄기" aria-pressed="false" title="효과음 토글 (M)">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: TITLE / STAGE SELECT -->
+    <main id="screenMenu" class="screen screen-menu active" aria-label="메인 메뉴">
+      <section class="hero-card">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="badge-live">OPEN 24시</span>
+            <span>한국 공감 동네 약국 아케이드</span>
+          </div>
+          <h1>동네 약국:<br><span class="accent-text">처방전 3초 조제</span> 마스터</h1>
+          <p class="hero-sub">
+            감기·소화불량·야근 피로·어린이 시럽 손님이 줄 섰어요!
+            <strong>알약 담기 → 시럽 계량 → 복용법 스티커 → 주의사항 체크</strong>를
+            제한 시간 안에 정확히 처리하고 <strong>동네 명의 약사</strong>가 되세요.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="btnStartCampaign" class="btn-primary btn-lg">
+              <span>캠페인 시작</span>
+              <small id="campaignNextLabel">Stage 1 도전</small>
+            </button>
+            <button type="button" id="btnStartEndless" class="btn-secondary btn-lg">
+              <span>무한 야간 당번</span>
+              <small id="endlessBestChip">최고 0점 · 0연속</small>
+            </button>
+          </div>
+
+          <div class="hero-summary-strip" aria-label="나의 약사 기록">
+            <div class="stat-pill">
+              <span class="stat-label">획득 별</span>
+              <strong id="menuTotalStars">★ 0 / 30</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">클리어</span>
+              <strong id="menuClearedCount">0 / 10</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">무한 최고점</span>
+              <strong id="menuEndlessScore">0점</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">최대 연속</span>
+              <strong id="menuMaxStreak">0명</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="counter-preview-card">
+            <div class="mini-sign">
+              <span>약</span>
+              <strong>똑딱 처방 4단계</strong>
+            </div>
+            <ol class="howto-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>알약 색깔·개수 담기</strong>
+                  <p>코뻥정·속편환·열뚝정·힘불끈정 정확히 투입</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>시럽 눈금 맞추기</strong>
+                  <p>꾹 눌러 따르거나 눈금 드래그로 정확한 ml</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>복용법 스티커 부착</strong>
+                  <p>식후 30분 · 취침 전 · 하루 3번 약봉투에 착!</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div>
+                  <strong>복약지도 한마디 체크</strong>
+                  <p>졸음·빈속·흔들기·카페인 주의사항 필수 확인</p>
+                </div>
+              </li>
+            </ol>
+            <div class="shortcut-tip">
+              <span>PC 단축키:</span>
+              <kbd>1~4</kbd> 알약 · <kbd>S</kbd> 시럽 · <kbd>Q/W/E</kbd> 스티커 · <kbd>A/D/F/G</kbd> 주의 · <kbd>Enter</kbd> 건네기
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 1~10 Campaign Grid -->
+      <section class="stage-section" aria-label="캠페인 스테이지 선택">
+        <div class="section-head">
+          <div>
+            <h2>캠페인 스테이지 (Stage 1~10)</h2>
+            <p>스테이지를 클리어해 다음 난이도를 열고, 별 3개 완벽 조제를 노려보세요.</p>
+          </div>
+          <button type="button" id="btnOpenCertMenu" class="btn-outline">
+            🏅 명의 약사 인증서 (1080×1350)
+          </button>
+        </div>
+        <div id="stageGrid" class="stage-grid"></div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+    <main id="screenGame" class="screen screen-game" aria-label="약국 조제 화면">
+      <!-- Compact Game HUD -->
+      <div class="game-hud">
+        <div class="hud-group hud-mode">
+          <button type="button" id="btnPauseGame" class="btn-mini" title="일시정지 / 메뉴 (Esc)">⏸ 메뉴</button>
+          <div class="hud-badge">
+            <strong id="hudStageTitle">Stage 1</strong>
+            <span id="hudGoalText">목표 0 / 4명</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-metric" id="hudTimerBox">
+            <span class="metric-label">남은 시간</span>
+            <strong id="hudTimer">65.0s</strong>
+          </div>
+          <div class="hud-metric hidden" id="hudHeartsBox">
+            <span class="metric-label">당번 체력</span>
+            <strong id="hudHearts">❤️❤️❤️</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">점수</span>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">콤보</span>
+            <strong id="hudCombo">0연속</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="fever-meter" title="완벽 조제로 피버 게이지 충전!">
+            <span class="fever-label" id="feverLabel">FEVER</span>
+            <div class="fever-track">
+              <div id="feverFill" class="fever-fill"></div>
+            </div>
+          </div>
+          <button type="button" id="btnQuickRestart" class="btn-mini" title="즉시 재도전">↻ 재도전</button>
+        </div>
+      </div>
+
+      <!-- Main Split Counter & Workbench -->
+      <div class="play-grid">
+        <!-- LEFT: Customer Window + Prescription Slip + Live Medicine Bag -->
+        <section class="counter-panel" aria-label="손님 접수대와 처방전">
+          <!-- Customer Stage -->
+          <div class="customer-card" id="customerCard">
+            <div class="customer-top">
+              <div class="customer-avatar-wrap" id="customerAvatarWrap">
+                <!-- Dynamic SVG character -->
+              </div>
+              <div class="customer-info">
+                <div class="customer-header-row">
+                  <span class="customer-tag" id="customerTag">감기 증상</span>
+                  <span class="customer-name" id="customerName">김대리님</span>
+                  <span class="customer-patience-num" id="patienceSeconds">15s</span>
+                </div>
+                <div class="speech-bubble" id="customerSpeech">
+                  "코가 꽉 막혔어요! 식후 30분 약으로 부탁해요."
+                </div>
+                <div class="patience-bar-wrap" aria-label="손님 인내심">
+                  <div id="patienceBar" class="patience-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescription Slip (처방전) -->
+          <div class="rx-card" id="rxCard" aria-label="현재 처방전">
+            <div class="rx-header">
+              <div class="rx-title">
+                <span class="rx-mark">Rx</span>
+                <strong>처방전 · 조제 지시서</strong>
+              </div>
+              <span class="rx-seq" id="rxNumber">#001</span>
+            </div>
+
+            <div class="rx-body">
+              <div class="rx-row">
+                <span class="rx-row-label">① 알약</span>
+                <div class="rx-pills-list" id="rxPillsList"></div>
+              </div>
+              <div class="rx-row">
+                <span class="rx-row-label">② 시럽</span>
+                <div class="rx-syrup-spec" id="rxSyrupSpec"></div>
+              </div>
+              <div class="rx-row">
+                <span class="rx-row-label">③ 복용법</span>
+                <div class="rx-sticker-spec" id="rxStickerSpec"></div>
+              </div>
+              <div class="rx-row">
+                <span class="rx-row-label">④ 주의사항</span>
+                <div class="rx-caution-spec" id="rxCautionSpec"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Paper Medicine Envelope (약봉투 미리보기) -->
+          <div class="bag-preview-card" aria-label="조제 중인 약봉투">
+            <div class="bag-header">
+              <strong>📜 조제 약봉투 현황</strong>
+              <div class="step-checks" id="stepChecks">
+                <span class="chk-dot" data-step="pills">① 알약</span>
+                <span class="chk-dot" data-step="syrup">② 시럽</span>
+                <span class="chk-dot" data-step="sticker">③ 스티커</span>
+                <span class="chk-dot" data-step="caution">④ 주의</span>
+              </div>
+            </div>
+            <div class="bag-contents">
+              <div class="bag-tray-pills" id="bagTrayPills">
+                <span class="tray-placeholder">알약을 담아주세요</span>
+              </div>
+              <div class="bag-stamps">
+                <span class="bag-sticker-slot" id="bagStickerSlot">스티커 미부착</span>
+                <span class="bag-caution-slot" id="bagCautionSlot">복약지도 미체크</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback Toast Overlay inside Counter -->
+          <div id="feedbackBanner" class="feedback-banner" aria-live="polite"></div>
+        </section>
+
+        <!-- RIGHT: 4-Step Interactive Workbench -->
+        <section class="workbench-panel" aria-label="조제 작업대">
+          <!-- Step 1: Pills Drawer -->
+          <div class="work-module module-pills">
+            <div class="module-head">
+              <h3><span class="mod-num">1</span> 알약 담기</h3>
+              <div class="module-actions">
+                <button type="button" id="btnUndoPill" class="btn-tiny" title="마지막 알약 빼기 (Backspace)">← 1개 빼기</button>
+                <button type="button" id="btnClearPills" class="btn-tiny" title="알약 접시 비우기 (R)">접시 비우기</button>
+              </div>
+            </div>
+            <div class="pills-grid" id="pillsDrawer"></div>
+          </div>
+
+          <!-- Step 2: Syrup Measuring Cup -->
+          <div class="work-module module-syrup" id="syrupModule">
+            <div class="module-head">
+              <h3><span class="mod-num">2</span> 시럽 계량</h3>
+              <div class="syrup-head-right">
+                <span class="syrup-readout" id="syrupReadout">0.0 ml</span>
+                <button type="button" id="btnResetSyrup" class="btn-tiny">비우기</button>
+              </div>
+            </div>
+
+            <div class="syrup-station" id="syrupStation">
+              <div class="syrup-flavor-picker" id="syrupFlavorPicker"></div>
+
+              <div class="syrup-cup-area">
+                <div class="cup-visual" id="cupInteractive" role="slider" aria-label="시럽 계량 눈금" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" tabindex="0">
+                  <div class="cup-target-zone" id="cupTargetZone">
+                    <span class="cup-target-tag" id="cupTargetTag">목표 10ml</span>
+                  </div>
+                  <div class="cup-liquid" id="cupLiquid">
+                    <div class="cup-meniscus"></div>
+                  </div>
+                  <div class="cup-ticks" aria-hidden="true">
+                    <span>15</span>
+                    <span>10</span>
+                    <span>5</span>
+                  </div>
+                </div>
+
+                <div class="syrup-controls">
+                  <button type="button" id="btnPourSyrup" class="btn-pour">
+                    <span class="pour-title">시럽 따르기 (꾹!)</span>
+                    <small>누르고 있거나 눈금 드래그 · 키보드 <kbd>S</kbd></small>
+                  </button>
+                  <div class="syrup-nudge-row">
+                    <button type="button" class="btn-nudge" data-ml="-2.5">-2.5ml</button>
+                    <button type="button" class="btn-nudge" data-ml="2.5">+2.5ml</button>
+                    <button type="button" class="btn-nudge" data-ml="5">+5ml</button>
+                  </div>
+                </div>
+              </div>
+              <div class="syrup-skip-overlay" id="syrupSkipOverlay">
+                <span>✓ 이번 처방은 시럽이 필요 없어요!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 & 4 Row: Stickers & Cautions -->
+          <div class="work-row-bottom">
+            <div class="work-module module-stickers">
+              <div class="module-head">
+                <h3><span class="mod-num">3</span> 복용법 스티커</h3>
+                <span class="key-hint">Q · W · E</span>
+              </div>
+              <div class="chip-grid cols-3" id="stickerPicker"></div>
+            </div>
+
+            <div class="work-module module-cautions">
+              <div class="module-head">
+                <h3><span class="mod-num">4</span> 주의사항 한마디</h3>
+                <span class="key-hint">A · D · F · G</span>
+              </div>
+              <div class="chip-grid cols-2" id="cautionPicker"></div>
+            </div>
+          </div>
+
+          <!-- Primary Dispense CTA -->
+          <div class="dispense-bar">
+            <button type="button" id="btnDispense" class="btn-dispense">
+              <span class="dispense-main">약봉투 건네기</span>
+              <span class="dispense-sub">Enter / Space</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- MODAL: PAUSE -->
+    <div id="modalPause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="modal-card modal-sm">
+        <h2 id="pauseTitle">잠시 쉬어가는 약국</h2>
+        <p class="modal-desc">손님들이 대기 번호표를 뽑고 기다리고 있어요.</p>
+        <div class="modal-btn-stack">
+          <button type="button" id="btnResumeGame" class="btn-primary">계속 조제하기</button>
+          <button type="button" id="btnPauseRestart" class="btn-secondary">처음부터 다시 하기</button>
+          <button type="button" id="btnPauseMenu" class="btn-outline">메인·스테이지 선택</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: STAGE / ENDLESS RESULT -->
+    <div id="modalResult" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-card modal-result">
+        <div class="result-badge" id="resultBadge">STAGE CLEAR!</div>
+        <h2 id="resultTitle">조제 영업 완료!</h2>
+        <div class="result-stars" id="resultStars" aria-label="획득 별점">★ ★ ★</div>
+        <p class="result-comment" id="resultComment">손님들이 엄지를 치켜세우며 돌아갔어요!</p>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span>최종 점수</span>
+            <strong id="resScore">0점</strong>
+          </div>
+          <div class="res-stat">
+            <span>조제 성공</span>
+            <strong id="resServed">0명</strong>
+          </div>
+          <div class="res-stat">
+            <span>정확도</span>
+            <strong id="resAccuracy">100%</strong>
+          </div>
+          <div class="res-stat">
+            <span>최대 연속</span>
+            <strong id="resMaxCombo">0연속</strong>
+          </div>
+        </div>
+
+        <div class="result-new-record hidden" id="resultNewRecord">
+          🎉 신기록 달성! 자동 저장되었습니다.
+        </div>
+
+        <div class="modal-btn-grid">
+          <button type="button" id="btnResultRetry" class="btn-secondary">↻ 즉시 재도전</button>
+          <button type="button" id="btnResultNext" class="btn-primary">다음 스테이지 →</button>
+          <button type="button" id="btnResultCert" class="btn-accent">🏅 명의 인증서 발급</button>
+          <button type="button" id="btnResultMenu" class="btn-outline">스테이지 목록</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: 1080x1350 CERTIFICATE PNG GENERATOR -->
+    <div id="modalCert" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+      <div class="modal-card modal-cert">
+        <div class="modal-head-row">
+          <div>
+            <h2 id="certTitle">🏅 동네 명의 약사 인증서</h2>
+            <p class="modal-desc">1080×1350 고해상도 PNG 상장을 즉시 저장하고 공유하세요.</p>
+          </div>
+          <button type="button" id="btnCloseCert" class="btn-icon" aria-label="인증서 창 닫기">✕</button>
+        </div>
+
+        <div class="cert-form-row">
+          <label for="certNameInput">약사 성함</label>
+          <input type="text" id="certNameInput" maxlength="14" placeholder="김똑딱 약사" value="김똑딱 약사">
+          <button type="button" id="btnRefreshCert" class="btn-mini">이름 반영</button>
+        </div>
+
+        <div class="cert-preview-wrap">
+          <canvas id="certCanvas" width="1080" height="1350"></canvas>
+        </div>
+
+        <div class="cert-footer-actions">
+          <button type="button" id="btnDownloadCert" class="btn-primary btn-lg">
+            ⬇ 1080×1350 인증서 PNG 다운로드
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/certificate.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

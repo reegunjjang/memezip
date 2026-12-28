@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1922">
+<meta name="description" content="뒤섞인 장면을 사건 순서대로 붙이는 5편의 단편영화 추리.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영화 필름 뒤섞인 장면 순서 추리">
+<meta property="og:description" content="뒤섞인 장면을 사건 순서대로 붙이는 5편의 단편영화 추리.">
+<meta property="og:image" content="https://memezip.me/games/film-roll/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>영화 필름 뒤섞인 장면 순서 추리</title>
+<meta property="og:url" content="https://memezip.me/games/film-roll/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/film-roll/og.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="shared.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><span>단편영화 편집실</span><button id="sound" type="button" aria-pressed="false">소리 켜짐</button></header>
+<h1>영화 필름<br><em>뒤섞인 장면 순서 추리</em></h1>
+<p class="intro">장면 4개를 사건이 일어난 순서대로 붙여 5편의 영화를 완성하세요.</p>
+<div class="meter"><span id="progress"></span><span id="best"></span></div>
+<section id="play" aria-labelledby="round-title">
+  <h2 id="round-title" tabindex="-1"></h2>
+  <p id="clue"></p>
+  <ol id="timeline" aria-label="선택 순서"></ol>
+  <div id="scenes" aria-label="뒤섞인 장면"></div>
+  <p id="feedback" role="status"></p>
+  <div class="actions"><button type="button" id="undo">한 장 빼기</button><button class="primary" type="button" id="check">순서 확인</button><button class="primary" type="button" id="next" hidden>다음 필름</button></div>
+  <p class="keys">숫자 1~4로 선택 · Backspace로 취소 · Enter로 확인</p>
+</section>
+<section id="result" hidden aria-labelledby="result-title">
+  <h2 id="result-title" tabindex="-1">편집 완료</h2>
+  <p id="score"></p>
+  <p id="result-copy"></p>
+  <div class="actions"><button id="restart" type="button">다시 편집</button><button class="primary" id="download" type="button">인증서 PNG 저장</button></div>
+  <p id="save-status" role="status"></p>
+</section>
+</main>
+</body>
+</html>

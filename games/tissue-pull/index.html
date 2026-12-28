@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="description" content="손끝으로 속도와 각도를 맞춰 60초 동안 각티슈를 한 장씩 뽑는 챌린지.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="각티슈 딱 1장만 뽑기 60초 챌린지">
+  <meta property="og:description" content="두 장이면 실패. 찢어져도 실패. 당신은 몇 장까지?">
+  <meta property="og:image" content="https://memezip.me/games/tissue-pull/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="짙은 초록색 배경 위에 주황색 각티슈 상자와 게임 제목">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <title>각티슈 딱 1장만 뽑기 60초 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/tissue-pull/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/tissue-pull/og.png">
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <span class="wordmark"><span aria-hidden="true">▤</span> 손끝 오락실</span>
+      <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <div class="title">
+      <p>60초 챌린지</p>
+      <h1>각티슈 <em>딱 1장</em>만 뽑기</h1>
+    </div>
+
+    <section class="stats" aria-label="이번 판 기록">
+      <div><span>남은 시간</span><strong id="time">60<small>초</small></strong></div>
+      <div><span>점수</span><strong id="score">0</strong></div>
+      <div><span>연속 성공</span><strong id="combo">0</strong></div>
+    </section>
+
+    <section class="arena" aria-label="각티슈 뽑기">
+      <div class="arena-top"><span id="stock">상자에 8장</span><span id="boxNo">1번째 상자</span></div>
+      <div class="table-line" aria-hidden="true"></div>
+      <div class="box" aria-hidden="true">
+        <div class="box-top"><div class="slot"></div></div>
+        <div class="box-front"><div class="box-label"><b>한 장</b><span>각티슈</span></div><div class="box-flower">✳</div></div>
+        <div class="box-side"></div>
+      </div>
+      <div class="trail" aria-hidden="true"></div>
+      <button id="paper" class="paper" type="button" aria-label="티슈 잡기. 위로 드래그하거나 위쪽 화살표를 길게 누르세요." disabled>
+        <span aria-hidden="true" class="sheet"></span><span aria-hidden="true" class="grip">↑</span>
+      </button>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div id="intro" class="overlay">
+        <div class="panel">
+          <h2>천천히, 똑바로.</h2>
+          <p>티슈를 잡고 위로 쭉 당기세요.<br>너무 빠르면 찢어지고, 비스듬하면 두 장!</p>
+          <button id="start" class="primary" type="button">60초 시작 <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div id="result" class="overlay" hidden>
+        <div class="panel result-panel">
+          <h2 id="resultTitle" tabindex="-1">시간 끝!</h2>
+          <p id="resultStats"></p>
+          <button id="certificate" class="primary" type="button">인증서 PNG 저장 <span aria-hidden="true">↓</span></button>
+          <button id="retry" class="secondary" type="button">한 판 더</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="meters" aria-label="당기는 상태">
+      <div class="meter">
+        <div><b>텐션</b><span id="tensionText">대기</span></div>
+        <div class="track"><i class="zone tension-zone"></i><i id="tensionMark" class="needle"></i></div>
+      </div>
+      <div class="meter">
+        <div><b>당기는 각도</b><span id="angleText">0°</span></div>
+        <div class="track"><i class="zone angle-zone"></i><i id="angleMark" class="needle"></i></div>
+      </div>
+    </section>
+
+    <footer class="records">
+      <span>최고 점수 <b id="bestScore">0</b></span>
+      <span>최장 연속 <b id="bestCombo">0</b></span>
+      <span class="tip">마지막 한 장은 +20점</span>
+    </footer>
+    <p id="saveStatus" class="save-status" role="status"></p>
+  </main>
+</body>
+</html>

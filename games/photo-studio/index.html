@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>동네 사진관: 증명사진 3초 보정·인화 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/photo-studio/">
+  <meta name="description" content="취업·여권·민증·학생증·반려동물 손님이 몰리는 동네 사진관! 셔터 타이밍 포착부터 규격 크롭, 1초 잡티 보정, 색감 인화까지 3초 컷 장인에 도전하세요." />
+  <meta name="theme-color" content="#F5EFE4" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="동네 사진관 마스터" />
+  <meta property="og:title" content="동네 사진관: 증명사진 3초 보정·인화 마스터" />
+  <meta property="og:description" content="눈 감기 직전 찰칵! 여권 규격 크롭 → 잡티·잔머리 원클릭 보정 → 색감 인화까지! 10스테이지 캠페인 & 무한 러시 사진관 타이쿤 아케이드." />
+  <meta property="og:image" content="https://memezip.me/games/photo-studio/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="동네 사진관: 증명사진 3초 보정·인화 마스터 대표 이미지" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 사진관: 증명사진 3초 보정·인화 마스터" />
+  <meta name="twitter:description" content="취업·여권·민증·학생증·멍냥이 증명사진 3초 컷 보정 & 인화! 지금 장인 인증서에 도전하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/photo-studio/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E232B'/%3E%3Crect x='10' y='18' width='44' height='32' rx='7' fill='%23F5EFE4'/%3E%3Crect x='22' y='12' width='20' height='8' rx='3' fill='%23D9822B'/%3E%3Ccircle cx='32' cy='34' r='11' fill='%231E232B'/%3E%3Ccircle cx='32' cy='34' r='6.5' fill='%2323A67A'/%3E%3Ccircle cx='46' cy='24' r='3' fill='%23E04A3A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== LOBBY SCREEN ==================== -->
+    <main id="screen-lobby" class="screen active" aria-label="동네 사진관 로비">
+      <header class="lobby-header">
+        <div class="brand-lockup">
+          <div class="store-sign">
+            <span class="sign-dot" aria-hidden="true"></span>
+            <span>햇살 동네 사진관 · 즉석 증명·여권</span>
+          </div>
+          <h1 class="game-title">
+            동네 사진관
+            <span class="title-sub">증명사진 3초 보정·인화 마스터</span>
+          </h1>
+          <p class="game-tagline">눈 감기 0.1초 전 찰칵 → 규격 크롭 → 잡티·잔머리 원클릭 → 완벽 색감 인화!</p>
+        </div>
+
+        <div class="lobby-actions-top">
+          <button id="btn-lobby-cert" class="btn btn-paper" type="button" title="장인 인증서 발급">
+            <span class="ico" aria-hidden="true">🏅</span> 인증서
+          </button>
+          <button id="btn-lobby-help" class="btn btn-paper" type="button" title="조작법 및 가이드">
+            <span class="ico" aria-hidden="true">❓</span> 가이드
+          </button>
+          <button id="btn-lobby-mute" class="btn btn-icon btn-paper" type="button" aria-label="효과음 켜기/끄기" title="효과음 토글 (M)">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Studio Summary Metrics -->
+      <section class="studio-stats-bar" aria-label="사진관 누적 기록">
+        <div class="stat-pill">
+          <span class="stat-label">사장님 등급</span>
+          <strong id="stat-rank" class="stat-value accent">견습 셔터맨</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">캠페인 별</span>
+          <strong id="stat-stars" class="stat-value">★ 0 / 30</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">무한 최고점</span>
+          <strong id="stat-endless-score" class="stat-value">0점</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">최대 연속 손님</span>
+          <strong id="stat-endless-streak" class="stat-value">0명</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">누적 인화</span>
+          <strong id="stat-total-prints" class="stat-value">0장</strong>
+        </div>
+      </section>
+
+      <!-- Mode Switch & Endless Banner -->
+      <section class="endless-banner" aria-label="무한 러시 모드">
+        <div class="endless-info">
+          <span class="badge badge-crimson">ENDLESS RUSH</span>
+          <h2>무한 러시 모드 · 끝없는 손님 대기줄</h2>
+          <p>인화 등급에 따라 제한시간이 추가됩니다. 최고 점수와 최대 연속 손님 기록을 경신해 보세요!</p>
+        </div>
+        <button id="btn-start-endless" class="btn btn-crimson btn-lg" type="button">
+          📸 무한 러시 시작
+        </button>
+      </section>
+
+      <!-- Campaign Stage Grid -->
+      <section class="campaign-section" aria-label="캠페인 스테이지 선택">
+        <div class="section-head">
+          <h2>캠페인 모드 <span class="muted">Stage 1 ~ 10</span></h2>
+          <span class="hint-chip">클리어하면 다음 스테이지 자동 해금 · 자동 저장</span>
+        </div>
+        <div id="stage-grid" class="stage-grid" role="list"></div>
+      </section>
+
+      <footer class="lobby-footer">
+        <span>PC 마우스·키보드(Space / 화살표 / 1~6) &amp; 모바일 터치 완벽 지원</span>
+        <span class="sep">·</span>
+        <span>오프라인 실행 · 자동 로컬 저장</span>
+      </footer>
+    </main>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <main id="screen-game" class="screen" aria-label="사진관 작업실">
+      <!-- Top HUD -->
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="btn-game-home" class="btn btn-sm btn-ghost-dark" type="button" title="로비로 돌아가기">← 로비</button>
+          <div class="mode-badge-wrap">
+            <span id="hud-mode-badge" class="badge badge-amber">STAGE 1</span>
+            <span id="hud-stage-name" class="hud-stage-title">개업 첫날</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="timer-box" id="timer-box">
+            <span class="timer-ico" aria-hidden="true">⏱</span>
+            <div class="timer-track">
+              <div id="timer-bar" class="timer-fill"></div>
+            </div>
+            <strong id="hud-timer" class="timer-num">60.0s</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-metric">
+            <span class="hm-label">손님</span>
+            <strong id="hud-customers" class="hm-val">1 / 3</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="hm-label">점수</span>
+            <strong id="hud-score" class="hm-val">0</strong>
+          </div>
+          <div id="hud-combo-wrap" class="combo-pill hidden">
+            <span id="hud-combo">x2</span>
+          </div>
+          <button id="btn-game-mute" class="btn btn-icon btn-sm btn-ghost-dark" type="button" aria-label="효과음 토글">🔊</button>
+          <button id="btn-game-pause" class="btn btn-icon btn-sm btn-ghost-dark" type="button" aria-label="일시정지 및 가이드">⏸</button>
+        </div>
+      </header>
+
+      <!-- Workstation 2-Column Body -->
+      <div class="workstation-grid">
+        <!-- LEFT: Viewfinder & Retouch Monitor -->
+        <section class="monitor-column" aria-label="카메라 뷰파인더 및 보정 모니터">
+          <!-- 4-Step Progress Bar -->
+          <ol class="step-stepper" aria-label="작업 단계">
+            <li class="step-item active" data-step="1"><span class="step-num">1</span><span class="step-txt">셔터 촬영</span></li>
+            <li class="step-item" data-step="2"><span class="step-num">2</span><span class="step-txt">규격 크롭</span></li>
+            <li class="step-item" data-step="3"><span class="step-num">3</span><span class="step-txt">1초 보정</span></li>
+            <li class="step-item" data-step="4"><span class="step-num">4</span><span class="step-txt">색감 인화</span></li>
+          </ol>
+
+          <div class="monitor-bezel">
+            <div class="monitor-top-bar">
+              <span id="monitor-status-dot" class="status-led"></span>
+              <span id="monitor-status-text" class="monitor-status">AF 대기 중... 정면 응시 포착!</span>
+              <span id="monitor-spec-tag" class="spec-chip">3×4cm 증명</span>
+            </div>
+
+            <div id="canvas-wrap" class="canvas-wrap">
+              <canvas id="studio-canvas" width="520" height="580" aria-label="사진관 뷰파인더 캔버스"></canvas>
+              <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+              <div id="float-feedback" class="float-feedback" aria-live="polite"></div>
+
+              <!-- Print Slide-Out Overlay -->
+              <div id="print-overlay" class="print-overlay hidden" aria-live="polite">
+                <div class="printer-slot">
+                  <div class="slot-lip">인화 출력구 · INSTANT PRINT</div>
+                  <div id="print-sheet-card" class="print-sheet-card">
+                    <div class="print-sheet-head">
+                      <span id="print-sheet-spec">여권 3.5×4.5cm</span>
+                      <span id="print-grade-stamp" class="grade-stamp grade-S">S</span>
+                    </div>
+                    <canvas id="print-preview-canvas" width="260" height="170"></canvas>
+                    <div class="print-breakdown">
+                      <span id="print-bd-shutter">셔터 98</span>
+                      <span id="print-bd-crop">규격 95</span>
+                      <span id="print-bd-retouch">보정 100</span>
+                      <span id="print-bd-tone">색감 96</span>
+                    </div>
+                    <div id="print-score-line" class="print-score-line">+1,240점 · 완벽한 인생샷!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Customer Ticket + Tactile Step Controls -->
+        <aside class="control-column" aria-label="손님 주문서 및 조작 패널">
+          <!-- Customer Order Ticket -->
+          <div class="ticket-card">
+            <div class="ticket-perforation" aria-hidden="true"></div>
+            <div class="ticket-head">
+              <span id="ticket-type-badge" class="badge badge-teal">취업 증명</span>
+              <span id="ticket-customer-name" class="ticket-name">김취준 손님</span>
+              <span id="ticket-seq" class="ticket-seq">#01</span>
+            </div>
+            <p id="ticket-quote" class="ticket-quote">"면접 사진 급해요! 눈 안 감고 생기 있게 부탁드려요!"</p>
+            <div id="ticket-reqs" class="ticket-reqs"></div>
+          </div>
+
+          <!-- Dynamic Controls Area -->
+          <div class="controls-card">
+            <!-- STEP 1: SHUTTER -->
+            <div id="ctrl-shutter" class="ctrl-panel active">
+              <div class="ctrl-header">
+                <h3>1단계 · 완벽한 셔터 타이밍</h3>
+                <span class="kbd-hint">Space / 클릭</span>
+              </div>
+              <div class="meter-group">
+                <div class="mini-meter">
+                  <span class="mm-label">👁 눈 뜸</span>
+                  <div class="mm-bar"><div id="meter-eyes" class="mm-fill"></div></div>
+                </div>
+                <div class="mini-meter">
+                  <span class="mm-label">📐 정면/수평</span>
+                  <div class="mm-bar"><div id="meter-pose" class="mm-fill"></div></div>
+                </div>
+                <div class="mini-meter">
+                  <span class="mm-label">🙂 표정/시선</span>
+                  <div class="mm-bar"><div id="meter-expr" class="mm-fill"></div></div>
+                </div>
+              </div>
+              <button id="btn-shutter" class="btn btn-shutter" type="button">
+                <span class="shutter-ring"></span>
+                <span>찰칵! 셔터 누르기</span>
+              </button>
+              <p id="shutter-tip" class="ctrl-tip">초록불(AF-LOCK)이 켜지는 순간 셔터를 누르세요!</p>
+            </div>
+
+            <!-- STEP 2: CROP -->
+            <div id="ctrl-crop" class="ctrl-panel">
+              <div class="ctrl-header">
+                <h3>2단계 · 규격 프레임 맞추기</h3>
+                <span class="kbd-hint">드래그 / 화살표 / Space</span>
+              </div>
+              <div class="accuracy-row">
+                <span>규격 일치도</span>
+                <div class="acc-track"><div id="crop-acc-bar" class="acc-fill"></div></div>
+                <strong id="crop-acc-val">72%</strong>
+              </div>
+              <div class="slider-row">
+                <label for="slider-zoom">확대/축소 <span class="kbd-mini">Q/E</span></label>
+                <input id="slider-zoom" type="range" min="0.72" max="1.45" step="0.01" value="1.0" />
+                <span id="val-zoom" class="slider-val">100%</span>
+              </div>
+              <div class="nudge-row">
+                <span class="nudge-label">미세 이동 (화면 드래그 가능)</span>
+                <div class="nudge-pad">
+                  <button class="btn-nudge" data-dx="0" data-dy="-1" type="button" aria-label="위로 이동">▲</button>
+                  <button class="btn-nudge" data-dx="-1" data-dy="0" type="button" aria-label="왼쪽 이동">◀</button>
+                  <button class="btn-nudge" data-dx="1" data-dy="0" type="button" aria-label="오른쪽 이동">▶</button>
+                  <button class="btn-nudge" data-dx="0" data-dy="1" type="button" aria-label="아래로 이동">▼</button>
+                </div>
+              </div>
+              <button id="btn-crop-confirm" class="btn btn-teal btn-block" type="button">
+                ✂️ 규격 확정하고 보정하기 [Space]
+              </button>
+            </div>
+
+            <!-- STEP 3: RETOUCH -->
+            <div id="ctrl-retouch" class="ctrl-panel">
+              <div class="ctrl-header">
+                <h3>3단계 · 잡티·잔머리 원클릭 보정</h3>
+                <span class="kbd-hint">화면 터치 / 숫자 1~6</span>
+              </div>
+              <div class="retouch-progress-row">
+                <span>보정 진행</span>
+                <strong id="retouch-count">0 / 3 완료</strong>
+              </div>
+              <div id="retouch-chips" class="retouch-chips"></div>
+              <button id="btn-retouch-done" class="btn btn-amber btn-block" type="button">
+                ✨ 보정 완료 (다음 단계) [Space]
+              </button>
+              <p class="ctrl-tip">사진 위 표시된 보정 포인트를 톡톡 누르거나 번호 키(1~6)를 누르세요!</p>
+            </div>
+
+            <!-- STEP 4: TONE & PRINT -->
+            <div id="ctrl-tone" class="ctrl-panel">
+              <div class="ctrl-header">
+                <h3>4단계 · 밝기·색감 밸런스 인화</h3>
+                <span class="kbd-hint">화살표 / Space</span>
+              </div>
+              <div class="accuracy-row">
+                <span>인화 톤 일치</span>
+                <div class="acc-track"><div id="tone-acc-bar" class="acc-fill"></div></div>
+                <strong id="tone-acc-val">65%</strong>
+              </div>
+
+              <div class="tone-slider-group">
+                <div class="tone-label-line">
+                  <label for="slider-bright">☀️ 밝기 (노출) <span class="kbd-mini">←/→</span></label>
+                  <span id="val-bright" class="slider-val">0</span>
+                </div>
+                <div class="target-slider-wrap">
+                  <div id="target-zone-bright" class="target-zone-band"></div>
+                  <input id="slider-bright" type="range" min="-40" max="40" step="1" value="0" />
+                </div>
+              </div>
+
+              <div class="tone-slider-group">
+                <div class="tone-label-line">
+                  <label for="slider-warmth">🎨 색감 (쿨 ↔ 웜) <span class="kbd-mini">↓/↑</span></label>
+                  <span id="val-warmth" class="slider-val">0</span>
+                </div>
+                <div class="target-slider-wrap">
+                  <div id="target-zone-warmth" class="target-zone-band"></div>
+                  <input id="slider-warmth" type="range" min="-40" max="40" step="1" value="0" />
+                </div>
+              </div>
+
+              <button id="btn-print-now" class="btn btn-crimson btn-block btn-print" type="button">
+                🖨️ 즉시 인화하기! [Space]
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Session Mini Log -->
+          <div class="session-tray">
+            <span class="tray-label">오늘 인화 트레이</span>
+            <div id="tray-dots" class="tray-dots"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ==================== RESULT MODAL ==================== -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <div class="modal-card result-card">
+        <div id="res-ribbon" class="res-ribbon">STAGE CLEAR!</div>
+        <h2 id="res-title" class="res-title">영업 대성공!</h2>
+        <p id="res-subtitle" class="res-subtitle">손님들이 인생샷이라며 리뷰 별 5개를 남겼습니다.</p>
+
+        <div id="res-stars" class="res-stars" aria-label="획득 별">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <div class="res-metrics">
+          <div class="rm-item"><span>최종 점수</span><strong id="res-score">0점</strong></div>
+          <div class="rm-item"><span>인화 손님</span><strong id="res-customers">0명</strong></div>
+          <div class="rm-item"><span>최대 콤보</span><strong id="res-combo">0연속</strong></div>
+          <div class="rm-item"><span>S등급 컷</span><strong id="res-perfect">0장</strong></div>
+        </div>
+
+        <div id="res-record-banner" class="record-banner hidden">🎉 신기록 달성! 자동 저장되었습니다.</div>
+
+        <div class="modal-actions">
+          <button id="btn-res-retry" class="btn btn-paper" type="button">🔄 즉시 재도전 [R]</button>
+          <button id="btn-res-next" class="btn btn-crimson" type="button">다음 스테이지 ▶</button>
+          <button id="btn-res-cert" class="btn btn-teal" type="button">🏅 장인 인증서 PNG</button>
+          <button id="btn-res-lobby" class="btn btn-ghost" type="button">로비로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CERTIFICATE MODAL ==================== -->
+    <div id="modal-cert" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-title">
+      <div class="modal-card cert-card">
+        <div class="modal-head-row">
+          <h2 id="cert-title">🏅 동네 인생샷 장인 인증서 (1080×1350)</h2>
+          <button id="btn-cert-close" class="btn btn-icon btn-sm btn-ghost" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="cert-name-row">
+          <label for="cert-owner-input">인증서 성함</label>
+          <input id="cert-owner-input" type="text" maxlength="16" value="햇살사진관 사장님" placeholder="이름 또는 닉네임" />
+          <button id="btn-cert-refresh" class="btn btn-sm btn-paper" type="button">적용</button>
+        </div>
+        <div class="cert-preview-wrap">
+          <canvas id="cert-canvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cert-download" class="btn btn-crimson btn-lg" type="button">📥 1080×1350 인증서 PNG 다운로드</button>
+          <button id="btn-cert-done" class="btn btn-paper" type="button">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HELP / PAUSE MODAL ==================== -->
+    <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card help-card">
+        <div class="modal-head-row">
+          <h2 id="help-title">📸 동네 사진관 운영 가이드</h2>
+          <button id="btn-help-close" class="btn btn-icon btn-sm btn-ghost" type="button" aria-label="닫기">✕</button>
+        </div>
+        <ol class="help-steps">
+          <li><strong>1. 셔터 타이밍 포착</strong> — 손님이 눈을 뜨고 정면을 바라보며 초록불(AF-LOCK)이 켜질 때 <code>Space</code> 또는 셔터 버튼으로 찰칵!</li>
+          <li><strong>2. 규격 프레임 크롭</strong> — 사진 화면을 드래그하거나 화살표·확대 슬라이더로 눈높이와 정수리 가이드에 맞춰 <code>Space</code> 확정!</li>
+          <li><strong>3. 잡티·잔머리 원클릭 보정</strong> — 얼굴 위 표시된 잡티·다크서클·잔머리·반사광 포인트를 톡톡 눌러 깔끔하게 제거! (키보드 <code>1~6</code> 지원)</li>
+          <li><strong>4. 밝기·색감 밸런스 인화</strong> — 슬라이더의 초록 타깃 구간에 밝기(<code>←/→</code>)와 색감(<code>↑/↓</code>)을 맞춘 뒤 즉시 인화!</li>
+        </ol>
+        <div class="shortcut-grid">
+          <span><code>Space / Enter</code> 단계 확정·셔터·인화</span>
+          <span><code>화살표 / WASD</code> 크롭 이동·톤 조절</span>
+          <span><code>Q / E</code> 확대·축소</span>
+          <span><code>1 ~ 6</code> 원클릭 보정 포인트</span>
+          <span><code>M</code> 효과음 음소거</span>
+          <span><code>P / Esc</code> 일시정지</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-help-resume" class="btn btn-crimson" type="button">계속하기</button>
+          <button id="btn-help-restart" class="btn btn-paper hidden" type="button">스테이지 재시작</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./portrait.js"></script>
+  <script src="./certificate.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

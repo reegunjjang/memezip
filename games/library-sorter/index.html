@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>동네 도서관 사서: 반납 도서 3초 분류 대작전</title>
+<meta property="og:url" content="https://memezip.me/games/library-sorter/">
+  <meta name="description" content="시험기간·주말 반납 폭주! 쏟아지는 반납 도서를 3초 안에 분야별 서가로 분류하고 연체 스탬프·수선 테이프·떠드는 이용객 '쉿!' 돌발 이벤트까지 처리하는 한국 공감 스피드 정리 아케이드.">
+  <meta name="theme-color" content="#1C3B2E">
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="동네 도서관 사서: 반납 도서 3초 분류 대작전">
+  <meta property="og:description" content="연체 스탬프·수선 테이프·'쉿!' 돌발 이벤트까지 3초 안에 완벽 정리! Stage 1~10 캠페인 + 무한 야근 모드 + 전설의 동네 사서 인증서 발급.">
+  <meta property="og:image" content="https://memezip.me/games/library-sorter/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="동네 도서관 사서: 반납 도서 3초 분류 대작전 대표 이미지">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 도서관 사서: 반납 도서 3초 분류 대작전">
+  <meta name="twitter:description" content="쏟아지는 반납 도서를 3초 안에 서가 분류! 한국 공감 도서관 사서 스피드 정리 아케이드.">
+  <meta name="twitter:image" content="https://memezip.me/games/library-sorter/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C3B2E'/%3E%3Crect x='14' y='12' width='36' height='40' rx='5' fill='%23C8553D'/%3E%3Crect x='14' y='12' width='9' height='40' rx='3' fill='%238E3320'/%3E%3Crect x='28' y='20' width='16' height='4' rx='2' fill='%23FBF7EE'/%3E%3Crect x='28' y='28' width='12' height='3.5' rx='1.75' fill='%23FBF7EE' opacity='.8'/%3E%3Crect x='28' y='39' width='14' height='8' rx='2' fill='%23FBF7EE'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ================= 홈 / 메인 타이틀 화면 ================= -->
+    <main id="screen-home" class="screen screen-home is-active" aria-label="메인 화면">
+      <header class="home-header">
+        <div class="brand-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>우리동네 구립도서관 반납 데스크</span>
+        </div>
+        <button type="button" id="btn-home-mute" class="icon-btn" aria-label="효과음 켜기 또는 끄기" title="효과음 음소거 토글">
+          <span class="mute-icon" aria-hidden="true">🔊</span>
+          <span class="mute-label">소리 켜짐</span>
+        </button>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="hero-kicker">한국 공감 스피드 정리 아케이드</p>
+          <h1 class="hero-title">
+            동네 도서관 사서<br>
+            <span class="hero-accent">반납 도서 3초 분류 대작전</span>
+          </h1>
+          <p class="hero-desc">
+            시험기간·주말 반납 폭주! 쏟아지는 책들을 분야별 서가로 3초 안에 정리하면서
+            <strong>연체 스탬프</strong>·<strong>수선 테이프</strong>·<strong>"쉿!" 소음 단속</strong>까지 한 번에 처리하세요.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="btn-start-campaign" class="btn btn-primary btn-lg">
+              <span class="btn-main-text">캠페인 시작</span>
+              <span id="campaign-cta-sub" class="btn-sub-text">Stage 1 도전</span>
+            </button>
+            <button type="button" id="btn-start-endless" class="btn btn-accent btn-lg">
+              <span class="btn-main-text">무한 야근 모드</span>
+              <span class="btn-sub-text">최고 점수 도전</span>
+            </button>
+            <button type="button" id="btn-open-cert-home" class="btn btn-outline">
+              <span>🏆 사서 인증서 발급</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-book-stack">
+            <div class="mini-book mb-left"></div>
+            <div class="mini-book mb-right"></div>
+            <div class="mini-book mb-front">
+              <span class="mb-chip">800 문학</span>
+              <strong class="mb-title">월요일이 싫은<br>곰의 일기</strong>
+              <span class="mb-author">고미남 지음</span>
+              <span class="mb-call">813.7<br>고39ㅇ</span>
+              <span class="mb-tape"></span>
+              <span class="mb-stamp">연체 확인!</span>
+            </div>
+            <div class="mb-shush">🤫 쉿! 조용히!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 내 사서 기록 요약 바 -->
+      <section class="stats-strip" aria-label="내 사서 기록">
+        <div class="stat-pill">
+          <span class="stat-label">캠페인 별</span>
+          <strong id="home-stat-stars" class="stat-value">★ 0 / 30</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">무한 최고점</span>
+          <strong id="home-stat-best" class="stat-value">0점</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">최대 콤보</span>
+          <strong id="home-stat-combo" class="stat-value">0 COMBO</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">누적 정리</span>
+          <strong id="home-stat-books" class="stat-value">0권</strong>
+        </div>
+      </section>
+
+      <!-- 조작법 & 핵심 규칙 3줄 카드 -->
+      <section class="howto-grid" aria-label="플레이 방법">
+        <article class="howto-card">
+          <div class="howto-step">1</div>
+          <div>
+            <h2>서가 분류 (3초 컷!)</h2>
+            <p>책 제목·청구기호를 보고 서가를 <strong>탭/드래그</strong>하거나 숫자키 <strong>[1~5]</strong>·<strong>[←→+Enter]</strong>로 분류!</p>
+          </div>
+        </article>
+        <article class="howto-card">
+          <div class="howto-step">2</div>
+          <div>
+            <h2>연체 스탬프 &amp; 수선 테이프</h2>
+            <p>연체 띠지는 <strong>[Q] 스탬프</strong>, 찢어진 표지는 <strong>[W] 테이프</strong>로 먼저 처리한 뒤 서가에 꽂으세요.</p>
+          </div>
+        </article>
+        <article class="howto-card">
+          <div class="howto-step">3</div>
+          <div>
+            <h2>예약 띠지 &amp; "쉿!" 단속</h2>
+            <p>보라색 <strong>[★예약]</strong> 책은 예약 서가로! 떠드는 이용객이 뜨면 <strong>[Space] 쉿!</strong>으로 즉시 제압!</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Stage 1~10 캠페인 선택 그리드 -->
+      <section class="stages-section" aria-label="스테이지 1부터 10 캠페인 선택">
+        <div class="section-head">
+          <h2>캠페인 Stage 1 ~ 10</h2>
+          <span id="stage-progress-hint" class="section-sub">해금된 스테이지를 눌러 바로 도전하세요</span>
+        </div>
+        <div id="stage-grid" class="stage-grid"></div>
+      </section>
+    </main>
+
+    <!-- ================= 인게임 플레이 화면 ================= -->
+    <section id="screen-game" class="screen screen-game" aria-label="도서 분류 플레이 화면">
+      <!-- 상단 HUD -->
+      <header class="game-hud">
+        <div class="hud-left">
+          <button type="button" id="btn-game-back" class="hud-icon-btn" aria-label="스테이지 목록으로" title="홈으로">
+            ←
+          </button>
+          <div class="hud-stage-info">
+            <div class="hud-stage-row">
+              <span id="hud-mode-badge" class="mode-badge">STAGE 1</span>
+              <span id="hud-rush-badge" class="rush-badge is-hidden">🔥 폭주 러시 x2</span>
+            </div>
+            <strong id="hud-stage-title" class="hud-stage-title">평화로운 화요일 오전</strong>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="metric-box">
+            <span id="hud-progress-label" class="metric-label">남은 책</span>
+            <strong id="hud-progress-value" class="metric-value">8권</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">점수</span>
+            <strong id="hud-score-value" class="metric-value">0</strong>
+          </div>
+          <div class="metric-box metric-combo" id="hud-combo-box">
+            <span class="metric-label">콤보</span>
+            <strong id="hud-combo-value" class="metric-value">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-hearts" class="hearts-bar" aria-label="도서관 평점 생명력"></div>
+          <button type="button" id="btn-game-mute" class="hud-icon-btn" aria-label="효과음 음소거 토글" title="소리 토글">🔊</button>
+          <button type="button" id="btn-game-pause" class="hud-icon-btn" aria-label="일시정지" title="일시정지 (P)">⏸</button>
+        </div>
+      </header>
+
+      <!-- 고정 높이 돌발 소음 이벤트 슬롯 (레이아웃 시프트 0) -->
+      <div id="noise-slot" class="noise-slot is-calm" role="status" aria-live="polite">
+        <div id="noise-calm-view" class="noise-calm-view">
+          <span class="calm-dot" aria-hidden="true"></span>
+          <span id="desk-status-tip" class="calm-text">열람실 정숙 유지 중 · 3초 안에 분류하면 ⚡스피드 보너스!</span>
+        </div>
+        <div id="noise-alert-view" class="noise-alert-view is-hidden">
+          <div class="patron-info">
+            <span class="patron-avatar" aria-hidden="true">🗣️</span>
+            <div class="patron-copy">
+              <div class="patron-meta">
+                <strong id="patron-name">수다 학생 A</strong>
+                <span id="patron-db" class="patron-db">72 dB</span>
+              </div>
+              <p id="patron-line" class="patron-line">"야 어제 드라마 결말 봤어?! 진짜 대박ㅋㅋㅋ"</p>
+            </div>
+          </div>
+          <div class="noise-action-wrap">
+            <div class="noise-meter-track" aria-hidden="true">
+              <div id="noise-meter-fill" class="noise-meter-fill"></div>
+            </div>
+            <button type="button" id="btn-shush" class="btn-shush">
+              <span>🤫 쉿!</span>
+              <kbd>Space</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 반납 데스크 중앙 무대 -->
+      <div class="desk-stage" id="desk-stage">
+        <!-- 다음 반납 도서 대기열 미리보기 -->
+        <aside class="queue-preview" aria-label="다음 반납 도서 미리보기">
+          <span class="queue-title">반납함 대기</span>
+          <div id="queue-list" class="queue-list"></div>
+        </aside>
+
+        <!-- 현재 분류할 반납 도서 영역 -->
+        <div class="active-book-zone" id="active-book-zone">
+          <div id="floating-feedback" class="floating-feedback" aria-live="polite"></div>
+
+          <div id="active-book-card" class="book-card" tabindex="0" role="region" aria-label="현재 반납 도서">
+            <!-- 연체 띠지 -->
+            <div id="book-overdue-slip" class="overdue-slip is-hidden">
+              <span>연체 <b id="overdue-days">7</b>일!</span>
+            </div>
+
+            <!-- 예약 1순위 띠지 -->
+            <div id="book-reserved-ribbon" class="reserved-ribbon is-hidden">
+              <span>★ 예약 1순위</span>
+              <small id="reserved-holder">김OO님 대기</small>
+            </div>
+
+            <!-- 표지 찢어짐 훼손 오버레이 -->
+            <div id="book-tear-overlay" class="tear-overlay is-hidden" aria-hidden="true">
+              <svg viewBox="0 0 110 110" class="tear-svg">
+                <polygon points="110,0 44,0 56,15 48,27 65,39 58,52 78,61 72,77 95,86 110,110" fill="#F5EFE2"/>
+                <polyline points="44,0 56,15 48,27 65,39 58,52 78,61 72,77 95,86 110,110" fill="none" stroke="#8C7B66" stroke-width="2.5" stroke-dasharray="4 2"/>
+              </svg>
+              <span class="tear-badge">표지 훼손!</span>
+            </div>
+
+            <!-- 수선 테이프 적용 완료 오버레이 -->
+            <div id="book-tape-applied" class="tape-applied is-hidden" aria-hidden="true">
+              <span>수선 완료</span>
+            </div>
+
+            <!-- 연체 스탬프 도장 완료 오버레이 -->
+            <div id="book-stamp-applied" class="stamp-applied is-hidden" aria-hidden="true">
+              <span>연체 확인</span>
+              <small>대출정지 처리</small>
+            </div>
+
+            <!-- 책 본체 내용 -->
+            <div class="book-spine-crease" aria-hidden="true"></div>
+            <div class="book-content">
+              <div class="book-top-row">
+                <span id="book-tag-pill" class="book-tag-pill">장편소설</span>
+                <span id="book-hint-icons" class="book-hint-icons"></span>
+              </div>
+              <h2 id="book-title" class="book-title">월요일이 싫은 곰의 일기</h2>
+              <p id="book-author" class="book-author">고미남 지음</p>
+              <div class="book-bottom-row">
+                <div id="book-call-sticker" class="call-sticker">
+                  <span id="book-call-text">813.7<br>고39ㅇ</span>
+                </div>
+                <span class="drag-hint">드래그 · 탭 · [1~5]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 권당 분류 제한시간 & 3초 컷 바 -->
+          <div class="book-timer-wrap">
+            <div class="book-timer-track">
+              <div id="book-timer-fill" class="book-timer-fill"></div>
+              <div id="fast-cut-marker" class="fast-cut-marker" title="3초 컷 보너스 기준선"></div>
+            </div>
+            <div class="book-timer-meta">
+              <span id="book-elapsed-text" class="fast-indicator">⚡ 3초 컷 가능!</span>
+              <span id="book-time-left" class="time-left-text">6.0초</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 전처리 도구 바 (연체 스탬프 / 수선 테이프) -->
+      <div class="tools-bar" aria-label="도서 처리 도구">
+        <button type="button" id="btn-tool-stamp" class="tool-btn tool-stamp">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14"/><path d="M7 17h10v-2a2 2 0 0 0-2-2h-1.2l.8-4.5A3.2 3.2 0 0 0 11.5 5h-.1a3.2 3.2 0 0 0-3.1 3.5L9.1 13H8a2 2 0 0 0-2 2v2Z"/></svg>
+          </span>
+          <span class="tool-text">
+            <strong>연체 스탬프</strong>
+            <small>연체 띠지 책에 쾅!</small>
+          </span>
+          <kbd class="keycap">Q</kbd>
+        </button>
+
+        <button type="button" id="btn-tool-tape" class="tool-btn tool-tape">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="13" r="6"/><circle cx="10" cy="13" r="2.2"/><path d="M10 7h10l-2 5h-2"/></svg>
+          </span>
+          <span class="tool-text">
+            <strong>수선 테이프</strong>
+            <small>찢어진 표지 보수</small>
+          </span>
+          <kbd class="keycap">W</kbd>
+        </button>
+      </div>
+
+      <!-- 분류 서가 도크 (2~5개 동적 생성) -->
+      <div id="shelves-dock" class="shelves-dock" role="group" aria-label="분야별 분류 서가"></div>
+    </section>
+
+    <!-- ================= 결과 모달 (클리어 / 게임오버) ================= -->
+    <div id="modal-result" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-card result-card">
+        <div id="result-badge" class="result-badge">STAGE 1 CLEAR!</div>
+        <h2 id="result-title" class="result-title">완벽한 반납 정리!</h2>
+        <div id="result-stars" class="result-stars" aria-label="획득 별점"></div>
+        <p id="result-comment" class="result-comment">3초 컷 감각이 예사롭지 않네요!</p>
+
+        <div class="result-stats-grid">
+          <div class="r-stat">
+            <span>최종 점수</span>
+            <strong id="res-score">0점</strong>
+          </div>
+          <div class="r-stat">
+            <span>최대 콤보</span>
+            <strong id="res-combo">0 COMBO</strong>
+          </div>
+          <div class="r-stat">
+            <span>정확도</span>
+            <strong id="res-accuracy">100%</strong>
+          </div>
+          <div class="r-stat">
+            <span>3초 컷 성공</span>
+            <strong id="res-fast">0권</strong>
+          </div>
+        </div>
+        <div id="res-new-record" class="new-record-banner is-hidden">🎉 신기록 달성! 자동 저장되었습니다.</div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-result-next" class="btn btn-primary">다음 스테이지</button>
+          <button type="button" id="btn-result-retry" class="btn btn-accent">즉시 재도전</button>
+          <button type="button" id="btn-result-cert" class="btn btn-outline">🏆 사서 인증서 PNG</button>
+          <button type="button" id="btn-result-home" class="btn btn-ghost">스테이지 목록</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 일시정지 모달 ================= -->
+    <div id="modal-pause" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card pause-card">
+        <h2 id="pause-title" class="result-title">잠시 숨 고르기</h2>
+        <p class="result-comment">반납함이 잠시 멈췄습니다. 준비되면 바로 이어서 분류하세요.</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-pause-resume" class="btn btn-primary">계속 플레이</button>
+          <button type="button" id="btn-pause-retry" class="btn btn-accent">처음부터 다시</button>
+          <button type="button" id="btn-pause-home" class="btn btn-ghost">메인 화면으로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 1080×1350 사서 인증서 모달 ================= -->
+    <div id="modal-certificate" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+      <div class="modal-card cert-modal-card">
+        <div class="cert-modal-head">
+          <div>
+            <h2 id="cert-modal-title" class="cert-title">전설의 동네 사서 인증서</h2>
+            <p class="cert-sub">고해상도 1080×1350 PNG 상장으로 바로 저장해 자랑하세요!</p>
+          </div>
+          <button type="button" id="btn-cert-close" class="hud-icon-btn" aria-label="인증서 창 닫기">✕</button>
+        </div>
+
+        <div class="cert-name-row">
+          <label for="cert-name-input">사서 이름</label>
+          <input type="text" id="cert-name-input" maxlength="12" placeholder="동네 수석 사서" autocomplete="off">
+        </div>
+
+        <div class="cert-preview-wrap">
+          <canvas id="cert-canvas" width="1080" height="1350" aria-label="전설의 동네 사서 인증서 미리보기"></canvas>
+        </div>
+
+        <div class="modal-actions cert-actions">
+          <button type="button" id="btn-cert-download" class="btn btn-primary btn-lg">📥 1080×1350 PNG 다운로드</button>
+          <button type="button" id="btn-cert-close-bottom" class="btn btn-ghost">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 날아가는 책 애니메이션 레이어 -->
+  <div id="fly-layer" class="fly-layer" aria-hidden="true"></div>
+
+  <script src="./books.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./certificate.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

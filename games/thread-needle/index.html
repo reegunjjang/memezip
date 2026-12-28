@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>바늘귀에 실 한 번에 꿰기</title>
+<meta name="twitter:image" content="https://memezip.me/games/thread-needle/og.png">
+<meta name="description" content="손은 떨리고 실끝은 갈라진다. 7번의 바늘귀, 기회는 딱 한 번씩!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="바늘귀에 실 한 번에 꿰기">
+<meta property="og:description" content="손은 떨리고 실끝은 갈라진다. 당신은 몇 개나 한 번에 꿸 수 있나요?">
+<meta property="og:url" content="https://memezip.me/games/thread-needle/">
+<meta property="og:image" content="https://memezip.me/games/thread-needle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%A7%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🧵 바늘귀 한 번에</h1>
+    <span id="best">최고 -</span>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="720" height="900" aria-label="게임 화면. 누르고 끌다가 떼면 실을 꿰어요"></canvas>
+
+    <section id="start" class="overlay">
+      <h2>바늘귀에 실<br><em>한 번에</em> 꿰기</h2>
+      <p>"얘야, 눈이 침침해서 그런데<br>이것 좀 꿰어 줄래?"</p>
+      <ol>
+        <li><b>침 바르기</b> 꾹 눌렀다가 초록 칸에서 떼기</li>
+        <li><b>조준</b> 꾹 누르면 숨 참기, 위아래로 끌기</li>
+        <li><b>꿰기</b> 바늘귀에 맞는 순간 손 떼기</li>
+      </ol>
+      <p class="small">키보드: <kbd>Space</kbd> 꾹 = 누르기, <kbd>↑</kbd><kbd>↓</kbd> = 조준, <kbd>M</kbd> = 소리</p>
+      <button id="startBtn" class="big" type="button">실 잡기</button>
+    </section>
+
+    <section id="end" class="overlay" hidden>
+      <p class="small" id="newBest" hidden>🎉 최고 기록 경신!</p>
+      <h2 id="rank"></h2>
+      <p id="score"></p>
+      <p id="marks"></p>
+      <p id="quip"></p>
+      <button id="again" class="big" type="button">바로 다시 하기</button>
+      <button id="cert" class="sub" type="button">📜 상장 PNG 저장</button>
+    </section>
+  </div>
+  <p id="hint" role="status" aria-live="polite">7개의 바늘, 기회는 한 번씩.</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

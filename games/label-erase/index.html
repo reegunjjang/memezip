@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>택배 송장 개인정보 60초 쓱싹 지우기 챌린지 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/label-erase/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="분리수거 전 택배 송장의 이름·전화번호·상세주소·바코드를 보안 롤러·검정 매직·물티슈로 60초 동안 완벽히 지워내는 스트레스 해소 웹게임! 개인정보 철벽 수호자 인증서 PNG 발급." />
+  <meta name="theme-color" content="#c89b6e" />
+
+  <!-- Open Graph / Twitter Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="택배 송장 개인정보 60초 쓱싹 지우기 챌린지" />
+  <meta property="og:description" content="코팅 송장·젖은 송장·초소형 주소까지! 보안 롤러·검정 매직·물티슈로 60초 만에 100% 철벽 마스킹하고 인증서를 받아가세요." />
+  <meta property="og:image" content="https://memezip.me/games/label-erase/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="택배 송장 개인정보 60초 쓱싹 지우기 챌린지 게임 썸네일" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="택배 송장 개인정보 60초 쓱싹 지우기 챌린지" />
+  <meta name="twitter:description" content="분리수거 전 택배 송장 개인정보를 60초 동안 쓱싹! 1080×1350 개인정보 철벽 수호자 인증서 PNG 다운로드." />
+  <meta name="twitter:image" content="https://memezip.me/games/label-erase/og.png">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top HUD -->
+    <header class="hud" aria-label="게임 상태 표시줄">
+      <div class="hud-left">
+        <div class="hud-stat">
+          <span class="hud-label">점수</span>
+          <strong class="hud-value" id="scoreVal">0</strong>
+        </div>
+        <div class="hud-stat hud-compact">
+          <span class="hud-label">송장</span>
+          <strong class="hud-value" id="clearedVal">0</strong>
+        </div>
+        <div class="combo-pill" id="comboPill" aria-live="polite">
+          <span class="combo-fire" aria-hidden="true">🔥</span>
+          <span id="comboVal">0</span>연속
+        </div>
+      </div>
+
+      <div class="timer-block" aria-live="polite">
+        <div class="timer-readout">
+          <span class="timer-icon" aria-hidden="true">⏱</span>
+          <strong id="timerVal">60.0</strong>
+          <span class="timer-unit">초</span>
+        </div>
+        <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" id="timerTrack">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="best-pill" title="최고 기록">
+          <span class="best-label">최고</span>
+          <strong id="bestVal">0</strong>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 끄기" aria-pressed="false" title="효과음 토글 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9.5 9.5 0 0 1 0 14"/>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M22 9l-6 6"/>
+            <path d="M16 9l6 6"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="restartBtn" aria-label="다시 시작" title="다시 시작 (R)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Worktable Stage -->
+    <main class="stage" id="stage">
+      <!-- Info strip above box -->
+      <div class="label-meta-bar" id="labelMetaBar">
+        <span class="label-type-badge" id="labelTypeBadge">일반 감열지</span>
+        <span class="label-tip" id="labelTip">민감 정보 4칸을 모두 100% 가려주세요</span>
+        <span class="box-number-badge" id="boxNumBadge">#1</span>
+      </div>
+
+      <!-- Canvas Wrap (Cardboard box + Shipping label) -->
+      <div class="canvas-stage" id="canvasStage">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="gameCanvas" width="680" height="490" aria-label="택배 송장 지우기 캔버스"></canvas>
+          <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+        </div>
+
+        <!-- First-time scrub cue -->
+        <div class="scrub-cue hidden" id="scrubCue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+          <span>붉은 점선 칸을 문질러 100% 가리세요!</span>
+        </div>
+
+        <!-- Start Overlay -->
+        <section class="overlay overlay-start" id="startOverlay" aria-label="게임 시작 화면">
+          <div class="start-card">
+            <div class="start-kicker">분리수거 전 필수 챌린지</div>
+            <h1 class="start-title">택배 송장<br /><span>60초 쓱싹 지우기</span></h1>
+            <p class="start-desc">
+              이름·전화번호·상세주소·바코드를 <strong>100% 깔끔히 마스킹</strong>하세요.<br />
+              코팅·젖은·초소형 송장에 맞는 도구를 고르면 초고속!
+            </p>
+
+            <div class="tool-legend">
+              <div class="legend-chip legend-roller">
+                <span class="legend-key">1</span>
+                <strong>보안 롤러</strong>
+                <small>넓은 바코드·주소</small>
+              </div>
+              <div class="legend-chip legend-marker">
+                <span class="legend-key">2</span>
+                <strong>검정 매직</strong>
+                <small>초소형·코팅 마감</small>
+              </div>
+              <div class="legend-chip legend-wipe">
+                <span class="legend-key">3</span>
+                <strong>물티슈</strong>
+                <small>젖은 송장 특효</small>
+              </div>
+            </div>
+
+            <div class="start-stats" id="startStats">
+              <span>최고 기록 <strong id="startBestVal">0</strong>점</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>최다 처리 <strong id="startBestBoxes">0</strong>장</span>
+            </div>
+
+            <button type="button" class="btn-primary btn-lg" id="startBtn">
+              <span>쓱싹 시작하기</span>
+              <small>60초 챌린지</small>
+            </button>
+
+            <div class="control-hint">
+              마우스 드래그 · 모바일 터치 · 키보드 방향키+Space
+            </div>
+          </div>
+        </section>
+
+        <!-- Result Overlay -->
+        <section class="overlay overlay-result hidden" id="resultOverlay" aria-label="게임 결과 화면">
+          <div class="result-card">
+            <div class="result-head">
+              <div>
+                <div class="result-kicker" id="resultKicker">60초 분리수거 완료!</div>
+                <h2 class="result-title" id="resultTitle">개인정보 철벽 수호자</h2>
+                <p class="result-subtitle" id="resultSubtitle">전설의 완벽 마스킹 마스터!</p>
+              </div>
+              <div class="grade-seal" id="gradeSeal" aria-label="보안 등급">SSS</div>
+            </div>
+
+            <div class="result-body">
+              <div class="cert-preview-wrap">
+                <canvas id="certPreviewCanvas" width="324" height="405" aria-label="인증서 미리보기"></canvas>
+              </div>
+
+              <div class="result-stats-col">
+                <div class="score-hero">
+                  <span class="score-hero-label">최종 점수</span>
+                  <div class="score-hero-row">
+                    <strong id="finalScoreVal">0</strong>
+                    <span class="new-best-tag hidden" id="newBestTag">신기록!</span>
+                  </div>
+                </div>
+
+                <div class="stat-grid">
+                  <div class="stat-box">
+                    <span>완벽 처리</span>
+                    <strong id="finalBoxesVal">0장</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>최대 콤보</span>
+                    <strong id="finalComboVal">0연속</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>평균 속도</span>
+                    <strong id="finalAvgVal">-</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>주력 도구</span>
+                    <strong id="finalToolVal">보안 롤러</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>최고 기록</span>
+                    <strong id="finalBestVal">0점</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>가린 구역</span>
+                    <strong id="finalZonesVal">0칸</strong>
+                  </div>
+                </div>
+
+                <div class="result-actions">
+                  <button type="button" class="btn-primary" id="downloadCertBtn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>인증서 PNG 저장 (1080×1350)</span>
+                  </button>
+                  <div class="result-actions-row">
+                    <button type="button" class="btn-secondary" id="copyShareBtn">결과 복사</button>
+                    <button type="button" class="btn-accent" id="retryBtn">다시 60초 도전</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Zone Progress Chips -->
+      <div class="zone-chips" id="zoneChips" aria-label="개인정보 구역 진행률"></div>
+    </main>
+
+    <!-- Bottom Tool Dock -->
+    <footer class="tool-dock" role="toolbar" aria-label="지우기 도구 선택">
+      <button type="button" class="tool-btn active" data-tool="roller" id="toolRoller" aria-pressed="true">
+        <span class="tool-rec-dot" aria-hidden="true">추천</span>
+        <span class="tool-key">1</span>
+        <span class="tool-icon tool-icon-roller" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <rect x="6" y="7" width="24" height="11" rx="4" fill="#1f2b4d"/>
+            <rect x="8" y="9" width="20" height="3" rx="1.5" fill="#4f6499" opacity="0.7"/>
+            <path d="M9 12.5h4M16 12.5h3M22 12.5h5M11 15.5h6M20 15.5h4" stroke="#d5dff5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M30 12.5h2.5v7.5H18v3" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="14.5" y="23" width="7" height="10" rx="2.5" fill="#e04f3e"/>
+          </svg>
+        </span>
+        <span class="tool-text">
+          <strong>보안 롤러</strong>
+          <small>광역 패턴 · 바코드</small>
+        </span>
+      </button>
+
+      <button type="button" class="tool-btn" data-tool="marker" id="toolMarker" aria-pressed="false">
+        <span class="tool-rec-dot" aria-hidden="true">추천</span>
+        <span class="tool-key">2</span>
+        <span class="tool-icon tool-icon-marker" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <path d="M23 5l8 8-16 16-7 2 2-7L23 5z" fill="#1e242c"/>
+            <path d="M21 7l8 8-2.5 2.5-8-8L21 7z" fill="#475569"/>
+            <path d="M10 24l2 2-4 3 2-5z" fill="#0f172a"/>
+            <path d="M14.5 14l7.5 7.5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tool-text">
+          <strong>검정 매직</strong>
+          <small>초소형 · 코팅 마감</small>
+        </span>
+      </button>
+
+      <button type="button" class="tool-btn" data-tool="wipe" id="toolWipe" aria-pressed="false">
+        <span class="tool-rec-dot" aria-hidden="true">추천</span>
+        <span class="tool-key">3</span>
+        <span class="tool-icon tool-icon-wipe" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <path d="M7 15c0-3 3-6 7-6h11c4 0 5 3 4 7l-2 9c-1 3-3 4-6 4H9c-3 0-4-3-3-6l1-8z" fill="#dff6fa" stroke="#2bb0c8" stroke-width="2"/>
+            <path d="M11 16c3-1 6 1 9 0s5-1 6 0" fill="none" stroke="#53c8dc" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 21c3-1 6 1 9 0s4-1 5 0" fill="none" stroke="#53c8dc" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="27" cy="9" r="2.2" fill="#7ce0ef"/>
+            <circle cx="9" cy="11" r="1.5" fill="#7ce0ef"/>
+          </svg>
+        </span>
+        <span class="tool-text">
+          <strong>물티슈</strong>
+          <small>젖은 송장 · 잉크 제거</small>
+        </span>
+      </button>
+    </footer>
+
+    <!-- Toast message -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#2b1d14;color:#fff7e8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow:hidden;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#app{display:flex;flex-direction:column;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;padding:max(6px,env(safe-area-inset-top)) 8px max(4px,env(safe-area-inset-bottom))}
+header{display:flex;gap:6px;align-items:stretch}
+.stat{flex:1;background:#452f20;border-radius:10px;padding:4px;text-align:center}
+.stat small{display:block;font-size:11px;opacity:.7}
+.stat b{font-size:18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;color:inherit}
+#mute{width:48px;min-height:44px;background:#452f20;font-size:20px}
+#mission{text-align:center;font-size:14px;line-height:1.35;padding:5px 2px;min-height:48px;word-break:keep-all}
+#mission b{color:#ffd35c}
+#stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center}
+#game{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}
+.overlay{position:absolute;inset:0;display:flex;overflow:auto;padding:8px;background:rgba(25,15,8,.72);border-radius:14px}
+.card{margin:auto;width:100%;max-width:360px;background:#fff7e8;color:#33231a;border-radius:20px;padding:18px 16px;text-align:center;word-break:keep-all}
+.emoji{font-size:40px}
+h1{font-size:34px;line-height:1.1;margin:4px 0 10px}
+h2{font-size:24px}
+p{font-size:15px;line-height:1.5}
+ul{list-style:none;margin:10px 0;font-size:13px;line-height:1.45}
+li{background:#f1e3ca;border-radius:8px;padding:6px;margin-top:5px}
+.primary,.secondary{display:block;width:100%;min-height:48px;margin-top:8px;font-weight:800;font-size:17px}
+.primary{background:#d94b2b;color:#fff}
+.secondary{background:#e9d9bb}
+button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#newbest{color:#d94b2b;font-weight:800}
+#total{font-size:48px;font-weight:900;line-height:1.15}
+#total small{font-size:18px;opacity:.6}
+#rounds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px}
+#rounds span{background:#f1e3ca;border-radius:6px;padding:4px 0;font-size:12px;font-weight:700}
+#rounds span.p{background:#ffd35c}
+#rounds span.f{background:#f3b4a5}

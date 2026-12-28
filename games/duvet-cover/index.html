@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e7">
+<meta name="description" content="뒤집힌 커버를 돌리고 이불의 네 귀퉁이를 매듭짓는 5라운드 미니게임.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이불 커버 네 귀퉁이 찾기">
+<meta property="og:description" content="커버를 돌려 무늬를 맞추고 네 귀퉁이의 끈을 묶어 보세요.">
+<meta property="og:image" content="https://memezip.me/games/duvet-cover/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<title>이불 커버 네 귀퉁이 찾기</title>
+<meta property="og:url" content="https://memezip.me/games/duvet-cover/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/duvet-cover/og.png">
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <span class="stitch-logo" aria-hidden="true">✳</span>
+    <span class="wordmark">이불 정리실</span>
+    <button id="sound" class="quiet" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">이불 커버<br><em>네 귀퉁이 찾기</em></h1>
+    <p>커버를 돌려 무늬를 맞추고, 네 귀퉁이의 끈을 묶으세요.</p>
+  </section>
+  <section id="game" class="game" aria-label="이불 매듭 게임">
+    <div class="scorebar">
+      <div><span>라운드</span><strong id="round">1 / 5</strong></div>
+      <div><span>전체 매듭</span><strong id="ties">0 / 20</strong></div>
+      <div><span>시간</span><strong id="clock">0.0초</strong></div>
+      <div><span>최고 기록</span><strong id="best">기록 없음</strong></div>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="feedback" class="feedback" role="status">준비되면 시작을 누르세요.</p>
+    <div class="boards">
+      <section class="board cover" aria-labelledby="cover-label">
+        <h2 id="cover-label">뒤집힌 커버</h2>
+        <div id="cover" class="cloth" role="group" aria-label="커버의 귀퉁이"></div>
+      </section>
+      <section class="board duvet" aria-labelledby="duvet-label">
+        <h2 id="duvet-label">이불</h2>
+        <div id="duvet" class="cloth" role="group" aria-label="이불의 귀퉁이"></div>
+      </section>
+    </div>
+    <div class="controls">
+      <button id="rotate" type="button" class="quiet" disabled><span aria-hidden="true">↻</span> 커버 90° 돌리기</button>
+      <button id="action" type="button" class="primary">시작하기</button>
+    </div>
+    <p class="keyboard">키보드 <kbd>Tab</kbd> 이동 <kbd>Enter</kbd> 선택 <kbd>R</kbd> 회전</p>
+  </section>
+  <section id="result" class="result" aria-labelledby="result-title" hidden>
+    <p class="eyebrow">20개 매듭 완성</p>
+    <h2 id="result-title" tabindex="-1">이불 정리 완료!</h2>
+    <p id="result-stats"></p>
+    <button id="certificate" class="primary" type="button">인증서 PNG 저장</button>
+    <button id="replay" class="quiet" type="button">다시 하기</button>
+    <p id="download-status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

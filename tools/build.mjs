@@ -11,7 +11,7 @@ import '../games-data.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://memezip.me';
 const MAIL = 'dlaflrjs@goedu.kr';
-const DATE = '2026년 12월 27일';
+const DATE = '2026년 12월 28일';
 const games = [...globalThis.MEMEZIP_GAMES].sort((a, b) => a.rank - b.rank);
 const main = games.filter((g) => !g.mini && !g.flash), minis = games.filter((g) => g.mini), flashes = games.filter((g) => g.flash);
 const fresh = games.filter((g) => g.badges.includes('NEW'));
@@ -78,6 +78,10 @@ const card = (g, i) => `<article class="card${g.mini ? ' is-mini' : g.flash ? ' 
 const cabs = [['cat-defense', ['#1f9aa6', '#14707c', '#56c8d0']], ['ramen', ['#f0443a', '#b52b27', '#ff8a7a']], ['dodge-poop', ['#f5a51d', '#bf7608', '#ffd277']]];
 const ticker = [
   ['', `신작 ${fresh.length}종 입고! 밈집 오락실 게임이 모두 ${games.length}가지가 됐습니다`],
+  ['leather-atelier', '동네 가죽 공방 개업, 한 땀 한 땀 지갑을 지어 보세요'],
+  ['herb-clinic', '동네 한의원 진료 시작, 저울이 수평이 되면 담으세요'],
+  ['usb-plug-in', 'USB는 왜 한 번에 안 꽂힐까요? 60초 도전'],
+  ['post-office', '명절 우체국 창구에 등기가 쏟아집니다'],
   ['bakery-oven', '동네 빵집 모닝 러시 개업, 소금빵은 220도 띵 소리에 꺼내세요'],
   ['cafe-rush', '출근길 K-카페 아아 폭주! 얼음 적게·샷 추가·디카페인 주문 밀립니다'],
   ['chicken-fryer', '전설의 동네 치킨집, 반반무많이 튀기고 축구 결승전 주문 폭탄을 버티세요'],

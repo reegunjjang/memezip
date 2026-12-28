@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>동네 분리수거 60초 팩트체크</title>
+<meta property="og:url" content="https://memezip.me/games/recycle-sort/">
+  <meta name="description" content="영수증, 깨진 유리컵, 양파망, 알약 포장재까지! 헷갈리는 분리배출 58종을 60초 안에 올바른 통으로 분류하는 스피드 팩트체크 게임." />
+  <meta name="theme-color" content="#1D6A4E" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="밈집 사이드 게임" />
+  <meta property="og:title" content="동네 분리수거 60초 팩트체크" />
+  <meta property="og:description" content="양파망은 비닐? 영수증은 일반? 헷갈리는 분리배출 58종을 60초 안에 분류하고 동네 분리수거 반장 인증서를 받아보세요!" />
+  <meta property="og:image" content="https://memezip.me/games/recycle-sort/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 분리수거 60초 팩트체크" />
+  <meta name="twitter:description" content="헷갈리는 분리배출 58종 스피드 분류 퀴즈 &amp; 1080×1350 반장 인증서 PNG" />
+  <meta name="twitter:image" content="https://memezip.me/games/recycle-sort/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand-chip">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>분리수거 60초</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="best-pill" id="headerBest" title="내 최고 기록">
+          <span>최고</span>
+          <strong id="headerBestVal">0</strong>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 음소거 토글" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+            <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg id="soundOffIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+            <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TITLE SCREEN -->
+    <main class="screen screen-title is-active" id="titleScreen" aria-label="시작 화면">
+      <div class="title-card">
+        <div class="eyebrow">아파트 분리수거장 팩트체크</div>
+        <h1 class="hero-title">
+          동네 분리수거<br />
+          <span>60초 팩트체크</span>
+        </h1>
+        <p class="hero-desc">
+          영수증·양파망·깨진 유리컵·알약 포장재까지!<br />
+          헷갈리는 <strong>58종 품목</strong>을 60초 안에 알맞은 통에 넣어 보세요.
+        </p>
+
+        <div class="preview-fan" aria-hidden="true">
+          <div class="fan-card fan-left" id="fanLeft"></div>
+          <div class="fan-card fan-center" id="fanCenter"></div>
+          <div class="fan-card fan-right" id="fanRight"></div>
+        </div>
+
+        <div class="record-strip" aria-label="저장된 최고 기록">
+          <div class="record-box">
+            <span>최고 점수</span>
+            <strong id="titleBestScore">0점</strong>
+          </div>
+          <div class="record-sep" aria-hidden="true"></div>
+          <div class="record-box">
+            <span>최고 콤보</span>
+            <strong id="titleBestCombo">0연속</strong>
+          </div>
+          <div class="record-sep" aria-hidden="true"></div>
+          <div class="record-box">
+            <span>도전 횟수</span>
+            <strong id="titleGamesPlayed">0회</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary btn-start" id="startBtn">
+          <span>60초 팩트체크 시작</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="legend-strip" id="titleLegend" aria-label="5개 분리배출 카테고리"></div>
+        <p class="controls-hint">PC: 숫자키 <strong>1~5</strong> 또는 클릭 · 모바일: 하단 5개 통 터치</p>
+      </div>
+    </main>
+
+    <!-- PLAY SCREEN -->
+    <main class="screen screen-play" id="playScreen" aria-label="게임 화면">
+      <section class="hud-panel" aria-label="현재 기록">
+        <div class="hud-metric hud-timer" id="timerBox">
+          <span class="hud-label">남은 시간</span>
+          <strong class="hud-value" id="timeVal">60.0s</strong>
+        </div>
+        <div class="hud-metric hud-score">
+          <span class="hud-label">점수</span>
+          <strong class="hud-value" id="scoreVal">0</strong>
+        </div>
+        <div class="hud-metric hud-combo" id="comboBox">
+          <span class="hud-label">콤보</span>
+          <strong class="hud-value" id="comboVal">0</strong>
+        </div>
+        <div class="hud-metric hud-count">
+          <span class="hud-label">정답</span>
+          <strong class="hud-value" id="correctVal">0</strong>
+        </div>
+      </section>
+
+      <div class="timer-track" aria-hidden="true">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+
+      <!-- Sticky 1-line fact-check tip slot (reserved height prevents layout shift) -->
+      <div class="tip-slot" aria-live="polite">
+        <div class="tip-banner is-idle" id="tipBanner">
+          <span class="tip-tag" id="tipTag">TIP</span>
+          <p class="tip-text" id="tipText">오답이 나오면 헷갈리는 이유를 1줄 꿀팁으로 바로 알려드려요.</p>
+        </div>
+      </div>
+
+      <!-- Card sorting arena -->
+      <section class="stage" id="stage" aria-label="분류할 품목 카드">
+        <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+        <div class="card-stack">
+          <article class="sort-card is-next" id="nextCard" aria-hidden="true">
+            <div class="card-art" id="nextArt"></div>
+            <div class="card-name" id="nextName"></div>
+          </article>
+
+          <article class="sort-card is-current" id="currentCard">
+            <div class="card-top-row">
+              <span class="card-index" id="cardIndex">#1</span>
+              <span class="card-trap-badge" id="cardTrapBadge" hidden>헷갈림 주의</span>
+            </div>
+            <div class="card-art" id="cardArt"></div>
+            <h2 class="card-name" id="cardName">품목 로딩 중</h2>
+            <p class="card-cond" id="cardCond">상태</p>
+            <div class="card-stamp" id="cardStamp" hidden></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5 Recycling Bins -->
+      <section class="bins-dock" id="binsDock" aria-label="분리배출 통 선택"></section>
+
+      <div class="play-footer-bar">
+        <span id="playHint">키보드 <strong>1~5</strong>로 빠르게 분류하세요</span>
+        <button type="button" class="text-btn" id="quitBtn">처음으로</button>
+      </div>
+    </main>
+
+    <!-- RESULT SCREEN -->
+    <main class="screen screen-result" id="resultScreen" aria-label="결과 화면">
+      <section class="result-hero">
+        <div class="result-badges">
+          <span class="result-pill">60초 종료</span>
+          <span class="new-best-pill" id="newBestBadge" hidden>NEW 최고 기록!</span>
+        </div>
+
+        <div class="rank-medal" id="rankMedal">
+          <span id="rankBadge">S</span>
+        </div>
+        <h2 class="rank-title" id="rankTitle">아파트 분리수거 명예 반장</h2>
+        <p class="rank-line" id="rankLine"></p>
+
+        <div class="final-score-box">
+          <span class="final-score-label">최종 점수</span>
+          <strong class="final-score-val" id="finalScore">0점</strong>
+          <span class="final-best-note" id="finalBestNote">최고 기록 0점 · 최고 콤보 0연속</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span>정확도</span>
+            <strong id="statAcc">0%</strong>
+          </div>
+          <div class="stat-tile">
+            <span>정답 / 시도</span>
+            <strong id="statCorrect">0 / 0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>최고 콤보</span>
+            <strong id="statCombo">0연속</strong>
+          </div>
+          <div class="stat-tile">
+            <span>함정 탈출</span>
+            <strong id="statTraps">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-primary" id="retryBtn">다시 도전하기</button>
+          <button type="button" class="btn-secondary" id="downloadCertBtn">인증서 PNG 저장</button>
+        </div>
+        <div class="result-sub-actions">
+          <button type="button" class="text-btn" id="previewCertBtn">인증서 미리보기 (1080×1350)</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="text-btn" id="copyScoreBtn">기록 문구 복사</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="text-btn" id="homeBtn">첫 화면</button>
+        </div>
+      </section>
+
+      <section class="missed-section" aria-label="내가 틀린 품목 요약">
+        <div class="missed-header">
+          <h3>내가 틀린 품목 요약</h3>
+          <span class="missed-count" id="missedCount">0종</span>
+        </div>
+        <div id="missedContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div class="modal-backdrop" id="certModal" hidden role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="certModalTitle">동네 분리수거 반장 인증서 (1080×1350)</h3>
+        <button type="button" class="icon-btn" id="closeCertModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="certPreviewImg" alt="동네 분리수거 반장 인증서 미리보기" />
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" id="modalDownloadBtn">PNG 다운로드</button>
+        <button type="button" class="btn-secondary" id="modalCloseBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="icons.js"></script>
+  <script src="audio.js"></script>
+  <script src="certificate.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

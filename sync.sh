@@ -54,6 +54,22 @@ for id in reaction-f1 bunsik-merge perfect-circle elevator-close wallet-mines ba
   copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
 done
 
+# 12월 28일 추가분 (원본 폴더 이름 = 게임 id)
+for id in apartment-water aquarium-route barcode-scan bike-repair blind-angle boiled-egg-peel bubble-wrap car-wash \
+  cinema-manager clock-stop coin-slot comic-rental dinner-split doorlock-code duvet-cover earphone-untangle \
+  egg-carton fan-aim film-roll floor-cancel frame-workshop grain-mill group-chat-reply hanger-untangle \
+  harbor-crane hardware-store herb-clinic ice-cup-pour instrument-shop jewelry-bench karaoke-remote k-dialect-quiz \
+  keyring-match kimchi-lid k-proverb-quiz k-spelling-quiz label-erase leather-atelier library-sorter microwave-stop \
+  milk-carton morning-alarm mosquito-coil neighborhood-pharmacy night-market office-slang-quiz optician-shop origami-fold \
+  pager-buzz paper-jam pencil-sharpen pet-grooming photo-studio pill-pop plate-slide post-office \
+  pottery-studio power-strip print-shop produce-bag rainy-clothesline ramen-packet recycle-sort remote-battery \
+  ricecake-shop sauce-bottle self-gas-pump shoelace-tie shoe-repair shower-temp snack-bag-open sock-match \
+  spot-diff-han stamp-carver stapler-punch stationery-shop sticker-smooth stove-flame straw-unwrap subway-driver \
+  tailor-shop tangerine-peel tape-peel thread-needle tissue-pull toast-catch traffic-conductor transit-card-tag \
+  tray-scoop triangle-kimbap under-sofa usb-plug-in vending-shake watchmaker-shop woodshop-craft zipper-rescue; do
+  copy_game "/home/droidian/OpenBot/Shared/meme-games/$id" "$GAMES/$id"
+done
+
 # 게임 원본에 남아 있는 배포 주소 자리표시(SITE_URL)를 실제 주소로 바꿉니다
 for page in "$GAMES"/*/index.html; do
   sed -i "s#SITE_URL#https://memezip.me/games/$(basename "$(dirname "$page")")#g" "$page"

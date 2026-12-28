@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140c24" />
+  <title>노래방 리모컨 60초 초스피드 예약 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/karaoke-remote/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="야 다음 곡 빨리 예약해! 남자키 -2, 아까 그거 취소하고 우선예약! 빽빽한 노래방 리모컨으로 60초 안에 오타 없이 예약하는 한국 공감 스피드 아케이드." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="노래방 리모컨 60초 초스피드 예약 챌린지" />
+  <meta property="og:description" content="야 다음 곡 빨리 예약해! 배터리 약함·버튼 흐려짐까지 버텨내는 60초 총무 테스트" />
+  <meta property="og:image" content="https://memezip.me/games/karaoke-remote/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="노래방 리모컨 60초 초스피드 예약 챌린지" />
+  <meta name="twitter:description" content="친구들 외침 속 60초 리모컨 예약 챌린지! 나의 노래방 총무 등급은?" />
+  <meta name="twitter:image" content="https://memezip.me/games/karaoke-remote/og.png">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="room-bg" aria-hidden="true">
+    <div class="disco disco-a"></div>
+    <div class="disco disco-b"></div>
+    <div class="disco disco-c"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <main class="app-shell" id="appShell">
+    <!-- Top Compact HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <span class="room-tag">VIP 07번방</span>
+        <div class="timer-pill" id="timerPill">
+          <span class="timer-label">남은 시간</span>
+          <strong class="timer-value" id="timerValue">60.0</strong>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="score-pill">
+          <span class="score-label">점수</span>
+          <strong class="score-value" id="scoreValue">0</strong>
+        </div>
+        <div class="combo-pill" id="comboPill">
+          <span class="combo-label">콤보</span>
+          <strong class="combo-value" id="comboValue">0</strong>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button type="button" class="icon-btn" id="restartTopBtn" title="처음부터 다시" aria-label="처음부터 다시">↺</button>
+        <button type="button" class="icon-btn" id="muteBtn" title="효과음 켜기/끄기 (M)" aria-label="효과음 켜기 또는 끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- Time Progress Bar -->
+    <div class="time-track" aria-hidden="true">
+      <div class="time-fill" id="timeFill"></div>
+    </div>
+
+    <!-- Main Game Stage (Side-by-side PC / Stacked Mobile) -->
+    <section class="game-stage" id="gameStage">
+      <!-- Left / Top: Karaoke Monitor -->
+      <div class="monitor-panel" id="monitorPanel">
+        <div class="monitor-bezel">
+          <div class="monitor-top">
+            <div class="monitor-brand">
+              <span class="live-dot"></span>
+              <span id="monitorStatus">예약 대기 중</span>
+            </div>
+            <div class="fever-badge" id="feverBadge" hidden>FEVER ×1.5</div>
+            <div class="cleared-counter">완료 <strong id="clearedValue">0</strong>곡</div>
+          </div>
+
+          <!-- Twist Alert Banner -->
+          <div class="twist-banner" id="twistBanner" hidden>
+            <span class="twist-icon" id="twistIcon">⚠️</span>
+            <span class="twist-text" id="twistText">배터리 약함! 두 번 꾹꾹!</span>
+            <button type="button" class="twist-action" id="twistActionBtn" hidden>탁! 치기</button>
+          </div>
+
+          <!-- Friend Shout Card -->
+          <div class="request-card" id="requestCard">
+            <div class="friend-row">
+              <div class="friend-avatar" id="friendAvatar">🎤</div>
+              <div class="friend-bubble">
+                <span class="friend-name" id="friendName">민수</span>
+                <p class="friend-quote" id="friendQuote">준비되면 다음 곡 예약 부탁해!</p>
+              </div>
+            </div>
+
+            <!-- Song Target Box -->
+            <div class="target-song" id="targetSongBox">
+              <div class="song-meta">
+                <span class="song-tag" id="missionBadge">일반 예약</span>
+                <span class="song-title" id="targetTitle">노래방 리모컨 워밍업</span>
+                <span class="song-artist" id="targetArtist">총무협회</span>
+              </div>
+              <div class="song-number-wrap">
+                <span class="song-number-label">곡 번호</span>
+                <div class="song-number" id="targetNumber">-----</div>
+              </div>
+            </div>
+
+            <!-- Action Requirement Chips -->
+            <div class="req-chips" id="reqChips">
+              <div class="req-chip" id="chipCancel" hidden>
+                <span class="chip-mark">○</span>
+                <span class="chip-text">예약취소</span>
+              </div>
+              <div class="req-chip" id="chipDigits">
+                <span class="chip-mark">○</span>
+                <span class="chip-text">번호 입력</span>
+              </div>
+              <div class="req-chip" id="chipKey" hidden>
+                <span class="chip-mark">○</span>
+                <span class="chip-text">키 0</span>
+              </div>
+              <div class="req-chip" id="chipTempo" hidden>
+                <span class="chip-mark">○</span>
+                <span class="chip-text">템포 0</span>
+              </div>
+              <div class="req-chip chip-mode" id="chipMode">
+                <span class="chip-mark">▶</span>
+                <span class="chip-text">예약</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Queue Strip -->
+          <div class="queue-strip">
+            <div class="queue-header">
+              <span>현재 예약 목록</span>
+              <span class="best-inline">최고 <strong id="bestInlineValue">0</strong>점</span>
+            </div>
+            <ul class="queue-list" id="queueList">
+              <li class="queue-empty">대기 중인 곡이 없습니다.</li>
+            </ul>
+          </div>
+
+          <!-- Floating Feedback Toast inside monitor -->
+          <div class="monitor-toast" id="monitorToast" aria-live="polite"></div>
+          <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Right / Bottom: Physical Karaoke Remote -->
+      <div class="remote-panel">
+        <div class="remote-body" id="remoteBody">
+          <div class="remote-top-cap">
+            <div class="ir-window">
+              <span class="ir-led" id="irLed"></span>
+            </div>
+            <span class="remote-model">MZ-60 PRO</span>
+            <button type="button" class="battery-btn" id="batteryBtn" title="배터리 상태 (약할 때 눌러서 탁! 치기 · Space)">
+              <span class="battery-icon" id="batteryIcon">
+                <span class="bat-bars" id="batBars">
+                  <i></i><i></i><i></i>
+                </span>
+              </span>
+              <span class="bat-label" id="batLabel">정상</span>
+            </button>
+          </div>
+
+          <!-- Remote LCD Display -->
+          <div class="remote-lcd" id="remoteLcd">
+            <div class="lcd-top-row">
+              <span class="lcd-stat" id="lcdKey">키 <strong>0</strong></span>
+              <span class="lcd-stat" id="lcdTempo">템포 <strong>0</strong></span>
+              <span class="lcd-stat lcd-typo" id="lcdStatus">대기</span>
+            </div>
+            <div class="lcd-digits" id="lcdDigits" aria-label="입력된 곡 번호">
+              <span class="digit-slot active">_</span>
+              <span class="digit-slot">_</span>
+              <span class="digit-slot">_</span>
+              <span class="digit-slot">_</span>
+              <span class="digit-slot">_</span>
+            </div>
+          </div>
+
+          <!-- Key & Tempo Row -->
+          <div class="control-row">
+            <button type="button" class="r-btn btn-key-down" data-action="key-down" data-key-id="key-down">
+              <span class="btn-label">키 -</span>
+              <span class="btn-sub">남자키 <kbd>↓</kbd></span>
+            </button>
+            <button type="button" class="r-btn btn-key-up" data-action="key-up" data-key-id="key-up">
+              <span class="btn-label">키 +</span>
+              <span class="btn-sub">여자키 <kbd>↑</kbd></span>
+            </button>
+            <button type="button" class="r-btn btn-tempo-down" data-action="tempo-down" data-key-id="tempo-down">
+              <span class="btn-label">템포 -</span>
+              <span class="btn-sub">느리게 <kbd>←</kbd></span>
+            </button>
+            <button type="button" class="r-btn btn-tempo-up" data-action="tempo-up" data-key-id="tempo-up">
+              <span class="btn-label">템포 +</span>
+              <span class="btn-sub">빠르게 <kbd>→</kbd></span>
+            </button>
+          </div>
+
+          <!-- Dense Numeric Keypad -->
+          <div class="num-pad" id="numPad">
+            <button type="button" class="r-btn num-btn" data-digit="1" data-key-id="d1"><span class="btn-label">1</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="2" data-key-id="d2"><span class="btn-label">2</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="3" data-key-id="d3"><span class="btn-label">3</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="4" data-key-id="d4"><span class="btn-label">4</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="5" data-key-id="d5"><span class="btn-label">5</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="6" data-key-id="d6"><span class="btn-label">6</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="7" data-key-id="d7"><span class="btn-label">7</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="8" data-key-id="d8"><span class="btn-label">8</span></button>
+            <button type="button" class="r-btn num-btn" data-digit="9" data-key-id="d9"><span class="btn-label">9</span></button>
+            <button type="button" class="r-btn util-btn" data-action="backspace" data-key-id="back"><span class="btn-label">지움</span><span class="btn-sub"><kbd>BS</kbd></span></button>
+            <button type="button" class="r-btn num-btn" data-digit="0" data-key-id="d0"><span class="btn-label">0</span></button>
+            <button type="button" class="r-btn util-btn" data-action="clear" data-key-id="clear"><span class="btn-label">초기화</span><span class="btn-sub"><kbd>C</kbd></span></button>
+          </div>
+
+          <!-- Core Action Row -->
+          <div class="action-row">
+            <button type="button" class="r-btn act-cancel" data-action="cancel" data-key-id="cancel">
+              <span class="btn-label">예약취소</span>
+              <span class="btn-sub"><kbd>X</kbd></span>
+            </button>
+            <button type="button" class="r-btn act-reserve" data-action="reserve" data-key-id="reserve">
+              <span class="btn-label">예약</span>
+              <span class="btn-sub"><kbd>Enter</kbd></span>
+            </button>
+            <button type="button" class="r-btn act-priority" data-action="priority" data-key-id="priority">
+              <span class="btn-label">우선예약</span>
+              <span class="btn-sub"><kbd>P</kbd></span>
+            </button>
+          </div>
+
+          <!-- Authentic Micro Flavor Buttons -->
+          <div class="flavor-row">
+            <button type="button" class="f-btn" data-flavor="jump">간주점프</button>
+            <button type="button" class="f-btn" data-flavor="clap">박수</button>
+            <button type="button" class="f-btn" data-flavor="tambourine">탬버린</button>
+            <button type="button" class="f-btn" data-flavor="melody">멜로디</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop subtle keyboard legend -->
+    <footer class="pc-hints" aria-hidden="true">
+      <span>숫자 <kbd>0-9</kbd></span>
+      <span>지움 <kbd>Backspace</kbd></span>
+      <span>예약 <kbd>Enter</kbd></span>
+      <span>우선예약 <kbd>P</kbd> / <kbd>Shift+Enter</kbd></span>
+      <span>예약취소 <kbd>X</kbd></span>
+      <span>키 <kbd>↑/↓</kbd></span>
+      <span>템포 <kbd>←/→</kbd></span>
+      <span>배터리 탁 치기 <kbd>Space</kbd></span>
+    </footer>
+  </main>
+
+  <!-- Start Overlay -->
+  <div class="overlay" id="startOverlay">
+    <div class="modal-card start-card">
+      <div class="modal-eyebrow">MEMEZIP · 노래방 총무 협회</div>
+      <h1 class="modal-title">노래방 리모컨<br /><span>60초 초스피드 예약 챌린지</span></h1>
+      <p class="modal-desc">"야 다음 곡 빨리 예약해! 남자키 -2!"<br />빽빽한 리모컨으로 60초 안에 친구들의 외침을 오타 없이 처리하세요.</p>
+
+      <div class="feature-pills">
+        <span>🔢 5자리 번호</span>
+        <span>🎚️ 키·템포·우선예약</span>
+        <span>❌ 예약취소</span>
+        <span>🔋 배터리 약함</span>
+        <span>🌫️ 버튼 흐려짐</span>
+      </div>
+
+      <div class="best-banner" id="startBestBanner">
+        <span>내 최고 기록</span>
+        <strong id="startBestScore">0점</strong>
+      </div>
+
+      <button type="button" class="cta-btn" id="startBtn">챌린지 시작하기 (60초)</button>
+      <p class="modal-tip">PC 키보드(숫자·Enter·Backspace·방향키·P·X)와 모바일 터치 모두 지원</p>
+    </div>
+  </div>
+
+  <!-- Result Overlay -->
+  <div class="overlay" id="resultOverlay" hidden>
+    <div class="modal-card result-card">
+      <div class="result-top-row">
+        <span class="modal-eyebrow">60초 예약 종료!</span>
+        <span class="new-best-badge" id="newBestBadge" hidden>NEW 최고기록!</span>
+      </div>
+
+      <div class="rank-showcase">
+        <div class="rank-circle" id="rankCircle">A</div>
+        <div class="rank-info">
+          <div class="rank-title" id="rankTitle">눈치 백단 VIP 총무</div>
+          <div class="rank-sub" id="rankSub">남자키 -2까지 센스 완벽!</div>
+        </div>
+      </div>
+
+      <div class="result-score-box">
+        <span class="res-score-label">최종 점수</span>
+        <strong class="res-score-value" id="finalScore">0</strong>
+        <span class="res-best-text">최고 기록 <strong id="finalBest">0</strong>점</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-cell"><span>완료 곡</span><strong id="statCleared">0곡</strong></div>
+        <div class="stat-cell"><span>최대 콤보</span><strong id="statMaxCombo">0</strong></div>
+        <div class="stat-cell"><span>정확도</span><strong id="statAccuracy">100%</strong></div>
+        <div class="stat-cell"><span>무오타 완벽</span><strong id="statPerfect">0회</strong></div>
+        <div class="stat-cell"><span>오타/실수</span><strong id="statMistakes">0회</strong></div>
+        <div class="stat-cell"><span>돌발 돌파</span><strong id="statTwists">0회</strong></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="cta-btn cert-btn" id="downloadCertBtn">🏆 인증서 PNG 저장 (1080×1350)</button>
+        <div class="result-sub-actions">
+          <button type="button" class="sec-btn" id="previewCertBtn">인증서 미리보기</button>
+          <button type="button" class="sec-btn" id="copyScoreBtn">기록 복사</button>
+          <button type="button" class="sec-btn primary-sec" id="retryBtn">다시 도전</button>
+        </div>
+      </div>
+      <div class="result-note" id="resultNote" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div class="overlay" id="certOverlay" hidden>
+    <div class="modal-card cert-preview-card">
+      <div class="cert-preview-head">
+        <strong>노래방 예약 총무 인증서 (1080×1350)</strong>
+        <button type="button" class="icon-btn" id="closeCertBtn" aria-label="미리보기 닫기">✕</button>
+      </div>
+      <div class="cert-img-wrap">
+        <img id="certPreviewImg" alt="노래방 예약 총무 인증서 미리보기" />
+      </div>
+      <div class="cert-preview-actions">
+        <button type="button" class="cta-btn cert-btn" id="downloadCertModalBtn">PNG 다운로드</button>
+        <button type="button" class="sec-btn" id="closeCertFooterBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

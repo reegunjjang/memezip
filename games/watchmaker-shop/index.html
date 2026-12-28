@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동네 시계방 수리공, 톱니바퀴와 태엽 맞추기</title>
+<meta property="og:url" content="https://memezip.me/games/watchmaker-shop/">
+<meta name="description" content="손님이 맡긴 손목시계, 벽시계, 알람시계를 열어 톱니를 맞물리고 태엽을 감고 시침과 분침을 맞추는 정밀 수리 게임. 10단계와 무한 수리 모드.">
+<meta name="theme-color" content="#9fcbbb">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="동네 시계방 수리공, 톱니바퀴와 태엽 맞추기">
+<meta property="og:description" content="멈춘 시계 10개가 벽에 걸려 있어요. 톱니 맞추고, 태엽 감고, 시각까지 맞춰 다시 째깍거리게 해 주세요.">
+<meta property="og:image" content="https://memezip.me/games/watchmaker-shop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="확대경을 낀 시계방 수리공과 톱니바퀴가 드러난 시계">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 시계방 수리공, 톱니바퀴와 태엽 맞추기">
+<meta name="twitter:description" content="톱니 맞추고, 태엽 감고, 시각까지 맞추는 정밀 수리 게임">
+<meta name="twitter:image" content="https://memezip.me/games/watchmaker-shop/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231c46a5'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 9v7l5 3' fill='none' stroke='%23cf2f2a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="levels.js"></script>
+<script defer src="art.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="certificate.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-on" viewBox="0 0 28 28"><path d="M4 10h5l7-6v20l-7-6H4Z" fill="currentColor"/><path d="M19.5 9.5q4 4.5 0 9M22.5 6.5q7 7.5 0 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-off" viewBox="0 0 28 28"><path d="M4 10h5l7-6v20l-7-6H4Z" fill="currentColor"/><path d="M20 10.5l6 7M26 10.5l-6 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 28 28"><path d="M8 5h4.5v18H8zM15.5 5H20v18h-4.5z" fill="currentColor"/></symbol>
+<symbol id="i-star" viewBox="0 0 28 28"><path d="M14 2.5l3.5 7.4 8 1.1-5.9 5.6 1.5 8.1-7.1-4-7.1 4 1.5-8.1L2.5 11l8-1.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 28 28"><path d="M8.5 13V9.5a5.5 5.5 0 0 1 11 0V13" fill="none" stroke="currentColor" stroke-width="3"/><rect x="5" y="12.5" width="18" height="12" rx="3" fill="currentColor"/></symbol>
+<symbol id="i-ruby" viewBox="0 0 28 28"><path d="M8 4h12l6 7-12 14L2 11Z" fill="currentColor"/><path d="M8 4l2.5 7L14 25l3.5-14L20 4M2 11h24" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<main id="home">
+  <header class="sign"><h1>동네 <b>시계방</b> <span>수리공</span></h1><p>톱니바퀴와 태엽 맞추기</p></header>
+  <button class="round sound" type="button" aria-label="소리 끄기"><svg><use href="#i-on"/></svg></button>
+  <ol id="wall" aria-label="수리할 시계 고르기"></ol>
+  <section class="counter" aria-label="작업 시작">
+    <div class="master" id="master"></div>
+    <p class="say" id="homeSay"></p>
+    <div class="acts">
+      <button class="btn main" id="start" type="button"></button>
+      <button class="btn" id="endless" type="button">무한 수리<small id="endlessBest"></small></button>
+      <button class="btn" id="cert" type="button">수리 인증서<small id="starSum"></small></button>
+    </div>
+  </section>
+</main>
+
+<main id="work" hidden>
+  <header class="bar">
+    <button class="round" id="pause" type="button" aria-label="잠시 멈춤"><svg><use href="#i-pause"/></svg></button>
+    <h1 id="jobName"></h1>
+    <span class="rubies" id="rubies" role="img"></span>
+    <span class="clock" id="clock"><b id="left"></b><i><em id="leftBar"></em></i></span>
+    <button class="round sound" type="button" aria-label="소리 끄기"><svg><use href="#i-on"/></svg></button>
+  </header>
+  <aside class="guest"><div id="guestFace"></div><p id="guestSay"></p></aside>
+  <div class="bench"><canvas id="board" tabindex="0" aria-label="수리 작업대"></canvas></div>
+  <section class="panel">
+    <ol class="steps" id="steps"><li>톱니</li><li>태엽</li><li>시각</li></ol>
+    <h2 id="task"></h2>
+    <p id="tip" aria-live="polite"></p>
+    <div class="tools" id="toolGear"><button class="btn" id="loupe" type="button">설계도 보기<small>톱니 점수 −8</small></button><button class="btn" id="clear" type="button">모두 빼기</button></div>
+    <div class="tools" id="toolSpring" hidden><button class="btn main hold" id="wind" type="button">꾹 눌러 감기</button></div>
+    <div class="tools hands" id="toolHand" hidden>
+      <div class="step"><button type="button" data-hand="h" data-d="-1" aria-label="시침 뒤로">−</button><span>시침</span><button type="button" data-hand="h" data-d="1" aria-label="시침 앞으로">+</button></div>
+      <div class="step"><button type="button" data-hand="m" data-d="-1" aria-label="분침 뒤로">−</button><span>분침</span><button type="button" data-hand="m" data-d="1" aria-label="분침 앞으로">+</button></div>
+      <button class="btn main" id="confirm" type="button">이 시각으로 맞추기</button>
+    </div>
+    <p class="keys" id="keys"></p>
+  </section>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<noscript>자바스크립트를 켜면 시계를 고칠 수 있어요.</noscript>
+</body>
+</html>

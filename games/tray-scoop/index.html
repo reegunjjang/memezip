@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f0dc">
+<title>급식 아주머니 정량 배식 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/tray-scoop/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/tray-scoop/og.png">
+<meta name="description" content="조금만, 정량, 산더미. 학생 5명의 주문에 딱 맞춰 배식하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="급식 아주머니 정량 배식 챌린지">
+<meta property="og:description" content="길게 누르고, 주문선에서 손을 떼세요. 급식실 에이스는 누구?">
+<meta property="og:image" content="https://memezip.me/games/tray-scoop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노란 바탕에 배식 챌린지 제목과 밥, 국, 반찬이 담긴 식판">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <span class="canteen"><span class="canteen-icon" aria-hidden="true">♨</span> 밈집 급식실</span>
+    <button type="button" class="sound" id="sound" aria-label="음소거" aria-pressed="false"><span id="sound-label">소리 켜짐</span></button>
+  </header>
+  <section class="heading">
+    <div>
+      <h1>급식 아주머니<br><span>정량 배식 챌린지</span></h1>
+      <p>길게 누르고, 주문선에서 손을 떼세요.</p>
+    </div>
+    <div class="record"><span>최고 정확도</span><strong id="best">—</strong></div>
+  </section>
+  <section class="station" id="station" aria-label="배식대">
+    <aside class="ticket">
+      <div class="ticket-top"><h2>오늘의 주문표</h2><strong id="round">1 / 5</strong></div>
+      <div class="queue" id="queue" aria-hidden="true"></div>
+      <p id="student" class="student"></p>
+      <ol id="order" class="order"></ol>
+    </aside>
+    <div class="counter">
+      <div class="counter-rail"><span>배식대</span><span id="progress">0 / 3 완료</span></div>
+      <div class="tray" id="tray" aria-label="밥, 국, 반찬 배식"></div>
+      <div class="controls">
+        <p id="status" role="status">식판 칸을 길게 눌러 배식을 시작하세요.</p>
+        <button class="primary" id="next" type="button" hidden>다음 식판</button>
+      </div>
+    </div>
+  </section>
+  <section class="summary" id="summary" hidden aria-labelledby="result-title">
+    <div class="certificate-title">
+      <p>5명 배식 완료</p>
+      <h2 id="result-title" tabindex="-1">급식실 에이스 인증서</h2>
+      <strong id="score"></strong>
+      <p id="score-note" role="status"></p>
+    </div>
+    <ol id="breakdown" class="breakdown" aria-label="라운드별 정확도"></ol>
+    <div class="result-actions">
+      <button class="primary" id="download" type="button">인증서 PNG 저장</button>
+      <button class="secondary" id="replay" type="button">다시 배식하기</button>
+    </div>
+    <p id="save-status" role="status" hidden></p>
+  </section>
+</main>
+</body>
+</html>

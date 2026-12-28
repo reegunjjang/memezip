@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#dcecf2">
+<meta name="description" content="소나기를 피해 마른 빨래만 걷으세요. 비가 코앞일 때 걷으면 추가 점수!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="장마철 빨래 걷기 45초">
+<meta property="og:description" content="움직이는 소나기를 피해 마른 빨래를 걷는 45초 챌린지.">
+<meta property="og:image" content="https://memezip.me/games/rainy-clothesline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173348'/%3E%3Cpath fill='%23bce5ff' d='M16 5c-5 7-9 11-9 16a9 9 0 0 0 18 0c0-5-4-9-9-16Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<title>장마철 빨래 걷기 45초</title>
+<meta property="og:url" content="https://memezip.me/games/rainy-clothesline/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/rainy-clothesline/og.png">
+</head>
+<body>
+<div class="app">
+<header><strong>장마철 빨래 걷기</strong><button id="sound" type="button" aria-pressed="false">소리 켜짐</button></header>
+<main>
+<section class="panel intro" id="intro">
+<div class="copy">
+<p class="eyebrow">45초 챌린지</p>
+<h1>장마철<br>빨래 걷기</h1>
+<p>건조도 <b>85% 이상</b>인 빨래만 골라 걷으세요. 소나기가 닿기 직전이라면 <b>+50점</b>!</p>
+<button class="primary" id="start" type="button">빨래 걷기 시작 <span aria-hidden="true">↗</span></button>
+<p class="record" id="intro-record"></p>
+</div>
+<div class="demo" aria-hidden="true"><div class="cloud"></div><div class="raindrops"></div><div class="demo-line"></div><div class="demo-cloth garment shirt"></div><div class="demo-cloth garment towel"></div></div>
+</section>
+<section class="panel play" id="play" aria-label="빨래 걷기 게임" hidden>
+<div class="hud"><div><span>남은 시간</span><strong id="time">45초</strong></div><div><span>점수</span><strong id="score">0</strong></div><div><span>마른 빨래</span><strong id="count">0장</strong></div></div>
+<div class="yard">
+<div class="weather" aria-hidden="true"><div id="storm"><div class="cloud"></div><div class="raindrops"></div></div></div>
+<div id="rack" class="rack" role="group" aria-label="빨랫줄"></div>
+</div>
+<p class="feedback" id="feedback" role="status"></p>
+<p class="hint">빨래를 누르거나 숫자 1~6을 사용하세요. 85%부터 마른 빨래예요.</p>
+</section>
+<section class="panel result" id="result" aria-labelledby="result-title" hidden>
+<p class="eyebrow">45초 종료</p>
+<h2 id="result-title" tabindex="-1">빨래 걷기 결과</h2>
+<p class="points"><strong id="final-score"></strong>점</p>
+<div class="stats"><p>마른 빨래 <strong id="final-count"></strong></p><p>아슬아슬 보너스 <strong id="final-saves"></strong></p></div>
+<p class="record" id="result-record"></p>
+<button class="primary" id="save" type="button">장마철 빨래 구조 인증서 PNG 저장 <span aria-hidden="true">↓</span></button>
+<button class="secondary" id="retry" type="button">다시 도전</button>
+<p class="record" id="save-status" role="status"></p>
+</section>
+</main>
+</div>
+</body>
+</html>

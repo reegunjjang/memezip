@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>동네 철물점: 열쇠 복사·나사 조이기 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/hardware-store/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="동네 만능 철물점 사장님이 되어 열쇠 톱니 홈 깎기, 나사 토크 조이기, 파이프 테이프 밀봉, 전선 색깔 결선을 제한 시간 안에 완수하는 정밀 수리 아케이드!">
+  <meta name="theme-color" content="#182028">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="동네 철물점: 열쇠 복사·나사 조이기 마스터">
+  <meta property="og:description" content="열쇠 복사·나사 토크·파이프 누수 밀봉·전선 결선! Stage 1~10 캠페인 + 무한 모드와 동네 만능 수리공 인증서까지.">
+  <meta property="og:image" content="https://memezip.me/games/hardware-store/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="동네 철물점: 열쇠 복사·나사 조이기 마스터 게임 대표 이미지">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 철물점: 열쇠 복사·나사 조이기 마스터">
+  <meta name="twitter:description" content="동네 만능 철물점 사장님의 정밀 수리 아케이드 — Stage 1~10 캠페인 + 무한 모드 + 만능 수리공 인증서">
+  <meta name="twitter:image" content="https://memezip.me/games/hardware-store/og.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Workshop Bar -->
+    <header class="topbar">
+      <button id="btn-brand-home" class="brand-btn" type="button" aria-label="메인 화면으로 이동">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#D99B26"/>
+          <circle cx="11" cy="16" r="5" fill="none" stroke="#182028" stroke-width="2.6"/>
+          <path d="M16 16H26M21 16V20M24.5 16V19" stroke="#182028" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>동네 철물점</strong>
+          <small>만능 수리 작업대</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="btn-open-cert-top" class="btn btn-ghost btn-sm" type="button">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 7H13.5M6.5 10.5H13.5M6.5 14H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>인증서</span>
+        </button>
+        <button id="btn-mute" class="btn btn-ghost btn-sm" type="button" aria-pressed="false" title="효과음 켜기/끄기">
+          <svg id="icon-sound-on" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8H6.5L11 4V16L6.5 12H3V8Z" fill="currentColor"/><path d="M14 7.5C15.2 8.7 15.2 11.3 14 12.5M16.2 5.3C18.5 7.8 18.5 12.2 16.2 14.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8H6.5L11 4V16L6.5 12H3V8Z" fill="currentColor"/><path d="M14 7L18 13M18 7L14 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="mute-label">효과음 ON</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- SCREEN 1: HOME / LOBBY -->
+      <section id="screen-home" class="screen active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="shop-tag">동네 생활 밀착형 정밀 수리 아케이드</span>
+            <h1 class="hero-title">동네 철물점</h1>
+            <p class="hero-subtitle">열쇠 복사 · 나사 조이기 마스터</p>
+            <p class="hero-desc">
+              오늘도 골목 손님들이 줄을 섰습니다. 열쇠 홈을 정교하게 깎고, 헐거운 나사의 토크를 맞추고,
+              물 새는 배관과 끊어진 전선을 제한 시간 안에 완벽히 수리하세요.
+            </p>
+
+            <div class="hero-cta-row">
+              <button id="btn-start-campaign" class="btn btn-primary btn-lg" type="button">
+                캠페인 도전 (Stage 1~10)
+              </button>
+              <button id="btn-start-endless" class="btn btn-secondary btn-lg" type="button">
+                무한 모드 바로 시작
+              </button>
+            </div>
+            <div class="hero-sub-actions">
+              <button id="btn-home-cert" class="btn btn-paper" type="button">
+                동네 만능 수리공 인증서 (1080×1350 PNG)
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-board">
+            <div class="craft-grid">
+              <div class="craft-item">
+                <div class="craft-icon craft-key" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="24" height="24"><circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 14H25M19 14V19M23 14V18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <h3>열쇠 홈 깎기</h3>
+                  <p>원본 열쇠 깊이에 맞춰 톱니를 정밀 가공</p>
+                </div>
+              </div>
+              <div class="craft-item">
+                <div class="craft-icon craft-screw" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="24" height="24"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 14H18M14 10V18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <h3>나사 토크 조이기</h3>
+                  <p>과토크 헛돔 없이 초록 구간에서 딱 체결</p>
+                </div>
+              </div>
+              <div class="craft-item">
+                <div class="craft-icon craft-pipe" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="24" height="24"><rect x="3" y="10" width="22" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 8V20M17 8V20" stroke="currentColor" stroke-width="2.2"/></svg>
+                </div>
+                <div>
+                  <h3>파이프 누수 밀봉</h3>
+                  <p>밀봉 테이프를 감아 물 새는 배관 완전 차단</p>
+                </div>
+              </div>
+              <div class="craft-item">
+                <div class="craft-icon craft-wire" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="24" height="24"><circle cx="6" cy="9" r="3" fill="currentColor"/><circle cx="22" cy="19" r="3" fill="currentColor"/><path d="M9 9C15 9 13 19 19 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+                </div>
+                <div>
+                  <h3>전선 색깔 결선</h3>
+                  <p>색상과 기호를 맞춰 단자함 통전 테스트 완료</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saved Shop Ledger Summary -->
+            <div class="ledger-strip" aria-label="내 철물점 누적 기록">
+              <div class="ledger-cell">
+                <span class="ledger-label">현재 등급</span>
+                <strong id="home-rank">신입 철물점 사장님</strong>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">캠페인 별</span>
+                <strong id="home-stars">★ 0 / 30</strong>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">무한 최고점</span>
+                <strong id="home-endless-best">0점</strong>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-label">최대 연속</span>
+                <strong id="home-endless-streak">0연속</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: CAMPAIGN STAGE SELECT -->
+      <section id="screen-stages" class="screen">
+        <div class="section-head">
+          <div>
+            <h2>캠페인 스테이지 (Stage 1~10)</h2>
+            <p>각 스테이지를 클리어하면 다음 난이도가 열리며 기록이 자동 저장됩니다.</p>
+          </div>
+          <div class="section-head-actions">
+            <button id="btn-stages-endless" class="btn btn-secondary btn-sm" type="button">무한 모드</button>
+            <button id="btn-stages-back" class="btn btn-ghost btn-sm" type="button">메인으로</button>
+          </div>
+        </div>
+
+        <div id="stage-grid" class="stage-grid"></div>
+      </section>
+
+      <!-- SCREEN 3: ACTIVE WORKBENCH PLAY -->
+      <section id="screen-play" class="screen">
+        <div class="play-hud">
+          <div class="hud-group">
+            <span id="hud-mode-badge" class="hud-badge">Stage 1</span>
+            <div class="hud-metric">
+              <small>진행</small>
+              <strong id="hud-orders">1 / 3</strong>
+            </div>
+            <div class="hud-metric">
+              <small>점수</small>
+              <strong id="hud-score">0</strong>
+            </div>
+            <div class="hud-metric">
+              <small>연속</small>
+              <strong id="hud-combo">0연속</strong>
+            </div>
+          </div>
+
+          <div class="hud-timer-wrap">
+            <div class="timer-label-row">
+              <span>남은 시간</span>
+              <strong id="hud-time">75.0s</strong>
+            </div>
+            <div class="timer-track">
+              <div id="hud-timer-fill" class="timer-fill"></div>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <button id="btn-retry-now" class="btn btn-ghost btn-sm" type="button" title="즉시 재도전 (단축키 R)">재도전</button>
+            <button id="btn-exit-play" class="btn btn-ghost btn-sm" type="button">나가기</button>
+          </div>
+        </div>
+
+        <!-- Yellow Paper Order Slip -->
+        <div class="order-slip">
+          <div class="customer-box">
+            <div id="customer-avatar" class="customer-avatar" aria-hidden="true"></div>
+            <div class="customer-meta">
+              <div class="customer-name-row">
+                <strong id="customer-name">자취생 민수</strong>
+                <span id="customer-role" class="customer-role">원룸 302호</span>
+              </div>
+              <p id="customer-line" class="customer-line">사장님, 현관 열쇠 하나만 급하게 복사해 주세요!</p>
+            </div>
+          </div>
+          <div id="order-steps" class="order-steps" aria-label="주문 수리 단계"></div>
+        </div>
+
+        <!-- Interactive 800x460 Canvas Workbench -->
+        <div class="bench-stage-wrap">
+          <canvas id="workbench-canvas" width="800" height="460" aria-label="철물점 정밀 수리 작업대"></canvas>
+          <div id="stamp-overlay" class="stamp-overlay hidden" aria-hidden="true">
+            <span id="stamp-text">수리 완료!</span>
+          </div>
+        </div>
+
+        <!-- Live Feedback & Control Hint -->
+        <div class="bench-footer">
+          <div id="play-feedback" class="feedback-pill info">작업 준비 완료! 주문에 맞춰 수리를 시작하세요.</div>
+          <div id="play-hint" class="control-hint">PC 클릭·드래그 / 터치 / 키보드 지원</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: STAGE / ENDLESS RESULT -->
+  <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card">
+      <div id="result-badge" class="result-badge">STAGE CLEAR</div>
+      <h2 id="result-title">스테이지 클리어!</h2>
+      <p id="result-subtitle" class="result-sub">동네 손님들이 엄지를 치켜세웠습니다.</p>
+
+      <div id="result-stars" class="result-stars" aria-label="획득 별점"></div>
+
+      <div class="result-stats">
+        <div class="stat-row"><span>최종 점수</span><strong id="res-score">0점</strong></div>
+        <div class="stat-row"><span>처리 완료 주문</span><strong id="res-orders">0건</strong></div>
+        <div class="stat-row"><span>완벽 수리 / 최대 연속</span><strong id="res-streak">0 / 0</strong></div>
+        <div class="stat-row"><span>최고 기록</span><strong id="res-best">0점</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-res-next" class="btn btn-primary" type="button">다음 스테이지</button>
+        <button id="btn-res-retry" class="btn btn-secondary" type="button">즉시 재도전 [R]</button>
+        <button id="btn-res-cert" class="btn btn-paper" type="button">인증서 PNG 발급</button>
+        <button id="btn-res-menu" class="btn btn-ghost" type="button">스테이지 목록</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 1080x1350 CERTIFICATE PREVIEW & DOWNLOAD -->
+  <div id="modal-cert" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card cert-modal-card">
+      <div class="cert-modal-head">
+        <div>
+          <h2 id="cert-modal-title">동네 만능 수리공 인증서</h2>
+          <p>1080×1350 고해상도 PNG 상장을 저장해 공유하세요.</p>
+        </div>
+        <button id="btn-close-cert" class="btn btn-ghost btn-sm" type="button" aria-label="닫기">닫기</button>
+      </div>
+
+      <div class="cert-shop-row">
+        <label for="input-shop-name">철물점 상호명</label>
+        <input id="input-shop-name" type="text" maxlength="16" placeholder="우리동네 만능 철물점">
+      </div>
+
+      <div class="cert-preview-box">
+        <canvas id="cert-preview-canvas" width="1080" height="1350" aria-label="인증서 미리보기"></canvas>
+      </div>
+
+      <div class="cert-actions">
+        <button id="btn-download-cert" class="btn btn-primary btn-lg" type="button">
+          1080×1350 인증서 PNG 다운로드
+        </button>
+        <span id="cert-download-status" class="cert-status" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="workbenches.js"></script>
+  <script src="certificate.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

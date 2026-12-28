@@ -1,0 +1,30 @@
+:root{--ink:#4a2c2e;--paper:#fff5e6;--outer:#edbea9;--accent:#dd886d;--muted:#6a4d47;--rule:#c38770;--good:#973e2c}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:repeating-linear-gradient(110deg,#fff3d0 0 1px,transparent 1px 43px),var(--outer);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all}
+main{width:min(650px,100% - 24px);margin:auto;padding-bottom:20px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:61px;margin-bottom:9px;gap:8px}
+header strong{font-weight:900}
+section{padding:clamp(14px,4vw,30px);background:var(--paper);border:1px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--good);outline-offset:3px}
+#sound{border:1px solid var(--ink);border-radius:24px;min-height:43px;padding:6px 13px;background:var(--paper);font-size:14px;font-weight:750}
+#sound[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tag{color:var(--good);font-weight:900}
+h1,h2{margin:6px 0 12px;line-height:1.06;font-weight:950;letter-spacing:-.065em}
+h1{font-size:clamp(45px,9vw,76px)}
+h2{font-size:clamp(33px,7vw,52px)}
+#instructions{max-width:32ch}
+.action,.secondary{width:100%;min-height:49px;display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--ink);border-radius:7px;padding:8px 13px;font-weight:850}
+.action{background:var(--ink);color:var(--paper);margin-top:13px}
+.secondary{background:transparent;margin-top:8px}
+.record{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.record:empty{display:none}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px}
+.hud b{font-size:19px;margin-left:4px;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;border:1px solid var(--ink);border-radius:8px;background:var(--outer)}
+.cue{margin:5px 0 0;min-height:25px;font-weight:850}
+.final{font-weight:950;line-height:1;margin:15px 0;color:var(--good);font-size:clamp(54px,12vw,85px);letter-spacing:-.06em}
+
+#stage{touch-action:none;cursor:ew-resize}
+body{background:radial-gradient(#fff1d8 1px,transparent 1px) 0 0/17px 17px,var(--outer)}

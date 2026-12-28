@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>소파 밑 긁어내기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/under-sofa/">
+<meta name="twitter:image" content="https://memezip.me/games/under-sofa/og.png">
+<meta name="description" content="소파 밑에 굴러간 이어폰·동전·반지·차키를 긴 자로 살살 긁어내는 6라운드 손맛 게임">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="소파 밑에 이어폰 굴러감… 자 어디 있어">
+<meta property="og:description" content="세게 치면 더 깊이 굴러갑니다. 30cm 자 하나로 6번 구조해 보세요.">
+<meta property="og:image" content="https://memezip.me/games/under-sofa/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>소파 밑 긁어내기</h1>
+    <button id="mute" type="button" aria-pressed="false">🔊 소리</button>
+  </header>
+  <div class="hud">
+    <span>라운드 <b id="round">1/6</b></span>
+    <span>남은 <b id="time">25</b>초</span>
+    <span>점수 <b id="score">0</b></span>
+    <span>최고 <b id="best">0</b></span>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="600" height="800" aria-label="소파 밑 게임 화면. 드래그하거나 방향키로 자를 움직입니다."></canvas>
+    <div id="intro" class="overlay">
+      <h2>아, 또 굴러 들어갔다</h2>
+      <p>끝에 <b>ㄱ자 날</b>을 붙인 긴 자로 물건 <b>뒤로 돌아가서</b><br>살살 끌어 밝은 곳까지 빼내세요.</p>
+      <ul>
+        <li>화면 아무 데나 <b>드래그</b>하면 자 끝이 따라 움직여요</li>
+        <li>확 치면 튕겨서 더 깊이 굴러갑니다</li>
+        <li>아래 <b>각도</b> 막대로 손 위치를 바꿔 다리를 피하세요</li>
+        <li>키보드: 방향키 이동, Shift 살살, Q/E 각도</li>
+      </ul>
+      <button class="primary" id="start" type="button">엎드리기 (시작)</button>
+    </div>
+    <div id="between" class="overlay" hidden>
+      <h2 id="bTitle"></h2>
+      <p id="bText"></p>
+      <button class="primary" id="next" type="button">다음</button>
+    </div>
+    <div id="result" class="overlay" hidden>
+      <p class="small">구조 결과</p>
+      <h2 id="rTitle"></h2>
+      <p class="big"><span id="rScore">0</span>점</p>
+      <p id="rText"></p>
+      <button class="primary" id="retry" type="button">바로 다시 (R)</button>
+      <button id="save" type="button">상장 PNG 저장</button>
+    </div>
+  </div>
+  <div class="controls">
+    <label for="angle">각도</label>
+    <input id="angle" type="range" min="-260" max="260" step="5" value="0" aria-label="자를 쥔 손 위치(각도)">
+    <button id="pull" type="button">자 빼기</button>
+  </div>
+</main>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

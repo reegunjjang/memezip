@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동네 가죽 공방, 재단과 새들스티치 지갑 제작</title>
+<meta property="og:url" content="https://memezip.me/games/leather-atelier/">
+<meta name="description" content="칼로 재단하고, 치즐로 뚫고, 두 바늘로 꿰매고, 단면에 물감을 올려 카드지갑과 키링, 벨트, 미니백을 완성하는 손맛 공예 게임. 주문 10건과 무한 주문 모드.">
+<meta name="theme-color" content="#1f4f46">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="동네 가죽 공방, 재단과 새들스티치 지갑 제작">
+<meta property="og:description" content="쓱 자르고, 탁탁 뚫고, 양손으로 당겨 꿰매세요. 삐뚤어진 땀까지 그대로 작품이 됩니다.">
+<meta property="og:image" content="https://memezip.me/games/leather-atelier/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="초록 재단 매트 위에서 바느질 중인 파란 가죽 카드지갑과 고양이 키링">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 가죽 공방, 재단과 새들스티치 지갑 제작">
+<meta name="twitter:description" content="쓱 자르고, 탁탁 뚫고, 양손으로 당겨 꿰매세요.">
+<meta name="twitter:image" content="https://memezip.me/games/leather-atelier/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4f46'/%3E%3Crect x='4' y='8' width='24' height='17' rx='4' fill='%23cb8b4c'/%3E%3Cpath d='M8 21.5l3.4-1M13.4 21.5l3.4-1M18.8 21.5l3.4-1' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="art.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="craft.js"></script>
+<script defer src="cert.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4ZM15.5 9q2.5 3 0 6M18 6.5q5 5.5 0 11"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4ZM15.5 9.5l5 5M20.5 9.5l-5 5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5-4.8-4.5 6.5-.8Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</defs></svg>
+
+<main id="home">
+  <section class="front">
+    <h1><span class="sr">동네 가죽 공방</span><canvas id="sign" aria-hidden="true"></canvas></h1>
+    <div class="slip" id="slip"></div>
+    <div class="pair"><button type="button" class="btn" id="endless"></button><button type="button" class="btn" id="cert"></button></div>
+  </section>
+  <section class="bench" aria-label="주문 열 건"><ol id="shelf"></ol></section>
+</main>
+
+<main id="work" hidden>
+  <header class="bar">
+    <button type="button" class="tool" id="pause" aria-label="잠깐 멈추기"><svg><use href="#i-pause"/></svg></button>
+    <div class="strap"><canvas id="seam" aria-hidden="true"></canvas><ol id="steps"></ol></div>
+    <p id="clock" aria-label="남은 시간"><b></b><span>남음</span></p>
+    <button type="button" class="tool" data-mute></button>
+  </header>
+  <div class="field"><canvas id="bench" tabindex="0" aria-label="작업대"></canvas><p id="slipNote" hidden></p></div>
+  <footer class="foot"><p id="hint" aria-live="polite"></p><button type="button" class="btn main" id="act" hidden></button></footer>
+</main>
+
+<div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></section></div>
+<noscript><p class="nojs">이 게임은 자바스크립트를 켜야 할 수 있어요.</p></noscript>
+</body>
+</html>

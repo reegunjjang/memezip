@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동네 떡집 | 명절 송편·인절미 떡메치기 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/ricecake-shop/">
+<meta name="theme-color" content="#86d8d5">
+<meta name="site-kind" content="gaming"><meta name="page-type" content="software">
+<meta name="description" content="토끼 사장님과 찹쌀을 찌고 떡메를 쿵! 열흘 동안 명절 떡 선물세트를 만들어 보세요.">
+<meta property="og:title" content="동네 떡집 | 명절 송편·인절미 떡메치기 타이쿤">
+<meta property="og:description" content="떡메를 쿵! 인절미, 꿀송편, 팥시루떡을 빚고 명절 대목에 도전하세요.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/ricecake-shop/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단풍 든 동네 떡집에서 떡메를 든 토끼 사장님">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://memezip.me/games/ricecake-shop/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23fff6e0' stroke='%23552a1d' stroke-width='3'%3E%3Cellipse cx='15' cy='16' rx='6' ry='14'/%3E%3Cellipse cx='33' cy='16' rx='6' ry='14'/%3E%3Cellipse cx='24' cy='30' rx='21' ry='16'/%3E%3C/g%3E%3Cpath stroke='%23ed4f39' stroke-width='6' d='M7 22h34'/%3E%3Cpath stroke='%23552a1d' stroke-width='4' d='M16 29v6M32 29v6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<main>
+<canvas id="scene" aria-hidden="true"></canvas>
+<h1 class="sr">동네 떡집 명절 송편·인절미 떡메치기 타이쿤</h1>
+<header>
+<div id="purse"><span class="coin"></span><span id="coins">0</span>냥</div>
+<div class="tools">
+<button id="upgrades" aria-label="가게 단장"><svg viewBox="0 0 32 32"><path d="M5 13V27H27V13M13 27V19H19V27" fill="#dda45a"/><path d="M2 12L6 4H26L30 12Q29 19 23 14Q20 18 16 14Q12 18 9 14Q2 19 2 12Z" fill="#f68053"/><path d="M10 5L8 13M21 5L23 13" stroke="#fff0cd" stroke-width="4"/></svg></button>
+<button id="sound" aria-label="소리 끄기"><svg viewBox="0 0 32 32"><path d="M4 12H10L17 5V27L10 20H4Z" fill="currentColor"/><path id="waves" d="M21 11Q25 16 21 21M25 7Q32 16 25 25"/></svg></button>
+<button id="info" aria-label="게임 방법">?</button>
+<button id="pause" aria-label="일시 정지" hidden><svg viewBox="0 0 32 32"><path stroke-width="6" d="M10 7V25M22 7V25"/></svg></button>
+</div>
+</header>
+<section id="home">
+<div id="ribbon">명절 떡메치기 타이쿤</div>
+<nav>
+<button id="start" class="primary"><i></i><span>영업 시작</span><small id="day">1일차</small></button>
+<div class="row"><button id="stages"><b class="star">★</b> 스테이지</button><button id="infinite"><b>∞</b> 무한 영업</button></div>
+</nav>
+</section>
+<section id="game" hidden>
+<div id="hud"><div id="numbers"><strong id="level"></strong><span id="done"></span><span id="timer"></span></div><div class="track"><div id="timebar"></div></div></div>
+<div id="order"><div id="orderLabel"></div><div id="items"></div></div>
+<div id="feedback" role="status"></div>
+<div id="panel">
+<div class="phases"><span>찌기</span><span>떡메</span><span>빚기</span><span>포장</span></div>
+<div id="hint"></div>
+<div id="gauge"><div id="zone"></div><div id="needle"></div></div>
+<button class="primary" id="action"></button>
+<div class="row" id="ingredients" hidden>
+<button data-food="0"><canvas></canvas>콩가루 <kbd>1</kbd></button>
+<button data-food="1"><canvas></canvas>꿀 <kbd>2</kbd></button>
+<button data-food="2"><canvas></canvas>팥 <kbd>3</kbd></button>
+</div>
+</div>
+</section>
+<dialog id="modal"><div id="content"></div></dialog>
+</main>
+<script src="art.js"></script><script src="shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f2df">
+<title>급식 우유갑 한 번에 열기</title>
+<meta property="og:url" content="https://memezip.me/games/milk-carton/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/milk-carton/og.png">
+<meta name="description" content="날개 둘을 펼치고, 딱 좋은 힘으로 우유갑 주둥이를 여세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="급식 우유갑 한 번에 열기">
+<meta property="og:description" content="날개 둘, 힘 조절 한 번. 다섯 우유갑을 깔끔하게 열어 보세요.">
+<meta property="og:image" content="https://memezip.me/games/milk-carton/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><p class="kicker">오늘의 우유 당번</p><h1>급식 우유갑<br>한 번에 열기</h1></div>
+    <button id="sound" class="quiet" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section id="play" class="sheet" aria-label="우유갑 열기">
+    <div class="scorebar"><strong id="round"></strong><div id="dots" aria-hidden="true"></div><span id="best"></span></div>
+    <div class="stage">
+      <canvas id="carton" width="720" height="432" aria-hidden="true"></canvas>
+      <span id="pack" class="pack"></span>
+    </div>
+    <div class="controls">
+      <p id="instruction" class="instruction" aria-live="polite"></p>
+      <div class="gauge-row">
+        <div class="gauge" aria-hidden="true"><i id="target"></i><i id="needle"></i></div>
+        <output id="power">0%</output>
+      </div>
+      <div class="wings">
+        <button id="left" type="button">왼쪽 날개 <kbd>←</kbd></button>
+        <button id="right" type="button">오른쪽 날개 <kbd>→</kbd></button>
+      </div>
+      <button id="pull" class="primary" type="button" disabled>눌렀다 떼기 <kbd>Space</kbd></button>
+      <button id="next" class="primary" type="button" hidden>다음 우유갑</button>
+    </div>
+  </section>
+  <section id="result" class="sheet result" aria-labelledby="resultTitle" hidden>
+    <p class="kicker">오늘의 우유 당번 · 결과</p>
+    <h2 id="resultTitle" tabindex="-1"></h2>
+    <p id="average" class="average"></p>
+    <p id="resultNote"></p>
+    <ol id="details"></ol>
+    <button id="save" class="primary" type="button">인증서 PNG 저장</button>
+    <button id="again" type="button">다시 하기</button>
+    <p id="downloadStatus" aria-live="polite"></p>
+  </section>
+</main>
+</body>
+</html>

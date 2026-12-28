@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeefe3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="연필심 안 부러뜨리고 0.1mm 깎기">
+  <meta property="og:description" content="속도와 압력을 조절해 세 번의 도전에서 연필심을 0.10 mm까지 깎아 보세요.">
+  <meta property="og:image" content="https://memezip.me/games/pencil-sharpen/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="초록색 연필 작업대와 뾰족한 연필심">
+  <title>연필심 안 부러뜨리고 0.1mm 깎기</title>
+<meta property="og:url" content="https://memezip.me/games/pencil-sharpen/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/pencil-sharpen/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b3d30'/%3E%3Cpath d='M4 10h13l11 6-11 6H4z' fill='%23ebbf60'/%3E%3Cpath d='m22 13 6 3-6 3z' fill='%23262123'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span class="brand"><i aria-hidden="true"></i>연필 작업대</span>
+      <button id="mute" class="utility" type="button" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <div class="layout">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">연필심 안 부러뜨리고<br><em>0.1 mm 깎기</em></h1>
+        <p class="description">회전 속도와 압력을 조절해 세 자루를 깎아 보세요. 심이 부러지면 이번 라운드는 0점이에요.</p>
+        <div class="record"><span>최고 뾰족도</span><strong id="best">기록 없음</strong></div>
+        <ol class="rounds" aria-label="라운드별 점수">
+          <li><span>1R · 보통 심</span><strong id="mark-0">대기</strong></li>
+          <li><span>2R · 무른 심</span><strong id="mark-1">대기</strong></li>
+          <li><span>3R · 가는 심</span><strong id="mark-2">대기</strong></li>
+        </ol>
+      </section>
+
+      <section class="station" aria-label="연필 깎기">
+        <header class="station-head">
+          <strong id="round-title">1R · 보통 심</strong>
+          <span id="phase">깎을 준비</span>
+        </header>
+        <div class="stage" id="stage">
+          <div class="ruler" aria-hidden="true"></div>
+          <div class="instrument">
+            <span>심 끝 지름</span>
+            <div><strong id="diameter">1.20</strong> <small>mm</small></div>
+          </div>
+          <div class="pencil" aria-hidden="true">
+            <i class="body"></i><i class="wood"></i><i class="lead"></i>
+          </div>
+          <div class="fragment" aria-hidden="true"></div>
+          <div class="shavings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="target">목표 0.10 mm</span>
+        </div>
+        <div class="controls">
+          <div class="gauges">
+            <label for="vibration">진동 <span id="vibration-value">0%</span></label>
+            <meter id="vibration" min="0" max="100" low="48" high="74" optimum="0" value="0"></meter>
+            <label for="fatigue">심 피로도 <span id="fatigue-value">0%</span></label>
+            <meter id="fatigue" min="0" max="100" low="57" high="83" optimum="0" value="0"></meter>
+          </div>
+          <div class="adjustments">
+            <label for="speed">회전 속도 <output id="speed-value" for="speed">48%</output></label>
+            <input id="speed" type="range" min="10" max="100" value="48">
+            <label for="pressure">압력 <output id="pressure-value" for="pressure">38%</output></label>
+            <input id="pressure" type="range" min="10" max="100" value="38">
+          </div>
+          <div class="actions">
+            <button id="grind" class="primary" type="button">꾹 눌러 깎기</button>
+            <button id="bank" class="secondary" type="button" disabled>멈추기 · 확정</button>
+          </div>
+          <button id="next" class="primary next" type="button" hidden>다음 라운드 →</button>
+          <p id="hint" class="hint" aria-live="polite">깎기 버튼을 누르고 있는 동안만 깎여요.</p>
+        </div>
+        <section id="result" class="result" hidden aria-labelledby="result-title">
+          <div class="result-card">
+            <p id="result-label" class="result-label">3라운드 완료</p>
+            <h2 id="result-title" tabindex="-1">연필 깎기 명인</h2>
+            <p id="result-summary"></p>
+            <button class="primary" id="download" type="button">인증서 PNG 저장 ↓</button>
+            <button class="secondary" id="restart" type="button">다시 도전 ↻</button>
+            <p id="save-status" role="status"></p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

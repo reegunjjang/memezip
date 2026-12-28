@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 269" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <path id="name" d="M221 15H157V39H222M189 56V72M144 72H234M214 104a25 14 0 1 1-50 0a25 14 0 1 1 50 0ZM266 26V91H293M309 24V109M342 20V112M310 62H342"/>
+ <path id="shop" d="M86 152Q86 177 44 187M86 153Q86 175 131 187M28 210H145M86 211V248 M219 149Q219 176 181 193M219 151Q220 177 247 188M286 146V212M261 166H286M205 217V242H287 M347 151H417M382 152Q382 171 343 181M382 152Q382 171 417 181M454 145V182M365 205V251H450V205M365 221H450"/>
+ <g id="title"><use href="#name"/><use href="#shop"/></g>
+ <g id="button" stroke="#703c25" stroke-width="4"><circle r="22" fill="#ffbc49"/><circle r="16" stroke="#d68932" stroke-width="3"/><path d="M-5-5l10 10M-5 5L5-5" stroke-width="5"/></g>
+</defs>
+<path d="M15 91Q45 81 55 64M397 67Q434 98 481 64" stroke="#ab6747" stroke-width="4" stroke-dasharray="7 9"/>
+<use href="#button" transform="translate(78 55) rotate(15)"/>
+<g transform="translate(414 67) rotate(35)"><path d="M0 36Q-4-12-4-33Q0-45 4-33Q5-17 0 36" fill="#fff5d5" stroke="#6a4330" stroke-width="4"/><path d="M0-28C29-53 55-21 40-5C36 2 30-17 23-9" stroke="#eb664d" stroke-width="5"/></g>
+<use href="#title" y="5" stroke="#b57642" stroke-width="37"/>
+<use href="#title" stroke="#fffdf0" stroke-width="37"/>
+<use href="#name" stroke="#a84230" y="2.5" stroke-width="15"/>
+<use href="#name" stroke="#ec6346" stroke-width="15"/>
+<use href="#shop" stroke="#203f3a" y="3" stroke-width="18"/>
+<use href="#shop" stroke="#246158" stroke-width="18"/>
+<path d="M44 210H130M211 242H278M354 151H409" stroke="#75a596" stroke-width="2.4" stroke-dasharray="5 7"/>
+</svg>

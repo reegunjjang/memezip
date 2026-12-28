@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14142a">
+  <meta name="description" content="숫자가 사라진 뒤 감으로 멈추는 5라운드 스톱워치 게임.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="스톱워치 눈 감고 딱 10.00초 맞추기">
+  <meta property="og:description" content="숫자가 사라지면 감으로. 5라운드 평균 오차에 도전하세요.">
+  <meta property="og:image" content="https://memezip.me/games/clock-stop/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="보랏빛 화면 속 10.00초 스톱워치">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <title>스톱워치 눈 감고 딱 10.00초 맞추기</title>
+<meta property="og:url" content="https://memezip.me/games/clock-stop/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/clock-stop/og.png">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="best" aria-label="최고 기록"><span>최고 기록</span><strong id="best">기록 없음</strong></div>
+      <button class="sound" id="sound" type="button" aria-pressed="false">소리 켜짐</button>
+    </header>
+    <h1>눈 감고 딱 <em>10.00초</em> 맞추기</h1>
+    <p class="lead">숫자가 사라지면 감으로 멈추세요.</p>
+    <ol class="rounds" id="rounds" aria-label="라운드별 목표와 오차"></ol>
+
+    <section id="play" aria-label="스톱워치">
+      <div class="timer">
+        <div class="timer-head">
+          <span id="roundLabel">1 / 5 라운드</span>
+          <span>목표 <b id="target">10.00초</b></span>
+        </div>
+        <div class="dial" aria-hidden="true"></div>
+        <div class="readout">
+          <div class="clock" id="clock" aria-hidden="true">00<span>.</span>00</div>
+          <span class="unit" aria-hidden="true">SECONDS</span>
+        </div>
+        <p id="feedback" class="feedback" role="status">시작 후 잠깐만 숫자가 보여요.</p>
+      </div>
+      <button class="action" id="action" type="button"><span id="actionLabel">시작</span><span class="space" aria-hidden="true">SPACE</span></button>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="resultTitle" hidden>
+      <h2 id="resultTitle" tabindex="-1">5라운드 완료</h2>
+      <div class="grade"><strong id="average">0.00<small>초</small></strong><span>평균 오차</span></div>
+      <div class="rank"><b id="grade">S</b><span id="gradeName"></span></div>
+      <p id="recordStatus" class="record-status"></p>
+      <button class="action" id="certificate" type="button">인증서 PNG 저장 <span aria-hidden="true">↓</span></button>
+      <button class="retry" id="retry" type="button">다시 도전 <span class="space" aria-hidden="true">SPACE</span></button>
+      <p id="saveStatus" class="save-status" role="status" hidden></p>
+    </section>
+    <footer>일찍 멈추면 −, 늦게 멈추면 +. 오차는 크기만 평균 내요.</footer>
+  </main>
+</body>
+</html>

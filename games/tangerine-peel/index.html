@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>귤 껍질 안 끊기고 한 줄로 까기</title>
+<meta name="twitter:image" content="https://memezip.me/games/tangerine-peel/og.png">
+<meta name="description" content="이불 속 겨울 필수 기술. 45초 동안 귤 껍질을 한 줄로 몇 cm까지 깔 수 있을까?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="귤 껍질 안 끊기고 한 줄로 까기 🍊">
+<meta property="og:description" content="45초 귤 까기. 내 껍질은 몇 cm까지 안 끊길까?">
+<meta property="og:url" content="https://memezip.me/games/tangerine-peel/">
+<meta property="og:image" content="https://memezip.me/games/tangerine-peel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5.5' r='4.3' fill='%23ff9a1f'/><path d='M5 1.5q2-2 3-.5-1 2-3 .5' fill='%2342883a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>시간</small><b id="time">45</b></div>
+    <div class="stat"><small>귤</small><b id="round">1번째</b></div>
+    <div class="stat"><small>총 길이</small><b id="total">0cm</b></div>
+    <div class="stat"><small>최고</small><b id="best">0cm</b></div>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+  <div id="stage">
+    <canvas id="cv" width="720" height="860" aria-label="귤 까기 게임 화면. 귤 주위의 고리를 따라 원을 그리며 끌어 주세요."></canvas>
+
+    <section id="start" class="panel">
+      <h1>귤 껍질<br><em>한 줄로</em> 까기</h1>
+      <p>이불 밖은 춥고, 귤은 한 박스.<br>엄마가 부르기 전 <b>45초</b> 안에 최대한 길게!<br><small>다 까면 +5cm · 끊기거나 터지면 절반만 인정</small></p>
+      <ul>
+        <li>🔄 귤 주위 <b>고리를 따라 빙글빙글</b> 끌기</li>
+        <li>⚡ 너무 빠르면 <b>뚝!</b> 귤 안쪽을 누르면 <b>과즙 톡!</b></li>
+        <li>⚠️ <b class="c-thin">얇은 껍질</b>은 천천히, <b class="c-tight">밀착 껍질</b>은 힘 있게,<br><b class="c-pith">속껍질</b>은 바깥쪽으로 살살</li>
+        <li class="pc">⌨️ 스페이스 꾹(당기기) · ↑↓ 손끝 위치</li>
+      </ul>
+      <button class="big" id="go" type="button">이불 속에서 시작</button>
+    </section>
+
+    <section id="end" class="panel" hidden>
+      <p id="endwhy"></p>
+      <h2 id="grade"></h2>
+      <div id="score"></div>
+      <p id="detail"></p>
+      <button class="big" id="again" type="button">한 판 더 (R)</button>
+      <button id="save" type="button">📜 인증서 PNG 저장</button>
+    </section>
+  </div>
+  <p id="help">손가락(마우스)으로 고리를 따라 원 그리기 · 떼면 잠깐 쉬기</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

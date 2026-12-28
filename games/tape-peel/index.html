@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ece9df">
+<title>택배 박스 테이프 안 끊기고 한 번에 뜯기</title>
+<meta property="og:url" content="https://memezip.me/games/tape-peel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/tape-peel/og.png">
+<meta name="description" content="테이프 끝을 잡고 아래로 쫙. 각도와 속도를 맞춰 택배 상자 다섯 개를 한 번에 열어 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="택배 박스 테이프 안 끊기고 한 번에 뜯기">
+<meta property="og:description" content="비뚤면 찢어지고, 너무 빠르면 박스가 들립니다. 당신의 깔끔도와 속도는?">
+<meta property="og:image" content="https://memezip.me/games/tape-peel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="테이프가 반쯤 뜯긴 택배 상자와 게임 제목">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <span class="brand"><span class="brand-icon" aria-hidden="true">↯</span> 밈집 언박싱 센터</span>
+    <button id="sound" class="sound" type="button" aria-label="음소거" aria-pressed="false"></button>
+  </header>
+  <div class="heading">
+    <div>
+      <h1>택배 박스 테이프<br><span>안 끊기고 한 번에 뜯기</span></h1>
+      <p>테이프 손잡이를 잡고 표시선을 따라 아래로 쫙 당기세요.</p>
+    </div>
+    <div class="best"><span>최고 기록</span><strong id="best">—</strong></div>
+  </div>
+  <section class="station" id="station" aria-label="택배 상자 작업대">
+    <div class="workbench">
+      <div class="workbench-top"><strong id="box-number">상자 1 / 5</strong><div class="queue" id="queue" aria-hidden="true"></div></div>
+      <div class="surface" id="surface">
+        <div class="carton" id="carton" aria-hidden="true">
+          <div class="shipping"><b>배송품</b><span></span><span></span><i></i></div>
+          <div class="stamp"><b>↑ ↑</b><span>이쪽이 위</span></div>
+          <div class="seam"></div>
+          <div class="guide"></div>
+          <div class="tape" id="tape"></div>
+          <div class="finish-line">끝</div>
+        </div>
+        <button class="grip" id="grip" type="button" aria-label="테이프 손잡이" aria-describedby="controls-help"><span aria-hidden="true">↕</span></button>
+      </div>
+      <p id="controls-help" class="visually-hidden">마우스나 터치로 잡고 아래로 당기세요. 키보드는 스페이스를 누른 채 유지하세요. Shift를 함께 누르면 속도가 빨라집니다.</p>
+      <div class="workbench-bottom">
+        <p id="status" role="status">끝까지 놓지 마세요. 상자 5개를 뜯으면 점수가 나옵니다.</p>
+        <button type="button" class="primary" id="next" hidden>다음 상자</button>
+      </div>
+    </div>
+    <aside class="readout" aria-label="테이프 상태">
+      <h2 id="material"></h2>
+      <p id="tip"></p>
+      <dl class="gauges">
+        <div><dt>당기는 속도</dt><dd id="speed-text">대기</dd><dd class="rail speed-rail" aria-hidden="true"><span id="speed-bar"></span></dd></div>
+        <div><dt>찢어짐 위험</dt><dd id="tear-text">0%</dd><dd class="rail" aria-hidden="true"><span id="tear-bar"></span></dd></div>
+        <div><dt>박스 들림 위험</dt><dd id="lift-text">0%</dd><dd class="rail" aria-hidden="true"><span id="lift-bar"></span></dd></div>
+      </dl>
+    </aside>
+  </section>
+  <section class="summary" id="summary" hidden aria-labelledby="result-title">
+    <div class="certificate-title">
+      <p id="passed"></p>
+      <h2 id="result-title" tabindex="-1">언박싱 장인 인증서</h2>
+      <strong id="score"></strong>
+      <p id="score-note" role="status"></p>
+    </div>
+    <ol id="breakdown" class="breakdown" aria-label="상자별 점수"></ol>
+    <div class="actions">
+      <button type="button" class="primary" id="download">인증서 PNG 저장</button>
+      <button type="button" class="secondary" id="replay">다시 뜯기</button>
+    </div>
+    <p id="save-status" role="status" hidden></p>
+  </section>
+</main>
+</body>
+</html>

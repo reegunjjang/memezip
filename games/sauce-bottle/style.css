@@ -1,0 +1,58 @@
+:root{color-scheme:light;--ink:#2d201c;--red:#aa3027;--cream:#fff7e7;--line:#372823;--green:#236843}
+*{box-sizing:border-box}
+body{margin:0;background:#f9eddb radial-gradient(#dbc1a2 1px,transparent 1px) 0 0/14px 14px;color:var(--ink);font-family:system-ui,"Noto Sans CJK KR",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #255f92;outline-offset:4px}
+button:disabled,input:disabled{cursor:default}
+[hidden]{display:none!important}
+.shell{width:min(100% - 24px,760px);margin:0 auto;padding:18px 0 24px}
+.mast,.board,.readout,.foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mast{border-bottom:2px solid var(--line);padding:0 0 8px}
+.mark{font-size:14px;font-weight:900;letter-spacing:.08em}
+.mark span{color:var(--red)}
+.mute,.secondary,.primary{border:2px solid var(--line);font-weight:850;border-radius:9px;min-height:44px;padding:6px 16px}
+.mute{background:var(--cream);min-height:36px;font-size:13px}
+.title{margin:9px 0 15px;text-align:center}
+h1{font-size:clamp(49px,10vw,78px);letter-spacing:-.09em;line-height:1;margin:0;font-weight:1000}
+h1 em{color:var(--red);font-style:normal}
+.title p{font-size:clamp(12px,3.4vw,16px);font-weight:800;margin:7px 0 0}
+.cabinet{background:var(--cream);border:2px solid var(--line);border-radius:15px;box-shadow:4px 5px 0 var(--line);overflow:hidden}
+.board{padding:8px 13px;background:var(--line);color:var(--cream);font-size:clamp(11px,3vw,14px);font-weight:800}
+#food{color:#ffd694;text-align:center}
+.stage{position:relative;background:#ecc58e;aspect-ratio:880/392;min-height:198px;display:grid;place-items:center;overflow:hidden}
+canvas{display:block;position:absolute;width:100%;height:100%;object-fit:contain}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#3b262054;padding:7px}
+.ticket{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:11px 14px;text-align:center;box-shadow:3px 4px 0 var(--line)}
+.ticket h2{font-size:clamp(18px,4.8vw,25px);margin:0}
+.ticket p{font-size:clamp(12px,3.4vw,15px);line-height:1.45;margin:5px 0 9px}
+.result-actions,.controls{display:flex;gap:8px}
+.controls>*{flex:1}
+.primary{background:var(--red);color:#fff9eb}
+.secondary{background:#ffda8d;color:var(--ink)}
+.primary:not(:disabled):active,.secondary:not(:disabled):active{transform:translateY(2px)}
+#tap.ready:not(:disabled){background:var(--green);color:white}
+.controls button:disabled{opacity:.58}
+#download-status{display:block;font-size:12px;margin-top:4px}
+#download-status:empty{display:none}
+.feedback{position:absolute;top:9%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;font-size:clamp(11px,3vw,16px);font-weight:900;background:var(--cream);padding:5px 11px;border:2px solid var(--line)}
+.feedback:empty{display:none}
+.panel{padding:9px 13px 8px;border-top:2px solid var(--line)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.readout{font-weight:850;font-size:clamp(11px,2.8vw,14px);margin-bottom:4px}
+.angle-track,.meter{height:28px;position:relative;display:flex;align-items:center}
+.angle-track:before,.meter:before{content:"";position:absolute;inset:6px 0;background:#e5d5c0;border:1px solid #ac927e;border-radius:20px}
+.angle-track i,.meter i,.meter b{position:absolute;inset-block:6px;border-radius:12px}
+.angle-track i,.meter b{background:#74b98866;border:1px solid #428058}
+#angle{position:relative;margin:0;width:100%;height:28px;appearance:none;background:transparent;accent-color:var(--ink);cursor:ew-resize;touch-action:pan-y}
+#angle::-webkit-slider-thumb{appearance:none;width:18px;height:23px;border-radius:6px;background:var(--ink);border:2px solid var(--cream)}
+#angle::-moz-range-thumb{width:15px;height:19px;border-radius:6px;background:var(--ink);border:2px solid var(--cream)}
+#fill{left:0;background:#c74735}
+.foot{margin-top:6px;font-size:11px;font-weight:750}
+.foot p,#hint{margin:0}
+#time{min-width:37px;text-align:right;font-variant-numeric:tabular-nums}
+.timebar{height:5px;margin:4px 0 5px;background:#eadbc5;border-radius:8px;overflow:hidden}
+.timebar i{display:block;height:100%;background:#be4737;transform-origin:left}
+#hint{font-size:12px;min-height:17px;color:#544234}
+@media (max-height:740px) and (min-width:600px){.shell{width:min(100% - 24px,635px);padding-top:9px}.title{margin:5px 0 9px}}
+@media (max-width:400px){.shell{padding-top:9px}.panel{padding-inline:9px}.stage{min-height:190px}.title{margin-bottom:11px}}

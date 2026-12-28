@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가스레인지 딱 맞는 약불 맞추기</title>
+<meta name="twitter:image" content="https://memezip.me/games/stove-flame/og.png">
+<meta name="description" content="조금만 더 돌리면 꺼진다! 7가지 요리의 불 조절에 도전하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가스레인지 딱 맞는 약불 맞추기">
+<meta property="og:description" content="약불인 줄 알았는데 꺼졌다? 7라운드 불 조절 감각 테스트">
+<meta property="og:url" content="https://memezip.me/games/stove-flame/">
+<meta property="og:image" content="https://memezip.me/games/stove-flame/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<main id="app">
+  <header>
+    <b>약불 장인 시험</b>
+    <span>최고 <i id="best">-</i></span>
+    <button id="mute" type="button" aria-pressed="false">소리 켬</button>
+  </header>
+
+  <section id="start" class="screen">
+    <p class="kicker">자취생 공감 불 조절</p>
+    <h1>가스레인지<br>딱 맞는 <em>약불</em> 맞추기</h1>
+    <canvas id="hero" width="360" height="200" aria-hidden="true"></canvas>
+    <ul>
+      <li><b>다이얼을 돌려</b> 점화하고, 요리에 맞는 불 크기를 만드세요.</li>
+      <li>조금만 더 돌리면 <b>픽 꺼지고</b>, 가끔 <b>덜컥 강불</b>로 튑니다.</li>
+      <li>총 7라운드, 라운드당 12초. 다 됐으면 <b>"이 불이다!"</b></li>
+    </ul>
+    <button class="big" id="go" type="button">불 켜러 가기</button>
+    <small>PC: 다이얼 드래그·휠·방향키(Shift 크게), Enter 확정</small>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="order">
+      <div>
+        <p id="round">1 / 7</p>
+        <h2 id="dish">요리</h2>
+        <p id="hint">설명</p>
+      </div>
+      <figure><canvas id="ref" width="96" height="96"></canvas><figcaption>목표 불</figcaption></figure>
+    </div>
+    <div class="timer"><i id="time"></i></div>
+    <div class="stage">
+      <canvas id="stove" width="360" height="250" aria-label="가스레인지 불꽃"></canvas>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="controls">
+      <button class="nudge" id="less" type="button" aria-label="왼쪽으로 살짝 돌리기">↺</button>
+      <div id="dial" role="slider" tabindex="0" aria-label="가스 다이얼" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <canvas id="knob" width="220" height="220"></canvas>
+      </div>
+      <button class="nudge" id="more" type="button" aria-label="오른쪽으로 살짝 돌리기">↻</button>
+    </div>
+    <button class="big" id="ok" type="button">이 불이다!</button>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p class="kicker" id="newbest">결과</p>
+    <h1 id="grade">등급</h1>
+    <p class="total"><b id="total">0</b> / 700점</p>
+    <ol id="list"></ol>
+    <button class="big" id="again" type="button">바로 다시 (R)</button>
+    <button class="sub" id="save" type="button">상장 PNG 받기</button>
+  </section>
+</main>
+<script src="game.js?v=3"></script>
+</body>
+</html>

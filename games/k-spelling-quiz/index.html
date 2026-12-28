@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>한국 맞춤법·띄어쓰기 60초 팩트체크</title>
+<meta property="og:url" content="https://memezip.me/games/k-spelling-quiz/">
+  <meta name="description" content="국립국어원 기준 80문항 랜덤 출제! 60초 안에 2지선다로 한국 맞춤법과 띄어쓰기를 판별하고, 오답노트와 한글 맞춤법 수호자 인증서를 받아가세요.">
+
+  <!-- Open Graph / Twitter Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="한국 맞춤법·띄어쓰기 60초 팩트체크">
+  <meta property="og:description" content="왠지 vs 웬지, 되 vs 돼, 며칠 vs 몇일! 60초 안에 빠르게 팩트체크하고 1080×1350 인증서를 저장하세요.">
+  <meta property="og:image" content="https://memezip.me/games/k-spelling-quiz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="한국 맞춤법·띄어쓰기 60초 팩트체크 대표 이미지">
+  <meta property="og:locale" content="ko_KR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="한국 맞춤법·띄어쓰기 60초 팩트체크">
+  <meta name="twitter:description" content="왠지 vs 웬지, 되 vs 돼, 며칠 vs 몇일! 60초 안에 빠르게 팩트체크하고 한글 맞춤법 수호자 인증서를 받아가세요.">
+  <meta name="twitter:image" content="https://memezip.me/games/k-spelling-quiz/og.png">
+
+  <!-- Inline SVG Favicon (0 external requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FAF6EE' stroke='%23172033' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23E63946' stroke-width='5'/%3E%3Cpath d='M22 33l7 7 14-16' fill='none' stroke='%230F9D7A' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="brand-chip" id="brandHomeBtn" aria-label="처음 화면으로">
+        <span class="stamp-dot" aria-hidden="true">교</span>
+        <span class="brand-text">맞춤법 팩트체크</span>
+      </button>
+
+      <div class="top-actions">
+        <div class="best-pill" id="headerBestPill" title="누적 최고 점수 및 최고 콤보">
+          <span class="best-label">최고</span>
+          <strong id="headerBestScore">0</strong>
+          <span class="best-sep">/</span>
+          <span id="headerBestCombo">0콤보</span>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="효과음 끄기" title="효과음 켜기/끄기 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="stage">
+      <!-- 1. START SCREEN -->
+      <section class="screen screen-start active" id="startScreen" aria-label="시작 화면">
+        <div class="hero-card">
+          <div class="eyebrow-row">
+            <span class="pill-tag red">국립국어원 기준</span>
+            <span class="pill-tag ink" id="bankCountBadge">총 80문항</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-sub">한국 맞춤법 · 띄어쓰기</span>
+            <span class="title-main"><span class="highlight">60초</span> 팩트체크</span>
+          </h1>
+
+          <p class="hero-desc">
+            매일 헷갈리는 맞춤법과 띄어쓰기를 2지선다로 빠르게 판별하세요.<br>
+            틀린 문제는 <strong>1줄 암기 공식</strong>으로 즉시 교정해 드립니다.
+          </p>
+
+          <!-- Decorative mini quiz sample card -->
+          <div class="sample-preview" aria-hidden="true">
+            <div class="sample-paper">
+              <span class="sample-mark">예시</span>
+              <span class="sample-sentence">오늘따라 이유 없이 <u class="sample-blank">?</u> 기분이 좋다.</span>
+              <div class="sample-chips">
+                <span class="sample-chip ok">왠지 ✓</span>
+                <span class="sample-chip no"><s>웬지</s> ✗</span>
+              </div>
+            </div>
+            <div class="red-stamp-seal">팩트<br>체크</div>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="mode-group" role="radiogroup" aria-label="출제 범위 선택">
+            <button type="button" class="mode-btn selected" data-mode="all" role="radio" aria-checked="true">
+              전체 80문항
+            </button>
+            <button type="button" class="mode-btn" data-mode="spelling" role="radio" aria-checked="false">
+              맞춤법·표기
+            </button>
+            <button type="button" class="mode-btn" data-mode="spacing" role="radio" aria-checked="false">
+              띄어쓰기
+            </button>
+          </div>
+
+          <button type="button" class="cta-btn primary" id="startBtn">
+            <span>60초 팩트체크 시작</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="rules-grid">
+            <div class="rule-item">
+              <strong>+100 ~ 300</strong>
+              <span>연속 콤보 가산</span>
+            </div>
+            <div class="rule-item">
+              <strong>1줄 공식</strong>
+              <span>오답 즉시 첨삭</span>
+            </div>
+            <div class="rule-item">
+              <strong>인증서 PNG</strong>
+              <span>1080×1350 저장</span>
+            </div>
+          </div>
+
+          <p class="key-hint">
+            키보드: <kbd>←</kbd> / <kbd>1</kbd> 왼쪽 · <kbd>→</kbd> / <kbd>2</kbd> 오른쪽 · <kbd>Enter</kbd> 시작
+          </p>
+        </div>
+
+        <div class="record-strip" id="startRecordStrip">
+          <div class="record-col">
+            <span class="r-label">누적 최고 점수</span>
+            <strong class="r-val" id="startBestScore">0점</strong>
+          </div>
+          <div class="record-divider"></div>
+          <div class="record-col">
+            <span class="r-label">최고 콤보</span>
+            <strong class="r-val" id="startBestCombo">0콤보</strong>
+          </div>
+          <div class="record-divider"></div>
+          <div class="record-col">
+            <span class="r-label">도전 횟수</span>
+            <strong class="r-val" id="startPlaysCount">0회</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PLAY SCREEN -->
+      <section class="screen screen-play" id="playScreen" aria-label="게임 진행 화면">
+        <div class="hud-card">
+          <div class="timer-track" aria-hidden="true">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
+          <div class="hud-row">
+            <div class="hud-cell timer-cell">
+              <span class="hud-label">남은 시간</span>
+              <strong class="hud-timer" id="timerText">60.0</strong><span class="hud-unit">초</span>
+            </div>
+            <div class="hud-cell score-cell">
+              <span class="hud-label">점수</span>
+              <strong class="hud-score" id="scoreText">0</strong>
+            </div>
+            <div class="hud-cell combo-cell">
+              <span class="hud-label">콤보</span>
+              <strong class="hud-combo" id="comboText">x0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-meta">
+          <div class="meta-left">
+            <span class="cat-badge" id="categoryBadge">맞춤법</span>
+            <span class="q-num" id="questionNum">Q1</span>
+          </div>
+          <div class="meta-right">
+            <span class="mini-stat ok" id="liveCorrect">✓ 0</span>
+            <span class="mini-stat bad" id="liveWrong">✗ 0</span>
+          </div>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="floating-pop" id="floatingPop" aria-hidden="true"></div>
+          <div class="fever-tag" id="feverTag" aria-hidden="true">피버 타임!</div>
+
+          <p class="prompt-label">빈칸에 들어갈 올바른 표현은?</p>
+          <h2 class="question-sentence" id="questionSentence">
+            오늘따라 이유 없이 <span class="blank-slot">?</span> 기분이 좋다.
+          </h2>
+
+          <div class="choices-grid" id="choicesGrid">
+            <button type="button" class="choice-btn" id="choiceLeft" data-side="0">
+              <span class="keycap" aria-hidden="true">1 · ←</span>
+              <span class="choice-word" id="choiceLeftText">왠지</span>
+            </button>
+            <button type="button" class="choice-btn" id="choiceRight" data-side="1">
+              <span class="keycap" aria-hidden="true">2 · →</span>
+              <span class="choice-word" id="choiceRightText">웬지</span>
+            </button>
+          </div>
+
+          <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite">
+            <div class="fb-head">
+              <span class="fb-badge" id="fbBadge">오답!</span>
+              <span class="fb-answer" id="fbAnswer">정답: 왠지</span>
+              <span class="fb-skip-hint" id="fbSkipHint">터치하여 넘기기</span>
+            </div>
+            <p class="fb-rule" id="fbRule">‘왜인지’의 줄임말만 ‘왠지’로 씁니다.</p>
+          </div>
+        </article>
+
+        <div class="play-footer-bar">
+          <button type="button" class="ghost-btn" id="abortBtn">중단하고 처음으로</button>
+          <span class="spacing-legend" id="spacingHintText"></span>
+        </div>
+      </section>
+
+      <!-- 3. RESULT SCREEN -->
+      <section class="screen screen-result" id="resultScreen" aria-label="결과 화면">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-badges">
+              <span class="pill-tag red" id="resultModeTag">전체 80문항</span>
+              <span class="pill-tag gold hidden" id="newBestTag">신기록 달성!</span>
+            </div>
+            <div class="tier-stamp" id="tierStamp">
+              <span class="tier-grade" id="tierGrade">1급</span>
+            </div>
+            <p class="result-subtitle">60초 팩트체크 완료</p>
+            <h2 class="result-title" id="resultTitle">한글 맞춤법 수호자</h2>
+            <p class="result-comment" id="resultComment">웬만한 오타는 눈앞에서 걸러내는 실력자입니다.</p>
+          </div>
+
+          <div class="result-score-box">
+            <span class="score-box-label">최종 점수</span>
+            <strong class="score-box-value" id="finalScore">0</strong>
+            <span class="score-box-unit">점</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">정답 / 풀이</span>
+              <strong class="stat-val" id="finalRatio">0 / 0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">정확도</span>
+              <strong class="stat-val" id="finalAccuracy">0%</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">최고 콤보</span>
+              <strong class="stat-val" id="finalMaxCombo">0콤보</strong>
+            </div>
+            <div class="stat-box accent">
+              <span class="stat-label">누적 최고</span>
+              <strong class="stat-val" id="finalBestScore">0점</strong>
+            </div>
+          </div>
+
+          <!-- Wrong-Answer Notebook -->
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <h3>빨간펜 오답노트</h3>
+              <span class="notebook-count" id="wrongCountBadge">0건</span>
+            </div>
+            <div class="notebook-list" id="wrongList"></div>
+          </div>
+
+          <!-- Certificate Download Section -->
+          <div class="cert-panel">
+            <div class="cert-input-row">
+              <label for="nicknameInput">인증서 이름</label>
+              <input type="text" id="nicknameInput" maxlength="10" placeholder="익명 교열러" autocomplete="off">
+            </div>
+            <div class="action-stack">
+              <button type="button" class="cta-btn cert" id="downloadCertBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>인증서 PNG 저장 (1080×1350)</span>
+              </button>
+              <div class="action-row-2">
+                <button type="button" class="cta-btn secondary" id="copyShareBtn">결과 텍스트 복사</button>
+                <button type="button" class="cta-btn primary" id="retryBtn">다시 도전하기</button>
+              </div>
+            </div>
+            <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden Canvas for 1080x1350 Certificate Generation -->
+    <canvas id="certCanvas" width="1080" height="1350" class="sr-canvas" aria-hidden="true"></canvas>
+
+    <!-- Confetti overlay layer -->
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

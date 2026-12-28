@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#402023">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<meta name="description" content="골목 도장집의 고양이 사장님이 되어 나무와 돌을 새기고, 인주를 묻혀 한 장씩 검수해요.">
+<meta property="og:title" content="동네 열쇠·도장집 | 막도장 조각과 인주 검수">
+<meta property="og:description" content="뒤집어 보고, 깎고, 갈고, 꾹! 손끝으로 새기는 도장집 10단계와 무한 의뢰">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://memezip.me/games/stamp-carver/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 열쇠·도장집 | 막도장 조각과 인주 검수">
+<meta name="twitter:description" content="뒤집어 보고, 깎고, 갈고, 꾹! 손끝으로 새기는 도장집 10단계와 무한 의뢰">
+<meta name="twitter:image" content="https://memezip.me/games/stamp-carver/og.png">
+<title>동네 열쇠·도장집, 막도장 조각과 인주 검수</title>
+<meta property="og:url" content="https://memezip.me/games/stamp-carver/">
+<link rel="icon" href="boss.png">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="m15 9 7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 3h8l2 2 2-2h8v16h-8l-2 2-2-2H2z" fill="currentColor"/><path d="M12 5v14" stroke="#255449" stroke-width="2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path fill="currentColor" d="M1 11 12 1l11 10-2 2-2-2v10h-5v-7h-4v7H5V11l-2 2Z"/></symbol>
+</svg>
+<main id="game">
+<section id="lobby" aria-label="가게 입구">
+<div class="world">
+<img class="boss" src="boss.png" alt="막도장을 쥔 노란 고양이 사장님">
+<img class="tools" src="tools.png" alt="">
+<h1><img src="title.png" alt="동네 열쇠·도장집, 막도장 조각과 인주 검수"></h1>
+<div class="menu">
+<button class="gold" id="start">가게 열기</button>
+<button class="green" id="orders"><svg><use href="#book"/></svg>의뢰 장부</button>
+<button class="green" id="endless"><strong>∞</strong>무한 의뢰</button>
+</div>
+<i class="spark"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+</div>
+<div class="open"><span></span>영업 중</div>
+</section>
+<nav>
+<button id="exit" aria-label="가게 입구로" hidden><svg><use href="#home"/></svg></button>
+<span id="stage"></span>
+<button id="help" aria-label="도움말">?</button>
+<button id="audio" aria-label="효과음"><svg><use href="#sound"/></svg></button>
+</nav>
+<section id="work" hidden>
+<div class="station">
+<aside>
+<div class="receipt">
+<header><span id="client"></span><span id="number"></span></header>
+<div class="brief"><canvas id="sample" width="220" height="220" role="img" aria-label="주문한 인영"></canvas>
+<div><h2 id="order"></h2><span id="spec"></span></div></div>
+<p id="quote"></p>
+</div>
+<div class="progress"><img src="boss.png" alt=""><div><small>납품 기준 <b id="pass"></b>점</small><div id="quality"></div></div></div>
+</aside>
+<div class="bench">
+<ol><li>도안 확인</li><li>조각칼</li><li>사포질</li><li>인주 검수</li></ol>
+<h2 id="guide"></h2><p id="hint"></p>
+<div id="choices"></div>
+<div id="board" hidden>
+<canvas id="face" width="720" height="720" aria-label="도장 작업판" tabindex="0"></canvas>
+<div id="chips"></div>
+</div>
+<div id="printing" hidden>
+<div id="sheet"><div id="chop"><strong>印</strong></div><span>시험지</span></div>
+<div id="gauge"><div id="target"></div><i></i></div>
+</div>
+<div id="foot"></div>
+</div></div></section>
+<section id="report" hidden class="paper">
+<h2 id="verdict"></h2><div class="stars"></div>
+<div class="summary"><canvas id="proof" width="320" height="320"></canvas><div><strong id="points"></strong><div id="details"></div></div></div>
+<p id="note"></p>
+<button class="gold" id="next">다음 의뢰</button>
+<div class="row"><button class="green" id="retry">다시 도전</button><button class="green" id="download">상장 저장 ↓</button></div>
+</section>
+<dialog id="modal"><div class="paper">
+<header><h2></h2><button aria-label="닫기" id="close">×</button></header>
+<div id="contents"></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+</main></body></html>

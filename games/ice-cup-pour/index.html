@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>편의점 얼음컵 넘치지 않게 딱 채우기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/ice-cup-pour/og.png">
+<meta name="description" content="거품은 부풀고 얼음은 뜬다. 컵 테두리 직전까지 딱 채우는 7라운드 편의점 공감 게임.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="편의점 얼음컵 넘치지 않게 딱 채우기">
+<meta property="og:description" content="거품은 부풀고 얼음은 뜬다. 너는 테두리 직전에서 멈출 수 있어?">
+<meta property="og:url" content="https://memezip.me/games/ice-cup-pour/">
+<meta property="og:image" content="https://memezip.me/games/ice-cup-pour/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 6h20l-3 22H9z' fill='%2366c7f4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><b id="roundLabel">1 / 7</b><span id="drinkLabel">아메리카노</span></div>
+    <div><small>점수</small><b id="scoreLabel">0</b></div>
+    <div><small>최고</small><b id="bestLabel">0</b></div>
+    <button id="muteBtn" type="button" aria-pressed="false" aria-label="음소거">🔊</button>
+    <button id="restartBtn" type="button" aria-label="처음부터">↻</button>
+  </header>
+  <div id="stage">
+    <canvas id="game" aria-label="얼음컵 따르기 게임 화면"></canvas>
+    <section id="intro" class="panel">
+      <p class="kicker">편의점 앞 7잔 챌린지</p>
+      <h1>얼음컵<br>넘치지 않게<br>딱 채우기</h1>
+      <ul>
+        <li><b>꾹</b> 누르면 따르고, <b>떼면</b> 멈춰요</li>
+        <li>누른 채 <b>위·아래</b>로 끌면 기울기 조절</li>
+        <li>PC는 <kbd>Space</kbd> + <kbd>↑</kbd><kbd>↓</kbd></li>
+        <li><b>노란 띠</b>에 맞추면 만점. 넘치면 0점</li>
+        <li>너무 기울이면 얼음이 튀어요</li>
+      </ul>
+      <button id="startBtn" class="primary" type="button">따르러 가기</button>
+    </section>
+    <section id="end" class="panel" hidden>
+      <p class="kicker" id="endKicker">7잔 완료</p>
+      <h2 id="endTitle"></h2>
+      <p id="endScore"></p>
+      <ol id="endList"></ol>
+      <button id="retryBtn" class="primary" type="button">한 판 더</button>
+      <button id="saveBtn" type="button">인증서 PNG 저장</button>
+    </section>
+  </div>
+  <footer>
+    <button id="serveBtn" type="button">이대로 서빙 <kbd>Enter</kbd></button>
+  </footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

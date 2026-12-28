@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동네 애견 미용실: 엉킨 털 빗질과 발톱 깎기</title>
+<meta property="og:url" content="https://memezip.me/games/pet-grooming/">
+<meta name="description" content="털은 결대로, 물은 미지근하게, 발톱은 안전선까지만. 개성 넘치는 강아지 손님 열 마리를 맡아 보세요.">
+<meta name="theme-color" content="#79c3b3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="동네 애견 미용실: 엉킨 털 빗질과 발톱 깎기">
+<meta property="og:description" content="털은 결대로, 물은 미지근하게, 발톱은 안전선까지만. 대걸레 손님의 눈을 찾아 주세요.">
+<meta property="og:image" content="https://memezip.me/games/pet-grooming/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="엉킨 털의 강아지와 미용을 마친 강아지가 나란히 앉아 있는 동네 애견 미용실">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/pet-grooming/og.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/text-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/text-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.200c-1 .5-1.5 1.200-1.5 2.300M12 18.200v.3"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 24 24"><path d="M8.200 13.700 13.700 8.200a2.600 2.600 0 1 1 4.5-1.400 2.600 2.600 0 1 1-1.400 4.5L11.300 16.800a2.600 2.600 0 1 1-4.5 1.400 2.600 2.600 0 1 1 1.400-4.5z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.5 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.5l6.400-.8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.300C5 15.5 3 12 3 8.800A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.800c0 3.200-2 6.700-9 11.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<main id="home">
+  <section class="front" aria-label="가게 앞">
+    <canvas id="hero" aria-hidden="true"></canvas>
+    <div class="sign">
+      <h1>동네 애견 미용실</h1>
+      <p>엉킨 털 빗질 · 발톱 깎기</p>
+    </div>
+    <div class="front-foot">
+      <button class="btn primary big" id="btnContinue"></button>
+      <button class="btn plain" id="btnEndless"><span>무한 예약</span><small id="endBest"></small></button>
+    </div>
+  </section>
+  <section class="book" aria-labelledby="bookTitle">
+    <header>
+      <h2 id="bookTitle">예약부</h2>
+      <span class="total"><svg><use href="#i-star"/></svg><b id="starTotal">0</b>/30</span>
+      <span class="grow"></span>
+      <button class="btn small plain" id="btnMaster">상장</button>
+      <button class="icon" id="btnHelp" aria-label="조작법"><svg><use href="#i-help"/></svg></button>
+      <button class="icon mute" aria-label="소리 끄기"><svg><use href="#i-sound"/></svg></button>
+    </header>
+    <ol id="list"></ol>
+    <p class="wipe"><button id="btnReset">저장 기록 지우기</button></p>
+  </section>
+</main>
+
+<main id="play" hidden>
+  <canvas id="scene" tabindex="0" aria-label="미용 작업대. 화살표 키와 스페이스 키로도 조작할 수 있습니다."></canvas>
+  <aside class="ticket" aria-label="예약 내용">
+    <img id="tkFace" alt="">
+    <h2 id="tkName"></h2><p id="tkBreed"></p>
+    <blockquote id="tkAsk"></blockquote>
+    <dl><div><dt>보호자</dt><dd id="tkOwner"></dd></div><div><dt>성격</dt><dd id="tkTrait"></dd></div></dl>
+    <p class="keys" id="tkKeys"></p>
+  </aside>
+  <header class="hud">
+    <button class="icon" id="btnPause" aria-label="잠시 멈춤"><svg><use href="#i-pause"/></svg></button>
+    <ol class="steps" id="steps"></ol>
+    <button class="icon mute" aria-label="소리 끄기"><svg><use href="#i-sound"/></svg></button>
+    <div class="meters">
+      <div class="meter mood"><span>기분</span><i><b id="moodBar"></b></i></div>
+      <div class="lives" id="lives" hidden></div>
+      <div class="clock"><span>남은 시간</span><b id="clock">0</b></div>
+    </div>
+  </header>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="dock">
+    <div class="job"><p id="tip"></p><i class="bar"><b id="jobBar"></b></i></div>
+    <button class="btn primary act" id="btnAct" hidden></button>
+    <button class="btn treat" id="btnTreat"><svg><use href="#i-bone"/></svg><span>간식</span><b id="treatN">2</b></button>
+  </footer>
+</main>
+
+<dialog id="dlgBrief" aria-labelledby="bfName">
+  <img id="bfFace" alt="">
+  <p class="no" id="bfNo"></p>
+  <h2 id="bfName"></h2>
+  <blockquote id="bfAsk"></blockquote>
+  <ul class="jobs" id="bfSteps"></ul>
+  <div class="row"><button class="btn plain" data-close>예약부로</button><button class="btn primary" id="bfGo">미용 시작</button></div>
+</dialog>
+
+<dialog id="dlgResult" aria-labelledby="rsTitle">
+  <div class="photos" id="rsPhotos"><figure><canvas id="rsBefore" width="320" height="380"></canvas><figcaption>맡길 때</figcaption></figure><figure><canvas id="rsAfter" width="320" height="380"></canvas><figcaption id="rsAfterCap">찾을 때</figcaption></figure></div>
+  <div class="stars" id="rsStars" role="img"></div>
+  <h2 id="rsTitle"></h2>
+  <blockquote id="rsLine"></blockquote>
+  <table id="rsTable"></table>
+  <div class="row"><button class="btn plain" id="rsHome">예약부로</button><button class="btn plain" id="rsCert">인증서</button><button class="btn plain" id="rsRetry">다시 하기</button><button class="btn primary" id="rsNext"></button></div>
+</dialog>
+
+<dialog id="dlgPause" aria-labelledby="psTitle">
+  <h2 id="psTitle">잠깐 쉬는 중</h2>
+  <p>강아지는 물을 마시고 있어요.</p>
+  <div class="col"><button class="btn primary" id="psGo">계속하기</button><button class="btn plain" id="psRetry">처음부터 다시</button><button class="btn plain" id="psHome">예약부로 나가기</button></div>
+</dialog>
+
+<dialog id="dlgHelp" aria-labelledby="hpTitle">
+  <h2 id="hpTitle">조작법</h2>
+  <table class="help">
+    <tr><th></th><th>마우스 · 터치</th><th>키보드</th></tr>
+    <tr><th>빗질</th><td>털이 누운 방향으로 쓸고, 손을 떼고 다시 쓸기</td><td>표시된 곳의 결 방향 화살표 키</td></tr>
+    <tr><th>샴푸</th><td>누르면 따뜻하게, 떼면 식음. 초록 칸 유지</td><td>스페이스 누르기</td></tr>
+    <tr><th>드라이</th><td>누른 채 계속 옮기기. 한곳에 멈추면 뜨거움</td><td>화살표 키로 이동</td></tr>
+    <tr><th>발톱</th><td>날이 분홍 혈관 바로 아래일 때 탭</td><td>스페이스</td></tr>
+    <tr><th>공통</th><td>기분이 떨어지면 간식</td><td>T 간식, M 소리, Esc 멈춤</td></tr>
+  </table>
+  <p>만족도 55점이면 별 1개, 72점이면 2개, 88점이면 3개입니다.</p>
+  <div class="row"><button class="btn primary" data-close>알겠어요</button></div>
+</dialog>
+
+<dialog id="dlgCert" aria-labelledby="ctTitle">
+  <h2 id="ctTitle">인증서</h2>
+  <canvas id="ctView" width="1080" height="1350" role="img" aria-label="인증서 미리보기"></canvas>
+  <label>원장님 이름 <input id="ctName" maxlength="10" autocomplete="off" spellcheck="false" placeholder="이름을 적어 주세요"></label>
+  <div class="row"><button class="btn plain" data-close>닫기</button><button class="btn primary" id="ctSave">PNG 저장</button></div>
+</dialog>
+
+<dialog id="dlgReset" aria-labelledby="rtTitle">
+  <h2 id="rtTitle">기록을 지울까요?</h2>
+  <p>별, 잠금 해제, 무한 예약 최고 기록이 모두 사라집니다.</p>
+  <div class="row"><button class="btn plain" data-close>그대로 두기</button><button class="btn primary" id="rtGo">기록 지우기</button></div>
+</dialog>
+
+<noscript>이 게임은 자바스크립트가 켜져 있어야 합니다.</noscript>
+<script charset="utf-8" src="./js/data.js"></script>
+<script charset="utf-8" src="./js/dog.js"></script>
+<script charset="utf-8" src="./js/audio.js"></script>
+<script charset="utf-8" src="./js/scene.js"></script>
+<script charset="utf-8" src="./js/certificate.js"></script>
+<script charset="utf-8" src="./js/game.js"></script>
+</body>
+</html>

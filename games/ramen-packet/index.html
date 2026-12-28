@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>라면 스프 봉지 가루 안 튀게 뜯기</title>
+<meta name="twitter:image" content="https://memezip.me/games/ramen-packet/og.png">
+<meta name="description" content="물은 끓는데 스프 봉지가 안 뜯긴다. 7봉지를 한 톨도 안 흘리고 뜯을 수 있을까?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="라면 스프 봉지 가루 안 튀게 뜯기">
+<meta property="og:description" content="물은 끓는데 스프 봉지가 안 뜯긴다. 7봉지를 한 톨도 안 흘리고 뜯을 수 있을까?">
+<meta property="og:url" content="https://memezip.me/games/ramen-packet/">
+<meta property="og:image" content="https://memezip.me/games/ramen-packet/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='2' fill='%23e8402c'/%3E%3Cpath d='M6 9l7 3-7 1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div><small>봉지</small><b id="hRound">-</b></div>
+    <div><small>점수</small><b id="hScore">0</b></div>
+    <div><small>최고</small><b id="hBest">0</b></div>
+    <button id="mute" type="button" aria-label="소리 끄기/켜기" aria-pressed="false">🔊</button>
+    <button id="restart" type="button" aria-label="처음부터 다시">↻</button>
+  </header>
+  <div id="stage">
+    <canvas id="cv" width="720" height="960" aria-label="라면 스프 봉지 뜯기 게임 화면"></canvas>
+    <button id="towel" type="button" hidden>🧻 손 닦기 (T)</button>
+    <div id="overlay"><div id="panel" role="dialog" aria-live="polite"></div></div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e2245" />
+  <title>아침 알람 10개 60초 기상 전쟁</title>
+<meta property="og:url" content="https://memezip.me/games/morning-alarm/">
+  <meta name="description" content="07:00부터 07:25까지 줄줄이 울리는 알람 10개를 60초 안에 제압하라! 거대한 5분 뒤 다시 울림(스누즈) 함정을 피하고 칼기상 프로 인증서를 받아보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="아침 알람 10개 60초 기상 전쟁" />
+  <meta property="og:description" content="거대한 스누즈 함정을 피해 도망가는 알람 끄기·밀어서 해제·암산·연타 미션 10개를 60초 안에 클리어하세요!" />
+  <meta property="og:image" content="https://memezip.me/games/morning-alarm/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="아침 알람 10개 60초 기상 전쟁" />
+  <meta name="twitter:description" content="아침 7시 알람 지옥에서 60초 안에 생존하고 칼기상 프로 인증서 PNG를 저장하세요!" />
+  <meta name="twitter:image" content="https://memezip.me/games/morning-alarm/og.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='35' r='22' fill='%23ff5a4e' stroke='%231e2245' stroke-width='4'/%3E%3Ccircle cx='32' cy='35' r='16' fill='%23fff8ee'/%3E%3Cpath d='M32 25v11l8 5' stroke='%231e2245' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 18l10-8M54 18l-10-8' stroke='%23ffba24' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="room-bg" id="roomBg" aria-hidden="true">
+    <div class="window-glow"></div>
+    <div class="desk-decor desk-decor-left">
+      <div class="desk-pill">
+        <span class="desk-label">오늘의 생존 목표</span>
+        <strong>알람 10개 / 60초</strong>
+      </div>
+      <div class="desk-tip">
+        <span>PC 조작 안내</span>
+        <ul>
+          <li>도망 버튼: 클릭 · <code>Space</code></li>
+          <li>밀어서 해제: 드래그 · <code>→</code> 연타</li>
+          <li>암산 해제: 클릭 · <code>1~4</code></li>
+          <li>흔들기 연타: 클릭 · <code>Space</code></li>
+          <li>음소거: <code>M</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="desk-decor desk-decor-right">
+      <div class="desk-best-card">
+        <span class="desk-label">내 최고 기록</span>
+        <strong id="deskBestScore">0점</strong>
+        <span class="desk-sub" id="deskBestMeta">아직 기록 없음</span>
+      </div>
+      <div class="desk-warning">
+        <span>⚠ 주의</span>
+        <p>노란색 <strong>5분 뒤 다시 울림</strong> 버튼은 지각 게이지를 크게 올리는 함정입니다.</p>
+      </div>
+    </div>
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+  </div>
+
+  <main class="app-shell">
+    <div class="phone-frame" id="phoneFrame" role="application" aria-label="아침 알람 10개 60초 기상 전쟁">
+      <div class="phone-speaker" aria-hidden="true"></div>
+
+      <div class="screen" id="screen">
+        <!-- Top Status Bar -->
+        <header class="top-bar">
+          <div class="status-left">
+            <span class="mini-pill" id="alarmProgressPill">0 / 10</span>
+            <span class="combo-badge hidden" id="comboBadge">x2</span>
+          </div>
+          <div class="timer-display" id="timerDisplay" aria-live="polite">60.0s</div>
+          <div class="status-right">
+            <button type="button" class="icon-btn" id="muteBtn" aria-label="소리 끄기" title="소리 토글 (M)">
+              <span id="muteIcon" aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Tardiness Gauge -->
+        <div class="tardiness-wrap" id="tardinessWrap">
+          <div class="tardiness-head">
+            <span class="tardiness-label">지각 게이지</span>
+            <span class="tardiness-value" id="tardinessValue">0%</span>
+          </div>
+          <div class="tardiness-track" role="progressbar" aria-label="지각 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tardinessTrack">
+            <div class="tardiness-fill" id="tardinessFill"></div>
+          </div>
+        </div>
+
+        <!-- START VIEW -->
+        <section class="view view-start active" id="startView">
+          <div class="hero-badge">한국 직장인·학생 공감 100%</div>
+          <div class="hero-clock-wrap">
+            <svg class="hero-bell" viewBox="0 0 88 88" width="76" height="76" aria-hidden="true">
+              <path d="M16 26 L28 15 M72 26 L60 15" stroke="#ffba24" stroke-width="7" stroke-linecap="round" />
+              <circle cx="44" cy="48" r="28" fill="#ff5a4e" />
+              <circle cx="44" cy="48" r="22" fill="#fffaf2" />
+              <path d="M44 33 V49 L55 56" stroke="#1e2245" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <circle cx="44" cy="48" r="3.5" fill="#1e2245" />
+            </svg>
+            <div class="hero-time">07:00</div>
+          </div>
+
+          <h1 class="game-title">아침 알람 10개<br /><span>60초 기상 전쟁</span></h1>
+          <p class="game-desc">
+            07:00부터 07:25까지 줄줄이 울리는 알람 10개를 제압하세요.<br />
+            거대한 <strong>스누즈 함정</strong>을 누르면 지각 게이지가 폭주합니다!
+          </p>
+
+          <div class="feature-chips" aria-label="기상 미션 종류">
+            <span>도망 버튼 잡기</span>
+            <span>밀어서 해제</span>
+            <span>암산 해제</span>
+            <span>연타 흔들기</span>
+            <span>진짜 끄기 찾기</span>
+          </div>
+
+          <div class="best-panel" id="startBestPanel">
+            <div class="best-item">
+              <span>최고 점수</span>
+              <strong id="startBestScore">0점</strong>
+            </div>
+            <div class="best-divider"></div>
+            <div class="best-item">
+              <span>최고 기록</span>
+              <strong id="startBestDetail">첫 도전 대기</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary btn-start" id="startBtn">
+            기상 전쟁 시작!
+          </button>
+          <p class="hint-line">터치·클릭 또는 Enter / Space로 바로 시작</p>
+        </section>
+
+        <!-- PLAY VIEW -->
+        <section class="view view-play" id="playView" aria-live="polite">
+          <!-- Floating feedback toast -->
+          <div class="toast-layer" id="toastLayer" aria-hidden="true"></div>
+
+          <!-- Alarm Header -->
+          <div class="alarm-header" id="alarmHeader">
+            <div class="alarm-time-row">
+              <span class="alarm-ring-icon" aria-hidden="true">⏰</span>
+              <span class="alarm-clock-text" id="alarmClockText">07:00</span>
+            </div>
+            <div class="alarm-name" id="alarmName">진짜 일어남 (예고편)</div>
+            <div class="mission-guide" id="missionGuide">슬라이더를 오른쪽 끝까지 밀어 해제하세요</div>
+          </div>
+
+          <!-- Dynamic Slot: Snooze can swap to top for alarm #8 trap -->
+          <div class="play-stack" id="playStack">
+            <!-- Mission Arena -->
+            <div class="mission-arena" id="missionArena"></div>
+
+            <!-- Giant Snooze Trap Button -->
+            <button type="button" class="snooze-trap" id="snoozeBtn">
+              <span class="snooze-top">😴 함정 · 지각 +22% · -3초</span>
+              <span class="snooze-main">5분 뒤 다시 울림</span>
+              <span class="snooze-sub" id="snoozeSub">딱 5분만 더 눈 감을까…?</span>
+            </button>
+          </div>
+
+          <!-- Mini Progress Dots -->
+          <div class="alarm-dots" id="alarmDots" aria-label="알람 진행 현황"></div>
+        </section>
+
+        <!-- RESULT VIEW -->
+        <section class="view view-result" id="resultView">
+          <div class="result-badge" id="resultBadge">기상 판정</div>
+          <h2 class="result-title" id="resultTitle">칼기상 프로!</h2>
+          <p class="result-comment" id="resultComment">오늘 하루도 지각 없이 승리했습니다.</p>
+
+          <div class="new-record-ribbon hidden" id="newRecordRibbon">★ 최고 기록 갱신!</div>
+
+          <div class="result-stats-grid">
+            <div class="stat-box">
+              <span>제압 알람</span>
+              <strong id="resCleared">10 / 10</strong>
+            </div>
+            <div class="stat-box">
+              <span>최종 점수</span>
+              <strong id="resScore">0점</strong>
+            </div>
+            <div class="stat-box">
+              <span>최대 콤보</span>
+              <strong id="resCombo">x0</strong>
+            </div>
+            <div class="stat-box">
+              <span>소요 시간</span>
+              <strong id="resTime">0.0초</strong>
+            </div>
+            <div class="stat-box">
+              <span>스누즈 함정</span>
+              <strong id="resSnooze">0회</strong>
+            </div>
+            <div class="stat-box">
+              <span>지각 게이지</span>
+              <strong id="resTardiness">0%</strong>
+            </div>
+          </div>
+
+          <div class="result-best-line" id="resultBestLine">저장된 최고 기록: 0점</div>
+
+          <div class="cert-preview-card">
+            <img id="certPreviewImg" alt="발급된 기상 인증서 미리보기" class="cert-preview-img" />
+            <div class="cert-actions">
+              <button type="button" class="btn-download" id="downloadCertBtn">
+                인증서 PNG 저장 (1080×1350)
+              </button>
+              <button type="button" class="btn-primary btn-retry" id="retryBtn">
+                다시 도전하기
+              </button>
+            </div>
+          </div>
+          <div class="download-status" id="downloadStatus" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="phone-home-bar" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>

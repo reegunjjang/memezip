@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#492736">
+<meta name="description" content="가족사진부터 서예 작품까지, 손끝으로 완성하는 열 가지 의뢰. 마지막 수평 0.0°에 도전하세요.">
+<meta property="og:title" content="동네 액자공방 | 수평 맞추기와 액자 틀 제작">
+<meta property="og:description" content="재단, 45도 조립, 먼지 제거, 벽걸이 수평까지. 내 손끝은 과연 몇 등급일까?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/frame-workshop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="햇살이 들어오는 동네 액자공방과 잠든 고양이">
+<title>동네 액자공방 | 수평 맞추기와 액자 틀 제작</title>
+<meta property="og:url" content="https://memezip.me/games/frame-workshop/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/frame-workshop/og.png">
+<link rel="icon" href="cat.png">
+<link rel="preload" as="font" href="pixel.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<div id="room" aria-hidden="true"><img src="cat.png" alt=""><i></i><i></i><i></i></div>
+<header>
+<button id="home" hidden aria-label="공방으로" title="공방으로"></button>
+<div id="stars"></div>
+<div class="spacer"></div>
+<button id="mute" aria-label="소리 끄기"></button>
+<button id="help" aria-label="게임 방법">?</button>
+</header>
+<main id="main"></main>
+<dialog id="guide">
+<h2>공방 사용법</h2>
+<p>눈금을 누르거나 작업대에서 드래그해요. <strong>− / +</strong>로 한 칸씩 조절하고 초록색이 되면 확정하세요.</p>
+<ol>
+<li>매트보드의 가로와 세로를 순서대로 재단해요.</li>
+<li>두 쌍의 모서리를 45°로 맞춰 고정해요.</li>
+<li>유리에 묻은 먼지를 누르거나 쓸어내고 밀봉해요.</li>
+<li>수평계의 기포를 가운데로 옮겨 액자를 걸어요.</li>
+</ol>
+<p>4번째 의뢰부터는 초록 구간이 숨겨져요. 목표 숫자를 보며 조절하세요. 다섯 번 모두 정확하면 별 셋! 제한 시간은 없어요.</p>
+<p class="keys">방향키로 조절 · Enter로 확정 · R로 재도전<br>먼지는 Tab으로 선택하고 Space로 제거</p>
+<form method="dialog"><button class="go">알겠어요</button></form>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

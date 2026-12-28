@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141a29" />
+  <title>자판기 캔 음료 걸림 탈출: 타이밍 톡톡 챌린지</title>
+<meta property="og:url" content="https://memezip.me/games/vending-shake/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="스프링에 걸린 캔 음료를 도난 경보 울리기 전에 좌우 타이밍 톡톡과 위 칸 연쇄 낙하로 구출하세요! 1+1 대박을 노리는 5라운드 미니게임." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="자판기 캔 음료 걸림 탈출: 타이밍 톡톡 챌린지" />
+  <meta property="og:description" content="경보 울리기 전에 좌우 톡톡! 위 칸 음료를 떨어뜨려 1+1 대박 연쇄 낙하로 구출하고 구조대장 인증서를 받아보세요." />
+  <meta property="og:image" content="https://memezip.me/games/vending-shake/og.png">
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="자판기 캔 음료 걸림 탈출 타이밍 톡톡 챌린지 대표 이미지" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="자판기 캔 음료 걸림 탈출: 타이밍 톡톡 챌린지" />
+  <meta name="twitter:description" content="스프링에 걸린 음료를 도난 경보 없이 구출하는 5라운드 타이밍·연쇄 낙하 챌린지!" />
+  <meta name="twitter:image" content="https://memezip.me/games/vending-shake/og.png">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-left" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+  <div id="alarmVignette" class="alarm-vignette" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- Top Compact HUD -->
+    <header class="hud-bar" aria-label="게임 상태">
+      <div class="hud-group">
+        <div class="hud-chip">
+          <span class="hud-label">라운드</span>
+          <strong id="hudRound" class="hud-val">1/5</strong>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">남은 시간</span>
+          <strong id="hudTime" class="hud-val hud-time">60.0</strong>
+        </div>
+        <div class="hud-chip hud-chip-score">
+          <span class="hud-label">점수</span>
+          <strong id="hudScore" class="hud-val">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hud-chip hud-best" title="최고 기록">
+          <span class="hud-label">최고</span>
+          <strong id="hudBest" class="hud-val">0</strong>
+        </div>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="효과음 켜기 또는 끄기" aria-pressed="false" title="효과음 토글">
+          <span id="muteIcon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Strip: Alarm Gauge + Alerts + Goal -->
+    <section class="status-strip" aria-label="경보 및 목표 상태">
+      <div class="alarm-meter-wrap">
+        <div class="alarm-meter-head">
+          <span class="alarm-label">
+            <span id="sirenDot" class="siren-dot" aria-hidden="true"></span>
+            경보 센서
+          </span>
+          <span id="alarmText" class="alarm-pct">0%</span>
+        </div>
+        <div class="alarm-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="도난 경보 게이지">
+          <div id="alarmFill" class="alarm-fill"></div>
+          <div class="alarm-mark alarm-mark-warn" title="주의 구간"></div>
+        </div>
+      </div>
+
+      <div class="strike-wrap" aria-label="경보 경고 횟수">
+        <span class="strike-label">경고</span>
+        <div id="strikeDots" class="strike-dots">
+          <span class="strike-pip"></span>
+          <span class="strike-pip"></span>
+          <span class="strike-pip"></span>
+        </div>
+      </div>
+
+      <div class="goal-wrap">
+        <span class="goal-label">구출</span>
+        <strong id="hudTarget" class="goal-val">0/1</strong>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <section class="stage-wrap">
+      <canvas id="gameCanvas" width="460" height="580" aria-label="자판기 게임 화면"></canvas>
+
+      <!-- Floating combo / notice badge -->
+      <div id="toastBanner" class="toast-banner" aria-live="polite"></div>
+
+      <!-- Title Overlay -->
+      <div id="titleOverlay" class="overlay overlay-visible">
+        <div class="card title-card">
+          <div class="badge-pill">24H 톡톡 자판기</div>
+          <h1 class="game-title">
+            자판기 캔 음료<br />
+            <span class="title-accent">걸림 탈출!</span>
+          </h1>
+          <p class="game-sub">
+            스프링에 아슬아슬 걸린 음료를 <strong>경보가 울리기 전에</strong><br />
+            타이밍 톡톡 &amp; 위 칸 <strong>1+1 연쇄 낙하</strong>로 구출하세요.
+          </p>
+
+          <div class="mini-legend">
+            <div class="legend-item">
+              <kbd>←</kbd><kbd>→</kbd>
+              <span>좌우 흔들기</span>
+            </div>
+            <div class="legend-item">
+              <kbd>Space</kbd>
+              <span>위 칸 톡 치기</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot"></span>
+              <span>황금 구간 적중!</span>
+            </div>
+          </div>
+
+          <div class="title-best-row">
+            최고 기록 <strong id="titleBest">0</strong>점
+          </div>
+
+          <button id="startBtn" type="button" class="btn-primary">
+            도전 시작하기
+          </button>
+          <p class="tiny-note">PC 키보드·마우스 &amp; 모바일 터치 지원 · 순수 로컬 게임</p>
+        </div>
+      </div>
+
+      <!-- Round Clear Overlay -->
+      <div id="roundOverlay" class="overlay">
+        <div class="card round-card">
+          <div id="roundBadge" class="badge-pill badge-mint">ROUND CLEAR</div>
+          <h2 id="roundTitle" class="round-title">구출 성공!</h2>
+          <p id="roundSub" class="round-sub">다음 칸에는 더 단단히 걸려 있습니다.</p>
+          <div id="roundBonus" class="round-bonus">+120 무경보 보너스</div>
+          <button id="nextRoundBtn" type="button" class="btn-primary btn-compact">다음 라운드 →</button>
+        </div>
+      </div>
+
+      <!-- Alarm Freeze Banner -->
+      <div id="alarmOverlay" class="overlay overlay-clear-bg">
+        <div class="card alarm-card">
+          <div class="alarm-siren-big" aria-hidden="true">🚨</div>
+          <h2 class="alarm-title">삐비빅! 도난 경보!</h2>
+          <p id="alarmSub" class="alarm-sub">경비원이 쳐다봤습니다 (-150점)</p>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="resultOverlay" class="overlay">
+        <div class="card result-card">
+          <div id="resultBadge" class="badge-pill">챌린지 완주</div>
+          <div class="rank-row">
+            <div id="resultRank" class="rank-stamp">S</div>
+            <div class="rank-meta">
+              <h2 id="resultRankTitle" class="rank-title">자판기 구조대장</h2>
+              <div class="result-score-line">
+                <strong id="resultScore">0</strong><span>점</span>
+              </div>
+              <div id="newBestTag" class="new-best-tag hidden">NEW BEST!</div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-k">클리어</span>
+              <strong id="statRounds" class="stat-v">5/5</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">구출 수</span>
+              <strong id="statRescued" class="stat-v">0캔</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">최대 연쇄</span>
+              <strong id="statChain" class="stat-v">1연쇄</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">경보 울림</span>
+              <strong id="statAlarms" class="stat-v">0회</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">퍼펙트 톡</span>
+              <strong id="statPerfect" class="stat-v">0회</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">최고 기록</span>
+              <strong id="statBest" class="stat-v">0</strong>
+            </div>
+          </div>
+
+          <div class="cert-preview-wrap">
+            <canvas id="certPreview" width="320" height="400" aria-label="인증서 미리보기"></canvas>
+          </div>
+
+          <div class="result-actions">
+            <button id="downloadCertBtn" type="button" class="btn-gold">
+              인증서 PNG 저장 (1080×1350)
+            </button>
+            <div class="result-sub-actions">
+              <button id="retryBtn" type="button" class="btn-primary btn-compact">다시 도전</button>
+              <button id="homeBtn" type="button" class="btn-ghost">처음으로</button>
+            </div>
+          </div>
+          <p id="downloadNote" class="tiny-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timing Rhythm Bar -->
+    <section class="timing-panel" aria-label="타이밍 게이지">
+      <div class="timing-labels">
+        <span id="timingHint" class="timing-hint">황금 구간에서 톡! 누르면 충격 UP · 경보 DOWN</span>
+        <span id="comboBadge" class="combo-badge hidden">0 COMBO</span>
+      </div>
+      <div class="timing-track">
+        <div id="sweetZone" class="sweet-zone"></div>
+        <div id="sweetCore" class="sweet-core"></div>
+        <div id="timingCursor" class="timing-cursor"></div>
+      </div>
+    </section>
+
+    <!-- Action Controls -->
+    <footer class="controls-bar" aria-label="조작 버튼">
+      <button id="btnLeft" type="button" class="ctrl-btn ctrl-side" aria-label="왼쪽 흔들기 (A 또는 왼쪽 화살표)">
+        <span class="ctrl-arrow">◀</span>
+        <span class="ctrl-main">좌 흔들기</span>
+        <span class="ctrl-key">A / ←</span>
+      </button>
+
+      <button id="btnDrop" type="button" class="ctrl-btn ctrl-drop" aria-label="위 칸 톡 치기 (스페이스바)">
+        <span class="ctrl-arrow">▼</span>
+        <span class="ctrl-main">위 칸 톡!</span>
+        <span class="ctrl-key">Space</span>
+      </button>
+
+      <button id="btnRight" type="button" class="ctrl-btn ctrl-side" aria-label="오른쪽 흔들기 (D 또는 오른쪽 화살표)">
+        <span class="ctrl-arrow">▶</span>
+        <span class="ctrl-main">우 흔들기</span>
+        <span class="ctrl-key">D / →</span>
+      </button>
+    </footer>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="items.js"></script>
+  <script src="cert.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

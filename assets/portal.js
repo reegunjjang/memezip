@@ -94,6 +94,49 @@
     'ski-slope': stars('kski-slope-save-v1', own)
   };
 
+  /* 12월 28일 추가분: 별을 배열이나 { 단계: 별 } 꼴로 저장합니다. 별을 받은 단계 수를 셉니다 */
+  var STAR_SAVES = {
+    'apartment-water': ['apt-water-v1', 'best'],
+    'aquarium-route': ['reef-route-v1', 'best'],
+    'traffic-conductor': ['rush-junction-1', 'best'],
+    'cinema-manager': ['cine-keeper-v1', 'stars'],
+    'harbor-crane': ['port-tower-v1', 'stars'],
+    'comic-rental': ['comic-shop-v1', 'stars'],
+    'frame-workshop': ['frame-shop-v1', 'stars'],
+    'grain-mill': ['grain_mill_save_v1', 'stageStars'],
+    'night-market': ['night_market_tycoon_v1', 'stars'],
+    'optician-shop': ['optician_shop_save_v1', 'stageStars'],
+    'photo-studio': ['photoStudioSave_v1', 'stageStars'],
+    'post-office': ['post_office_master_v1', 'stageStars'],
+    'bike-repair': ['bike_repair_save_v1', 'stageStars'],
+    'hardware-store': ['hw_store_master_v1', 'stageStars'],
+    'library-sorter': ['k_library_sorter_v1', 'stageStars'],
+    'stationery-shop': ['street.stationery.v1', 'stars'],
+    'tailor-shop': ['tailor-progress-1', 'stars'],
+    'ricecake-shop': ['rice.shop.v1', 'stars'],
+    'print-shop': ['print-shop-v1', 'stars'],
+    'pet-grooming': ['pet-grooming:v1', 'stars'],
+    'neighborhood-pharmacy': ['dongne_pharmacy_master_v1', 'stages'],
+    'car-wash': ['car-wash-v1', 'stars'],
+    'herb-clinic': ['herb-clinic-v1', 'stars'],
+    'instrument-shop': ['instrument-shop-v1', 'stars'],
+    'jewelry-bench': ['jewelry-bench-v1', 'stars'],
+    'leather-atelier': ['leather-atelier-v1', 'stars'],
+    'pottery-studio': ['pottery-studio-v1', 'stars'],
+    'shoe-repair': ['shoe-repair-v1', 'stars'],
+    'subway-driver': ['metro.stopmaster.v1', 'stars'],
+    'watchmaker-shop': ['watchmaker-shop-v1', 'stars'],
+    'stamp-carver': ['stamp_carver_v1', 'records'],
+    'woodshop-craft': ['woodshop-craft.v1', 'stars']
+  };
+  Object.keys(STAR_SAVES).forEach(function (id) {
+    progress[id] = function () {
+      var d = read(STAR_SAVES[id][0], null) || {}, o = d[STAR_SAVES[id][1]] || {};
+      var n = Object.keys(o).filter(function (k) { var v = o[k]; return Number(v && typeof v === 'object' ? v.stars || v.bestStars : v) > 0; }).length;
+      return { done: Math.min(10, n), total: 10, unit: 'STAGE ' };
+    };
+  });
+
   /* 단계가 없는 미니게임은 최고 기록을 한 줄로 보여 줍니다. 기록이 없으면 빈 문자열입니다 */
   function num(key) { var v = Number(read(key, 0)); return isFinite(v) && v > 0 ? v : 0; }
   function obj(key) { var d = read(key, null); return d && typeof d === 'object' ? d : {}; }

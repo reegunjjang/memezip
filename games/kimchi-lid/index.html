@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>김치통 뚜껑 네 면 잠그기 | 국물 새면 끝</title>
+<meta name="twitter:image" content="https://memezip.me/games/kimchi-lid/og.png">
+<meta name="description" content="딸깍! 마주보는 순서와 적정 힘으로 네 면 날개를 잠그는 6라운드 밀폐 도전">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김치통 뚜껑 네 면 잠그기">
+<meta property="og:description" content="한쪽만 세게 누르면 반대쪽이 튕긴다. 국물 새기 전에 밀폐하라!">
+<meta property="og:image" content="https://memezip.me/games/kimchi-lid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://memezip.me/games/kimchi-lid/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff4e2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23d93a2b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>김치통 <em>네 면 잠그기</em></h1>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+
+  <section id="start" class="screen">
+    <div class="hero" aria-hidden="true">🥬</div>
+    <p class="lead">국물이 넘치기 직전!<br>네 날개를 <b>딸깍</b> 잠가라.</p>
+    <ol>
+      <li><b>꾹 누르고</b> 게이지가 <span class="g">초록 구간</span>일 때 <b>떼기</b></li>
+      <li>잠근 다음은 반드시 <b>맞은편</b> (위↔아래, 왼↔오른)</li>
+      <li>너무 세거나 순서가 틀리면 <b>반대쪽이 튕김</b></li>
+    </ol>
+    <p class="keys">키보드: 방향키 또는 WASD를 누르고 떼기</p>
+    <button class="big" id="go" type="button">뚜껑 닫으러 가기</button>
+    <p class="best" id="bestStart"></p>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="hud">
+      <span id="round"></span><span id="lives"></span><span id="score"></span>
+    </div>
+    <div class="broth"><i id="brothFill"></i><b id="brothText"></b></div>
+    <div id="stage">
+      <div id="tub">
+        <div id="lid"><div id="label"></div></div>
+        <div id="spill"></div>
+      </div>
+      <button type="button" class="flap" data-s="0" aria-label="위 날개"><span></span></button>
+      <button type="button" class="flap" data-s="1" aria-label="오른쪽 날개"><span></span></button>
+      <button type="button" class="flap" data-s="2" aria-label="아래 날개"><span></span></button>
+      <button type="button" class="flap" data-s="3" aria-label="왼쪽 날개"><span></span></button>
+      <div id="pop" role="status" aria-live="polite"></div>
+    </div>
+    <div class="gauge"><i id="zone"></i><i id="force"></i></div>
+    <p id="hint"></p>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p id="endTitle" class="lead"></p>
+    <img id="cert" alt="밀폐 인증서">
+    <p id="endStat"></p>
+    <button class="big" id="again" type="button">바로 다시 도전 (R)</button>
+    <button class="sub" id="save" type="button">인증서 PNG 저장</button>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff6e6;background:#2b2342;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+#app{height:100%;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom))}
+header{display:flex;gap:6px;align-items:stretch}
+.stat{flex:1;min-width:0;background:#ffffff14;border-radius:12px;text-align:center;padding:4px 2px}
+.stat small{display:block;font-size:11px;opacity:.7}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;background:#ffffff24;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff}
+#mute{width:48px;font-size:20px}
+#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+#cv{display:block;touch-action:none;cursor:grab;border-radius:18px}
+#cv:active{cursor:grabbing}
+.panel{position:absolute;inset:8px 0;margin:auto;height:fit-content;max-height:calc(100% - 16px);overflow:auto;width:min(94%,420px);background:#3a2f57f5;border:2px solid #ffb347;border-radius:22px;padding:18px 16px;text-align:center;box-shadow:0 16px 40px #0008}
+h1{font-size:32px;line-height:1.15}
+h1 em{font-style:normal;color:#ffb347}
+h2{font-size:25px;color:#ffb347;margin:4px 0}
+.panel p{margin:8px 0;line-height:1.5}
+ul{list-style:none;text-align:left;font-size:14px;line-height:1.55;background:#0003;border-radius:14px;padding:10px 12px;margin:8px 0 12px}
+li{margin:3px 0}
+.c-thin{color:#ffe066}.c-tight{color:#ff8f8f}.c-pith{color:#d9f5ff}
+.panel button{display:block;width:100%;padding:13px;margin-top:8px;font-size:16px}
+.panel button.big{background:#ff8a00;color:#2b1600;font-size:19px}
+#score{font-size:52px;font-weight:900}
+#help{font-size:12px;text-align:center;opacity:.65;padding-top:4px}
+@media (pointer:coarse){.pc{display:none}}
+@media (max-height:640px){h1{font-size:25px}.panel{padding:10px}ul{font-size:12px;padding:6px 10px;margin:4px 0}.panel p{margin:4px 0;font-size:13px}.panel button{padding:9px}#score{font-size:36px}}

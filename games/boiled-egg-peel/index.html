@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>삶은 계란 안 깨트리고 매끈하게 껍질 까기 | 밈집</title>
+<meta property="og:url" content="https://memezip.me/games/boiled-egg-peel/">
+  <meta name="description" content="톡톡 금 내고 결 따라 살살! 흰자 손상 0%에 도전하는 60초 정밀 손맛 계란 박피 미니게임. 완숙·촉촉 반숙·구운 맥반석·황금 특대란까지 매끈하게 까고 장인 인증서를 받아가세요." />
+  <meta name="theme-color" content="#fff4da" />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="밈집 미니게임" />
+  <meta property="og:title" content="삶은 계란 안 깨트리고 매끈하게 껍질 까기" />
+  <meta property="og:description" content="톡톡 깨서 결 따라 살살! 손상률 0% 무결점 달걀에 도전하는 60초 껍질 박피 챌린지. 1080×1350 계란 박피 장인 인증서 발급!" />
+  <meta property="og:image" content="https://memezip.me/games/boiled-egg-peel/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="삶은 계란 안 깨트리고 매끈하게 껍질 까기" />
+  <meta name="twitter:description" content="톡톡 깨서 살살 벗겨라! 완숙·반숙·맥반석 정밀 손맛 미니게임" />
+  <meta name="twitter:image" content="https://memezip.me/games/boiled-egg-peel/og.png">
+
+  <!-- Inline SVG favicon (zero external request) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff3d1' stroke='%233a2618' stroke-width='4'/%3E%3Cpath d='M32 10c11 0 18 14 18 26 0 11-8 18-18 18S14 47 14 36c0-12 7-26 18-26z' fill='%23ffffff' stroke='%233a2618' stroke-width='3.5'/%3E%3Cpath d='M16 31l7 4 5-6 6 5 7-4 8 5c-2-13-8-25-17-25S18 20 16 31z' fill='%23e7c697' stroke='%233a2618' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='41' r='2.3' fill='%233a2618'/%3E%3Ccircle cx='37' cy='41' r='2.3' fill='%233a2618'/%3E%3Cpath d='M29 46c2 2 4 2 6 0' fill='none' stroke='%233a2618' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top HUD -->
+    <header class="hud" aria-label="게임 상태 표시줄">
+      <div class="hud-group hud-left">
+        <div class="pill timer-pill" id="timerPill" aria-live="polite">
+          <span class="pill-label" id="timerLabel">남은 시간</span>
+          <span class="pill-value" id="timerValue">60.0s</span>
+        </div>
+        <div class="pill score-pill">
+          <span class="pill-label">점수</span>
+          <span class="pill-value" id="scoreValue">0</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="combo-badge hidden" id="comboBadge">
+          <span id="comboText">x1</span>
+        </div>
+        <div class="buff-badge hidden" id="buffBadge">🧊 얼음물 버프!</div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="pill best-pill">
+          <span class="pill-label">최고</span>
+          <span class="pill-value" id="bestHudValue">0</span>
+        </div>
+        <button class="icon-btn" id="muteBtn" type="button" aria-label="소리 켜기/끄기" title="소리 토글 (M)">
+          <span id="muteIcon" aria-hidden="true">🔊</span>
+        </button>
+        <button class="icon-btn" id="restartTopBtn" type="button" aria-label="다시 시작" title="다시 시작 (R)">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Egg Gauges -->
+    <section class="gauge-strip" aria-label="계란 상태 게이지">
+      <div class="stage-meta">
+        <span class="egg-badge" id="eggBadge">1알째 · 완숙 계란</span>
+        <span class="phase-pill phase-crack" id="phasePill">① 톡톡 금 내기</span>
+      </div>
+
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-head">
+            <span>껍질 잔여량</span>
+            <strong id="shellPct">100%</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill shell-fill" id="shellBar" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="meter-head">
+            <span>흰자 손상률</span>
+            <strong id="damagePct" class="dmg-safe">0%</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill damage-fill dmg-safe-bg" id="damageBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="gameCanvas" aria-label="삶은 계란 껍질 까기 게임 캔버스"></canvas>
+
+      <!-- Subtle floating status banner during egg completion -->
+      <div class="egg-banner hidden" id="eggBanner" role="status" aria-live="polite">
+        <div class="egg-banner-grade" id="eggBannerGrade">PERFECT!</div>
+        <div class="egg-banner-sub" id="eggBannerSub">손상률 0% · +1,200점 · +2.0초</div>
+      </div>
+
+      <!-- Force guide legend -->
+      <div class="force-tip" id="forceTip">
+        <span class="dot dot-sweet"></span> 알맞은 힘
+        <span class="sep">·</span>
+        <span class="dot dot-hard"></span> 세게 뜯으면 손상!
+      </div>
+    </main>
+
+    <!-- Bottom Hint Bar -->
+    <footer class="bottom-bar">
+      <span class="hint-text" id="hintText">계란을 톡톡 두드려 금을 내보세요 · 클릭 / 터치 / Space</span>
+      <div class="mini-stats">
+        <span id="peeledCountPill">완성 0알</span>
+        <span class="sep">·</span>
+        <span id="perfectCountPill">무결점 0알</span>
+      </div>
+    </footer>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <div class="card start-card">
+        <div class="card-kicker">밈집 정밀 손맛 미니게임</div>
+        <h1 class="game-title" id="gameTitle">
+          삶은 계란 안 깨트리고<br />
+          <span class="accent">매끈하게 껍질 까기</span>
+        </h1>
+        <p class="game-subtitle">톡톡 두드려 금을 내고, 결 따라 살살 벗겨라!<br />흰자 손상 0% 무결점 콤보에 도전하세요.</p>
+
+        <div class="mode-toggle" role="tablist" aria-label="게임 모드 선택">
+          <button type="button" class="mode-btn active" id="modeTimeBtn" data-mode="time" role="tab" aria-selected="true">
+            ⏱ 60초 타임어택
+          </button>
+          <button type="button" class="mode-btn" id="modeRoundBtn" data-mode="round" role="tab" aria-selected="false">
+            🥚 5알 챌린지
+          </button>
+        </div>
+
+        <div class="egg-lineup" aria-label="등장 계란 종류">
+          <span class="egg-chip chip-hard">완숙</span>
+          <span class="egg-chip chip-soft">촉촉 반숙</span>
+          <span class="egg-chip chip-roasted">구운 맥반석</span>
+          <span class="egg-chip chip-runny">6분 반숙</span>
+          <span class="egg-chip chip-gold">황금 특대란</span>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-box">
+            <span class="step-num">1</span>
+            <strong>톡톡 금 내기</strong>
+            <small>표적 근처 3~5번 탭</small>
+          </div>
+          <div class="step-box">
+            <span class="step-num">2</span>
+            <strong>살살 벗기기</strong>
+            <small>드래그 · 터치 · 화살표</small>
+          </div>
+          <div class="step-box">
+            <span class="step-num">3</span>
+            <strong>손상 0% 도전</strong>
+            <small>2연속 매끈 = 얼음물 버프</small>
+          </div>
+        </div>
+
+        <div class="best-summary" id="startBestSummary">
+          <span>🏆 최고 기록 <strong id="startBestScore">0</strong>점</span>
+          <span class="sep">·</span>
+          <span>무결점 누적 <strong id="startTotalPerfects">0</strong>알</span>
+        </div>
+
+        <button type="button" class="cta-btn" id="startBtn">지금 바로 까기 시작!</button>
+        <p class="micro-note">PC 마우스·키보드(Space/화살표) &amp; 모바일 터치 지원 · 소리 켜면 손맛 2배</p>
+      </div>
+    </div>
+
+    <!-- Result Overlay -->
+    <div class="overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="card result-card">
+        <div class="result-head">
+          <div>
+            <div class="card-kicker" id="resultModeLabel">60초 타임어택 종료</div>
+            <h2 class="result-title" id="resultTitle">전설의 껍질 박피 장인</h2>
+            <div class="new-record hidden" id="newRecordBadge">🎉 최고 기록 갱신!</div>
+          </div>
+          <div class="grade-seal" id="resultGradeSeal">S+</div>
+        </div>
+
+        <div class="result-body">
+          <div class="cert-preview-wrap">
+            <canvas id="certPreviewCanvas" width="540" height="675" aria-label="계란 박피 장인 인증서 미리보기"></canvas>
+          </div>
+
+          <div class="result-stats-col">
+            <div class="stat-grid">
+              <div class="stat-tile highlight">
+                <span>최종 점수</span>
+                <strong id="resScore">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>최고 기록</span>
+                <strong id="resBest">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>깐 계란</span>
+                <strong id="resEggs">0알</strong>
+              </div>
+              <div class="stat-tile">
+                <span>100% 매끈</span>
+                <strong id="resPerfects">0알</strong>
+              </div>
+              <div class="stat-tile">
+                <span>최대 콤보</span>
+                <strong id="resCombo">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>평균 손상률</span>
+                <strong id="resAvgDmg">0%</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="cta-btn cert-btn" id="downloadCertBtn">
+                📜 인증서 PNG 저장 (1080×1350)
+              </button>
+              <div class="secondary-actions">
+                <button type="button" class="sub-btn" id="copyShareBtn">📋 결과 문구 복사</button>
+                <button type="button" class="sub-btn primary-outline" id="retryBtn">↺ 다시 까기</button>
+              </div>
+            </div>
+            <div class="toast-inline hidden" id="resultToast" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

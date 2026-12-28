@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동네 한의원: 약재 저울질과 약탕기 달이기</title>
+<meta property="og:url" content="https://memezip.me/games/herb-clinic/">
+<meta name="description" content="처방전대로 약재를 저울에 달고, 약탕기를 넘치지 않게 달이고, 약포지에 고르게 나눠 담으세요. 스테이지 10개와 무한 진료가 있는 무료 웹게임.">
+<meta name="theme-color" content="#3f1a16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="밈집">
+<meta property="og:title" content="동네 한의원: 약재 저울질과 약탕기 달이기">
+<meta property="og:description" content="달고, 달이고, 나눠 담고. 넘치면 원장님 탓입니다.">
+<meta property="og:image" content="https://memezip.me/games/herb-clinic/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="약탕기와 약저울이 놓인 동네 한의원 조제대">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 한의원: 약재 저울질과 약탕기 달이기">
+<meta name="twitter:description" content="달고, 달이고, 나눠 담고. 넘치면 원장님 탓입니다.">
+<meta name="twitter:image" content="https://memezip.me/games/herb-clinic/og.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2394502f'/%3E%3Crect x='14' y='10' width='36' height='24' fill='%23fbf8ee'/%3E%3Cpath d='M22 17h20M32 17v12M24 24h16' stroke='%23231a17' stroke-width='4'/%3E%3Ccircle cx='32' cy='47' r='8' fill='none' stroke='%23e0ab3e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<main id="menu" class="screen">
+  <header class="sign">
+    <div class="sign-text">
+      <h1>동네 한의원</h1>
+      <p>약재 저울질과 약탕기 달이기</p>
+    </div>
+    <canvas id="signArt" aria-hidden="true"></canvas>
+    <button class="icon-btn js-mute" type="button" aria-pressed="false" aria-label="소리 끄기"></button>
+  </header>
+
+  <div class="menu-actions">
+    <button id="btnStart" class="btn primary" type="button">진료 시작</button>
+    <button id="btnHow" class="btn" type="button">조제 방법</button>
+    <button id="btnCert" class="btn" type="button">인증서</button>
+  </div>
+
+  <section class="cabinet" aria-label="스테이지 고르기">
+    <div class="cab-top"><h2>진료 일지</h2><p id="starTotal"></p></div>
+    <div id="stageGrid" class="stage-grid"></div>
+    <button id="btnEndless" class="drawer endless" type="button"></button>
+  </section>
+  <p class="fine">재미로 만든 게임이에요. 처방과 무게는 전부 지어낸 것이니 실제 약은 한의사와 상의하세요.</p>
+</main>
+
+<section id="play" class="screen" hidden aria-label="진료 화면">
+  <header class="hud">
+    <button id="btnPause" class="icon-btn" type="button" aria-label="잠시 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="hud-mid"><strong id="hudStage"></strong><span id="hudCount"></span></div>
+    <div id="hudLives" class="lives" role="img"></div>
+    <button class="icon-btn js-mute" type="button" aria-pressed="false" aria-label="소리 끄기"></button>
+  </header>
+
+  <aside class="cust">
+    <div id="custFace" class="face"></div>
+    <div class="cust-talk"><b id="custWho"></b><p id="custSay"></p></div>
+    <div class="patience" role="timer" aria-label="남은 시간"><i id="patBar"></i><span id="patSec"></span></div>
+    <div class="rx"><h2 id="rxTitle"></h2><ul id="rxList"></ul></div>
+    <p id="keyHint" class="keyhint"></p>
+  </aside>
+
+  <div class="bench">
+    <ol class="steps" id="steps"><li>저울질</li><li>달이기</li><li>포장</li></ol>
+    <div class="view" id="view">
+      <canvas id="cv" tabindex="0" aria-label="조제대"></canvas>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <button id="served" class="served" type="button" hidden></button>
+    </div>
+    <div class="controls">
+      <p id="hint" class="hint"></p>
+      <div id="ctlWeigh" class="ctl">
+        <button id="btnTake" class="btn" type="button">한 조각 덜기</button>
+        <button id="btnPour" class="btn hold" type="button">꾹 눌러 붓기</button>
+        <button id="btnPut" class="btn primary" type="button">약탕기에 담기</button>
+      </div>
+      <div id="ctlBrew" class="ctl" hidden>
+        <label class="fire"><span>약불</span><input id="fire" type="range" min="0" max="100" value="40" aria-label="불 세기"><span>센불</span></label>
+        <button id="btnLid" class="btn primary" type="button">뚜껑 열기</button>
+      </div>
+      <div id="ctlPack" class="ctl" hidden>
+        <button id="btnLeft" class="btn" type="button">왼쪽 봉지</button>
+        <button id="btnFlow" class="btn primary hold" type="button">꾹 눌러 따르기</button>
+        <button id="btnRight" class="btn" type="button">오른쪽 봉지</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlgPause" class="sheet">
+  <h2>잠시 쉬는 시간</h2>
+  <p>손님 시계도 같이 멈췄어요.</p>
+  <button class="btn primary" id="btnResume" type="button">계속 진료</button>
+  <button class="btn" id="btnRetry" type="button">처음부터 다시</button>
+  <button class="btn" id="btnQuit" type="button">진료 일지로</button>
+</dialog>
+
+<dialog id="dlgHow" class="sheet wide">
+  <h2>조제 방법</h2>
+  <ol class="how">
+    <li><b>저울질</b>처방전에 적힌 약재 서랍을 열고 접시에 부으세요. 저울이 수평이 되면 약탕기에 담습니다. 서랍에서 접시로 끌어다 놓아도 됩니다.</li>
+    <li><b>달이기</b>불을 조절해 온도를 초록 구간에 맞추세요. 거품이 끝까지 차면 넘치니 그 전에 뚜껑을 여세요.</li>
+    <li><b>포장</b>누르고 있는 동안 약이 나옵니다. 좌우로 옮기며 봉지마다 똑같이 담고, 봉지 입구를 쓸어 접으세요.</li>
+  </ol>
+  <table class="keys"><caption>키보드</caption>
+    <tr><th>저울질</th><td>방향키로 서랍 고르기, 스페이스로 열고 붓기, 백스페이스로 덜기, 엔터로 담기</td></tr>
+    <tr><th>달이기</th><td>방향키로 불 조절, 스페이스로 뚜껑</td></tr>
+    <tr><th>포장</th><td>좌우 방향키로 이동, 스페이스로 따르고 접기</td></tr>
+    <tr><th>공통</th><td>P 잠시 멈춤, M 소리</td></tr>
+  </table>
+  <button class="btn primary" data-close type="button">알겠어요</button>
+</dialog>
+
+<dialog id="dlgResult" class="sheet">
+  <h2 id="resTitle"></h2>
+  <div id="resStars" class="stars" role="img"></div>
+  <p id="resLine"></p>
+  <dl id="resStats" class="stats"></dl>
+  <button class="btn primary" id="btnNext" type="button"></button>
+  <button class="btn" id="btnAgain" type="button"></button>
+  <button class="btn" id="btnResCert" type="button">인증서 받기</button>
+  <button class="btn plain" id="btnHome" type="button">진료 일지로</button>
+</dialog>
+
+<dialog id="dlgCert" class="sheet wide">
+  <h2>동네 명의 인증서</h2>
+  <label class="field">원장님 이름<input id="certName" type="text" maxlength="10" autocomplete="off" placeholder="예: 김감초"></label>
+  <img id="certImg" alt="인증서 미리보기" width="1080" height="1350">
+  <button class="btn primary" id="btnSaveCert" type="button">PNG로 저장</button>
+  <button class="btn" data-close type="button">닫기</button>
+</dialog>
+
+<noscript>이 게임은 자바스크립트를 켜야 할 수 있어요.</noscript>
+<script src="data.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="steps.js?v=1"></script>
+<script src="cert.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

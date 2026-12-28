@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>신발끈 양쪽 똑같은 길이로 묶기</title>
+<meta name="twitter:image" content="https://memezip.me/games/shoelace-tie/og.png">
+<meta name="description" content="한쪽 당기면 반대쪽이 짧아진다. 출근길 현관 7라운드, 리본 길이 0mm 오차에 도전!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="신발끈 양쪽 똑같은 길이로 묶기">
+<meta property="og:description" content="한쪽 당기면 반대쪽이 짧아진다. 7켤레 연속 칼각 가능?">
+<meta property="og:url" content="https://memezip.me/games/shoelace-tie/">
+<meta property="og:image" content="https://memezip.me/games/shoelace-tie/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><b id="hudRound">출근길 현관</b><span id="hudSub">지각까지 7켤레</span></div>
+    <div class="hr"><span>점수 <b id="hudScore">0</b></span><span>최고 <b id="hudBest">-</b></span>
+    <button id="mute" type="button" aria-label="효과음 켜기/끄기">🔊</button></div>
+  </header>
+  <div id="stage">
+    <canvas id="cv" aria-label="신발끈. 끈을 바깥쪽으로 끌어 당기세요"></canvas>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </div>
+  <div id="controls" hidden>
+    <div class="row">
+      <button type="button" class="pull" data-side="0">◀ 왼쪽 살짝<small>1mm · Q</small></button>
+      <button type="button" class="pull" data-side="1">오른쪽 살짝 ▶<small>1mm · P</small></button>
+    </div>
+    <div class="row">
+      <button type="button" class="tie" data-top="0">🎀 왼쪽 끈 위로 묶기<small>숫자 1</small></button>
+      <button type="button" class="tie" data-top="1">🎀 오른쪽 끈 위로 묶기<small>숫자 2</small></button>
+    </div>
+  </div>
+  <div id="nextBox" hidden><button type="button" id="next" class="main">다음 켤레 ▶</button></div>
+
+  <section id="intro" class="overlay">
+    <div class="panel">
+      <div class="big">👟</div>
+      <h1>신발끈 양쪽<br>똑같은 길이로 묶기</h1>
+      <p>출근 30초 전, 짝짝이로 풀린 끈.<br><b>한쪽을 당기면 반대쪽이 짧아집니다.</b></p>
+      <ul>
+        <li>끈을 <b>바깥·아래로 끌어서</b> 당기기 (탭 = 4mm)</li>
+        <li><b>위로 올려 묶는 끈</b>은 한 바퀴 감기며 짧아짐</li>
+        <li>PC: ← → 당기기, Q P 미세조정, 1 2 묶기</li>
+      </ul>
+      <button type="button" id="start" class="main">현관에 앉기</button>
+    </div>
+  </section>
+
+  <section id="result" class="overlay" hidden>
+    <div class="panel">
+      <p id="newBest" hidden>🏆 최고 기록 갱신!</p>
+      <h2 id="rTitle"></h2>
+      <div id="rScore"></div>
+      <p id="rDesc"></p>
+      <ol id="rList"></ol>
+      <button type="button" id="retry" class="main">바로 다시 묶기 (R)</button>
+      <button type="button" id="save" class="sub">📜 인증서 PNG 저장</button>
+    </div>
+  </section>
+</main>
+<script src="audio.js"></script>
+<script src="card.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

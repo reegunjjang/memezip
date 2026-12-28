@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동네 문방구: 하굣길 슬러시·뽑기 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/stationery-shop/">
+<meta name="description" content="하교 종이 울렸다! 슬러시를 담고, 뽑기를 고치고, 준비물을 찾아 거스름돈까지 돌려주자. 10일 영업과 무한 하굣길 도전.">
+<meta property="og:title" content="동네 문방구: 하굣길 슬러시·뽑기 타이쿤">
+<meta property="og:description" content="딸기 셋, 소다 둘이요! 하굣길 단골들을 모두 만족시켜 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://memezip.me/games/stationery-shop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동네 문방구: 하굣길 슬러시·뽑기 타이쿤">
+<meta name="twitter:image" content="https://memezip.me/games/stationery-shop/og.png">
+<meta name="theme-color" content="#196267">
+<link rel="preload" as="font" href="Galmuri11-Bold.woff2" type="font/woff2" crossorigin>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<div id="home">
+ <div class="shop">
+ <h1 class="sr">동네 문방구 하굣길 슬러시·뽑기 타이쿤</h1>
+ <img class="cat" src="cat.png" alt="앞발을 든 고양이 점장">
+ <i class="shine"></i><i class="shine"></i><i class="shine"></i><i class="shine"></i>
+ <div class="startPanel">
+  <button class="go yellow" id="start"><span class="play"></span><span id="startLabel">영업 시작</span></button>
+  <div class="row"><button id="stages"><i class="item" style="--i:3"></i>단계 선택</button><button id="infinite"><b>∞</b>무한 영업</button></div>
+ </div></div>
+ <nav><button id="upgrades"><i class="item" style="--i:10"></i><span id="money">0원</span><span class="plus">+</span></button><div class="row"><button id="cert" aria-label="인증서"><i class="item" style="--i:13"></i></button><button id="help" aria-label="게임 방법">?</button><button class="sound" aria-label="소리"></button></div></nav>
+</div>
+<main id="game" hidden>
+ <div id="hud"><button id="pause" aria-label="일시정지">Ⅱ</button><div id="day"></div><div id="life"></div><div class="earn"><i class="item" style="--i:10"></i><span id="income"></span></div><button class="sound" aria-label="소리"></button></div>
+ <section id="view">
+ <div class="awning"></div>
+ <div id="queue"></div><div id="child"></div><div id="bubble" aria-live="polite"></div>
+ </section>
+ <div class="timer"><div id="bar"></div></div>
+ <section id="work">
+  <div id="counter"></div><div id="toast" hidden></div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="title"><div id="card"></div></dialog>
+<div id="notice" hidden></div>
+</body></html>

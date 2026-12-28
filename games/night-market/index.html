@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>야시장 푸드트럭 | 꼬치·타코야키 불쇼 타이쿤</title>
+<meta property="og:url" content="https://memezip.me/games/night-market/">
+<meta name="theme-color" content="#14111d">
+<meta name="description" content="숯불 화력을 조절하고 닭꼬치·염통·타코야키를 황금 타이밍에 뒤집어 소스 4종을 발라라! 주말 인파 러시와 불쇼에 도전하는 야시장 푸드트럭 타이쿤.">
+<meta property="og:title" content="야시장 푸드트럭 | 꼬치·타코야키 불쇼 타이쿤">
+<meta property="og:description" content="지글지글 숯불 화력 조절, 황금 타이밍 뒤집기, 소스 4종 브러싱, 주말 인파 러시와 화려한 불쇼까지! Stage 1~10 & 무한 야시장 영업 도전.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://memezip.me/games/night-market/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="붉은 등불 아래 숯불 불쇼를 펼치는 야시장 꼬치·타코야키 푸드트럭">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="야시장 푸드트럭 | 꼬치·타코야키 불쇼 타이쿤">
+<meta name="twitter:description" content="닭꼬치·염통·타코야키를 굽고 소스 4종으로 주말 인파 러시를 뚫어라!">
+<meta name="twitter:image" content="https://memezip.me/games/night-market/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231b1526'/%3E%3Cpath d='M24 6C30 15 36 20 36 29a12 12 0 1 1-24 0c0-6 4-11 7-15 1 4 3 6 5 6 0-5-1-9 0-14z' fill='%23ff6b2b'/%3E%3Cpath d='M24 19c4 4 6 7 6 12a6 6 0 1 1-12 0c0-4 3-7 6-12z' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bgGlow" aria-hidden="true"></div>
+<main id="app">
+  <header class="topbar">
+    <div class="wallet-group">
+      <div class="pill coin-pill" title="누적 매출">
+        <span class="coin-dot" aria-hidden="true">₩</span>
+        <strong id="totalCoins">0</strong>
+      </div>
+      <div class="pill star-pill" title="획득한 별">
+        <span class="star-icon" aria-hidden="true">★</span>
+        <strong id="totalStars">0/30</strong>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button id="btnUpgrades" class="icon-btn" type="button" aria-label="푸드트럭 업그레이드" title="트럭 업그레이드">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-5h14l2 5M4 10v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8M9 19v-5h6v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btnCert" class="icon-btn" type="button" aria-label="야시장 미식 명장 인증서" title="명장 인증서">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="16.5" r="2.2" fill="currentColor"/></svg>
+      </button>
+      <button id="btnSound" class="icon-btn" type="button" aria-label="소리 끄기" title="효과음 켜기/끄기">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btnHelp" class="icon-btn" type="button" aria-label="게임 방법" title="게임 방법">?</button>
+      <button id="btnPause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="hud" hidden>
+    <div class="hud-row">
+      <div class="hud-left">
+        <span id="hudStage" class="stage-tag">STAGE 1</span>
+        <span id="hudGoal" class="goal-tag">0/4 그릇</span>
+        <span id="hudHearts" class="hearts-tag" hidden>♥♥♥</span>
+      </div>
+      <div class="hud-right">
+        <span id="hudCombo" class="combo-tag" hidden>x2</span>
+        <span id="hudScore" class="score-tag">₩0</span>
+        <span id="hudTimer" class="timer-tag">55s</span>
+      </div>
+    </div>
+    <div class="time-track">
+      <div id="timeBar"></div>
+      <div id="rushTag" class="rush-pill" hidden>주말 인파 러시!</div>
+    </div>
+  </section>
+
+  <section id="stageWrap">
+    <canvas id="scene" aria-label="야시장 푸드트럭 숯불 그릴 화면"></canvas>
+    <div id="rushBanner" class="rush-banner" hidden>주말 인파 러시 시작! 팁 +50%</div>
+    <div id="fireBanner" class="fire-banner" hidden>불쇼 발동! 초고속 굽기 · 점수 2배</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="homeOverlay">
+      <div class="title-sign">
+        <div class="lantern-badge">야시장 직화 포차</div>
+        <h1>야시장 푸드트럭</h1>
+        <p class="subtitle">꼬치 · 타코야키 불쇼 타이쿤</p>
+      </div>
+      <div class="home-actions">
+        <button id="btnPlay" class="primary-cta" type="button">
+          <span class="cta-main">영업 시작</span>
+          <small id="homeStageLabel">STAGE 1 · 첫 야시장 개장</small>
+        </button>
+        <div class="secondary-row">
+          <button id="btnStages" class="sub-cta" type="button"><span class="accent-star">★</span> 스테이지 1~10</button>
+          <button id="btnEndless" class="sub-cta" type="button"><span class="accent-inf">∞</span> 무한 야시장</button>
+        </div>
+        <button id="btnHomeCert" class="ghost-cta" type="button">야시장 미식 명장 인증서 보기 / PNG 저장</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" hidden>
+    <div class="heat-strip">
+      <div class="heat-meter-wrap">
+        <div class="heat-head">
+          <span>숯불 화력</span>
+          <strong id="heatStatus">황금 화력</strong>
+        </div>
+        <div class="heat-track">
+          <div class="heat-sweet" aria-hidden="true"></div>
+          <div id="heatFill"></div>
+        </div>
+      </div>
+      <div class="heat-btns">
+        <button id="btnFan" class="heat-btn fan" type="button">부채질<kbd>Space</kbd></button>
+        <button id="btnCool" class="heat-btn cool" type="button">식히기<kbd>C</kbd></button>
+        <button id="btnFireShow" class="heat-btn fire" type="button" disabled>
+          <span class="fire-fill" id="fireFill"></span>
+          <span class="fire-label" id="fireLabel">불쇼 0%</span>
+          <kbd>F</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div class="slot-row" aria-label="숯불 그릴 3칸">
+      <button id="slotBtn0" class="slot-btn" data-slot="0" type="button">
+        <span class="slot-top"><strong>1번 석쇠</strong><kbd>A</kbd></span>
+        <span class="slot-state">비어 있음</span>
+        <span class="slot-bar"><i></i></span>
+      </button>
+      <button id="slotBtn1" class="slot-btn" data-slot="1" type="button">
+        <span class="slot-top"><strong>2번 석쇠</strong><kbd>S</kbd></span>
+        <span class="slot-state">비어 있음</span>
+        <span class="slot-bar"><i></i></span>
+      </button>
+      <button id="slotBtn2" class="slot-btn" data-slot="2" type="button">
+        <span class="slot-top"><strong>3번 철판</strong><kbd>D</kbd></span>
+        <span class="slot-state">비어 있음</span>
+        <span class="slot-bar"><i></i></span>
+      </button>
+    </div>
+
+    <div class="menu-row" aria-label="메뉴 올리기">
+      <button id="btnFoodChicken" class="food-btn" data-food="chicken" type="button">
+        <span class="food-swatch swatch-chicken" aria-hidden="true"></span>
+        <span class="food-name">닭꼬치</span>
+        <kbd>Q</kbd>
+      </button>
+      <button id="btnFoodHeart" class="food-btn" data-food="heart" type="button">
+        <span class="food-swatch swatch-heart" aria-hidden="true"></span>
+        <span class="food-name">염통꼬치</span>
+        <kbd>W</kbd>
+      </button>
+      <button id="btnFoodTako" class="food-btn" data-food="tako" type="button">
+        <span class="food-swatch swatch-tako" aria-hidden="true"></span>
+        <span class="food-name">타코야키</span>
+        <kbd>E</kbd>
+      </button>
+    </div>
+
+    <div class="sauce-row" aria-label="소스 4종 바르기">
+      <button id="btnSauce0" class="sauce-btn" data-sauce="soy" type="button">
+        <span class="sauce-dot dot-soy" aria-hidden="true"></span>
+        <span>달콤간장</span>
+        <kbd>1</kbd>
+      </button>
+      <button id="btnSauce1" class="sauce-btn" data-sauce="spicy" type="button">
+        <span class="sauce-dot dot-spicy" aria-hidden="true"></span>
+        <span>화끈고추</span>
+        <kbd>2</kbd>
+      </button>
+      <button id="btnSauce2" class="sauce-btn" data-sauce="garlic" type="button">
+        <span class="sauce-dot dot-garlic" aria-hidden="true"></span>
+        <span>마늘크림</span>
+        <kbd>3</kbd>
+      </button>
+      <button id="btnSauce3" class="sauce-btn" data-sauce="cheese" type="button">
+        <span class="sauce-dot dot-cheese" aria-hidden="true"></span>
+        <span>고소치즈</span>
+        <kbd>4</kbd>
+      </button>
+    </div>
+  </section>
+</main>
+
+<dialog id="modal">
+  <div id="modalBody"></div>
+</dialog>
+
+<script src="audio.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

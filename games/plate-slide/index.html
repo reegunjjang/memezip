@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1d14">
+<title>회식 테이블 앞접시 쓱 배달</title>
+<meta name="twitter:image" content="https://memezip.me/games/plate-slide/og.png">
+<meta name="description" content="저 끝자리 동료에게 앞접시를 쓱! 떨어뜨리지 말고 딱 멈춰라. 7라운드 테이블 컬링">
+<meta property="og:type" content="website">
+<meta property="og:title" content="회식 테이블 끝까지 앞접시 쓱 밀어 배달하기">
+<meta property="og:description" content="저 끝자리 동료에게 앞접시를 쓱! 떨어뜨리지 말고 딱 멈춰라. 7라운드 테이블 컬링">
+<meta property="og:url" content="https://memezip.me/games/plate-slide/">
+<meta property="og:image" content="https://memezip.me/games/plate-slide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%237aa' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="stat"><small>라운드</small><b id="round">1/7</b></div>
+    <div class="stat"><small>점수</small><b id="score">0</b></div>
+    <div class="stat"><small>최고</small><b id="best">-</b></div>
+    <button id="mute" type="button" aria-pressed="false" aria-label="소리 끄기">🔊</button>
+  </header>
+  <div id="mission" aria-live="polite"></div>
+  <div id="stage">
+    <canvas id="game" width="600" height="1300" aria-label="회식 테이블. 아래로 당겼다 놓거나 스페이스바를 눌렀다 떼서 밀기"></canvas>
+    <section id="intro" class="overlay">
+      <div class="card">
+        <div class="emoji">🍽️</div>
+        <h1>앞접시<br>쓱 배달</h1>
+        <p>저 끝자리 동료가 손을 흔듭니다.<br><b>떨어뜨리지 말고 과녁에 딱</b> 멈춰 주세요.</p>
+        <ul>
+          <li><b>터치·마우스</b> 아래로 당겼다 놓기<br>(옆으로 당기면 방향 조절)</li>
+          <li><b>키보드</b> ← → 방향, 스페이스 꾹 눌렀다 떼기</li>
+          <li>바닥마다 미끄러짐이 달라요</li>
+        </ul>
+        <button class="primary" id="start" type="button">배달 시작</button>
+      </div>
+    </section>
+    <section id="result" class="overlay" hidden>
+      <div class="card">
+        <small id="newbest" hidden>🎉 최고 기록 갱신</small>
+        <h2 id="grade"></h2>
+        <div id="total"></div>
+        <p id="comment"></p>
+        <div id="rounds"></div>
+        <button class="primary" id="retry" type="button">바로 재도전</button>
+        <button class="secondary" id="download" type="button">상장 PNG 저장</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

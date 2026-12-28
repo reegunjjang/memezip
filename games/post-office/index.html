@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>동네 우체국: 무게 측정·우표·특급 분류 마스터</title>
+<meta property="og:url" content="https://memezip.me/games/post-office/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="명절·월말 등기 폭주! 저울 무게 측정부터 우표·요금 라벨 부착, 파손주의·냉장 스탬프, 권역별 분류함 투입까지 제한 시간 안에 완벽 처리하는 한국 공감 우체국 아케이드." />
+  <meta name="theme-color" content="#D93829" />
+
+  <!-- Open Graph / Twitter Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="동네 우체국 마스터" />
+  <meta property="og:title" content="동네 우체국: 무게 측정·우표·특급 분류 마스터" />
+  <meta property="og:description" content="저울 삐빅! 우표 착! 스탬프 쾅! 명절·월말 등기 폭주를 막아내는 한국 공감 우체국 정밀 아케이드. Stage 1~10 캠페인 + 무한 모드 + 에이스 인증서 발급!" />
+  <meta property="og:image" content="https://memezip.me/games/post-office/og.png">
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 우체국: 무게 측정·우표·특급 분류 마스터" />
+  <meta name="twitter:description" content="저울 무게 측정 → 우표·라벨 부착 → 취급 스탬프 → 권역 분류함 투입! 우리 동네 우체국 에이스에 도전하세요." />
+  <meta name="twitter:image" content="https://memezip.me/games/post-office/og.png">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== LOBBY / TITLE SCREEN ==================== -->
+    <section id="screen-lobby" class="screen screen-active" aria-label="메인 로비">
+      <header class="lobby-header">
+        <div class="brand-badge">
+          <span class="brand-post-icon" aria-hidden="true">📮</span>
+          <div>
+            <p class="brand-kicker">우리 동네 창구 정밀 아케이드</p>
+            <h1 class="brand-title">동네 우체국</h1>
+            <p class="brand-sub">무게 측정 · 우표 · 특급 분류 마스터</p>
+          </div>
+        </div>
+        <div class="lobby-top-actions">
+          <button type="button" id="btn-lobby-cert" class="btn btn-gold">
+            <span>🏆</span><span>에이스 인증서 PNG</span>
+          </button>
+          <button type="button" id="btn-lobby-help" class="btn btn-ghost" title="요금표 및 조작법">
+            <span>📘</span><span>요금표</span>
+          </button>
+          <button type="button" id="btn-lobby-mute" class="btn btn-icon" aria-label="음소거 토글" title="음소거 (M)">🔊</button>
+        </div>
+      </header>
+
+      <div class="lobby-main">
+        <!-- Stats & Quick Launch -->
+        <div class="lobby-hero-grid">
+          <div class="hero-card hero-campaign">
+            <div class="hero-card-head">
+              <span class="pill pill-red">STAGE 1~10 캠페인</span>
+              <span id="lobby-star-summary" class="stat-pill">★ 0 / 30</span>
+            </div>
+            <h2>명절·월말 등기 폭주 창구 근무</h2>
+            <p class="hero-desc">신입 첫 출근부터 설·추석 명절 대란까지 10단계 미션을 클리어하고 별 30개에 도전하세요.</p>
+            <div class="hero-actions">
+              <button type="button" id="btn-play-next" class="btn btn-primary btn-lg">
+                <span>▶</span><span id="btn-play-next-label">Stage 1 시작하기</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-card hero-endless">
+            <div class="hero-card-head">
+              <span class="pill pill-teal">무한 러시 모드</span>
+              <span class="stat-pill">기록 자동 저장</span>
+            </div>
+            <h2>끝없는 마감 특급 러시</h2>
+            <p class="hero-desc">완벽 처리할 때마다 보너스 시간 추가! 점점 빨라지는 우편물 폭주에서 최고 점수와 연속 콤보를 경신하세요.</p>
+            <div class="endless-mini-stats">
+              <div class="mini-stat">
+                <span>최고 점수</span>
+                <strong id="lobby-endless-best">0점</strong>
+              </div>
+              <div class="mini-stat">
+                <span>최대 연속</span>
+                <strong id="lobby-endless-streak">0연속</strong>
+              </div>
+              <div class="mini-stat">
+                <span>누적 처리</span>
+                <strong id="lobby-total-processed">0건</strong>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button type="button" id="btn-play-endless" class="btn btn-teal btn-lg">
+                <span>⚡</span><span>무한 모드 도전</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Step Guide Ribbon -->
+        <div class="guide-ribbon" aria-label="4단계 처리 공정">
+          <div class="guide-step"><span class="step-num">①</span><span><strong>저울 측정</strong><small>무게 구간 확인</small></span></div>
+          <span class="guide-arrow" aria-hidden="true">→</span>
+          <div class="guide-step"><span class="step-num">②</span><span><strong>라벨·우표</strong><small>기본+서비스 합산</small></span></div>
+          <span class="guide-arrow" aria-hidden="true">→</span>
+          <div class="guide-step"><span class="step-num">③</span><span><strong>취급 스탬프</strong><small>파손·냉장·주의</small></span></div>
+          <span class="guide-arrow" aria-hidden="true">→</span>
+          <div class="guide-step"><span class="step-num">④</span><span><strong>권역 분류함</strong><small>클릭·드래그·1~6키</small></span></div>
+        </div>
+
+        <!-- Campaign Stage Select -->
+        <div class="stage-section">
+          <div class="stage-section-head">
+            <h3>캠페인 스테이지 선택</h3>
+            <span class="stage-hint">클리어 시 다음 스테이지 자동 해금 · 기록은 브라우저에 자동 저장</span>
+          </div>
+          <div id="stage-grid" class="stage-grid" role="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="우체국 창구 플레이">
+      <!-- Top HUD -->
+      <header class="game-hud">
+        <div class="hud-left">
+          <button type="button" id="btn-game-home" class="btn btn-ghost btn-sm" title="로비로 돌아가기">← 로비</button>
+          <div class="hud-stage-info">
+            <strong id="hud-mode-title">Stage 1 · 신입 첫 출근</strong>
+            <span id="hud-goal-text">진행 0 / 5건</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-box hud-timer-box" id="hud-timer-box">
+            <span class="hud-label">남은 시간</span>
+            <strong id="hud-timer" class="mono">90.0s</strong>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">점수</span>
+            <strong id="hud-score" class="mono">0</strong>
+          </div>
+          <div class="hud-box hud-combo-box" id="hud-combo-box">
+            <span class="hud-label">연속</span>
+            <strong id="hud-combo" class="mono">0</strong>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">민원방어</span>
+            <strong id="hud-hearts" class="hearts-display" aria-label="남은 하트">♥♥♥</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" id="btn-game-tariff" class="btn btn-ghost btn-sm" title="요금표·단축키 (? 또는 H)">요금표</button>
+          <button type="button" id="btn-game-retry" class="btn btn-ghost btn-sm" title="즉시 재도전">↻ 재시작</button>
+          <button type="button" id="btn-game-mute" class="btn btn-icon btn-sm" aria-label="음소거 토글" title="음소거 (M)">🔊</button>
+        </div>
+      </header>
+
+      <!-- Feedback / Rush Banner -->
+      <div class="desk-banner">
+        <div id="feedback-bar" class="feedback-bar">
+          <span id="feedback-badge" class="fb-badge">창구 오픈</span>
+          <span id="feedback-text" class="fb-text">우편물을 클릭하거나 저울로 드래그해 무게를 측정하세요! (Space)</span>
+        </div>
+        <div class="queue-peek" aria-label="다음 대기 우편물">
+          <span class="queue-label">다음 대기</span>
+          <span id="queue-next-text" class="queue-next">대기 중...</span>
+        </div>
+      </div>
+
+      <!-- Main Desk Area -->
+      <main class="desk-workspace">
+        <!-- Left: Parcel + Electronic Scale -->
+        <section class="desk-left" aria-label="우편물 및 전자 저울">
+          <!-- Step progress dots -->
+          <div class="step-tracker" aria-label="현재 우편물 공정 상태">
+            <span id="step-pill-1" class="step-pill active">① 저울 측정</span>
+            <span id="step-pill-2" class="step-pill">② 라벨·우표</span>
+            <span id="step-pill-3" class="step-pill">③ 취급 스탬프</span>
+            <span id="step-pill-4" class="step-pill">④ 권역 분류함</span>
+          </div>
+
+          <!-- Interactive Scale Stage -->
+          <div id="scale-zone" class="scale-zone" data-weighed="false">
+            <div class="scale-plate" id="scale-plate">
+              <!-- Active Parcel Card (draggable) -->
+              <div id="parcel-card" class="parcel-card" role="button" tabindex="0" aria-label="현재 우편물">
+                <div class="parcel-top-row">
+                  <div class="parcel-request-wrap">
+                    <span class="req-caption">고객 요청</span>
+                    <span id="parcel-req-service" class="req-service-badge">일반</span>
+                  </div>
+                  <div id="parcel-applied-label" class="applied-service-label hidden">
+                    <span id="applied-label-text">일반</span>
+                    <span class="barcode-bars" aria-hidden="true">||| || |||</span>
+                  </div>
+                  <div id="parcel-stamps-rack" class="parcel-stamps-rack" aria-label="부착된 우표"></div>
+                </div>
+
+                <div class="parcel-body">
+                  <div class="parcel-item-row">
+                    <span id="parcel-icon" class="parcel-icon" aria-hidden="true">📦</span>
+                    <div class="parcel-meta">
+                      <h2 id="parcel-title" class="parcel-title">우편물 준비 중</h2>
+                      <p id="parcel-note" class="parcel-note">고객 메모 확인</p>
+                    </div>
+                  </div>
+
+                  <div class="parcel-address-box">
+                    <span class="addr-tag">받는 곳</span>
+                    <strong id="parcel-address" class="parcel-address">서울 마포구 연남동</strong>
+                    <span id="parcel-people" class="parcel-people">보내는 분 → 받는 분</span>
+                  </div>
+                </div>
+
+                <!-- Ink Stamps Overlay -->
+                <div id="parcel-ink-layer" class="parcel-ink-layer" aria-label="찍힌 취급 스탬프"></div>
+
+                <!-- Weigh CTA overlay before weighing -->
+                <div id="weigh-prompt" class="weigh-prompt">
+                  <span class="weigh-prompt-pill">▼ 클릭 · 드래그 · Space로 저울 측정!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Digital Scale Base & LED Readout -->
+            <div class="scale-base">
+              <div class="scale-lcd">
+                <div class="lcd-cell">
+                  <span class="lcd-label">측정 무게</span>
+                  <strong id="lcd-weight" class="lcd-value mono">--- g</strong>
+                </div>
+                <div class="lcd-divider"></div>
+                <div class="lcd-cell">
+                  <span class="lcd-label">무게 구간 (기본요금)</span>
+                  <strong id="lcd-tier" class="lcd-tier">저울에 올려주세요</strong>
+                </div>
+                <div class="lcd-divider"></div>
+                <div class="lcd-cell">
+                  <span class="lcd-label">부착된 우표 합계</span>
+                  <strong id="lcd-postage" class="lcd-postage mono">0원</strong>
+                </div>
+              </div>
+              <button type="button" id="btn-weigh" class="btn btn-scale">
+                <span>⚖️</span><span>저울 측정</span><kbd>Space</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating FX Layer -->
+          <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        </section>
+
+        <!-- Right: Tariff + Service Labels + Stamps + Ink Pads -->
+        <aside class="desk-right" aria-label="요금표 및 우표·스탬프 도구">
+          <!-- Compact Tariff Table -->
+          <div class="panel panel-tariff">
+            <div class="panel-head">
+              <h3>📋 우편 요금표</h3>
+              <span class="panel-sub">총 요금 = 무게 기본 + 서비스 추가</span>
+            </div>
+            <div class="tariff-grid">
+              <div class="tariff-col">
+                <div class="tariff-row" data-tier="light"><span>초경량 (~50g)</span><strong class="mono">400원</strong></div>
+                <div class="tariff-row" data-tier="standard"><span>표준 (51~500g)</span><strong class="mono">1,000원</strong></div>
+                <div class="tariff-row" data-tier="heavy"><span>중량 (501g~2kg)</span><strong class="mono">2,500원</strong></div>
+                <div class="tariff-row" data-tier="jumbo"><span>특대 (2kg 초과)</span><strong class="mono">4,000원</strong></div>
+              </div>
+              <div class="tariff-col">
+                <div class="tariff-row" data-service="regular"><span>일반 우편</span><strong class="mono">+0원</strong></div>
+                <div class="tariff-row" data-service="registered"><span>등기 우편</span><strong class="mono">+2,000원</strong></div>
+                <div class="tariff-row" data-service="express"><span>익일특급</span><strong class="mono">+3,500원</strong></div>
+                <div class="tariff-row" data-service="intl"><span>국제 항공</span><strong class="mono">+5,000원</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ②-1 Service Labels -->
+          <div class="panel panel-service">
+            <div class="panel-head">
+              <h3>🏷️ ②-1 서비스 라벨</h3>
+              <span class="panel-sub">단축키 Q·W·E·R</span>
+            </div>
+            <div id="service-buttons" class="service-grid"></div>
+          </div>
+
+          <!-- ②-2 Postage Stamps -->
+          <div class="panel panel-stamps">
+            <div class="panel-head">
+              <h3>💌 ②-2 우표 부착</h3>
+              <button type="button" id="btn-stamp-clear" class="btn-inline-reset" title="부착한 우표 초기화 (Backspace)">우표 초기화 (⌫)</button>
+            </div>
+            <div id="stamp-buttons" class="stamp-grid"></div>
+          </div>
+
+          <!-- ③ Handling Stamps -->
+          <div class="panel panel-handling">
+            <div class="panel-head">
+              <h3>📌 ③ 취급 스탬프</h3>
+              <span class="panel-sub">필요한 것만 쾅! (A·S·D)</span>
+            </div>
+            <div id="handling-buttons" class="handling-grid"></div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- ④ Regional Sorting Bins -->
+      <footer class="bins-dock" aria-label="권역별 분류함">
+        <div class="bins-dock-head">
+          <strong>④ 권역별 분류함 투입</strong>
+          <span>우편물을 드래그하거나 분류함을 클릭하세요 (단축키 1~6)</span>
+        </div>
+        <div id="bins-grid" class="bins-grid"></div>
+      </footer>
+    </section>
+
+    <!-- ==================== RESULT MODAL ==================== -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-card modal-result-card">
+        <div id="result-badge" class="result-badge">SHIFT CLEAR</div>
+        <h2 id="result-title">스테이지 클리어!</h2>
+        <p id="result-subtitle" class="result-subtitle">완벽한 우체국 처리 실력입니다.</p>
+
+        <div id="result-stars" class="result-stars" aria-label="획득 별">★★★</div>
+
+        <div class="result-stats-grid">
+          <div class="r-stat">
+            <span>최종 점수</span>
+            <strong id="res-score" class="mono">0</strong>
+          </div>
+          <div class="r-stat">
+            <span>완벽 처리</span>
+            <strong id="res-processed" class="mono">0건</strong>
+          </div>
+          <div class="r-stat">
+            <span>최대 연속</span>
+            <strong id="res-streak" class="mono">0연속</strong>
+          </div>
+          <div class="r-stat">
+            <span>오류 / 정확도</span>
+            <strong id="res-accuracy" class="mono">100%</strong>
+          </div>
+        </div>
+
+        <div id="res-record-note" class="record-note hidden">🎉 신기록이 자동 저장되었습니다!</div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-res-next" class="btn btn-primary">다음 스테이지 →</button>
+          <button type="button" id="btn-res-retry" class="btn btn-teal">↻ 즉시 재도전</button>
+          <button type="button" id="btn-res-cert" class="btn btn-gold">🏆 인증서 PNG</button>
+          <button type="button" id="btn-res-lobby" class="btn btn-ghost">로비로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CERTIFICATE MODAL (1080x1350 PNG) ==================== -->
+    <div id="modal-cert" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+      <div class="modal-card modal-cert-card">
+        <div class="modal-header-row">
+          <h2 id="cert-modal-title">🏆 동네 우체국 에이스 인증서</h2>
+          <button type="button" id="btn-cert-close" class="btn btn-icon btn-sm" aria-label="닫기">✕</button>
+        </div>
+        <p class="cert-desc">공식 1080×1350 고해상도 상장 PNG를 저장해 친구들과 기록을 공유해 보세요!</p>
+
+        <div class="cert-name-row">
+          <label for="input-player-name">인증서 성함</label>
+          <input type="text" id="input-player-name" maxlength="12" placeholder="동네 에이스" value="동네 에이스" />
+          <button type="button" id="btn-cert-apply-name" class="btn btn-ghost btn-sm">반영</button>
+        </div>
+
+        <div class="cert-preview-wrap">
+          <canvas id="cert-preview-canvas" width="1080" height="1350"></canvas>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cert-download" class="btn btn-primary btn-lg">⬇️ 1080×1350 인증서 PNG 다운로드</button>
+          <button type="button" id="btn-cert-done" class="btn btn-ghost">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HELP / TARIFF MODAL ==================== -->
+    <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-card modal-help-card">
+        <div class="modal-header-row">
+          <h2 id="help-modal-title">📘 우체국 근무 매뉴얼 · 단축키</h2>
+          <button type="button" id="btn-help-close" class="btn btn-icon btn-sm" aria-label="닫기">✕</button>
+        </div>
+        <div class="help-content">
+          <div class="help-block">
+            <h4>1. 우편 요금 계산 공식</h4>
+            <p><strong>총 우표 금액 = 무게 구간 기본요금 + 서비스 추가요금</strong></p>
+            <ul class="help-list">
+              <li><strong>무게 구간:</strong> 초경량(~50g) 400원 / 표준(51~500g) 1,000원 / 중량(501g~2kg) 2,500원 / 특대(2kg 초과) 4,000원</li>
+              <li><strong>서비스 라벨:</strong> 일반(+0원) / 등기(+2,000원) / 익일특급(+3,500원) / 국제(+5,000원)</li>
+            </ul>
+          </div>
+          <div class="help-block">
+            <h4>2. 취급 스탬프 기준</h4>
+            <ul class="help-list">
+              <li><strong>🍷 파손주의:</strong> 유리병, 도자기, 머그컵, 계란, 화분, 액자 유리 등</li>
+              <li><strong>❄️ 냉장:</strong> 김치, 밑반찬, 과일, 한우, 떡, 마카롱, 아이스팩 신선식품</li>
+              <li><strong>⚠️ 취급주의:</strong> 원본 서류, 세금계산서, 계약서, 키보드, 카메라, 정밀기기</li>
+              <li><em>Stage 8~10 및 무한 모드에서는 2개 스탬프가 모두 필요한 복합 물품도 등장합니다!</em></li>
+            </ul>
+          </div>
+          <div class="help-block">
+            <h4>3. 권역별 분류함 기준</h4>
+            <ul class="help-list">
+              <li><strong>1 수도권:</strong> 서울 · 경기 · 인천</li>
+              <li><strong>2 충청:</strong> 대전 · 세종 · 충북 · 충남</li>
+              <li><strong>3 영남:</strong> 부산 · 대구 · 울산 · 경북 · 경남</li>
+              <li><strong>4 호남:</strong> 광주 · 전북 · 전남</li>
+              <li><strong>5 제주:</strong> 제주시 · 서귀포시</li>
+              <li><strong>6 국제:</strong> 해외 주소 (국제 우편 전용)</li>
+            </ul>
+          </div>
+          <div class="help-block">
+            <h4>4. PC 단축키</h4>
+            <p class="kbd-summary">
+              <kbd>Space</kbd> 저울 측정 ·
+              <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> 서비스 라벨 ·
+              <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd> 우표 부착 ·
+              <kbd>Backspace</kbd> 우표 초기화 ·
+              <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 취급 스탬프 ·
+              <kbd>1</kbd>~<kbd>6</kbd> 분류함 투입 ·
+              <kbd>M</kbd> 음소거
+            </p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-help-ok" class="btn btn-primary">확인했습니다!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drag Ghost for Mouse/Touch Dragging -->
+    <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true"></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./certificate.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

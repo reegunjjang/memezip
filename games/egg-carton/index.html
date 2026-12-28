@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>계란판 안 깨뜨리고 한 손으로 균형 들기 | 밈집</title>
+<meta name="twitter:image" content="https://memezip.me/games/egg-carton/og.png">
+<meta name="description" content="30구 계란판, 한 손, 집까지 45초. 몇 알 살려서 갈 수 있나요?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="계란판 30알, 한 손으로 집까지">
+<meta property="og:description" content="계단·방지턱·돌풍·비둘기를 뚫고 45초. 몇 알 살리시겠어요?">
+<meta property="og:url" content="https://memezip.me/games/egg-carton/">
+<meta property="og:image" content="https://memezip.me/games/egg-carton/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='11' ry='14' fill='%23e8b878'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>🥚 계란판 한 손 배달</h1>
+    <button id="mute" type="button" aria-pressed="false">🔊</button>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="720" height="900" aria-label="계란판 균형 게임 화면"></canvas>
+    <section id="intro" class="panel">
+      <h2>계란판 안 깨뜨리고<br>한 손으로 균형 들기</h2>
+      <p>마트에서 집까지 <b>45초 · 6구간</b>. 30알 중 몇 알이나 살릴까요?</p>
+      <p class="how">📱 화면을 누른 채 좌우로 문지르기<br>🖱️ 마우스 좌우로 움직이기 · ⌨️ ← → (A D)<br><b>움직인 쪽으로 판이 기울어요. 기운 반대편으로!</b></p>
+      <button id="start" type="button" class="big">계란 들고 출발</button>
+      <p id="best0" class="best"></p>
+    </section>
+    <section id="result" class="panel" hidden>
+      <h2 id="rTitle"></h2>
+      <p id="rDesc"></p>
+      <p class="score"><span id="rEggs"></span><small id="rScore"></small></p>
+      <p id="rBest" class="best"></p>
+      <button id="retry" type="button" class="big">바로 재도전 (R)</button>
+      <button id="save" type="button">🏅 인증서 PNG 저장</button>
+    </section>
+  </div>
+</main>
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

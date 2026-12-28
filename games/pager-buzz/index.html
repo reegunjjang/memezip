@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3028">
+<title>벨 낚아채기 — 카페 진동벨 떨어지기 직전 1초</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/pager-buzz/og.png">
+<meta name="description" content="옆자리 알림은 무시하고, 테이블 끝으로 미끄러지는 내 진동벨만 낚아채세요. 7라운드 카페 반사신경 게임.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="벨 낚아채기 | 떨어지기까지 1초">
+<meta property="og:description" content="옆 테이블 벨과 휴대폰 알림에 속지 마세요. 떨어지기 직전, 내 진동벨만 낚아채기!">
+<meta property="og:url" content="https://memezip.me/games/pager-buzz/">
+<meta property="og:image" content="https://memezip.me/games/pager-buzz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="짙은 녹색 카페 테이블 끝에서 주황불이 깜빡이는 진동벨">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <span class="ticket">카페 주문표 <span>№ 07</span></span>
+    <button id="sound" class="sound" type="button" aria-pressed="false">소리 켜짐</button>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">벨 낚아채기<span>.</span></h1>
+    <p>떨어지기까지 1초. <strong>내 벨</strong>이 울릴 때만 낚아채세요.</p>
+  </section>
+  <section class="machine" aria-label="카페 테이블">
+    <div class="hud">
+      <span>라운드 <b id="round">– / 7</b></span>
+      <span>성공 <b id="caught">0</b></span>
+      <span>최고 <b id="best">–</b></span>
+    </div>
+    <div id="scene" class="scene" data-phase="idle" aria-hidden="true">
+      <div class="cup"><i></i></div>
+      <div class="other"><i></i><span>옆 벨</span></div>
+      <div class="phone"><i></i><span>휴대폰</span></div>
+      <div class="edge"><span>테이블 끝</span></div>
+      <div class="track"></div>
+      <div class="pager"><span class="led"></span><span class="speaker"></span><strong>내 벨</strong><small>07</small></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i></i></div>
+    <div class="console">
+      <p id="cue" class="cue" role="status" aria-atomic="true">자리에 앉았습니다</p>
+      <p id="hint" class="hint">옆자리 벨과 휴대폰 알림은 무시하세요.</p>
+      <button id="action" class="primary" type="button">게임 시작</button>
+      <div id="results" hidden>
+        <p id="stats"></p>
+        <button id="download" class="secondary" type="button">인증서 PNG 저장</button>
+        <p id="downloadStatus" class="hint" role="status" hidden></p>
+      </div>
+      <p class="controls">클릭 · 터치 · <kbd>Space</kbd></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

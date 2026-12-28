@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eae7d9">
+<meta name="description" content="탁 튕기고, 한 번에 쏙. 빨대를 구부리지 않고 7종의 포장을 벗기는 카페 손끝 챌린지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="빨대 비닐 껍질 안 구부러지게 한 방에 벗기기">
+<meta property="og:description" content="탁, 쏙. 빨대 껍질 7종으로 시험하는 손끝 감각.">
+<meta property="og:url" content="https://memezip.me/games/straw-unwrap/">
+<meta property="og:image" content="https://memezip.me/games/straw-unwrap/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="민트색 빨대와 분홍색 껍질 그림, 빨대 껍질 한 방에 벗기기">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<title>빨대 비닐 껍질 안 구부러지게 한 방에 벗기기</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://memezip.me/games/straw-unwrap/og.png">
+</head>
+<body>
+<header class="top">
+  <div class="wordmark"><span class="dot" aria-hidden="true"></span> 카페 손끝 실험실</div>
+  <button id="mute" class="quiet" type="button" aria-pressed="false" aria-label="음소거">🔊 소리 켜짐</button>
+</header>
+<main>
+  <section id="intro" class="screen hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <h1 id="title">빨대 껍질<br><em>한 방에</em> 벗기기</h1>
+      <p>포장을 탁 튕겨 뚫고, 빨대가 꺾이기 전에 쏙.<br>일곱 가지 빨대로 손끝 감각을 시험해 보세요.</p>
+      <button id="start" class="primary" type="button">빨대 뜯기 시작 <span aria-hidden="true">↗</span></button>
+      <p class="best" data-best></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="receipt"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-tube"></div><div class="hero-wrap"></div>
+      <span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✦</span>
+      <span class="art-caption">탁! <b>쏙!</b></span>
+    </div>
+  </section>
+  <section id="game" class="screen" aria-labelledby="roundName" hidden>
+    <div class="round-top">
+      <div><div id="roundNumber" class="counter"></div><h2 id="roundName"></h2></div>
+      <div id="score" class="score"></div>
+    </div>
+    <ol id="roundTrail" class="trail" aria-label="라운드 기록"></ol>
+    <div id="board" class="board" aria-hidden="true">
+      <span id="phaseStamp" class="stamp">01 / 톡</span>
+      <div class="guide-line"></div>
+      <div class="assembly"><div class="tube"><i></i></div><div class="wrapper"></div></div>
+      <span id="motionMark" class="motion-mark"></span>
+    </div>
+    <div class="play-panel">
+      <div class="play-copy">
+        <h3 id="phaseTitle"></h3>
+        <p id="phaseHint"></p>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"><div class="zone"></div><div class="needle"></div></div>
+      <button id="action" class="primary action" type="button" aria-describedby="phaseHint"></button>
+      <p id="status" class="status" role="status" aria-atomic="true"></p>
+    </div>
+  </section>
+  <section id="results" class="screen results" aria-labelledby="resultTitle" hidden>
+    <div class="result-card">
+      <p class="stamp">카페 손끝 실험실 · 실기 결과</p>
+      <h2 id="resultTitle" tabindex="-1"></h2>
+      <p id="resultScore" class="result-score"></p>
+      <p id="resultSummary"></p>
+    </div>
+    <div id="resultList" class="result-list"></div>
+    <p class="best" data-best></p>
+    <div class="result-actions">
+      <button id="replay" class="primary" type="button">바로 재도전 <span aria-hidden="true">↗</span></button>
+      <button id="download" class="quiet download" type="button">인증서 PNG 저장 <span aria-hidden="true">↓</span></button>
+    </div>
+    <p id="downloadStatus" class="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>
